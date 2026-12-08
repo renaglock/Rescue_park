@@ -1,0 +1,64 @@
+objeto,categoria,nivel,costo,atractivo,tamano,se_cobra_por,uso_o_regla,descripcion
+Camino de tierra,Caminos y agua,1,2,0,1x1,Casilla,Los visitantes solo caminan por caminos.,El camino más simple. Los visitantes no pisan el pasto: son muy educados.
+Arroyo,Caminos y agua,2,15,0.5,1x1,Casilla,Se pinta y se conecta solo.,Agua que corre y se conecta sola. Suena bonito y no hay que regarlo.
+Estanque,Caminos y agua,2,15,0.5,1x1,Casilla,"Se pinta. Dentro de un recinto sirve a tortugas, capibaras y tapires.","Agua quieta. Dentro de un recinto, es la piscina de tortugas, capibaras y tapires."
+Puente de madera,Caminos y agua,2,80,3,1x2,Objeto,Va sobre el agua y cuenta como camino.,Para cruzar el agua sin mojarse los zapatos. Cuenta como camino.
+Camino de piedra,Caminos y agua,3,8,0.25,1x1,Casilla,"Como el de tierra, pero suma atractivo.","Como el de tierra, pero elegante. Los visitantes caminan más derechitos."
+Flores,Naturaleza,1,25,1,1x1,Objeto,Varios colores; cambian con la estación.,Cambian de color con la estación. A Elena le encantaban.
+Arbusto,Naturaleza,1,50,2,1x1,Objeto,Cambia con la estación.,"Verde, redondo y escondite perfecto para animales tímidos."
+Árbol,Naturaleza,1,50,2,1x1,Objeto,"La copa sobresale, pero ocupa una sola casilla. Cambia con la estación.",Sombra gratis y casa para una ardilla que no pidió permiso.
+Roca decorativa,Naturaleza,1,25,1,1x1,Objeto,,"Una roca. No hace nada, pero lo hace muy bien. Calma a los animales tímidos."
+Seto,Naturaleza,2,15,0.5,1x1,Casilla,Se pinta como una cerca verde y bloquea el paso.,Una cerca verde que no deja pasar. Para jardines con carácter.
+Tronco caído,Naturaleza,2,90,3,2x1,Objeto,,Un árbol que se tomó un descanso. Los pájaros lo usan de banca.
+Hongos,Naturaleza,3,60,2,1x1,Objeto,,"Decorativos, no comestibles. Ana lo dice con su voz más seria."
+Árbol grande,Naturaleza,4,500,14,2x2,Objeto,Cambia con la estación.,Tan grande que casi tiene su propio clima. Cambia con la estación.
+Jardín de flores,Naturaleza,5,640,16,2x2,Objeto,Cambia con la estación.,Flores en cantidad industrial. Tito dice que es el mejor del hemisferio.
+Recinto pequeño,Recintos y cuidado,1,150,0,3x3,Objeto,Cerca y puerta incluidas; la puerta va en cualquier lado. Hasta 3 animales de una especie.,Cerca y puerta incluidas. Hasta 3 animales de una especie y ningún ladrón de almuerzos.
+Comedero,Recintos y cuidado,1,30,0,1x1,Objeto,Comida para 1 día; se rellena a pie.,"Comida para 1 día. Se rellena a pie, y los animales avisan si te olvidas."
+Bebedero,Recintos y cuidado,1,30,0,1x1,Objeto,Agua para 1 día; se rellena a pie.,Agua para 1 día. Un bebedero vacío trae miradas fijas.
+Tierra blanda,Recintos y cuidado,1,20,0,1x1,Objeto,"Necesaria para el conejo, que excava.","Para que el conejo excave. Sin ella, excava en tu paciencia."
+Roca para asolearse,Recintos y cuidado,2,40,0,1x1,Objeto,Necesaria para la tortuga.,"Necesaria para la tortuga. Es su sofá, su cama y su oficina."
+Recinto mediano,Recintos y cuidado,3,400,0,6x4,Objeto,Cerca y puerta incluidas. Hasta 5 animales de una especie.,"Cerca y puerta incluidas. Hasta 5 animales de una especie, con lugar para crías."
+Comedero grande,Recintos y cuidado,3,90,0,1x1,Objeto,Comida para 3 días.,Comida para 3 días. Para glotones y para quienes se olvidan.
+Bebedero grande,Recintos y cuidado,3,90,0,1x1,Objeto,Agua para 3 días.,Agua para 3 días. El sueño de cualquier capibara.
+Recinto grande,Recintos y cuidado,4,900,0,8x6,Objeto,Cerca y puerta incluidas. Hasta 6 animales de una especie.,Cerca y puerta incluidas. Hasta 6 animales de una especie. Cabe un ciervo con dignidad.
+Aviario mediano,Recintos y cuidado,4,600,0,5x4,Objeto,Para tucán y guacamayo; hasta 5 aves. Llega con la 1.ª misión de la selva.,"Para tucanes y guacamayos, hasta 5 aves. Se recomiendan tapones para los oídos."
+Plataforma alta,Recintos y cuidado,4,120,0,1x1,Objeto,Necesaria para el panda rojo. Llega con la 3.ª misión del bosque.,"Necesaria para el panda rojo, que duerme arriba como la realeza."
+Charco de barro,Recintos y cuidado,4,60,0,1x1,Objeto,Necesario para el tapir. Llega con la 3.ª misión de la selva.,Necesario para el tapir. Un tapir limpio es un tapir preocupado.
+Vegetación densa,Recintos y cuidado,4,80,0,1x1,Objeto,Necesaria para el okapi. Llega con la 3.ª misión de la selva.,"Necesaria para el okapi, que necesita esconderse. Si no lo ves, está funcionando."
+Túnel,Juguetes,1,40,0,1x1,Objeto,Para el conejo.,"Para el conejo. Entra, sale, vuelve a entrar. Así toda la tarde."
+Pelota pequeña,Juguetes,1,30,0,1x1,Objeto,Para el erizo.,"Para el erizo. La empuja con la nariz, porque las patitas no le alcanzan."
+Laberinto de ramas,Juguetes,2,60,0,1x1,Objeto,Para la ardilla.,Para la ardilla. Entrena para robar almuerzos con más estilo.
+Tronco para trepar,Juguetes,2,50,0,1x1,Objeto,Para la tortuga.,"Para la tortuga. Sube despacio, baja despacio y a veces se duerme en la mitad."
+Caja sorpresa,Juguetes,3,70,0,1x1,Objeto,Para el mapache.,Para el mapache. La sorpresa es que siempre la abre.
+Pelota,Juguetes,3,50,0,1x1,Objeto,Para el zorro rojo.,Para el zorro rojo. Un zorro con pelota no cava bajo la cerca.
+Poste rascador,Juguetes,4,90,0,1x1,Objeto,Para el ciervo.,Para el ciervo. Rasca justo donde las patas no alcanzan.
+Hamaca,Juguetes,4,120,0,1x1,Objeto,Para el panda rojo. Llega con la 3.ª misión del bosque.,Para el panda rojo. Siesta oficial de la tarde.
+Columpio,Juguetes,4,80,0,1x1,Objeto,Para el tucán. Llega con la 1.ª misión de la selva.,"Para el tucán. Ida, vuelta y pose para las fotos."
+Pelota flotante,Juguetes,4,70,0,1x1,Objeto,Para la capibara. Llega con la 1.ª misión de la selva.,Para la capibara. Juega en el agua sin perder la calma.
+Tronco hueco,Juguetes,4,80,0,1x1,Objeto,Para el coatí. Llega con la 1.ª misión de la selva.,Para el coatí. Lo revisa entero buscando comida. Nunca hay. Siempre revisa.
+Cuerdas para colgarse,Juguetes,4,90,0,1x1,Objeto,Para el perezoso. Llega con la 2.ª misión de la selva.,"Para el perezoso. Se cuelga, se acomoda y no se mueve en horas."
+Campanas,Juguetes,4,80,0,1x1,Objeto,Para el guacamayo. Llega con la 2.ª misión de la selva.,"Para el guacamayo. Las toca, las imita y a veces las mejora."
+Rompecabezas de comida,Juguetes,4,100,0,1x1,Objeto,Para el mono capuchino. Llega con la 2.ª misión de la selva.,"Para el mono capuchino. Si se aburre, roba gorros: mejor que piense."
+Pelota grande,Juguetes,4,100,0,1x1,Objeto,Para el tapir. Llega con la 3.ª misión de la selva.,"Para el tapir. La empuja con la trompa, muy concentrado."
+Ramas colgantes,Juguetes,4,120,0,1x1,Objeto,Para el okapi. Llega con la 3.ª misión de la selva.,"Para el okapi. Come, juega y se esconde, todo en el mismo lugar."
+Basurero,Servicios,1,40,0,1x1,Objeto,Los visitantes botan ahí la basura si hay uno a 4 casillas o menos.,Los visitantes botan aquí la basura si está a 4 casillas o menos. En teoría.
+Banca,Servicios,2,120,4,2x1,Objeto,Descanso para 2 visitantes.,Descanso para 2 visitantes. La piden ellos; Tito también.
+Baño,Servicios,2,250,0,2x2,Objeto,Atiende a 4 visitantes a la vez.,Atiende a 4 visitantes a la vez. Nadie lo menciona hasta que falta.
+Mesa de pícnic,Servicios,3,180,4,2x2,Objeto,Descanso para 4 visitantes.,Descanso para 4 visitantes y sus sándwiches. Bandida ya tomó nota.
+Mirador,Servicios,4,480,12,2x2,Objeto,Desde arriba los visitantes ven el parque y quedan más satisfechos.,Desde arriba se ve todo el parque y los visitantes quedan más satisfechos. Y despeinados.
+Glorieta,Servicios,5,1200,30,3x3,Objeto,Descanso para 6 visitantes.,"Descanso para 6 visitantes, con techo. Ideal para fotos y siestas."
+Clínica veterinaria,Negocios,1,0,0,3x3,Objeto,Viene colocada al empezar y se puede mover. Una por parque; la atiende Ana.,Viene colocada y se puede mover. La atiende Ana. Las gallinas no están invitadas.
+Tienda de souvenirs,Negocios,2,600,5,4x4,Objeto,Vende productos de las especies del parque.,Vende productos de las especies del parque. Ninguno al revés. Todavía.
+Puesto de comida,Negocios,3,350,2,2x2,Objeto,Snacks para visitantes con hambre.,Snacks para visitantes con hambre. No para Bandida.
+Cerca decorativa,Decoración,1,5,0,1x1,Casilla,Separa zonas; no forma un recinto.,"Separa zonas, pero no forma un recinto. Es solo para que se vea ordenado."
+Cartel de madera,Decoración,1,25,1,1x1,Objeto,,"Un cartel de madera. Los visitantes lo leen igual, aunque no diga nada importante."
+Pajarera,Decoración,2,60,2,1x1,Objeto,,"Casa para pájaros de paso. No cobra arriendo, como el terreno de Rosa."
+Farol,Decoración,3,90,3,1x1,Objeto,Se enciende de noche.,Se enciende de noche. A los grillos les encanta.
+Banderines,Decoración,3,130,4,2x1,Objeto,,"Colores colgando entre dos postes. Todo parece fiesta, aunque sea martes."
+Arco de flores,Decoración,3,160,5,2x1,Objeto,Se puede pasar por debajo: cuenta como camino.,Se puede pasar por debajo: cuenta como camino. Perfecto para entradas triunfales.
+Fuente,Decoración,4,520,14,2x2,Objeto,,"Agua que sube y baja. Hipnotiza a los visitantes, y a Ana."
+Reloj de sol,Decoración,4,110,3,1x1,Objeto,,Da la hora cuando hay sol. Los días nublados se toma el día libre.
+Cerca de piedra,Decoración,4,9,0.25,1x1,Casilla,Separa zonas; no forma un recinto.,"Separa zonas, pero no forma un recinto. La versión elegante de la cerca."
+Estatua,Decoración,5,640,16,2x2,Objeto,,"No se mueve, no come y no roba almuerzos. La favorita de Rosa."
+Entrada decorada,Decoración,5,960,24,3x2,Objeto,Una por parque; reemplaza la entrada simple.,"Una por parque; reemplaza la entrada simple. Después del final, lleva el sol de la reserva."

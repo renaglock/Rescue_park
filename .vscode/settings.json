@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "Rescue_park/Library": true,
+    "Rescue_park/Temp": true,
+    "Rescue_park/Logs": true,
+    "Rescue_park/UserSettings": true,
+    "Rescue_park/ProjectSettings": true,
+    "Rescue_park/**/*.meta": true
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": { "*.slnx": "*.csproj" }
+}

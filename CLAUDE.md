@@ -1,0 +1,134 @@
+# Rescue Ranch — guía para Claude Code
+
+Juego de pixel art en Unity: un santuario de animales rescatados en Aguas Tibias, un pueblo inspirado en la Araucanía. El jugador cuida a los animales, arma el parque en una grilla, recibe visitantes y sale a rescatar al bosque y a la selva. "Rescue Ranch" es el nombre provisional; el repo y el proyecto se llaman Rescue_park.
+
+El MVP se construye en 13 semanas (7 de diciembre de 2026 a 7 de marzo de 2027) para Android, Windows y Web (itch.io).
+
+Quien te escribe está aprendiendo Unity. Responde en español. Cuando algo se haga en el Editor de Unity, da pasos numerados y no te saltes ninguno.
+
+## Documentos
+
+Léelos antes de diseñar un sistema. Si algo no está en ellos o se contradicen, pregunta antes de inventar.
+
+| Archivo | Qué tiene |
+| --- | --- |
+| `docs/gdd.md` | Documento de diseño. Manda sobre todo lo demás: sistemas, reglas, requerimientos (RF y RNF), arquitectura y plan semanal |
+| `docs/datos/especies.csv` | Las 16 especies: zona, recinto, ración, celo, gestación, crías y rasgo |
+| `docs/datos/catalogo.csv` | Los 63 objetos del modo edición: categoría, nivel, costo, atractivo, tamaño, regla y texto |
+| `docs/datos/economia.csv` | Números de la economía: visitantes, ingresos, gastos, metas por nivel y protecciones |
+| `docs/guion.md` | Historia, misiones, diálogos y chistes. Los textos del juego salen de aquí |
+| `docs/musica.md` | Dirección musical, pistas, capas y cómo funciona el MusicManager |
+| `docs/privacidad.md` | Política de privacidad: el juego no recoge datos, y nada que agregues puede recogerlos |
+
+Tono de los textos: cálido y con humor, pero sin chistes en los momentos emotivos (ver "Humor y emoción" en el guion).
+
+## Estructura del repo
+
+```text
+E:\Rena\Rescue_park\              raíz del repo; abre Claude Code aquí
+  CLAUDE.md  README.md  .gitattributes
+  .vscode\                        configuración de VS Code para la raíz
+  docs\                           documentos de diseño y datos en CSV
+  Rescue_park\                    proyecto de Unity
+    .gitignore                    el .gitignore de Unity vive aquí, no en la raíz
+    Rescue_park.code-workspace    hace que Unity abra VS Code en la raíz
+    Assets\  Packages\  ProjectSettings\
+```
+
+## Motor y paquetes
+
+- Unity 6000.3.30f1 (6.3 LTS), instalado en `E:\Unity\Editores\6000.3.30f1\Editor\Unity.exe`.
+- URP con 2D Renderer (`Assets/Settings/UniversalRP.asset` y `Renderer2D.asset`).
+- Pixel Perfect Camera en la Main Camera: 16 PPU, referencia de 320×180, Crop Frame en Letterbox y Grid Snapping en Upscale Render Texture. No cambies estos valores.
+- Input System 1.20, con el Input Manager antiguo desactivado.
+- Ya instalados: 2D Aseprite Importer, Tilemap y Tilemap Extras, 2D Animation, uGUI 2.0 (trae TextMeshPro) y Test Framework 1.6.
+- Se agregan cuando toque: Cinemachine 3 (cámara), Localization (con el primer texto en pantalla) y PrimeTween o DOTween (animación de la UI). Pregunta antes de instalar cualquier otro paquete.
+
+## Arquitectura
+
+Resumen de "Arquitectura y estructura del proyecto" en el GDD:
+
+- El contenido vive en ScriptableObjects, la lógica en sistemas independientes y la UI solo escucha eventos. Agregar una especie, un objeto o una misión no debe requerir tocar código.
+- Los sistemas no se llaman entre sí: publican eventos de C# y los demás se suscriben.
+- La escena Boot carga los sistemas una vez (`DontDestroyOnLoad`) y abre el menú. Santuario, Bosque y Selva se cargan y descargan al viajar.
+- Un animal = los datos de su especie (un ScriptableObject compartido) + su estado propio: nombre, sexo, edad, peso, personalidad, decoración favorita, padres, necesidades, recinto y preñez. Solo el estado propio se guarda.
+- El guardado es un solo JSON con número de versión en `Application.persistentDataPath`.
+- Las reglas van en clases de C# puras, sin MonoBehaviour, para poder probarlas. Los MonoBehaviour solo conectan esa lógica con la escena.
+- Ningún texto que vea el jugador va escrito en el código (RNF-09): va en tablas de Localization. Los textos de depuración sí pueden ir en el código.
+
+```text
+Assets/_Proyecto/
+  Arte/       sprites, tiles y archivos .aseprite
+  Audio/
+  Datos/      Especies, Items, Misiones, Recintos (ScriptableObjects)
+  Prefabs/
+  Escenas/    Boot, MenuPrincipal, Santuario, Bosque, Selva
+  Scripts/    Core, Animales, Santuario, Misiones, Inventario, Guardado, UI
+  Editor/     scripts de editor
+  Settings/   Input Actions y Localization
+  Tests/EditMode/
+```
+
+Assemblies: `RescueRanch` (Scripts), `RescueRanch.Editor` (Editor) y `RescueRanch.Tests.EditMode` (Tests/EditMode).
+
+## Reglas que no se negocian
+
+- Pixel perfect: todo sobre una grilla de 16 px. Los sprites usan 16 PPU, Filter Mode en Point y sin compresión.
+- El modo edición no puede fallar (ver "Editor sin fallos" en el GDD). Una sola función de validación sirve a la vista previa, a la colocación y a la carga. Deshacer devuelve el parque y las monedas exactamente como estaban. Las monedas se descuentan solo al colocar, y quitar devuelve el 100 %. Cada regla tiene su prueba.
+- Un día dura 15 minutos reales y el tiempo se pausa en el modo edición. Un año son 28 días.
+- Sin pay-to-win, anuncios, analítica ni datos personales.
+- Rendimiento: 60 fps en PC y 30 fps en un Android de gama media con 50 visitantes y 100 animales.
+
+## Convenciones de código
+
+- Clases, métodos y variables en inglés; comentarios en español.
+- Namespaces `RescueRanch.Core`, `RescueRanch.Animals`, `RescueRanch.Sanctuary` y así por sistema.
+- Un tipo por archivo, con el mismo nombre. Campos privados en `_camelCase`, con `[SerializeField]` si se editan en el Inspector.
+- Eventos con `event Action<...>`, o canales ScriptableObject cuando cruzan escenas.
+- Nada de `GameObject.Find` ni `FindObjectOfType` durante el juego.
+
+## Trabajar con Unity
+
+- Unity suele estar abierto mientras trabajas: recompila al volver a su ventana y los errores salen en su Console. Pide que te los peguen.
+- No edites a mano `.unity`, `.prefab` ni `.asset`, salvo cambios mínimos. Si una escena o un prefab necesita muchos pasos, crea un menú de editor (`Rescue Ranch/...`) que lo arme, o da pasos numerados y cortos.
+- Nunca edites `.csproj` ni `.slnx`: Unity los regenera.
+- Todo archivo y carpeta dentro de `Assets` tiene su `.meta`. Muévelos y súbelos juntos, y nunca borres un `.meta` solo.
+- Pruebas con Unity Test Framework en modo Edit. Con Unity cerrado puedes correrlas así:
+
+```bash
+"E:/Unity/Editores/6000.3.30f1/Editor/Unity.exe" -batchmode -projectPath "E:/Rena/Rescue_park/Rescue_park" -runTests -testPlatform EditMode -testResults "E:/Rena/Rescue_park/Rescue_park/Logs/tests.xml" -logFile -
+```
+
+  Con Unity abierto ese comando falla porque el proyecto está tomado: pide que las corran en Window > General > Test Runner.
+
+## Git
+
+- Rama `main` y remoto `origin` en GitHub (privado). Git LFS guarda imágenes, audio, fuentes y archivos de Aseprite (ver `.gitattributes`).
+- Un commit por tarea terminada, con mensaje en español. No hagas push sin preguntar.
+- Antes del commit, recuerda guardar la escena en Unity (Ctrl+S).
+
+## Plan de 13 semanas
+
+| Semana | Fechas | Qué se construye | Hito al cierre |
+| --- | --- | --- | --- |
+| 1 · Base | 7–13 dic | Proyecto, movimiento, cámara y necesidades; editor con grilla, vista previa y deshacer | Coloca un objeto y cuida a un animal |
+| 2 · Cuidado | 14–20 dic | Limpieza de heces, enfermedad y clínica; primeras especies con sus rasgos y guardado | Animales completos que se guardan |
+| 3 · Parque | 21–27 dic | Caminos, agua, árboles y catálogo; niveles, terreno por nivel y día y noche | Parque editable con niveles |
+| 4 · Visitantes | 28 dic–3 ene | Entradas, atractivo y tienda; descanso, comida, baño y basura | Los visitantes pagan el parque |
+| 5 · Bosque | 4–10 ene | Mapa del bosque, misiones y rescates diarios; vecinos y editor de personaje | Loop completo: rescatar, cuidar, cobrar |
+| 6 · Fauna del bosque | 11–17 ene | Ardilla, mapache, ciervo y panda rojo; especies raras | 8 especies del bosque |
+| 7 · Crías | 18–24 ene | Reproducción y crecimiento de las crías | Nace la primera cría |
+| 8 · Estaciones | 25–31 ene | Paletas y tiles de las 4 estaciones y sus efectos | Un año completo jugable |
+| 9 · Selva | 1–7 feb | Mapa de la selva, 3 misiones; tucán, capibara, coatí y perezoso | Rescates en dos zonas |
+| 10 · Fauna de la selva | 8–14 feb | Guacamayo, mono capuchino, tapir y okapi, con crías | 16 especies completas |
+| 11 · Reserva | 15–21 feb | Nivel 5, empleados y sueldos; áreas extra | El parque se cuida con empleados |
+| 12 · Pulido | 22–28 feb | Consejos, UI, menús y audio; balance | Del nivel 1 al 5 sin bloqueos |
+| 13 · Lanzamiento | 1–7 mar | Builds de Android, PC y Web; pruebas con jugadores | MVP en itch.io |
+
+Si una semana se atrasa, se recorta catálogo (menos objetos y especies), nunca sistemas.
+
+## Estado del proyecto
+
+Actualiza esta lista al cerrar cada tarea grande.
+
+- 7 dic: proyecto creado con la plantilla Universal 2D; Pixel Perfect Camera configurada en `Assets/Scenes/SampleScene.unity`. Todavía no hay gameplay.

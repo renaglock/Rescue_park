@@ -1,0 +1,51 @@
+sistema,regla,valor,nota
+Inicio,Monedas al empezar,600,"Más la clínica y el kit del tutorial: recinto pequeño, comedero y bebedero"
+Visitantes,Visitantes al día,"8 + 2,9 × atractivo^0,65",±10 % al azar. Cada punto de atractivo trae un poco menos que el anterior
+Visitantes,Estaciones,Verano +15 % · invierno −15 %,"Primavera y otoño, sin cambio"
+Visitantes,Aforo por nivel (visitantes al día),50 · 100 · 160 · 230 · 300,"300 al día son unos 50 a la vez, el límite de rendimiento de RNF-02"
+Visitantes,Día 1 (tutorial),3 visitantes,Las necesidades de los visitantes cuentan desde el día 2
+Ingresos,Entrada por visitante,8 · 9 · 10 · 11 · 12,Según el nivel del parque
+Ingresos,Visitantes que compran en la tienda,25 % + 35 % × satisfacción,Desde el nivel 2. Un visitante satisfecho compra más
+Ingresos,Gasto medio en la tienda,"4 + 0,5 por especie + 2 por especie rara","Tope 12; 15 en la Reserva, que trae más productos"
+Ingresos,Capacidad de una tienda,120 compradores al día,Un parque lleno necesita 2 tiendas
+Ingresos,Snacks,50 % de los visitantes · 3 monedas por venta,Desde el nivel 3. Cada puesto vende hasta 60 al día
+Ingresos,Astas del ciervo,80 por ciervo adulto,Se venden en la tienda al final de cada invierno
+Premios,Al subir de nivel,500 · 800 · 1.500 · 3.000,"Al llegar a los niveles 2, 3, 4 y 5"
+Premios,Misiones de historia,Bosque 2: 300 · Bosque 3: 800 · Selva 1: 600 · Selva 2: 900 · Selva 3: 1.500,Cada una paga más o menos el recinto de su animal
+Gastos,Ración diaria por animal,Pequeño 3 · mediano 6 · grande 9 · aviario 5,"Raras ×1,5; invierno ×1,25; la tortuga y el erizo hibernan y comen ¼"
+Gastos,Descuento de Tito (3 corazones),−20 % en la comida,
+Gastos,Bayas y frutas recolectadas,Hasta 4 raciones gratis por zona al día,"Bayas en el bosque, frutas en la selva"
+Gastos,Comida básica,Gratis,"Nadie se enferma, pero el animal queda a lo más ""normal"""
+Gastos,"Agua, clínica y hierbas",Gratis,
+Gastos,Sueldos por día (desde la Reserva),Cuidador 150 · limpiador 100 · conserje 100,"Cuidador y limpiador atienden 6 recintos cada uno; el conserje, unos 150 visitantes"
+Gastos,Áreas extra (desde la Reserva),3.000 · 4.500 · 6.500 · 9.000 · 12.500 · 17.000 · 23.000,12×12 casillas cada una; solo con monedas del juego
+Gastos,Objetos del catálogo,De 2 a 1.200,Quitar un objeto devuelve exactamente lo que se pagó
+Satisfacción,Base,60 % + 40 % × felicidad media de los animales,"−3 % por animal enfermo, hasta 5"
+Satisfacción,Necesidad sin cubrir,Hasta −30 % cada una,Basura desde el nivel 1; descanso y baño desde el 2; comida desde el 3
+Satisfacción,Bonos y tope,Mirador +3 % · guacamayo feliz +3 % · tope 97 %,
+Servicios,Basurero,25 visitantes al día,
+Servicios,Asiento,8 visitantes al día,"Banca 2 asientos, mesa de pícnic 4, glorieta 6"
+Servicios,Baño,40 visitantes al día,
+Servicios,Puesto de comida,60 ventas al día,
+Rescates,Días 2 y 3,1 rescate seguro cada día,
+Rescates,Desde el día 4,1 al día + 25 % de probabilidad de un segundo,
+Rescates,Qué especie aparece,Primero las desbloqueadas que el parque aún no tiene,"Las raras, en 1 de cada 10 rescates de su zona"
+Rescates,Bosque o selva,2 de cada 3 en la selva mientras falten sus animales para la Reserva,"Después, mitad y mitad"
+Rescates,Sin lugar para el animal,Espera en la caja de transporte,"Con la caja ocupada, el rescate del día se puede dejar pasar sin castigo"
+Misiones,Bosque 2,Desde el nivel 2,La laguna de los plásticos: tortuga. Detalle de las 6 misiones en el documento
+Misiones,Bosque 3,Desde el nivel 4; abre el camino a la selva,El invernadero: panda rojo
+Misiones,Selva 2 y Selva 3,Con 3 y con 6 animales de la selva,"Selva 1, al terminar Bosque 3: coatí. Selva 2: mono capuchino. Selva 3: okapi"
+Crías,Condición,"Macho y hembra adultos del mismo recinto, felices los 5 días anteriores, en su temporada de celo y con lugar libre","30 % de probabilidad al día de quedar preñada; gestación, camada y celo según la especie (especies.csv)"
+Crías,Después del parto,La madre descansa según su especie: de 4 días (conejo) a 44 (mono),La camada se ajusta al lugar libre; la cría crece según su especie (especies.csv)
+Terreno,Casillas por nivel,192 · 336 · 504 · 1.250 · 1.700,"+144 por área extra, hasta 2.708"
+Terreno,Caminos,1 casilla por cada 4 de objetos,Estimación para calcular el espacio
+Metas,Nivel 2,3 animales y 40 visitantes satisfechos,Los satisfechos se cuentan en total desde el día 1
+Metas,Nivel 3,"6 animales, 200 satisfechos y 3 días seguidos que terminan sin enfermos",Curar con hierbas el mismo día vale
+Metas,Nivel 4,"10 animales, al menos 1 de cada especie del bosque, y 600 satisfechos","Conejo, erizo, ardilla, tortuga, mapache y zorro rojo"
+Metas,Nivel 5,"30 animales, al menos 12 de la selva, y 1.800 satisfechos",
+Catálogo,Monedas por punto de atractivo,25 en el nivel 1 → 40 en el 5,"Los niveles altos cuestan más por punto, pero dan más atractivo por casilla"
+Protecciones,Saldo,Nunca negativo; no existen las deudas,"Sin monedas no se compra, y nada se cobra a medias"
+Protecciones,Sueldos impagos,Ese día los empleados no vienen,Vuelven solos cuando hay monedas
+Protecciones,Devoluciones,Lo que se pagó por ese objeto,"Regalos de amistad, arbolitos de la ardilla y objetos premium vuelven al inventario sin dar monedas"
+Protecciones,Moneda premium,Solo cambia el aspecto,El objeto premium se coloca pagando las mismas monedas que el normal; la moneda premium nunca se convierte en monedas ni compra áreas
+Protecciones,Parque lleno,Quitar decoración libera espacio y devuelve el 100 %,El aviso dice cuánto espacio falta para el recinto

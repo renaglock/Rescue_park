@@ -1,0 +1,17 @@
+especie,zona,rara,recinto_minimo,atractivo_feliz,racion_diaria,peso_adulto_kg,celo,gestacion_dias,crias_por_parto,descanso_madre_dias,adulta_a_los_dias,crias_al_ano_por_pareja,cuidado_y_rasgo
+Conejo,Bosque,No,Pequeño,5,3,1.2-2.5,"Primavera, verano y otoño",3,2-4,4,7,7.3,Excava: necesita tierra blanda
+Erizo,Bosque,No,Pequeño,5,3,0.6-1.2,Primavera y verano,3,1-3,7,21,2.9,Nocturno; hiberna en invierno y come 1/4
+Ardilla,Bosque,No,Pequeño,5,3,0.25-0.35,Primavera y verano,3,1-3,7,21,2.9,Esconde nueces; a veces brota un arbolito
+Tortuga,Bosque,No,Pequeño,6,3,0.4-1.5,Primavera,6 (huevos),1-2,14,28,1.4,Estanque y roca al sol; hiberna en invierno y come 1/4
+Mapache,Bosque,No,Pequeño,7,3,4-9,Invierno,5,1-3,14,21,1.8,Lava su comida: agua junto al comedero
+Zorro rojo,Bosque,No,Mediano,8,6,4-8,Invierno,4,1-3,14,21,1.8,"Si se aburre, cava bajo la cerca y se escapa"
+Ciervo,Bosque,No,Grande,10,9,60-150,Otoño,16,1,7,28,0.8,Bota sus astas al final del invierno
+Panda rojo,Bosque,Sí,Mediano,20,9,3-6,Invierno,9,1-2,7,28,1.3,Solo come bambú; plataforma alta para dormir
+Tucán,Selva,No,Aviario,8,5,0.5-0.9,Todo el año,2 (huevos),1-2,21,28,1.7,Fruta fresca todos los días
+Capibara,Selva,No,Mediano,8,6,35-65,Todo el año,11,1-3,21,28,1.6,Sociable: triste si está sola
+Coatí,Selva,No,Mediano,7,6,3-7,Todo el año,6,1-3,28,28,1.6,Da vuelta los basureros cercanos
+Perezoso,Selva,No,Mediano,9,6,4-8,Todo el año,21,1,21,28,0.6,Se estresa si los visitantes pasan muy cerca
+Guacamayo,Selva,No,Aviario,8,5,0.9-1.5,Todo el año,2 (huevos),1-2,28,28,1.4,"Feliz, conversa con los visitantes"
+Mono capuchino,Selva,No,Mediano,9,6,2.5-4,Todo el año,12,1,44,28,0.5,"Si se aburre, roba gorros"
+Tapir,Selva,No,Grande,10,9,150-300,Todo el año,28,1,28,28,0.5,Necesita un charco de barro
+Okapi,Selva,Sí,Grande,24,13.5,200-350,Todo el año,28,1,28,28,0.5,Muy tímido: vegetación densa
