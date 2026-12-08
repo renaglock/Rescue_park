@@ -19,6 +19,7 @@ Léelos antes de diseñar un sistema. Si algo no está en ellos o se contradicen
 | `docs/guion.md` | Historia, misiones, diálogos y chistes. Los textos del juego salen de aquí |
 | `docs/musica.md` | Dirección musical, pistas, capas y cómo funciona el MusicManager |
 | `docs/privacidad.md` | Política de privacidad: el juego no recoge datos, y nada que agregues puede recogerlos |
+| `docs/plan-remoto.md` | Cómo se trabaja desde el móvil y las tareas pendientes de la semana 1 |
 
 Tono de los textos: cálido y con humor, pero sin chistes en los momentos emotivos (ver "Humor y emoción" en el guion).
 
