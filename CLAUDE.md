@@ -112,7 +112,8 @@ Assemblies: `RescueRanch` (Scripts), `RescueRanch.Editor` (Editor) y `RescueRanc
 ## Git
 
 - Rama `main` y remoto `origin` en GitHub (privado). Git LFS guarda imágenes, audio, fuentes y archivos de Aseprite (ver `.gitattributes`).
-- Un commit por tarea terminada, con mensaje en español. No hagas push sin preguntar.
+- Un commit por tarea terminada, con mensaje en español.
+- Después de cada commit, sube la rama de trabajo a GitHub como respaldo, con `GCM_INTERACTIVE=never GIT_TERMINAL_PROMPT=0 git push origin <rama>`. Nunca hagas push de `main` ni uses `--force`.
 - Antes del commit, recuerda guardar la escena en Unity (Ctrl+S).
 
 ## Plan de 13 semanas
@@ -142,3 +143,10 @@ Actualiza esta lista al cerrar cada tarea grande.
 - 7 dic: proyecto creado con la plantilla Universal 2D; Pixel Perfect Camera configurada en `Assets/Scenes/SampleScene.unity`. Todavía no hay gameplay.
 - 19 dic (rama `noche-19-dic`, sin fusionar): estructura de `Assets/_Proyecto` y los 3 assemblies; lógica en C# puro con 107 pruebas EditMode para el reloj (`Core/GameClock`), la grilla con validación única (`Santuario/ParkGrid.Validate`), colocar, quitar y deshacer (`ParkEditor`, `Core/Wallet`), las especies como ScriptableObject con su importador (`Rescue Ranch/Importar especies`, 16 assets en `Datos/Especies`), necesidades, limpieza, enfermedad y clínica (`Animales/`, números en `Datos/AjustesAnimales.asset`) y el guardado (`Guardado/SaveGame`). El namespace del editor es `RescueRanch.EditorTools`. Todavía ningún MonoBehaviour conecta esto con una escena. Detalle, decisiones y números "a balancear" en `docs/reporte-noche-19-dic.md`. Para el modo batch, Unity Hub tiene que estar abierto (si no, falla la licencia).
 - 19 dic, segunda tanda (misma rama): escena de prueba jugable (`Escenas/Prueba.unity`, armada con `Rescue Ranch/Armar escena de prueba`) con Input Actions propias (`Settings/Controles.inputactions`), cámara que sigue y modo edición; el editor completo (mover, puentes, recintos con animales); el catálogo como ScriptableObject (`Datos/Items`, `Datos/Catalogo.asset`); niveles, metas, premios y terreno (`Datos/Niveles.asset`, guardado versión 2), recintos con especies y rasgos (`Animales/EnclosureRules`, `TraitRules`) y crías (`Animales/BreedingRules`). 208 pruebas EditMode y 1 PlayMode. Quedan pendientes las tareas 8 a 11 de `docs/noche-19-dic-2.md` (visitantes, día completo, simulación de la economía y rescates). Detalle en la sección "Segunda tanda" de `docs/reporte-noche-19-dic.md`. Calidad: `.editorconfig` y advertencias como errores.
+- 19 dic, jornada larga de la tarde (misma rama, respaldada en GitHub desde la tarea 12): las 12 tareas de `docs/tarde-19-dic.md`.
+  - Atractivo y visitantes, y el día completo con caja, raciones y crías (`Santuario/DayCycle`). La simulación del jugador típico llega a la Reserva el día 23; el GDD dice el 27.
+  - Rescates diarios, caminos con la regla "nunca se bloquea el parque" y visitantes que caminan en la escena de prueba.
+  - Día y noche con dormir y recuento, inventario y recolección (`Inventario/`), misiones como datos (`Misiones/`, `Datos/Misiones`), vecinos (`Vecinos/`) y estaciones con astas.
+  - La Reserva: empleados con sueldo y zona (`Santuario/EmployeeSystem`) y 7 áreas extra (`ExtraAreaRules`), que necesitan una grilla de 62×46.
+  - Guardado versión 7. 394 pruebas EditMode y 1 PlayMode. Los vecinos y la Reserva todavía no se ven en una escena.
+  - Detalle en `docs/reporte-tarde-19-dic.md`. Las respuestas a sus preguntas están en `docs/decisiones.md`, que aplica la noche del 20 (`docs/noche-20-dic.md`).

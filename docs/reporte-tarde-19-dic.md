@@ -1,6 +1,6 @@
 # Reporte de la jornada larga (19 de diciembre, tarde)
 
-Tareas de `docs/tarde-19-dic.md`, en la rama `noche-19-dic`, sin push. Este reporte se actualiza cada 3 tareas.
+Tareas de `docs/tarde-19-dic.md`, en la rama `noche-19-dic`. Este reporte se actualiza cada 3 tareas. La rama se sube a GitHub después de cada commit desde la tarea 12, que fue el primer push.
 
 ## Lo que quedó hecho
 
@@ -22,6 +22,7 @@ Tareas de `docs/tarde-19-dic.md`, en la rama `noche-19-dic`, sin push. Este repo
 | 11 | Estaciones completas | ver el commit "Estaciones completas" | Visitantes ±15 %, raciones de invierno ×1,25, hibernación (comida ¼) y celo por especie ya estaban; la selva se reproduce todo el año (prueba nueva). Lo nuevo son las astas: el último día de cada invierno (día 28, 56...) cada ciervo adulto alojado vende sus astas por 80 desde el nivel 4 (`AntlerIncome` dentro de los ingresos, y en el HUD). Las especies se reimportaron con el rasgo `DropsAntlers` |
 | 10 | Vecinos y amistad | `4e4bc3e7` | Dentro de `Vecinos/`: `NeighborData` (assets en `Datos/Vecinos`, menú **Rescue Ranch > Crear vecinos**) trae los 6 encargos de Rosa, Ana y Tito del GDD, el objeto del cuarto corazón y el nivel que espera la escena del quinto. `NeighborSystem` suma 1 punto por conversar (una vez al día) y 3 por encargo, da corazones con 5, 12, 21, 32 y 45 puntos, pide un encargo a la vez (el siguiente llega a la mañana), deja saltarlos sin castigo y entrega una recompensa por corazón cada mañana. Los beneficios del tercer corazón valen desde que llega la recompensa: el −20 % de Tito en la comida (`DayCycle`), la cura más corta de Ana (`HealthRules.SendToClinic`) y las marcas de Rosa (`ShowsRescueMarks`, para cuando haya mapa). El guardado sube a la versión 6. El jugador típico conversa y cumple un encargo cada 2 días, y llega a 3, 4 y 5 corazones en los días 9, 13 y 18, como dice el GDD |
 | 9 | Misiones como datos | `f579c44c` | `MissionData` es un ScriptableObject con condición, especie, tipo de rescate, pasos (encontrar, liberar y traer, con su cantidad y la clave de texto) y premios (monedas, regalos, especies, objetos y la selva). Están las 6 en `Datos/Misiones` (menú **Rescue Ranch > Crear misiones**). `MissionSystem` las abre por nivel, misión anterior o animales de la selva, avanza los pasos y publica `MissionOpened`, `StepAdvanced` y `MissionCompleted`. `MissionRewards` paga y desbloquea especies. El guardado sube a la versión 5. En la escena, la misión 1 ya está hecha (Copito), hay un arbusto de bayas y el HUD muestra la mochila y las misiones abiertas |
+| 12 | Empleados y áreas extra | `6592e5ec` | `EmployeeSystem` contrata cuidadores, limpiadores y conserjes (solo en la Reserva, hasta 10 de cada tipo) y los despide. Cada mañana cobran todos juntos (150, 100 y 100) o no viene ninguno, sin dejar deuda, y vuelven solos cuando hay monedas. Solo trabajan los que cobraron esa mañana. Cada cuidador llena las barras de 6 recintos con animales y cada limpiador saca las heces de 6 recintos sucios. El conserje recoge la basura de unos 150 visitantes. `ExtraAreaRules` vende 7 áreas de 12×12, de 3.000 a 23.000, cada una más cara que la anterior, y el jugador elige cuál comprar. `ParkGrid` las abre además del terreno del nivel dentro de `Validate`, así que las respetan la vista previa, colocar, mover, deshacer y cargar. Con las 7 se llega a 2.708 casillas. El guardado sube a la versión 7 |
 
 **Orden:** hice la tarea 4 antes que la 3 porque la simulación necesita los rescates: sin ellos no llegan animales y no se sube de nivel.
 
@@ -79,13 +80,13 @@ Conviene repetir la comparación cuando estén los caminos y los empleados.
 9. Camina hasta la cama roja, a la derecha del punto de partida, y pulsa **E**. El jugador duerme hasta las 6 y aparece el panel del recuento. Otra **E** lo cierra y el reloj sigue. El panel dice cuántas bayas reemplazaron raciones, y el arbusto ya se repuso.
 10. Para ver una misión abierta, sube el nivel del parque: la misión 2 se abre en el nivel 2, y la línea "Misiones abiertas" muestra la clave de su paso actual. Por ahora es una clave de texto, hasta que llegue Localization.
 
+Las astas de la tarea 11 aparecen en la línea "Caja" del recuento el último día de cada invierno, desde el nivel 4. Los vecinos (tarea 10) y la Reserva (tarea 12) todavía no se ven en la escena de prueba. Su grilla mide 20×12, no llega a la Reserva y no tiene cómo contratar ni comprar. Los conecto en la escena Santuario (tarea 3 de la noche del 20), que nace con una grilla de 62×46.
+
 ## Última corrida de pruebas
 
-- EditMode: total 379, pasaron 379 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 11).
-- PlayMode: total 1, pasó 1 y falló 0 (`Rescue_park/Logs/tests-playmode.xml`).
+- EditMode: total 394, pasaron 394 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 12).
+- PlayMode: total 1, pasó 1 y falló 0 (`Rescue_park/Logs/tests-playmode.xml`, tras la tarea 12). La prueba sigue a los 3 visitantes del día 1 por el camino hasta que se van y después cierra el día. También revisa la misión 1 terminada, 3 bayas recogidas, una ración que cubre una baya y el arbusto que se repone al despertar.
 - La simulación no cambió con el descuento de Tito (la Reserva sigue cerca del día 23), y una prueba nueva confirma que un jugador sin amistad tampoco deja de pagar raciones.
-- La prueba PlayMode suma ahora la misión 1 terminada, 3 bayas recogidas, una ración que cubre una baya y el arbusto que se repone al despertar.
-- PlayMode: total 1, pasó 1 y fallaron 0 (`Rescue_park/Logs/tests-playmode.xml`). La prueba sigue a los 3 visitantes del día 1 por el camino hasta que se van y después cierra el día.
 
 ## Números "a balancear"
 
@@ -111,6 +112,13 @@ Amistad, también en `AjustesEconomia.asset`: `anaClinicSpeedup` 0,25 (con 3 cor
 Recolección en la selva, también en `AjustesEconomia.asset`: `jungleFruits` 8, `jungleBranches` 4 y `jungleHerbs` 3. El GDD dice que la selva "suma frutas, ramas y hierbas", pero sin cantidades.
 
 En `Datos/AjustesAnimales.asset` sigue `normalAttractivenessFactor` = 0,5: un animal "normal" suma la mitad de su atractivo (el GDD solo habla de feliz, triste y enfermo).
+
+Reserva (tarea 12), también en `AjustesEconomia.asset`:
+
+| Campo | Valor | Por qué |
+| --- | --- | --- |
+| `maxEmployeesPerKind` | 10 de cada tipo | El GDD no da un tope |
+| `extraAreaSlots` | 4 lugares sobre la Reserva (y = 34) y 3 a su derecha (x = 50) | El GDD no dice dónde van las áreas. Con estos lugares, la grilla del Santuario mide 62×46 y su esquina de arriba a la derecha queda cerrada |
 
 ## Decisiones (revísalas)
 
@@ -163,15 +171,32 @@ En `Datos/AjustesAnimales.asset` sigue `normalAttractivenessFactor` = 0,5: un an
   - Dormir todavía no guarda la partida (`shortcut:`): la escena de prueba no carga partidas.
   - El panel no tiene el "dato curioso" ni "lo que viene mañana" (`shortcut:`), que llegan con los textos del guion.
   - Los colores de la luz son una propuesta "a balancear" en el Inspector de `DayLightView`.
+- **Reserva (tarea 12):**
+  - Contratar no cuesta: el sueldo se cobra desde la mañana siguiente. Quien se contrata después del pago empieza a trabajar al otro día. Quien se despide se va enseguida, y el sueldo de ese día no se devuelve.
+  - Los sueldos se pagan todos juntos o ninguno: si no alcanza para todos, ese día no viene nadie.
+  - La zona de cada cuidador son 6 recintos con animales, y la de cada limpiador, 6 recintos con heces, empezando por los de id más bajo. Un recinto vacío o limpio no ocupa cupo, y el cuidador no atiende a los animales de la clínica ni a los de la caja de transporte.
+  - El cuidador llena comida, agua y diversión una vez cada mañana, después del pago. Con 50 a 60 puntos por día, las barras no se vacían antes de la noche.
+  - El conserje recoge la parte de la basura del día que corresponde a 150 visitantes por conserje.
+  - El jugador elige qué área comprar, y el precio sube con cada compra, no según el lugar.
+  - Al cargar, las áreas guardadas se respetan tal como están si caben en la grilla y no se repiten. La revisión pidió compararlas con los lugares de los ajustes y con el nivel 5, pero no lo apliqué. Si un día se mueven esos lugares o se repara el nivel de una partida, se borrarían áreas ya pagadas, sin devolución. Hoy, un JSON alterado a mano puede abrir más terreno, y no hay otro efecto.
+  - Tampoco apliqué otra sugerencia de la revisión: agrandar la grilla al cargar hasta un mínimo de 62×46. Hoy ninguna escena guarda partidas, y la escena Santuario nace con ese tamaño.
 
 ## Preguntas abiertas
 
-De la noche (siguen sin respuesta, así que mantengo lo elegido):
+**Respondidas:** las preguntas de la noche y las 8 de esta tarde ya tienen respuesta en `docs/decisiones.md` (19 de diciembre). Se aplican en la tarea 1 de la noche del 20. Las dejo abajo como registro.
+
+Nuevas, de la tarea 12 (mientras nadie las responda, mantengo lo elegido):
+
+9. ¿Hay un tope de empleados por tipo? Puse 10.
+10. ¿Dónde van las 7 áreas extra? Puse 4 sobre la Reserva y 3 a su derecha: la grilla mide 62×46 y la esquina de arriba a la derecha queda cerrada.
+11. ¿El cuidador trabaja una sola vez cada mañana, como ahora, o durante todo el día?
+
+De la noche (ya respondidas):
 
 - Las preguntas 1 a 6 de la segunda tanda de `docs/reporte-noche-19-dic.md`.
 - De ellas dependen la tarea 5 (si se puede quitar la clínica afecta "nunca se bloquea el parque") y la 11 (los requisitos de recinto de la capibara, el tapir y los que necesitan árboles).
 
-Nuevas:
+De esta tarde (ya respondidas):
 
 1. ¿Cuánto resta del atractivo una basura y cuánto un recinto sucio? ¿Cuánta basura tira un visitante sin basurero cerca?
 2. Con comida básica, "el animal queda a lo más normal": ¿debe valer ya para el atractivo y la satisfacción de ese día, o desde el día siguiente?
@@ -190,6 +215,7 @@ Nuevas:
   - Sumar caminos al sorteo de la prueba de estrés cambió toda su secuencia: se acababan las monedas y ningún recinto llegaba a moverse. La regla nueva fue a una prueba de estrés aparte (lección nueva).
   - Adelanté los archivos de la tarea 6 dentro de `Assets` y rompieron la compilación de la 5. La lección ya existía; los saqué al scratchpad.
 - Tarea 6: los visitantes a la vez dieron 111, después 67 y después 30, antes de acertar. La visita tiene que incluir la vuelta, y el visitante elige otro destino cercano si el sorteado no le alcanza. La revisión agregó la ruta real (ida y vuelta), la salida al empezar otro día y el salto de las visitas ya terminadas.
+- Tarea 12: la revisión encontró 6 puntos. Corregí 3: quien se contrataba después del pago trabajaba gratis ese día, los recintos vacíos ocupaban cupo e `IsOpen` daba true fuera de la grilla. También definí cuándo trabaja el cuidador. Los otros 2 no los apliqué, con el motivo en "Decisiones". La sesión se reinició con `/clear` a mitad de la tarea.
 - Ninguna tarea llegó a 3 intentos.
 
 ## Tiempo e intentos
@@ -207,3 +233,12 @@ Nuevas:
 | 7 | Día y noche | ~15 min | 2 (la referencia de `Light2D` está en el assembly 2D de URP, y lo que pidió la revisión: no dormir pausado, la hora exacta en double y las claves ordenadas) |
 | 6 | Visitantes en la escena | ~30 min | 3 (cuántos a la vez y lo que pidió la revisión) |
 | 5 | Caminos | ~25 min | 3 (la prueba de estrés y lo que pidió la revisión: consulta sin tocar la grilla, entrada, vista previa de quitar) |
+| 12 | Empleados y áreas extra | sin medir (la sesión se reinició con `/clear` y el commit llegó a las 19:51) | 2 (lo que pidió la revisión: quién trabaja hoy, recintos vacíos, bordes de `IsOpen` y pruebas de la esquina cerrada y de mover y deshacer en un área) |
+
+## Lo pendiente
+
+- Mostrar los vecinos (tarea 10) y la Reserva (tarea 12) en una escena. Va en la escena Santuario (tarea 3 de la noche del 20), con una grilla de 62×46.
+- Los `shortcut:` anotados en "Decisiones": los visitantes del día sin guardar, las rutas que crean arreglos, la caja de transporte con más de un animal después de reparar, el guacamayo reconocido por id y la migración de las misiones de la versión 4.
+- Guardar la semilla de la partida cuando el día se conecte al juego.
+- Las preguntas 9 a 11 de la tarea 12.
+- Sigue la noche del 20, desde su tarea 1 (aplicar las decisiones del 19 de diciembre).

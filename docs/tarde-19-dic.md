@@ -6,7 +6,8 @@ Valen todas las reglas de `docs/noche-reglas.md`, con estos cambios:
 - **Preguntas abiertas del reporte de la noche:** mientras nadie las responda, mantén lo que elegiste y avisa en el reporte qué tareas dependen de ellas.
 - **Escena de prueba:** cada 3 tareas, muestra lo nuevo en `Escenas/Prueba.unity` (a través de su armador y del HUD de depuración) y amplía su prueba PlayMode, para que se pueda ver el avance al volver.
 - **Reporte:** va en un archivo nuevo, `docs/reporte-tarde-19-dic.md`, con la estructura de siempre. Actualízalo cada 3 tareas, no solo al final.
-- Esta jornada no tiene tope de tareas: sigue con la lista hasta que se acabe el uso. Si terminas la lista, propón en el reporte las tareas siguientes del plan de 13 semanas y empieza por la primera que no dependa de arte ni de una pregunta abierta.
+- **Respaldo (agregado a las 19:40):** después de cada commit, sube la rama con `GCM_INTERACTIVE=never GIT_TERMINAL_PROMPT=0 git push origin noche-19-dic` (la primera vez, con `-u`). Nunca hagas push de `main` ni uses `--force`. Si el push falla, pide credenciales o el modo auto lo bloquea, no lo reintentes: anótalo una vez en el reporte y sigue sin push.
+- Esta jornada no tiene tope de tareas: sigue hasta que se acabe el uso. **Cuando termines esta lista y su cierre, sigue sin esperar con `docs/noche-20-dic.md`, desde su tarea 1** (antes lee `docs/decisiones.md`).
 
 ## Tareas, en orden
 
@@ -27,3 +28,4 @@ Valen todas las reglas de `docs/noche-reglas.md`, con estos cambios:
 
 - Termina el reporte (`docs/reporte-tarde-19-dic.md`), con los pasos para ver lo nuevo en la escena de prueba.
 - Actualiza "Estado del proyecto" en `CLAUDE.md`, las lecciones y "Tamaño de una noche" en `docs/noche-reglas.md`, y haz el commit.
+- Después del cierre, sigue sin esperar con `docs/noche-20-dic.md`, desde su tarea 1.

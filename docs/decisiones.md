@@ -1,0 +1,32 @@
+# Decisiones de diseño
+
+Son las respuestas a las preguntas que dejaron los reportes. Cuando no calzan con el GDD o con los CSV, mandan estas. Cada una se aplica con su prueba.
+
+## 19 de diciembre
+
+### Recintos y animales
+
+1. **La clínica no se quita, solo se mueve.** Si se intenta quitar, el editor lo rechaza con un motivo propio.
+2. **Requisitos que faltaban.** La capibara y el tapir piden un estanque dentro del recinto. La ardilla, el panda rojo, el perezoso y el mono capuchino piden un árbol o un árbol grande. Funcionan como los otros requisitos: si falta, el animal se aloja igual, pero su diversión baja más rápido. El tapir sigue pidiendo además su charco de barro.
+3. **El mapache lava su comida solo como animación,** junto a su bebedero. No hay regla de colocación.
+4. **Dentro de un recinto** solo van los objetos de "Recintos y cuidado", "Juguetes", "Naturaleza" y "Decoración", más el agua (arroyo y estanque). Los caminos, el puente, el arco de flores, los servicios y los negocios van solo afuera. El editor rechaza lo demás con un motivo propio.
+5. **Crías sin lugar:** queda como está. La hembra preñada reserva un lugar y, si al parir no queda ninguno, el parto espera un día.
+6. **Especies que ponen huevos:** siguen la misma regla, y la incubación cuenta como gestación. Mientras dura, se ve un nido con huevos.
+
+### Economía y visitantes
+
+7. **Basura y recintos sucios:** se quedan los números actuales, a balancear jugando. Son −2 de atractivo por basura, −5 por recinto sucio y 0,2 basuras por visitante sin basurero.
+8. **Comida básica:** el día después de una noche sin raciones pagadas, esos animales quedan a lo más en "normal" para todo: atractivo, satisfacción y crías.
+9. **Metas de nivel:** solo cuentan los animales alojados en un recinto. Los de la caja de transporte no.
+10. **Entrada y servicios.**
+    - La entrada se queda en la esquina de abajo a la izquierda, la casilla (0, 0).
+    - Los servicios (baño, banca, mesa de pícnic, glorieta y mirador) y los negocios necesitan un camino que llegue a uno de sus lados. Sin camino no atienden a nadie, y la vista previa del editor lo avisa.
+    - Una vez conectados, entran en la regla "nunca se bloquea el parque".
+    - El basurero funciona por distancia (4 casillas) y la clínica no necesita camino.
+11. **Recolección.** Una baya o una fruta vale la ración de un animal. La selva repone cada mañana 8 frutas, 8 ramas y 4 hierbas. La mochila no tiene límite en el MVP.
+
+### Vecinos y estaciones
+
+12. **Regalos de 4 corazones.** La banca tallada, la fuente para aves y el carrito de helados son objetos de amistad: no se venden en el catálogo, se colocan sin pagar y, al quitarlos, vuelven al inventario sin dar monedas. Sus números van "a balancear".
+13. **Astas:** solo las bota el ciervo macho adulto.
+14. **Rescates en invierno:** no aparecen el erizo ni la tortuga, porque están hibernando. Las demás especies siguen igual en todas las estaciones.

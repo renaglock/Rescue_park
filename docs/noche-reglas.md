@@ -5,7 +5,7 @@ Estas reglas juntan las de las dos tandas del 19 de diciembre (`docs/noche-19-di
 ## Antes de empezar
 
 - Lee `CLAUDE.md`, `docs/calidad.md` y `docs/lecciones.md`. Vuelve a leer las lecciones antes de cada tarea que toque lo mismo.
-- Trabaja en la rama de la noche, creada desde `main` (por ejemplo `git switch -c noche-<fecha>`). No toques `main` y no hagas push.
+- Trabaja en la rama de la noche, creada desde `main` (por ejemplo `git switch -c noche-<fecha>`), salvo que el archivo de la noche indique otra. No toques `main`.
 - Unity Hub va abierto (sin él, el modo batch falla con el código 198 por la licencia) y Unity va cerrado.
 - Si existe `Rescue_park/Temp/UnityLockfile`, Unity puede estar abierto. Confírmalo con `tasklist` antes de borrarlo. Si está abierto, anótalo en el reporte y detente.
 
@@ -16,6 +16,8 @@ Estas reglas juntan las de las dos tandas del 19 de diciembre (`docs/noche-19-di
 3. Corre las pruebas EditMode y, si hay escenas, también las PlayMode. Después de cada corrida, muestra en la conversación el total, las que pasaron y las que fallaron, leídos del XML (`Logs/tests.xml` y `Logs/tests-playmode.xml`).
 4. Pide la revisión del diff a un subagente, según `docs/calidad.md`, y aplica lo que corresponda.
 5. Haz un commit por tarea, con mensaje en español. Los `.meta` van en el mismo commit que sus archivos: después de crear archivos en `Assets`, corre el modo batch para que Unity los genere.
+   - Después del commit, sube la rama a GitHub como respaldo con `GCM_INTERACTIVE=never GIT_TERMINAL_PROMPT=0 git push origin <rama>` (la primera vez, con `-u`). Nunca hagas push de `main` ni uses `--force`.
+   - Si el push falla, pide credenciales o el modo auto lo bloquea, no lo reintentes: anótalo una vez en el reporte y sigue sin push.
 6. Anota cuánto tardó la tarea y cuántos intentos necesitó (para el reporte).
 
 Comandos:
@@ -67,3 +69,4 @@ Comandos:
 
 - Primera tanda: 9 tareas de lógica pura en unos 25 minutos.
 - Segunda tanda: 6 tareas en unos 60 minutos y unos 130 turnos. Pesaron más las escenas, la revisión con subagente y el formato. Con revisión por tarea, calcula unos 15 a 20 turnos por tarea mediana.
+- Jornada larga de la tarde: 11 tareas en unas 2 horas según los commits, todas con revisión. La revisión sumó un segundo intento en casi todas y ninguna llegó a 3. La tarea 12 se cerró después de una pausa y un `/clear`; para retomar sirvieron el reporte y el diff sin commit.
