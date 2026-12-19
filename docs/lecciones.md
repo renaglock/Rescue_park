@@ -12,6 +12,9 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 
 ## C# en Unity
 
+- (19 dic) `Assets/csc.rsp` con `-warnaserror+` hace que las advertencias de nuestros assemblies sean errores (no toca los paquetes). Probado: una variable sin usar hace fallar el modo batch con código 1.
+- (19 dic) El formato se aplica con `dotnet format whitespace Rescue_park/Assets/_Proyecto --folder`, sin abrir Unity ni usar los `.csproj`. Revisa con `git diff -w` que solo cambie formato.
+
 - (19 dic) Si un campo falta en el JSON, `JsonUtility` le deja su valor inicial. Un campo de versión tiene que partir en 0 para poder detectar partidas sin versión.
 - (19 dic) El namespace `RescueRanch.Editor` tapa a la clase `UnityEditor.Editor`. El código de editor usa `RescueRanch.EditorTools`.
 - (19 dic) Git no guarda carpetas vacías: llevan un `.gitkeep`.
