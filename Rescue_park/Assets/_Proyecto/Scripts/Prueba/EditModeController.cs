@@ -13,7 +13,8 @@ namespace RescueRanch.Playtest
         [SerializeField] private TestSceneController _scene;
         [SerializeField] private Camera _camera;
         [Tooltip("Objetos que se pueden elegir con Q y E (LB y RB en el mando)")]
-        [SerializeField] private string[] _palette =
+        [SerializeField]
+        private string[] _palette =
         {
             "Flores", "Arbusto", "Arbol", "RocaDecorativa", "CaminoDeTierra", "Estanque", "Comedero", "Bebedero",
             "TierraBlanda", "Tunel", "Banca", "Basurero", "RecintoPequeno"

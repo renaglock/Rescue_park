@@ -57,11 +57,11 @@ namespace RescueRanch.Playtest
         private void Start()
         {
             for (var x = 0; x < _scene.Grid.Width; x++)
-            for (var y = 0; y < _scene.Grid.Height; y++)
-            {
-                var tile = PixelSquare.Create($"Suelo {x},{y}", _root, (x + y) % 2 == 0 ? new Color32(118, 170, 84, 255) : new Color32(108, 160, 78, 255), GroundOrder);
-                tile.transform.localPosition = TestSceneController.CellCenter(x, y);
-            }
+                for (var y = 0; y < _scene.Grid.Height; y++)
+                {
+                    var tile = PixelSquare.Create($"Suelo {x},{y}", _root, (x + y) % 2 == 0 ? new Color32(118, 170, 84, 255) : new Color32(108, 160, 78, 255), GroundOrder);
+                    tile.transform.localPosition = TestSceneController.CellCenter(x, y);
+                }
 
             foreach (var placed in _scene.Grid.Placements) Show(placed);
         }

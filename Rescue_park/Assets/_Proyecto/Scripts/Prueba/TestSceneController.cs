@@ -65,9 +65,18 @@ namespace RescueRanch.Playtest
             RabbitEnclosureId = Grid.Place(FindItem(RabbitEnclosureItem), _enclosureCell.x, _enclosureCell.y, 0).Id;
             Rabbit = new AnimalState
             {
-                id = 1, name = "Copito", speciesId = _rabbitSpecies.Id, sex = Sex.Male, ageDays = 30f, weightKg = 1.8f,
-                personality = Personality.Sociable, favoriteDecoration = FavoriteDecoration.Flowers, enclosureId = RabbitEnclosureId,
-                food = 60f, water = 60f, fun = 60f
+                id = 1,
+                name = "Copito",
+                speciesId = _rabbitSpecies.Id,
+                sex = Sex.Male,
+                ageDays = 30f,
+                weightKg = 1.8f,
+                personality = Personality.Sociable,
+                favoriteDecoration = FavoriteDecoration.Flowers,
+                enclosureId = RabbitEnclosureId,
+                food = 60f,
+                water = 60f,
+                fun = 60f
             };
             _animals[0] = Rabbit;
             Editor.EnclosureHasAnimals = id => id == Rabbit.enclosureId;

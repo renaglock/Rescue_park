@@ -117,7 +117,9 @@ namespace RescueRanch.Tests
 
             var items = new System.Collections.Generic.Dictionary<string, ItemDefinition>
             {
-                [ParkGridTests.SmallEnclosure.Id] = ParkGridTests.SmallEnclosure, [ParkGridTests.Pond.Id] = ParkGridTests.Pond, [Bridge.Id] = Bridge
+                [ParkGridTests.SmallEnclosure.Id] = ParkGridTests.SmallEnclosure,
+                [ParkGridTests.Pond.Id] = ParkGridTests.Pond,
+                [Bridge.Id] = Bridge
             };
             var settings = new RescueRanch.Animals.AnimalSettings();
             var data = RescueRanch.Saving.SaveGame.Capture(_wallet, new GameClock(), _grid, new RescueRanch.Animals.CleaningSystem(settings), new System.Collections.Generic.List<RescueRanch.Animals.AnimalState>());

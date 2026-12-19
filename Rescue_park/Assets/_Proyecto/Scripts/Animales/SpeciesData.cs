@@ -69,8 +69,10 @@ namespace RescueRanch.Animals
             _isRare = Lookup(row["rara"], new Dictionary<string, bool> { ["Sí"] = true, ["No"] = false });
             _minEnclosure = Lookup(row["recinto_minimo"], new Dictionary<string, EnclosureSize>
             {
-                ["Pequeño"] = EnclosureSize.Small, ["Mediano"] = EnclosureSize.Medium,
-                ["Grande"] = EnclosureSize.Large, ["Aviario"] = EnclosureSize.Aviary
+                ["Pequeño"] = EnclosureSize.Small,
+                ["Mediano"] = EnclosureSize.Medium,
+                ["Grande"] = EnclosureSize.Large,
+                ["Aviario"] = EnclosureSize.Aviary
             });
             _happyAttractiveness = ParseFloat(row["atractivo_feliz"]);
             _dailyRation = ParseFloat(row["racion_diaria"]);

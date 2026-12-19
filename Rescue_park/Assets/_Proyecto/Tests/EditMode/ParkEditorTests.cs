@@ -151,8 +151,8 @@ namespace RescueRanch.Tests
         {
             var water = new List<(int x, int y)>();
             for (var x = 0; x < grid.Width; x++)
-            for (var y = 0; y < grid.Height; y++)
-                if (grid.GetCell(x, y).Content == CellContent.Water) water.Add((x, y));
+                for (var y = 0; y < grid.Height; y++)
+                    if (grid.GetCell(x, y).Content == CellContent.Water) water.Add((x, y));
             cell = water.Count > 0 ? water[random.Next(water.Count)] : default;
             return water.Count > 0;
         }
@@ -263,11 +263,11 @@ namespace RescueRanch.Tests
             var parts = new List<string> { $"coins={wallet.Coins}" };
             parts.AddRange(grid.Placements.Select(p => $"{p.Id}:{p.Item.Id}@{p.X},{p.Y}${p.PaidCost}"));
             for (var x = 0; x < grid.Width; x++)
-            for (var y = 0; y < grid.Height; y++)
-            {
-                var c = grid.GetCell(x, y);
-                parts.Add($"{(int)c.Content}.{c.PlacementId}.{c.EnclosureId}.{c.BridgeId}");
-            }
+                for (var y = 0; y < grid.Height; y++)
+                {
+                    var c = grid.GetCell(x, y);
+                    parts.Add($"{(int)c.Content}.{c.PlacementId}.{c.EnclosureId}.{c.BridgeId}");
+                }
 
             return string.Join("|", parts);
         }
@@ -286,40 +286,40 @@ namespace RescueRanch.Tests
                 Assert.IsTrue(grid.IsInside(p.X, p.Y) && grid.IsInside(p.X + p.Item.Width - 1, p.Y + p.Item.Height - 1), $"{where}: {p.Item.Id} fuera de la grilla");
                 var owner = p.Item.Kind == ItemKind.Enclosure ? enclosureOwner : p.Item.Kind == ItemKind.Bridge ? bridgeOwner : objectOwner;
                 for (var x = p.X; x < p.X + p.Item.Width; x++)
-                for (var y = p.Y; y < p.Y + p.Item.Height; y++)
-                {
-                    Assert.AreEqual(0, owner[x, y], $"{where}: {p.Item.Id} se superpone en ({x},{y})");
-                    owner[x, y] = p.Id;
-                }
+                    for (var y = p.Y; y < p.Y + p.Item.Height; y++)
+                    {
+                        Assert.AreEqual(0, owner[x, y], $"{where}: {p.Item.Id} se superpone en ({x},{y})");
+                        owner[x, y] = p.Id;
+                    }
             }
 
             for (var x = 0; x < grid.Width; x++)
-            for (var y = 0; y < grid.Height; y++)
-            {
-                var cell = grid.GetCell(x, y);
-                Assert.AreEqual(objectOwner[x, y], cell.PlacementId, $"{where}: celda ({x},{y})");
-                Assert.AreEqual(enclosureOwner[x, y], cell.EnclosureId, $"{where}: recinto en ({x},{y})");
-                Assert.AreEqual(bridgeOwner[x, y], cell.BridgeId, $"{where}: puente en ({x},{y})");
-                Assert.AreEqual(cell.PlacementId == 0, cell.Content == CellContent.Ground, $"{where}: contenido en ({x},{y})");
-                // Un puente solo pisa agua o suelo libre.
-                if (cell.BridgeId != 0) Assert.IsTrue(cell.Content == CellContent.Water || cell.Content == CellContent.Ground, $"{where}: puente sobre algo en ({x},{y})");
-            }
+                for (var y = 0; y < grid.Height; y++)
+                {
+                    var cell = grid.GetCell(x, y);
+                    Assert.AreEqual(objectOwner[x, y], cell.PlacementId, $"{where}: celda ({x},{y})");
+                    Assert.AreEqual(enclosureOwner[x, y], cell.EnclosureId, $"{where}: recinto en ({x},{y})");
+                    Assert.AreEqual(bridgeOwner[x, y], cell.BridgeId, $"{where}: puente en ({x},{y})");
+                    Assert.AreEqual(cell.PlacementId == 0, cell.Content == CellContent.Ground, $"{where}: contenido en ({x},{y})");
+                    // Un puente solo pisa agua o suelo libre.
+                    if (cell.BridgeId != 0) Assert.IsTrue(cell.Content == CellContent.Water || cell.Content == CellContent.Ground, $"{where}: puente sobre algo en ({x},{y})");
+                }
 
             // Todo puente tiene agua debajo.
             foreach (var b in grid.Placements.Where(p => p.Item.Kind == ItemKind.Bridge))
             {
                 var hasWater = false;
                 for (var x = b.X; x < b.X + b.Item.Width; x++)
-                for (var y = b.Y; y < b.Y + b.Item.Height; y++)
-                    hasWater |= grid.GetCell(x, y).Content == CellContent.Water;
+                    for (var y = b.Y; y < b.Y + b.Item.Height; y++)
+                        hasWater |= grid.GetCell(x, y).Content == CellContent.Water;
                 Assert.IsTrue(hasWater, $"{where}: puente #{b.Id} sin agua");
             }
 
             // Ningún objeto cruza una cerca.
             foreach (var p in grid.Placements.Where(p => p.Item.Kind != ItemKind.Enclosure))
-            for (var x = p.X; x < p.X + p.Item.Width; x++)
-            for (var y = p.Y; y < p.Y + p.Item.Height; y++)
-                Assert.AreEqual(enclosureOwner[p.X, p.Y], enclosureOwner[x, y], $"{where}: {p.Item.Id} cruza una cerca");
+                for (var x = p.X; x < p.X + p.Item.Width; x++)
+                    for (var y = p.Y; y < p.Y + p.Item.Height; y++)
+                        Assert.AreEqual(enclosureOwner[p.X, p.Y], enclosureOwner[x, y], $"{where}: {p.Item.Id} cruza una cerca");
         }
     }
 }

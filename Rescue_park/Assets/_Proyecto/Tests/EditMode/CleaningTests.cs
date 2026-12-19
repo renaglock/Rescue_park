@@ -106,7 +106,7 @@ namespace RescueRanch.Tests
             Assert.AreEqual(Mood.Happy, NeedsRules.MoodFor(dirty, false, _settings));
             Assert.AreEqual(80f, dirty, 0.001f);
         }
-    
+
         [Test]
         public void AZeroPoopIntervalDoesNotHang()
         {

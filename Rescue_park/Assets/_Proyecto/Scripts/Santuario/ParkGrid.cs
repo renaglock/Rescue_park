@@ -65,16 +65,16 @@ namespace RescueRanch.Sanctuary
             var crossesFence = false;
             var enclosure = _cells[x, y].EnclosureId;
             for (var cx = x; cx < x + item.Width; cx++)
-            for (var cy = y; cy < y + item.Height; cy++)
-            {
-                var cell = _cells[cx, cy];
-                if (cell.Content == CellContent.Object || cell.Content == CellContent.Path || cell.BridgeId != 0) occupied = true;
-                else if (cell.Content == CellContent.Water) water = true;
+                for (var cy = y; cy < y + item.Height; cy++)
+                {
+                    var cell = _cells[cx, cy];
+                    if (cell.Content == CellContent.Object || cell.Content == CellContent.Path || cell.BridgeId != 0) occupied = true;
+                    else if (cell.Content == CellContent.Water) water = true;
 
-                // Un recinto no pisa otro; un objeto queda todo adentro o todo afuera de un recinto.
-                if (item.Kind == ItemKind.Enclosure) occupied |= cell.EnclosureId != 0;
-                else crossesFence |= cell.EnclosureId != enclosure;
-            }
+                    // Un recinto no pisa otro; un objeto queda todo adentro o todo afuera de un recinto.
+                    if (item.Kind == ItemKind.Enclosure) occupied |= cell.EnclosureId != 0;
+                    else crossesFence |= cell.EnclosureId != enclosure;
+                }
 
             if (occupied) return EditError.Occupied;
             // El puente pide agua debajo; todo lo demás, que no la haya.
@@ -169,8 +169,8 @@ namespace RescueRanch.Sanctuary
         private bool HasBridgeOver(PlacedItem placed)
         {
             for (var cx = placed.X; cx < placed.X + placed.Item.Width; cx++)
-            for (var cy = placed.Y; cy < placed.Y + placed.Item.Height; cy++)
-                if (_cells[cx, cy].BridgeId != 0) return true;
+                for (var cy = placed.Y; cy < placed.Y + placed.Item.Height; cy++)
+                    if (_cells[cx, cy].BridgeId != 0) return true;
             return false;
         }
 
@@ -185,25 +185,25 @@ namespace RescueRanch.Sanctuary
         private void SetCells(PlacedItem placed, bool add)
         {
             for (var cx = placed.X; cx < placed.X + placed.Item.Width; cx++)
-            for (var cy = placed.Y; cy < placed.Y + placed.Item.Height; cy++)
-            {
-                ref var cell = ref _cells[cx, cy];
-                switch (placed.Item.Kind)
+                for (var cy = placed.Y; cy < placed.Y + placed.Item.Height; cy++)
                 {
-                    case ItemKind.Enclosure:
-                        cell.EnclosureId = add ? placed.Id : 0;
-                        continue;
-                    case ItemKind.Bridge:
-                        cell.BridgeId = add ? placed.Id : 0;
-                        continue;
-                }
+                    ref var cell = ref _cells[cx, cy];
+                    switch (placed.Item.Kind)
+                    {
+                        case ItemKind.Enclosure:
+                            cell.EnclosureId = add ? placed.Id : 0;
+                            continue;
+                        case ItemKind.Bridge:
+                            cell.BridgeId = add ? placed.Id : 0;
+                            continue;
+                    }
 
-                cell.PlacementId = add ? placed.Id : 0;
-                cell.Content = !add ? CellContent.Ground
-                    : placed.Item.Kind == ItemKind.Path || placed.Item.CountsAsPath ? CellContent.Path
-                    : placed.Item.Kind == ItemKind.Water ? CellContent.Water
-                    : CellContent.Object;
-            }
+                    cell.PlacementId = add ? placed.Id : 0;
+                    cell.Content = !add ? CellContent.Ground
+                        : placed.Item.Kind == ItemKind.Path || placed.Item.CountsAsPath ? CellContent.Path
+                        : placed.Item.Kind == ItemKind.Water ? CellContent.Water
+                        : CellContent.Object;
+                }
         }
     }
 }
