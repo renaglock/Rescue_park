@@ -34,6 +34,24 @@ namespace RescueRanch.Sanctuary
         public int Shops { get; }
         public bool HasViewpoint { get; }
 
+        /// Si los visitantes van a usarlo: bancas, mesas, glorieta, baño, puesto, tienda y mirador (el basurero lo usan al pasar).
+        public static bool IsService(ItemDefinition item)
+        {
+            switch (item.Id)
+            {
+                case BenchItem:
+                case PicnicTableItem:
+                case GazeboItem:
+                case ToiletItem:
+                case FoodStallItem:
+                case ShopItem:
+                case ViewpointItem:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
         /// Cuenta los servicios colocados en la grilla.
         public static ParkServices Count(ParkGrid grid, EconomySettings s)
         {

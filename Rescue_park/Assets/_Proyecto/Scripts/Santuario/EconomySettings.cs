@@ -96,6 +96,18 @@ namespace RescueRanch.Sanctuary
         [Tooltip("Basuras que deja en el suelo cada visitante que no alcanza a usar un basurero")]
         public float litterPerUnservedVisitor = 0.2f;
 
+        [Header("Visitantes caminando (a balancear)")]
+        [Tooltip("Hora en que abre el parque (el GDD dice que los visitantes llegan solo de día)")]
+        public float openHour = 7f;
+        [Tooltip("Hora en que se va el último visitante")]
+        public float closeHour = 21f;
+        [Tooltip("Horas que dura una visita, con la vuelta a la entrada: llegan durante 12 horas y con 300 al día hay unos 50 a la vez (economia.csv)")]
+        public float visitHours = 2f;
+        [Tooltip("Casillas que camina un visitante por hora de juego (1 hora = 37,5 s reales)")]
+        public float visitorWalkCellsPerHour = 60f;
+        [Tooltip("Horas que se detiene frente a cada recinto o servicio")]
+        public float lookHours = 0.25f;
+
         /// Corrige valores que romperían la fórmula (un azar de 100 % o más puede dar cero visitantes).
         /// Lo llama EconomySettingsAsset.OnValidate al editar en el Inspector.
         public void Sanitize()
@@ -123,6 +135,11 @@ namespace RescueRanch.Sanctuary
             reserveShopSpendCap = Math.Max(0f, reserveShopSpendCap);
             winterRationMultiplier = Math.Max(0f, winterRationMultiplier);
             litterPerUnservedVisitor = Math.Max(0f, litterPerUnservedVisitor);
+            openHour = Math.Max(0f, Math.Min(23f, openHour));
+            closeHour = Math.Max(openHour + 1f, Math.Min(24f, closeHour));
+            visitHours = Math.Max(0.1f, Math.Min(closeHour - openHour, visitHours));
+            visitorWalkCellsPerHour = Math.Max(1f, visitorWalkCellsPerHour);
+            lookHours = Math.Max(0f, lookHours);
             satisfactionBase = Math.Max(0f, satisfactionBase);
             satisfactionFromHappiness = Math.Max(0f, satisfactionFromHappiness);
             sickAnimalPenalty = Math.Max(0f, sickAnimalPenalty);

@@ -70,6 +70,7 @@ namespace RescueRanch.EditorTools
             so.ApplyModifiedPropertiesWithoutUndo();
 
             Set(park.AddComponent<ParkView>(), "_scene", controller);
+            Set(park.AddComponent<VisitorView>(), "_scene", controller);
             var editMode = park.AddComponent<EditModeController>();
             Set(editMode, "_scene", controller);
             Set(editMode, "_camera", camera);

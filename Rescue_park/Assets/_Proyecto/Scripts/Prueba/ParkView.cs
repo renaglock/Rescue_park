@@ -20,7 +20,9 @@ namespace RescueRanch.Playtest
         /// Orden de dibujo.
         public const int AnimalOrder = 5;
         /// Orden de dibujo.
-        public const int PlayerOrder = 6;
+        public const int VisitorOrder = 6;
+        /// Orden de dibujo.
+        public const int PlayerOrder = 7;
         /// Orden de dibujo.
         public const int PreviewOrder = 10;
 

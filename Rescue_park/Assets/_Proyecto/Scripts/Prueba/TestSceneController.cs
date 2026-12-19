@@ -14,6 +14,7 @@ namespace RescueRanch.Playtest
     public class TestSceneController : MonoBehaviour
     {
         public const string RabbitEnclosureItem = "RecintoPequeno";
+        public const string StarterPathItem = "CaminoDeTierra";
 
         [SerializeField] private InputActionAsset _controls;
         [SerializeField] private SpeciesData _rabbitSpecies;
@@ -50,7 +51,11 @@ namespace RescueRanch.Playtest
         /// El recuento del último día cerrado; null hasta la primera medianoche.
         public DaySummary LastDay { get; private set; }
         /// Atractivo del parque, recalculado cada hora y cuando cambia el parque.
-        public float Attractiveness { get; private set; }
+        public float Attractiveness => Today.Attractiveness;
+        /// Lo que se espera de hoy con el parque de ahora: atractivo, visitantes (fijos desde que abre) y satisfacción.
+        public DaySummary Today { get; private set; }
+        /// Los visitantes caminando por el parque.
+        public VisitorCrowd Crowd { get; private set; }
         public AnimalState Rabbit { get; private set; }
         /// Id del recinto del conejo; se busca en la grilla porque PlacedItem cambia al moverlo.
         public int RabbitEnclosureId { get; private set; }
@@ -70,8 +75,11 @@ namespace RescueRanch.Playtest
             Editor = new ParkEditor(Grid, Wallet);
             Cleaning = new CleaningSystem(Settings);
 
-            // El recinto del tutorial es un regalo de Rosa: se coloca sin cobrar.
+            // El recinto del tutorial y su camino desde la entrada son un regalo de Rosa: se colocan sin cobrar.
             RabbitEnclosureId = Grid.Place(FindItem(RabbitEnclosureItem), _enclosureCell.x, _enclosureCell.y, 0).Id;
+            var path = FindItem(StarterPathItem);
+            for (var y = Grid.Entrance.y; y <= _enclosureCell.y; y++) Grid.Place(path, Grid.Entrance.x, y, 0);
+            for (var x = Grid.Entrance.x + 1; x < _enclosureCell.x; x++) Grid.Place(path, x, _enclosureCell.y, 0);
             Rabbit = new AnimalState
             {
                 id = 1,
@@ -92,8 +100,10 @@ namespace RescueRanch.Playtest
             // En la escena de prueba solo hay conejos: las crías de Copito también lo son.
             Days = new DayCycle(Grid, Wallet, Level, Cleaning, _animals, _ => _rabbitSpecies, Settings, _economySettings.Settings, 1);
             Editor.EnclosureHasAnimals = id => id == Rabbit.enclosureId;
+            Crowd = new VisitorCrowd(Grid, _economySettings.Settings);
             PlaceRabbitInEnclosure();
             OnParkChanged(null);
+            if (Clock.Hour >= _economySettings.Settings.openHour && Clock.Hour < _economySettings.Settings.closeHour) OpenToday();
 
             _interact = _controls.FindAction("Jugador/Interactuar", true);
         }
@@ -148,10 +158,22 @@ namespace RescueRanch.Playtest
             var inside = Grid.ItemsInEnclosure(Rabbit.enclosureId).ToList();
             _enclosureItemIds.AddRange(inside.Select(p => p.Item.Id));
             _rabbitRequirementsMet = EnclosureRules.MissingItems(_rabbitSpecies, inside).Count == 0;
+            Crowd.ParkChanged();
             UpdateAttractiveness();
         }
 
-        private void OnHourChanged(int hour) => UpdateAttractiveness();
+        private void OnHourChanged(int hour)
+        {
+            if (hour == (int)_economySettings.Settings.openHour) OpenToday();
+            UpdateAttractiveness();
+        }
+
+        // Al abrir se fija cuántos vienen hoy y se reparte su llegada.
+        private void OpenToday()
+        {
+            Today = Days.OpenDay(Clock.Day, Clock.Season, 0);
+            Crowd.StartDay(Today.Visitors, new System.Random(Clock.Day));
+        }
 
         // A medianoche se cierra el día que terminó (en el juego será al dormir).
         private void OnDayChanged(int day)
@@ -161,8 +183,8 @@ namespace RescueRanch.Playtest
             UpdateAttractiveness();
         }
 
-        // shortcut: la escena no tiene basura todavía (0 en el suelo); llega con los visitantes de la tarea 6.
-        private void UpdateAttractiveness() => Attractiveness = Days.CurrentAttractiveness(0);
+        // shortcut: la basura no se dibuja ni se recoge todavía (0 en el suelo); DayCycle solo cuenta la que cae.
+        private void UpdateAttractiveness() => Today = Days.Preview(Clock.Day, Clock.Season, 0);
 
         private void OnItemMoved(PlacedItem from, PlacedItem to)
         {
@@ -182,6 +204,7 @@ namespace RescueRanch.Playtest
             var context = new NeedsContext { HasCalmingDecoration = calm };
             AnimalSimulation.Advance(Rabbit, _rabbitSpecies, Clock.Season, _rabbitRequirementsMet, days, context, Settings);
             Cleaning.Advance(_animals, days);
+            Crowd.Advance((float)(Clock.SecondsIntoDay / GameClock.SecondsPerHour), days * 24f);
         }
 
         // Junto al conejo: llena la barra más baja (comida, agua o juego). Dentro del recinto, lejos de él: la pala.

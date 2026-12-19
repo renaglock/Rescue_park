@@ -62,3 +62,8 @@ MonoBehaviour:
     jungleRescueShareWhileMissing: 0.6666667
     jungleRescueShareAfter: 0.5
     litterPerUnservedVisitor: 0.2
+    openHour: 7
+    closeHour: 21
+    visitHours: 2
+    visitorWalkCellsPerHour: 60
+    lookHours: 0.25

@@ -43,7 +43,9 @@ namespace RescueRanch.Tests
                 var editMode = Object.FindFirstObjectByType<EditModeController>();
                 Assert.IsNotNull(scene, "Falta TestSceneController");
                 Assert.IsNotNull(scene.Rabbit, "Falta el conejo");
-                Assert.AreEqual(1, view.PlacementViewCount, "Se dibuja el recinto del conejo");
+                var placements = scene.Grid.Placements.Count();
+                Assert.AreEqual(placements, view.PlacementViewCount, "Se dibujan el recinto del conejo y su camino");
+                Assert.AreEqual(EditError.BlocksPath, scene.Editor.PreviewRemove(scene.Grid.GetPlacementAt(0, 0).Id), "El camino de regalo no se corta");
 
                 editMode.SetEditing(true);
                 Assert.IsTrue(scene.Clock.IsPaused, "El modo edición pausa el reloj");
@@ -51,29 +53,53 @@ namespace RescueRanch.Tests
                 var bush = scene.FindItem("Arbusto");
                 Assert.AreEqual(EditError.None, scene.Editor.Place(bush, 12, 6));
                 yield return null;
-                Assert.AreEqual(2, view.PlacementViewCount);
+                Assert.AreEqual(placements + 1, view.PlacementViewCount);
                 Assert.AreEqual(coins - bush.Cost, scene.Wallet.Coins);
 
                 var bushId = scene.Grid.GetPlacementAt(12, 6).Id;
                 Assert.AreEqual(EditError.None, scene.Editor.Move(bushId, 14, 8));
                 yield return null;
-                Assert.AreEqual(2, view.PlacementViewCount);
+                Assert.AreEqual(placements + 1, view.PlacementViewCount);
                 Assert.AreEqual(EditError.EnclosureHasAnimals, scene.Editor.Remove(scene.RabbitEnclosureId), "El recinto del conejo no se quita");
 
                 Assert.AreEqual(EditError.None, scene.Editor.RemoveAt(14, 8));
                 yield return null;
-                Assert.AreEqual(1, view.PlacementViewCount);
+                Assert.AreEqual(placements, view.PlacementViewCount);
                 Assert.AreEqual(coins, scene.Wallet.Coins);
 
                 editMode.SetEditing(false);
                 Assert.IsFalse(scene.Clock.IsPaused);
                 for (var i = 0; i < 10; i++) yield return null;
 
+                // El día 1 vienen 3 visitantes: entran por el camino, miran a Copito y se van antes de que cierre el parque.
+                Assert.Greater(scene.Attractiveness, 0f, "Copito suma atractivo");
+                Assert.AreEqual(3, scene.Crowd.ExpectedToday);
+                var visitorView = Object.FindFirstObjectByType<VisitorView>();
+                var sawVisitorOnPath = false;
+                // El reloj solo avanza con Tick: así la vista y la prueba ven lo mismo en cada cuadro.
+                Time.timeScale = 0f;
+                while (scene.Clock.Hour < 22)
+                {
+                    scene.Clock.Tick(GameClock.SecondsPerHour / 4f);
+                    foreach (var visitor in scene.Crowd.Visitors)
+                    {
+                        var cell = Vector2Int.RoundToInt(visitor.Position);
+                        Assert.IsTrue(ParkPaths.IsVisitorWalkable(scene.Grid, cell.x, cell.y), $"Visitante fuera del camino en {cell}");
+                        sawVisitorOnPath = true;
+                    }
+
+                    yield return null;
+                    Assert.AreEqual(scene.Crowd.Visitors.Count, visitorView.ActiveCount);
+                }
+
+                Assert.IsTrue(sawVisitorOnPath, "Ningún visitante caminó");
+                Assert.AreEqual(3, scene.Crowd.EnteredToday);
+                Assert.AreEqual(0, scene.Crowd.Visitors.Count, "A las 22 ya se fueron todos");
+
                 // Pasa la medianoche: se cierra el día 1 con sus 3 visitantes y la ración de Copito.
                 coins = scene.Wallet.Coins;
                 Assert.IsNull(scene.LastDay);
-                Assert.Greater(scene.Attractiveness, 0f, "Copito suma atractivo");
-                scene.Clock.Tick(GameClock.SecondsPerDay);
+                scene.Clock.Tick(GameClock.SecondsPerDay - (float)scene.Clock.SecondsIntoDay);
                 Assert.IsNotNull(scene.LastDay, "El día se cierra a medianoche");
                 Assert.AreEqual(1, scene.LastDay.Day);
                 Assert.AreEqual(3, scene.LastDay.Visitors);
@@ -84,6 +110,7 @@ namespace RescueRanch.Tests
             }
             finally
             {
+                Time.timeScale = 1f;
                 Application.logMessageReceived -= OnLog;
             }
 

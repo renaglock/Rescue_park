@@ -25,6 +25,10 @@ namespace RescueRanch.Sanctuary
         private readonly EconomySettings _economy;
         private readonly int _seed;
         private readonly Dictionary<int, float> _happiness = new Dictionary<int, float>();
+        // shortcut: no se guardan; al cargar a mitad del día OpenDay vuelve a fijarlos con el atractivo de ese momento.
+        // Pasan a SaveData cuando el día se conecte al juego con el guardado.
+        private int _openedDay;
+        private int _openedVisitors;
 
         /// El recuento, al cerrar cada día.
         public event Action<DaySummary> DayClosed;
@@ -50,18 +54,8 @@ namespace RescueRanch.Sanctuary
         {
             if (day < 1) throw new ArgumentOutOfRangeException(nameof(day));
             if (litterOnGround < 0) throw new ArgumentOutOfRangeException(nameof(litterOnGround));
-            // Una semilla por día: el mismo día da lo mismo aunque se cargue la partida a mitad de camino.
-            var random = new Random(unchecked(_seed * DaySeedMultiplier + day));
-            var summary = new DaySummary { Day = day, Level = _level.Level };
-            var animalsAttractiveness = RateAnimals(summary, out var happyMacaw);
-            summary.Attractiveness = ParkAttractiveness.Total(_grid, animalsAttractiveness, litterOnGround, DirtyEnclosures(), _economy);
-            summary.Visitors = VisitorRules.DailyVisitors(day, summary.Attractiveness, season, _level.Current, random, _economy);
-
-            var services = ParkServices.Count(_grid, _economy);
-            var mean = _happiness.Count == 0 ? 0f : _happiness.Values.Average();
-            summary.Satisfaction = SatisfactionRules.Satisfaction(mean, summary.SickAnimals, summary.Visitors, services, _level.Level, day,
-                happyMacaw, _economy, out var missing);
-            summary.MissingNeed = missing;
+            var random = DayRandom(day);
+            var summary = Rate(day, season, litterOnGround, random, out var services);
             summary.SatisfiedVisitors = SatisfactionRules.SatisfiedVisitors(summary.Visitors, summary.Satisfaction);
             summary.LitterDropped = LitterDropped(summary.Visitors, services, day);
 
@@ -79,12 +73,43 @@ namespace RescueRanch.Sanctuary
             return summary;
         }
 
-        /// El atractivo del parque ahora, con la misma regla que el cierre del día (para la UI y la escena de prueba).
-        public float CurrentAttractiveness(int litterOnGround)
+        /// Abre el parque: fija cuántos visitantes vienen hoy con el atractivo de ahora, y CloseDay cobra a esos mismos aunque
+        /// el parque cambie durante el día. Devuelve lo que se espera del día (atractivo, visitantes y satisfacción).
+        public DaySummary OpenDay(int day, Season season, int litterOnGround)
         {
+            var summary = Preview(day, season, litterOnGround);
+            _openedDay = day;
+            _openedVisitors = summary.Visitors;
+            return summary;
+        }
+
+        /// Atractivo, visitantes y satisfacción del día con el parque de ahora, con las mismas reglas que el cierre y sin
+        /// cambiar nada (para la UI y la escena de prueba).
+        public DaySummary Preview(int day, Season season, int litterOnGround)
+        {
+            if (day < 1) throw new ArgumentOutOfRangeException(nameof(day));
             if (litterOnGround < 0) throw new ArgumentOutOfRangeException(nameof(litterOnGround));
-            var animals = RateAnimals(new DaySummary(), out _);
-            return ParkAttractiveness.Total(_grid, animals, litterOnGround, DirtyEnclosures(), _economy);
+            return Rate(day, season, litterOnGround, DayRandom(day), out _);
+        }
+
+        // Una semilla por día: el mismo día da lo mismo aunque se cargue la partida a mitad de camino.
+        private Random DayRandom(int day) => new Random(unchecked(_seed * DaySeedMultiplier + day));
+
+        private DaySummary Rate(int day, Season season, int litterOnGround, Random random, out ParkServices services)
+        {
+            var summary = new DaySummary { Day = day, Level = _level.Level };
+            var animalsAttractiveness = RateAnimals(summary, out var happyMacaw);
+            summary.Attractiveness = ParkAttractiveness.Total(_grid, animalsAttractiveness, litterOnGround, DirtyEnclosures(), _economy);
+            // Se sortea siempre, para que el azar de las crías no cambie según se haya abierto el día o no.
+            var visitors = VisitorRules.DailyVisitors(day, summary.Attractiveness, season, _level.Current, random, _economy);
+            summary.Visitors = day == _openedDay ? _openedVisitors : visitors;
+
+            services = ParkServices.Count(_grid, _economy);
+            var mean = _happiness.Count == 0 ? 0f : _happiness.Values.Average();
+            summary.Satisfaction = SatisfactionRules.Satisfaction(mean, summary.SickAnimals, summary.Visitors, services, _level.Level, day,
+                happyMacaw, _economy, out var missing);
+            summary.MissingNeed = missing;
+            return summary;
         }
 
         private int DirtyEnclosures() => _grid.Placements.Count(p => p.Item.Kind == ItemKind.Enclosure && _cleaning.IsDirty(p.Id));

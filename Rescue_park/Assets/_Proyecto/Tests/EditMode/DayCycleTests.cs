@@ -202,5 +202,29 @@ namespace RescueRanch.Tests
             Assert.Greater(summary.ShopIncome, 0);
             Assert.AreEqual(DayIncome.Snacks(summary.Visitors, 1, 3, _economy), summary.SnackIncome);
         }
+
+        [Test]
+        public void OpenDay_ParkChangesDuringTheDay_ClosesWithTheSameVisitors()
+        {
+            var cycle = Cycle();
+            var opened = cycle.OpenDay(5, Season.Spring, 0);
+            for (var x = 0; x < 6; x++) _grid.Place(ParkGridTests.Tree, x, 9, 0);
+            Assert.Greater(cycle.Preview(5, Season.Spring, 0).Attractiveness, opened.Attractiveness);
+            Assert.AreEqual(opened.Visitors, cycle.Preview(5, Season.Spring, 0).Visitors, "La vista previa también usa los fijados");
+            Assert.AreEqual(opened.Visitors, cycle.CloseDay(5, Season.Spring, 0).Visitors);
+        }
+
+        [Test]
+        public void Preview_ChangesNothing_AndMatchesTheClose()
+        {
+            var cycle = Cycle();
+            var coins = _wallet.Coins;
+            var preview = cycle.Preview(5, Season.Spring, 0);
+            Assert.AreEqual(coins, _wallet.Coins);
+            var closed = cycle.CloseDay(5, Season.Spring, 0);
+            Assert.AreEqual(preview.Visitors, closed.Visitors);
+            Assert.AreEqual(preview.Satisfaction, closed.Satisfaction);
+            Assert.AreEqual(preview.Attractiveness, closed.Attractiveness);
+        }
     }
 }

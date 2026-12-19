@@ -11,7 +11,9 @@ Tareas de `docs/tarde-19-dic.md`, en la rama `noche-19-dic`, sin push. Este repo
 | 4 | Rescates diarios | `90f1793a` | `RescueRules` decide cuántos rescates hay (días 2 y 3 uno seguro, desde el 4 uno y 25 % de un segundo) y qué especie llega (primero las que faltan, la rara 1 de cada 10, y 2 de cada 3 en la selva mientras falten sus animales). `Arrive` aloja en un recinto compatible o deja al animal en la caja de transporte. Con la caja ocupada, el rescate se deja pasar. `NewAnimals` crea rescatados y crías |
 | 3 | Simulación de la economía | `a1304e45` | `TypicalPlayer` (código de prueba) juega 10 partidas de 60 días, y `EconomySimulationTests` las compara con el GDD. La tabla queda en `Rescue_park/Logs/simulacion.txt` |
 | — | Escena: cierre del día | `0d1368a3` | A medianoche la escena de prueba cierra el día con `DayCycle`, y el HUD muestra nivel, atractivo, satisfechos y el recuento del día anterior |
-| 5 | Caminos de los visitantes | ver el commit "Caminos de los visitantes" | `ParkPaths` busca rutas por los caminos (en anchura: en una grilla sin costos da la misma ruta más corta que A\*) desde la entrada. La regla "nunca se bloquea el parque" vive en `ParkGrid.CanRemove` y `ParkGrid.Move`, que usan quitar, mover y sus vistas previas (`ParkEditor.PreviewRemove` es nueva). Va con `EditError.BlocksPath`, pruebas propias, una segunda prueba de estrés solo de caminos (2.000 acciones, más de 30 rechazadas por bloquear) y la revisión de acceso sumada a la prueba de estrés de siempre. La prueba de rendimiento hace 50 rutas en la grilla de la Reserva (50×34) en unos 3 ms |
+| 5 | Caminos de los visitantes | `93a26d72` | `ParkPaths` busca rutas por los caminos (en anchura: en una grilla sin costos da la misma ruta más corta que A\*) desde la entrada. La regla "nunca se bloquea el parque" vive en `ParkGrid.CanRemove` y `ParkGrid.Move`, que usan quitar, mover y sus vistas previas (`ParkEditor.PreviewRemove` es nueva). Va con `EditError.BlocksPath`, pruebas propias, una segunda prueba de estrés solo de caminos (2.000 acciones, más de 30 rechazadas por bloquear) y la revisión de acceso sumada a la prueba de estrés de siempre. La prueba de rendimiento hace 50 rutas en la grilla de la Reserva (50×34) en unos 3 ms |
+
+| 6 | Visitantes en la escena de prueba | ver el commit "Visitantes en la escena de prueba" | `VisitorCrowd` mueve a los visitantes del día. Llegan por la entrada entre las 7 y las 19, van de un recinto o servicio a otro solo por los caminos, se detienen a mirar y se van a tiempo para volver. Si quitan su destino eligen otro, y si sigue alguno al empezar el día siguiente se va. `DayCycle.OpenDay` fija al abrir cuántos vienen, y `CloseDay` cobra a esos mismos aunque el parque cambie. `Preview` da atractivo, visitantes y satisfacción sin cambiar nada. En la escena hay un camino de regalo desde la entrada hasta Copito, `VisitorView` dibuja a los visitantes y el HUD muestra cuántos hay, cuántos entraron y la satisfacción. Una prueba con 300 visitantes en la grilla de la Reserva confirma que hay unos 50 a la vez y que un día entero de cuadros tarda menos de 0,1 s |
 
 **Orden:** hice la tarea 4 antes que la 3 porque la simulación necesita los rescates: sin ellos no llegan animales y no se sube de nivel.
 
@@ -56,10 +58,19 @@ Conviene repetir la comparación cuando estén los caminos y los empleados.
 
 **Interpretación en la simulación:** la misión 5 desbloquea también al mono capuchino y la 6 también al okapi (el GDD nombra "perezoso y guacamayo" y "el tapir", pero cada misión trae su animal).
 
+## Cómo verlo en la escena de prueba
+
+1. En Unity, abre `Assets/_Proyecto/Escenas/Prueba.unity`. Si no está al día, ármala con el menú **Rescue Ranch > Armar escena de prueba**.
+2. Selecciona el objeto **Parque** y, en el componente **Test Scene Controller**, sube **Time Scale** a 20 para que un día dure 45 segundos.
+3. Pulsa **Play**. Desde la entrada, abajo a la izquierda, sale un camino color tierra hasta el recinto de Copito.
+4. Mira la línea "Visitantes" del HUD: el día 1 vienen 3. Los cuadrados azules caminan, los amarillos miran a Copito y los grises se van.
+5. Pulsa **B** para entrar al modo edición y haz clic derecho sobre el camino. El HUD dice `BlocksPath` y el camino no se quita, porque dejaría a Copito sin visitas.
+6. A medianoche, la línea "Día 1" muestra el recuento: visitantes, satisfacción, caja y lo que faltó.
+
 ## Última corrida de pruebas
 
-- EditMode: total 311, pasaron 311 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 5).
-- PlayMode: total 1, pasó 1 y fallaron 0 (`Rescue_park/Logs/tests-playmode.xml`, con el cierre del día en la escena).
+- EditMode: total 324, pasaron 324 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 6).
+- PlayMode: total 1, pasó 1 y fallaron 0 (`Rescue_park/Logs/tests-playmode.xml`). La prueba sigue a los 3 visitantes del día 1 por el camino hasta que se van y después cierra el día.
 
 ## Números "a balancear"
 
@@ -70,6 +81,15 @@ En `Datos/AjustesEconomia.asset`:
 | `litterAttractivenessPenalty` | 2 por basura | El GDD dice que la basura resta, pero no cuánto |
 | `dirtyEnclosureAttractivenessPenalty` | 5 por recinto sucio | Ídem |
 | `litterPerUnservedVisitor` | 0,2 basuras por visitante sin basurero | El GDD dice que la tiran al suelo, pero no cuánta |
+
+Visitantes caminando, también en `AjustesEconomia.asset`:
+
+| Campo | Valor | Por qué |
+| --- | --- | --- |
+| `openHour`, `closeHour` | 7 y 21 | El GDD solo dice "llegan de día". Llegan entre las 7 y las 19, y así 300 al día dan unos 50 a la vez, como dice `economia.csv` |
+| `visitHours` | 2 horas, con la vuelta | Sale de las mismas cuentas (300 × 2 / 12 = 50) |
+| `visitorWalkCellsPerHour` | 60 casillas (1,6 por segundo real) | Un paso tranquilo |
+| `lookHours` | 0,25 horas (9 s reales) frente a cada destino | Sin dato en el GDD |
 
 En `Datos/AjustesAnimales.asset` sigue `normalAttractivenessFactor` = 0,5: un animal "normal" suma la mitad de su atractivo (el GDD solo habla de feliz, triste y enfermo).
 
@@ -101,6 +121,12 @@ En `Datos/AjustesAnimales.asset` sigue `normalAttractivenessFactor` = 0,5: un an
   - Solo se rechaza quitar o mover algo si un destino que tenía acceso lo pierde. Un recinto que nunca tuvo camino no traba la edición, y colocar nunca bloquea, porque nada se pone sobre un camino.
   - Deshacer no revisa el acceso: vuelve a un parque que ya existió.
   - Cargar la partida tampoco lo revisa: una partida vieja sin caminos carga igual.
+- **Visitantes (tarea 6):**
+  - Cuántos vienen se fija al abrir, con el atractivo de ese momento. Lo que el jugador cambie durante el día cuenta para el día siguiente.
+  - La caja se sigue cerrando a medianoche, toda junta: los visitantes no pagan uno a uno.
+  - Los visitantes fijados al abrir no se guardan todavía (`shortcut:`).
+  - Las rutas crean sus arreglos cada vez que un visitante elige destino (`shortcut:`, revisar con el perfilador en Android).
+  - En la escena de prueba hay un solo destino, así que los visitantes miran a Copito una y otra vez.
 
 ## Preguntas abiertas
 
@@ -123,6 +149,7 @@ Nuevas:
 - Tarea 5:
   - Sumar caminos al sorteo de la prueba de estrés cambió toda su secuencia: se acababan las monedas y ningún recinto llegaba a moverse. La regla nueva fue a una prueba de estrés aparte (lección nueva).
   - Adelanté los archivos de la tarea 6 dentro de `Assets` y rompieron la compilación de la 5. La lección ya existía; los saqué al scratchpad.
+- Tarea 6: los visitantes a la vez dieron 111, después 67 y después 30, antes de acertar. La visita tiene que incluir la vuelta, y el visitante elige otro destino cercano si el sorteado no le alcanza. La revisión agregó la ruta real (ida y vuelta), la salida al empezar otro día y el salto de las visitas ya terminadas.
 - Ninguna tarea llegó a 3 intentos.
 
 ## Tiempo e intentos
@@ -133,4 +160,5 @@ Nuevas:
 | 2 | El día completo | ~10 min | 2 |
 | 4 | Rescates diarios | ~5 min | 1 |
 | 3 | Simulación | ~15 min | 3 (la revisión ajustó tolerancias, el caché y el jugador simulado) |
+| 6 | Visitantes en la escena | ~30 min | 3 (cuántos a la vez y lo que pidió la revisión) |
 | 5 | Caminos | ~25 min | 3 (la prueba de estrés y lo que pidió la revisión: consulta sin tocar la grilla, entrada, vista previa de quitar) |
