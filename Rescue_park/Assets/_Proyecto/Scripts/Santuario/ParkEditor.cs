@@ -48,6 +48,9 @@ namespace RescueRanch.Sanctuary
             return EditError.None;
         }
 
+        /// Lo mismo que decide Remove, sin quitar nada.
+        public EditError PreviewRemove(int placementId) => CanRemove(placementId);
+
         /// Quita lo que hay en la casilla (ver ParkGrid.GetPlacementAt).
         public EditError RemoveAt(int x, int y)
         {
@@ -60,7 +63,7 @@ namespace RescueRanch.Sanctuary
         {
             var error = CanRemove(placementId);
             if (error != EditError.None) return error;
-            var removed = _grid.Remove(placementId);
+            var removed = _grid.Remove(placementId, false); // CanRemove ya revisó el acceso
             _wallet.Add(removed.PaidCost);
             _history.Push(new EditAction(EditActionKind.Remove, removed));
             ItemRemoved?.Invoke(removed);
@@ -87,15 +90,16 @@ namespace RescueRanch.Sanctuary
             var item = action.Item;
             switch (action.Kind)
             {
+                // Deshacer vuelve a un estado que ya existió: no revisa el acceso de los visitantes.
                 case EditActionKind.Place:
-                    if (CanRemove(item.Id) != EditError.None) return false;
-                    _grid.Remove(item.Id);
+                    if (CanRemove(item.Id, false) != EditError.None) return false;
+                    _grid.Remove(item.Id, false);
                     _wallet.Add(item.PaidCost);
                     _history.Pop();
                     ItemRemoved?.Invoke(item);
                     return true;
                 case EditActionKind.Move:
-                    if (MoveAndNotify(item.Id, action.FromX, action.FromY) != EditError.None) return false;
+                    if (MoveAndNotify(item.Id, action.FromX, action.FromY, false) != EditError.None) return false;
                     _history.Pop();
                     return true;
             }
@@ -112,9 +116,9 @@ namespace RescueRanch.Sanctuary
         /// Se llama al salir del modo edición: lo hecho queda firme.
         public void ClearHistory() => _history.Clear();
 
-        private EditError CanRemove(int placementId)
+        private EditError CanRemove(int placementId, bool keepAccess = true)
         {
-            var error = _grid.CanRemove(placementId);
+            var error = _grid.CanRemove(placementId, keepAccess);
             if (error != EditError.None) return error;
             var placed = _grid.GetPlacement(placementId);
             if (placed.Item.Kind == ItemKind.Enclosure && EnclosureHasAnimals != null && EnclosureHasAnimals(placementId))
@@ -122,10 +126,10 @@ namespace RescueRanch.Sanctuary
             return EditError.None;
         }
 
-        private EditError MoveAndNotify(int placementId, int x, int y)
+        private EditError MoveAndNotify(int placementId, int x, int y, bool keepAccess = true)
         {
             _moved.Clear();
-            var error = _grid.Move(placementId, x, y, true, _moved);
+            var error = _grid.Move(placementId, x, y, true, _moved, keepAccess);
             if (error != EditError.None) return error;
             foreach (var (from, to) in _moved) ItemMoved?.Invoke(from, to);
             return EditError.None;

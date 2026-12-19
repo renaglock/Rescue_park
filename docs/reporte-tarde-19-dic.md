@@ -9,7 +9,9 @@ Tareas de `docs/tarde-19-dic.md`, en la rama `noche-19-dic`, sin push. Este repo
 | 1 | Atractivo y visitantes | `88fc674f` | `ParkAttractiveness` suma objetos (cada casilla pintada cuenta) y animales, y resta basura y recintos sucios. `VisitorRules` aplica la fórmula de `economia.csv` (8 + 2,9 × atractivo^0,65), ±10 % de azar con semilla, verano +15 %, invierno −15 %, el aforo del nivel como tope y 3 visitantes el día 1. También calcula las entradas según el nivel. Los números van en `Datos/AjustesEconomia.asset` (menú `Rescue Ranch/Crear ajustes de economía`), y una prueba los compara con el CSV. `AnimalSimulation` usa ahora los rasgos de la especie (`TraitRules`), con una prueba que recorre un invierno completo con el reloj |
 | 2 | El día completo | `12d8e676` | `DayCycle.CloseDay` cierra el día. Calcula la felicidad de cada animal alojado, el atractivo, los visitantes y la satisfacción (`SatisfactionRules`: base, enfermos, necesidades por nivel desde el día 2, mirador, guacamayo y tope de 97 %). Después hace la caja (`DayIncome`: entradas, tienda desde el nivel 2, snacks desde el 3), cobra las raciones (invierno ×1,25 y los que hibernan ¼) y aplica la comida básica si no alcanzan. Al final cuenta los satisfechos y los días sin enfermos, conecta las crías y sube de nivel. Devuelve un `DaySummary` con los datos del recuento (RF-14). `ParkServices` cuenta los servicios de la grilla |
 | 4 | Rescates diarios | `90f1793a` | `RescueRules` decide cuántos rescates hay (días 2 y 3 uno seguro, desde el 4 uno y 25 % de un segundo) y qué especie llega (primero las que faltan, la rara 1 de cada 10, y 2 de cada 3 en la selva mientras falten sus animales). `Arrive` aloja en un recinto compatible o deja al animal en la caja de transporte. Con la caja ocupada, el rescate se deja pasar. `NewAnimals` crea rescatados y crías |
-| 3 | Simulación de la economía | ver el commit "Simulación de la economía" | `TypicalPlayer` (código de prueba) juega 10 partidas de 60 días, y `EconomySimulationTests` las compara con el GDD. La tabla queda en `Rescue_park/Logs/simulacion.txt` |
+| 3 | Simulación de la economía | `a1304e45` | `TypicalPlayer` (código de prueba) juega 10 partidas de 60 días, y `EconomySimulationTests` las compara con el GDD. La tabla queda en `Rescue_park/Logs/simulacion.txt` |
+| — | Escena: cierre del día | `0d1368a3` | A medianoche la escena de prueba cierra el día con `DayCycle`, y el HUD muestra nivel, atractivo, satisfechos y el recuento del día anterior |
+| 5 | Caminos de los visitantes | ver el commit "Caminos de los visitantes" | `ParkPaths` busca rutas por los caminos (en anchura: en una grilla sin costos da la misma ruta más corta que A\*) desde la entrada. La regla "nunca se bloquea el parque" vive en `ParkGrid.CanRemove` y `ParkGrid.Move`, que usan quitar, mover y sus vistas previas (`ParkEditor.PreviewRemove` es nueva). Va con `EditError.BlocksPath`, pruebas propias, una segunda prueba de estrés solo de caminos (2.000 acciones, más de 30 rechazadas por bloquear) y la revisión de acceso sumada a la prueba de estrés de siempre. La prueba de rendimiento hace 50 rutas en la grilla de la Reserva (50×34) en unos 3 ms |
 
 **Orden:** hice la tarea 4 antes que la 3 porque la simulación necesita los rescates: sin ellos no llegan animales y no se sube de nivel.
 
@@ -56,7 +58,7 @@ Conviene repetir la comparación cuando estén los caminos y los empleados.
 
 ## Última corrida de pruebas
 
-- EditMode: total 292, pasaron 292 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 3).
+- EditMode: total 311, pasaron 311 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 5).
 - PlayMode: total 1, pasó 1 y fallaron 0 (`Rescue_park/Logs/tests-playmode.xml`, con el cierre del día en la escena).
 
 ## Números "a balancear"
@@ -92,6 +94,13 @@ En `Datos/AjustesAnimales.asset` sigue `normalAttractivenessFactor` = 0,5: un an
   - La selva "está abierta" cuando hay alguna especie de la selva desbloqueada. Si la zona sorteada no tiene especies, se usa la otra.
   - La rara se sortea aparte (1 de cada 10) y no entra en la prioridad de "las que faltan", porque llega con su misión.
 - **Guacamayo:** se reconoce por su id (anotado como `shortcut:`).
+- **Caminos (tarea 5):**
+  - La entrada es la casilla (0, 0), que es terreno abierto en todos los niveles. Los visitantes solo entran si esa casilla es camino.
+  - Un destino tiene acceso si una casilla alcanzable toca uno de sus lados, no en diagonal. La puerta del recinto va en cualquier lado (catálogo).
+  - Los destinos son los recintos, la tienda y el puesto de comida, reconocidos por su id (`shortcut:`).
+  - Solo se rechaza quitar o mover algo si un destino que tenía acceso lo pierde. Un recinto que nunca tuvo camino no traba la edición, y colocar nunca bloquea, porque nada se pone sobre un camino.
+  - Deshacer no revisa el acceso: vuelve a un parque que ya existió.
+  - Cargar la partida tampoco lo revisa: una partida vieja sin caminos carga igual.
 
 ## Preguntas abiertas
 
@@ -105,11 +114,15 @@ Nuevas:
 1. ¿Cuánto resta del atractivo una basura y cuánto un recinto sucio? ¿Cuánta basura tira un visitante sin basurero cerca?
 2. Con comida básica, "el animal queda a lo más normal": ¿debe valer ya para el atractivo y la satisfacción de ese día, o desde el día siguiente?
 3. ¿Un animal en la caja de transporte cuenta para las metas de nivel?
+4. ¿Dónde va la entrada del parque? Elegí la esquina (0, 0), que tiene que ser camino. ¿La clínica, los baños y las bancas también necesitan camino (hoy no se revisan)?
 
 ## Lo que se trabó
 
 - Tarea 1: `dotnet format` reescribió los finales de línea de todos los `.cs`. No hubo cambios reales y se devolvieron (lección nueva).
 - Tarea 2: 2 pruebas fallaron al primer intento porque NUnit reusa la instancia de la clase de pruebas y recibían especies ya destruidas (lección nueva).
+- Tarea 5:
+  - Sumar caminos al sorteo de la prueba de estrés cambió toda su secuencia: se acababan las monedas y ningún recinto llegaba a moverse. La regla nueva fue a una prueba de estrés aparte (lección nueva).
+  - Adelanté los archivos de la tarea 6 dentro de `Assets` y rompieron la compilación de la 5. La lección ya existía; los saqué al scratchpad.
 - Ninguna tarea llegó a 3 intentos.
 
 ## Tiempo e intentos
@@ -120,3 +133,4 @@ Nuevas:
 | 2 | El día completo | ~10 min | 2 |
 | 4 | Rescates diarios | ~5 min | 1 |
 | 3 | Simulación | ~15 min | 3 (la revisión ajustó tolerancias, el caché y el jugador simulado) |
+| 5 | Caminos | ~25 min | 3 (la prueba de estrés y lo que pidió la revisión: consulta sin tocar la grilla, entrada, vista previa de quitar) |

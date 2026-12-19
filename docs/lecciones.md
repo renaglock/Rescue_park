@@ -28,6 +28,8 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 
 - (19 dic, tarde) NUnit usa la misma instancia de la clase para todas sus pruebas. Un campo que se llena a pedido (`_x ??= ...`) tiene que volver a `null` en el `TearDown`, o la prueba siguiente recibe ScriptableObjects ya destruidos.
 
+- (19 dic) Cambiar el sorteo de una prueba de estrés con semilla fija cambia toda su secuencia, y lo que antes ejercitaba (mover recintos con cosas) puede dejar de pasar. Una regla nueva entra en la prueba de siempre solo como revisión; si necesita su propio sorteo, va en una prueba de estrés aparte.
+
 ## Herramientas
 
 - (19 dic) Un script de Python con muchas ediciones que se corta en la segunda deja el código a medias y no se puede volver a correr igual. Antes de escribir, comprueba que todos los textos a reemplazar existan; o haz un script por archivo.

@@ -15,6 +15,7 @@ namespace RescueRanch.Sanctuary
         NeedsWater,
         HoldsBridge,
         OnePerPark,
-        OutsideTerrain
+        OutsideTerrain,
+        BlocksPath
     }
 }

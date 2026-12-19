@@ -157,6 +157,22 @@ namespace RescueRanch.Tests
             return water.Count > 0;
         }
 
+        // Una casilla libre junto a un camino que se alcanza desde la entrada (o la entrada misma si está libre).
+        private static bool TryFindPathEdge(ParkGrid grid, System.Random random, out (int x, int y) cell)
+        {
+            var reachable = ParkPaths.Reachable(grid);
+            var free = new List<(int x, int y)>();
+            var entrance = grid.GetCell(grid.Entrance.x, grid.Entrance.y);
+            if (entrance.Content == CellContent.Ground && entrance.EnclosureId == 0) free.Add((grid.Entrance.x, grid.Entrance.y));
+            for (var x = 0; x < grid.Width; x++)
+                for (var y = 0; y < grid.Height; y++)
+                    if (reachable[x, y] && ParkPaths.IsVisitorWalkable(grid, x, y))
+                        foreach (var (nx, ny) in new[] { (x + 1, y), (x, y + 1), (x - 1, y), (x, y - 1) })
+                            if (grid.IsInside(nx, ny) && grid.GetCell(nx, ny).Content == CellContent.Ground && grid.GetCell(nx, ny).BridgeId == 0) free.Add((nx, ny));
+            cell = free.Count > 0 ? free[random.Next(free.Count)] : default;
+            return free.Count > 0;
+        }
+
         [Test]
         public void ThousandsOfRandomActionsKeepTheParkConsistent()
         {
@@ -176,6 +192,8 @@ namespace RescueRanch.Tests
             {
                 var roll = random.NextDouble();
                 var before = GridSnapshot.Of(grid, wallet);
+                var accessBefore = ParkPaths.AccessibleTargets(grid);
+                EditError result;
                 if (roll < 0.45)
                 {
                     var item = catalog[random.Next(catalog.Count)];
@@ -188,7 +206,7 @@ namespace RescueRanch.Tests
                         (x, y) = (water.x, water.y - random.Next(2));
                     }
                     var expected = grid.Validate(item, x, y, wallet.Coins);
-                    var result = editor.Place(item, x, y);
+                    result = editor.Place(item, x, y);
                     Assert.AreEqual(expected, result, $"Paso {step}: Place no respetó a Validate");
                     if (result == EditError.None) { history.Push(before); placed++; if (item.Kind == ItemKind.Bridge) bridgesPlaced++; }
                     else Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: un Place fallido cambió algo");
@@ -204,7 +222,7 @@ namespace RescueRanch.Tests
                     var id = target?.Id ?? 0;
                     var expected = editor.PreviewMove(id, x, y);
                     Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: la vista previa de mover cambió algo");
-                    var result = editor.Move(id, x, y);
+                    result = editor.Move(id, x, y);
                     Assert.AreEqual(expected, result, $"Paso {step}: Move no respetó a PreviewMove");
                     // Mover al mismo lugar no deja paso en el historial.
                     if (result == EditError.None && (x != target.X || y != target.Y))
@@ -217,12 +235,14 @@ namespace RescueRanch.Tests
                 }
                 else if (roll < 0.8)
                 {
-                    var result = editor.RemoveAt(random.Next(grid.Width), random.Next(grid.Height));
+                    result = editor.RemoveAt(random.Next(grid.Width), random.Next(grid.Height));
                     if (result == EditError.None) { history.Push(before); removed++; }
                     else Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: un Remove fallido cambió algo");
                 }
                 else
                 {
+                    result = EditError.None;
+                    accessBefore = null; // deshacer vuelve a un parque que ya existió: no revisa el acceso
                     Assert.AreEqual(history.Count > 0, editor.Undo(), $"Paso {step}: Undo");
                     if (history.Count > 0)
                     {
@@ -232,6 +252,7 @@ namespace RescueRanch.Tests
                 }
 
                 GridSnapshot.AssertConsistent(grid, wallet, 5000, $"Paso {step}");
+                AssertKeepsAccess(grid, accessBefore, $"Paso {step}");
 
                 // Cada 250 pasos: guardar y cargar deja todo igual, sin reparaciones.
                 if (step % 250 == 0)
@@ -253,6 +274,93 @@ namespace RescueRanch.Tests
             Assert.AreEqual(20, saves);
             Assert.Greater(movedEnclosuresWithContents, 0, "Ningún recinto con cosas adentro se movió");
             Assert.Greater(bridgesPlaced, 0, "Ningún puente se colocó");
+        }
+
+        [Test]
+        public void ThousandsOfPathActionsNeverBlockThePark()
+        {
+            // Lo mismo, pero con una red de caminos desde la entrada y destinos pegados a ella: aquí sí hay mucho que bloquear.
+            var catalog = CatalogCsv.Parse(TestData.Read("catalogo.csv")).ToDictionary(i => i.Id);
+            var destinations = new[] { catalog["RecintoPequeno"], catalog[ParkServices.ShopItem], catalog[ParkServices.FoodStallItem], catalog["Arbol"] };
+            var random = new System.Random(20122026);
+            var grid = new ParkGrid(16, 12);
+            var wallet = new Wallet(1000000);
+            var editor = new ParkEditor(grid, wallet);
+            var history = new Stack<string>();
+            int blocked = 0, removedPaths = 0, undone = 0;
+
+            for (var step = 0; step < 2000; step++)
+            {
+                var roll = random.NextDouble();
+                var before = GridSnapshot.Of(grid, wallet);
+                var accessBefore = ParkPaths.AccessibleTargets(grid);
+                EditError result;
+                if (roll < 0.3 && TryFindPathEdge(grid, random, out var edge))
+                    result = editor.Place(catalog["CaminoDeTierra"], edge.x, edge.y);
+                else if (roll < 0.6)
+                {
+                    // Un destino que toca la red por alguno de sus lados: hasta 10 intentos de un lugar libre.
+                    var item = destinations[random.Next(destinations.Length)];
+                    result = EditError.Occupied;
+                    for (var tries = 0; tries < 10 && result != EditError.None && TryFindPathEdge(grid, random, out var spot); tries++)
+                        result = editor.Place(item, spot.x - random.Next(item.Width), spot.y - random.Next(item.Height));
+                }
+                else if (roll < 0.85)
+                {
+                    var target = RandomPlacement(grid, random);
+                    result = target == null ? EditError.NothingToRemove : editor.Remove(target.Id);
+                    if (result == EditError.None && target.Item.Kind == ItemKind.Path) removedPaths++;
+                }
+                else if (roll < 0.93)
+                {
+                    var target = RandomPlacement(grid, random);
+                    var (x, y) = target == null ? (0, 0) : (target.X + random.Next(-3, 4), target.Y + random.Next(-3, 4));
+                    if (target != null && x == target.X && y == target.Y) x++;
+                    var expected = target == null ? EditError.NothingToRemove : editor.PreviewMove(target.Id, x, y);
+                    result = target == null ? expected : editor.Move(target.Id, x, y);
+                    Assert.AreEqual(expected, result, $"Paso {step}: Move no respetó a PreviewMove");
+                }
+                else
+                {
+                    result = EditError.None;
+                    accessBefore = null; // deshacer vuelve a un parque que ya existió: no revisa el acceso
+                    Assert.AreEqual(history.Count > 0, editor.Undo(), $"Paso {step}: Undo");
+                    if (history.Count > 0)
+                    {
+                        Assert.AreEqual(history.Pop(), GridSnapshot.Of(grid, wallet), $"Paso {step}: deshacer no dejó todo igual");
+                        undone++;
+                    }
+                }
+
+                if (accessBefore != null)
+                {
+                    if (result == EditError.None) history.Push(before);
+                    else Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: una acción fallida cambió algo");
+                }
+
+                if (result == EditError.BlocksPath) blocked++;
+                GridSnapshot.AssertConsistent(grid, wallet, 1000000, $"Paso {step}");
+                AssertKeepsAccess(grid, accessBefore, $"Paso {step}");
+            }
+
+            Assert.Greater(blocked, 30, "Pocas acciones se rechazaron por bloquear el camino");
+            Assert.Greater(removedPaths, 50);
+            Assert.Greater(undone, 50);
+        }
+
+        private static PlacedItem RandomPlacement(ParkGrid grid, System.Random random)
+        {
+            var all = grid.Placements.ToList();
+            return all.Count == 0 ? null : all[random.Next(all.Count)];
+        }
+
+        // Nunca se bloquea el parque: lo que tenía camino desde la entrada (y sigue ahí) lo sigue teniendo.
+        private static void AssertKeepsAccess(ParkGrid grid, HashSet<int> before, string where)
+        {
+            if (before == null) return;
+            var now = ParkPaths.AccessibleTargets(grid);
+            foreach (var id in before)
+                if (grid.GetPlacement(id) != null) Assert.IsTrue(now.Contains(id), $"{where}: el destino {id} quedó sin camino");
         }
     }
 

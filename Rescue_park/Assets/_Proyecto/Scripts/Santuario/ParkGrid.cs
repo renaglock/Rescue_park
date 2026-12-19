@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace RescueRanch.Sanctuary
 {
@@ -26,6 +27,9 @@ namespace RescueRanch.Sanctuary
 
         public int Width { get; }
         public int Height { get; }
+        /// La entrada del parque, desde donde caminan los visitantes: la esquina (0, 0), terreno abierto en todos los niveles.
+        public Vector2Int Entrance => Vector2Int.zero;
+
         /// Terreno abierto: un rectángulo desde la esquina (0, 0). Crece con el nivel del parque.
         public int OpenWidth { get; private set; }
         /// Alto del terreno abierto.
@@ -125,32 +129,39 @@ namespace RescueRanch.Sanctuary
             return placed;
         }
 
-        /// Si se puede quitar, sin contar los animales (eso lo revisa ParkEditor).
-        public EditError CanRemove(int id)
+        /// Si se puede quitar, sin contar los animales (eso lo revisa ParkEditor). keepAccess: GDD, nunca se bloquea el parque;
+        /// solo deshacer lo apaga, porque vuelve a un estado que ya existió.
+        public EditError CanRemove(int id, bool keepAccess = true)
         {
             var placed = GetPlacement(id);
             if (placed == null) return EditError.NothingToRemove;
             if (placed.Item.Kind == ItemKind.Enclosure && ItemsInEnclosure(id).Any()) return EditError.EnclosureNotEmpty;
             if (placed.Item.Kind == ItemKind.Water && HasBridgeOver(placed)) return EditError.HoldsBridge;
+            // Solo quitar algo que se camina puede cortar el paso; quitar un destino no le quita acceso a los demás.
+            if (keepAccess && IsWalkableItem(placed.Item) && LostAccess(ParkPaths.AccessibleTargets(this), ParkPaths.AccessibleTargets(this, id), id))
+                return EditError.BlocksPath;
             return EditError.None;
         }
 
         /// Quita el objeto; falla si CanRemove no lo permite.
-        public PlacedItem Remove(int id)
+        public PlacedItem Remove(int id, bool keepAccess = true)
         {
-            var error = CanRemove(id);
+            var error = CanRemove(id, keepAccess);
             if (error != EditError.None) throw new InvalidOperationException($"No se puede quitar {id}: {error}");
             return RemoveUnchecked(id);
         }
 
         /// Mueve el objeto para que su esquina quede en (x, y); un recinto se lleva todo lo de adentro.
         /// Con commit en false solo responde si se puede (la vista previa). Si no se puede, nada cambia.
-        public EditError Move(int id, int x, int y, bool commit, List<(PlacedItem from, PlacedItem to)> moved = null)
+        /// keepAccess: no deja sin camino a un destino que lo tenía (solo deshacer lo apaga).
+        public EditError Move(int id, int x, int y, bool commit, List<(PlacedItem from, PlacedItem to)> moved = null, bool keepAccess = true)
         {
             var main = GetPlacement(id);
             if (main == null) return EditError.NothingToRemove;
             // Lo que impide quitarlo también impide moverlo, salvo tener cosas adentro: se mueven con él.
             if (main.Item.Kind == ItemKind.Water && HasBridgeOver(main)) return EditError.HoldsBridge;
+            // Solo puede cortar el paso mover algo que se camina o un destino (un árbol nunca va sobre un camino).
+            var before = keepAccess && (IsWalkableItem(main.Item) || ParkPaths.NeedsVisitorAccess(main.Item)) ? ParkPaths.AccessibleTargets(this) : null;
 
             int dx = x - main.X, dy = y - main.Y;
             var group = new List<PlacedItem> { main };
@@ -167,6 +178,8 @@ namespace RescueRanch.Sanctuary
                 if (error != EditError.None) break;
                 placed.Add(Place(p.Item, p.X + dx, p.Y + dy, p.PaidCost, p.Id));
             }
+
+            if (error == EditError.None && before != null && LostAccess(before, ParkPaths.AccessibleTargets(this), 0)) error = EditError.BlocksPath;
 
             if (error != EditError.None || !commit)
             {
@@ -189,6 +202,14 @@ namespace RescueRanch.Sanctuary
         {
             if (item == null) return 2;
             return item.Kind == ItemKind.Enclosure ? 0 : item.Kind == ItemKind.Water ? 1 : 2;
+        }
+
+        private static bool IsWalkableItem(ItemDefinition item) => item.Kind == ItemKind.Path || item.Kind == ItemKind.Bridge || item.CountsAsPath;
+
+        // Si algún destino que tenía acceso (salvo el que se quita) lo perdió.
+        private static bool LostAccess(HashSet<int> before, HashSet<int> now, int removedId)
+        {
+            return before.Any(id => id != removedId && !now.Contains(id));
         }
 
         private bool HasBridgeOver(PlacedItem placed)
