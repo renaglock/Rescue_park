@@ -31,7 +31,25 @@ namespace RescueRanch.Sanctuary
                 KindOf(name, rule),
                 rule.Contains("cuenta como camino"),
                 rule.Contains("Una por parque") ? 1 : 0,
-                int.Parse(row["nivel"], CultureInfo.InvariantCulture));
+                int.Parse(row["nivel"], CultureInfo.InvariantCulture),
+                EnclosureSizeOf(name),
+                CapacityOf(rule));
+        }
+
+        // "Recinto pequeño" → Small; "Aviario mediano" → Aviary.
+        private static RescueRanch.Animals.EnclosureSize EnclosureSizeOf(string name)
+        {
+            if (name.StartsWith("Aviario", StringComparison.Ordinal)) return RescueRanch.Animals.EnclosureSize.Aviary;
+            if (name.EndsWith("mediano", StringComparison.Ordinal)) return RescueRanch.Animals.EnclosureSize.Medium;
+            if (name.EndsWith("grande", StringComparison.Ordinal)) return RescueRanch.Animals.EnclosureSize.Large;
+            return RescueRanch.Animals.EnclosureSize.Small;
+        }
+
+        // "Hasta 3 animales" / "hasta 5 aves" → 3 / 5; sin "hasta N", 0.
+        private static int CapacityOf(string rule)
+        {
+            var match = System.Text.RegularExpressions.Regex.Match(rule, @"[Hh]asta (\d+) (animales|aves)");
+            return match.Success ? int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture) : 0;
         }
 
         /// "Caminos y agua" → PathsAndWater, y así con las 7 categorías.

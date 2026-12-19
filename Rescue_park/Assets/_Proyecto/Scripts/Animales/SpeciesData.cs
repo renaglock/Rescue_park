@@ -32,6 +32,14 @@ namespace RescueRanch.Animals
         [Tooltip("Nota de diseño; el texto que ve el jugador va en Localization")]
         [SerializeField] private string _traitNote;
 
+        [Header("Rasgos (salen del texto del rasgo)")]
+        [Tooltip("Ids de los objetos que necesita dentro de su recinto")]
+        [SerializeField] private List<string> _requiredItems = new List<string>();
+        [SerializeField] private bool _needsWater;
+        [SerializeField] private bool _hibernates;
+        [SerializeField] private bool _nocturnal;
+        [SerializeField] private bool _sadAlone;
+
         [Header("Ritmo de las barras (puntos por día de juego; a balancear)")]
         [SerializeField] private float _foodPerDay = 50f;
         [SerializeField] private float _waterPerDay = 60f;
@@ -54,6 +62,16 @@ namespace RescueRanch.Animals
         public int AdultAtDays => _adultAtDays;
         public float BabiesPerYearPerPair => _babiesPerYearPerPair;
         public string TraitNote => _traitNote;
+        /// Ids de los objetos que necesita dentro de su recinto.
+        public IReadOnlyList<string> RequiredItems => _requiredItems;
+        /// Necesita un estanque dentro del recinto.
+        public bool NeedsWater => _needsWater;
+        /// Hiberna en invierno y come menos.
+        public bool Hibernates => _hibernates;
+        /// Duerme de día.
+        public bool Nocturnal => _nocturnal;
+        /// Se pone triste si no tiene otro de su especie.
+        public bool SadAlone => _sadAlone;
         public float FoodPerDay => _foodPerDay;
         public float WaterPerDay => _waterPerDay;
         public float FunPerDay => _funPerDay;
@@ -86,6 +104,29 @@ namespace RescueRanch.Animals
             _adultAtDays = ParseInt(row["adulta_a_los_dias"]);
             _babiesPerYearPerPair = ParseFloat(row["crias_al_ano_por_pareja"]);
             _traitNote = row["cuidado_y_rasgo"];
+            ParseTraits(_traitNote);
+        }
+
+        // El CSV describe el rasgo en texto; estas frases son las que tienen regla en el juego.
+        private static readonly (string phrase, string itemId)[] RequiredItemPhrases =
+        {
+            ("tierra blanda", "TierraBlanda"),
+            ("roca al sol", "RocaParaAsolearse"),
+            ("plataforma alta", "PlataformaAlta"),
+            ("charco de barro", "CharcoDeBarro"),
+            ("vegetación densa", "VegetacionDensa")
+        };
+
+        private void ParseTraits(string text)
+        {
+            var t = text.ToLowerInvariant();
+            _requiredItems = new List<string>();
+            foreach (var (phrase, itemId) in RequiredItemPhrases)
+                if (t.Contains(phrase)) _requiredItems.Add(itemId);
+            _needsWater = t.Contains("estanque");
+            _hibernates = t.Contains("hiberna");
+            _nocturnal = t.Contains("nocturno");
+            _sadAlone = t.Contains("triste si está sola");
         }
 
         // "Primavera, verano y otoño" → Spring | Summer | Autumn; "Todo el año" → All.

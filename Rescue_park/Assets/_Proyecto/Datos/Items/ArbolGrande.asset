@@ -23,4 +23,6 @@ MonoBehaviour:
   _kind: 0
   _countsAsPath: 0
   _maxPerPark: 0
+  _enclosureSize: 2
+  _capacity: 0
   _ruleNote: "Cambia con la estaci\xF3n."

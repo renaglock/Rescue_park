@@ -23,5 +23,7 @@ MonoBehaviour:
   _kind: 0
   _countsAsPath: 0
   _maxPerPark: 1
+  _enclosureSize: 0
+  _capacity: 0
   _ruleNote: Viene colocada al empezar y se puede mover. Una por parque; la atiende
     Ana.

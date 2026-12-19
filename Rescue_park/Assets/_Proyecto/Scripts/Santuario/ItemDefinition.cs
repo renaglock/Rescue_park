@@ -1,4 +1,5 @@
 using System;
+using RescueRanch.Animals;
 
 namespace RescueRanch.Sanctuary
 {
@@ -6,7 +7,8 @@ namespace RescueRanch.Sanctuary
     public class ItemDefinition
     {
         /// Definición con sus datos; falla si el id falta o el tamaño o el costo no tienen sentido.
-        public ItemDefinition(string id, int cost, float attractiveness, int width, int height, ItemKind kind, bool countsAsPath = false, int maxPerPark = 0, int level = 1)
+        public ItemDefinition(string id, int cost, float attractiveness, int width, int height, ItemKind kind, bool countsAsPath = false, int maxPerPark = 0, int level = 1,
+            EnclosureSize enclosureSize = EnclosureSize.Small, int capacity = 0)
         {
             if (string.IsNullOrEmpty(id)) throw new ArgumentException("El objeto necesita un id", nameof(id));
             if (width < 1 || height < 1) throw new ArgumentOutOfRangeException(nameof(width), "El tamaño mínimo es 1x1");
@@ -22,6 +24,9 @@ namespace RescueRanch.Sanctuary
             if (level < 1) throw new ArgumentOutOfRangeException(nameof(level));
             MaxPerPark = maxPerPark;
             Level = level;
+            if (capacity < 0) throw new ArgumentOutOfRangeException(nameof(capacity));
+            EnclosureSize = enclosureSize;
+            Capacity = kind == ItemKind.Enclosure ? capacity : 0;
         }
 
         public string Id { get; }
@@ -39,5 +44,9 @@ namespace RescueRanch.Sanctuary
 
         /// Nivel del parque en que se desbloquea.
         public int Level { get; }
+        /// Tamaño del recinto (solo recintos).
+        public EnclosureSize EnclosureSize { get; }
+        /// Cuántos animales de una especie caben; 0 si no es un recinto.
+        public int Capacity { get; }
     }
 }

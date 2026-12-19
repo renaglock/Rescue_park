@@ -52,12 +52,30 @@ namespace RescueRanch.Animals
         [Tooltip("A balancear: parte del atractivo que suma un animal normal (el feliz suma todo)")]
         public float normalAttractivenessFactor = 0.5f;
 
+        [Header("Rasgos de especie")]
+        [Tooltip("GDD: hiberna en invierno y come 1/4")]
+        public float hibernationFoodMultiplier = 0.25f;
+        [Tooltip("A balancear: cuánto más rápido baja la diversión sin el objeto que exige la especie")]
+        public float missingRequirementFunMultiplier = 2f;
+        [Tooltip("A balancear: cuánto bajo el umbral de \"normal\" queda la felicidad de una especie sociable sola")]
+        public float sadAloneMargin = 1f;
+        [Tooltip("A balancear: hora en que empieza la noche (se cuida a los nocturnos)")]
+        public int nightStartHour = 20;
+        [Tooltip("A balancear: hora en que termina la noche")]
+        public int nightEndHour = 6;
+
         // Corrige valores que romperían las reglas (un intervalo en 0 cuelga la limpieza, un umbral en 0 enferma a todos).
         // Lo llama AnimalSettingsAsset.OnValidate al editar en el Inspector.
         public void Sanitize()
         {
             const float minDays = 0.01f;
             poopIntervalDays = Math.Max(minDays, poopIntervalDays);
+            nightStartHour = Math.Max(0, Math.Min(23, nightStartHour));
+            nightEndHour = Math.Max(0, Math.Min(23, nightEndHour));
+            if (nightEndHour == nightStartHour) nightEndHour = (nightStartHour + 1) % 24; // si no, la noche no dura nada
+            sadAloneMargin = Math.Max(0.01f, sadAloneMargin);
+            hibernationFoodMultiplier = Math.Max(0f, hibernationFoodMultiplier);
+            missingRequirementFunMultiplier = Math.Max(0f, missingRequirementFunMultiplier);
             sickAfterEmptyDays = Math.Max(minDays, sickAfterEmptyDays);
             clinicCureDays = Math.Max(minDays, clinicCureDays);
             herbsCureDays = Math.Max(0f, Math.Min(herbsCureDays, clinicCureDays));

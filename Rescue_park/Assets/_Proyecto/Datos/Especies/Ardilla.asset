@@ -29,6 +29,11 @@ MonoBehaviour:
   _adultAtDays: 21
   _babiesPerYearPerPair: 2.9
   _traitNote: Esconde nueces; a veces brota un arbolito
+  _requiredItems: []
+  _needsWater: 0
+  _hibernates: 0
+  _nocturnal: 0
+  _sadAlone: 0
   _foodPerDay: 50
   _waterPerDay: 60
   _funPerDay: 40

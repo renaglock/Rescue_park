@@ -23,5 +23,7 @@ MonoBehaviour:
   _kind: 3
   _countsAsPath: 0
   _maxPerPark: 0
+  _enclosureSize: 3
+  _capacity: 5
   _ruleNote: "Para tuc\xE1n y guacamayo; hasta 5 aves. Llega con la 1.\xAA misi\xF3n
     de la selva."

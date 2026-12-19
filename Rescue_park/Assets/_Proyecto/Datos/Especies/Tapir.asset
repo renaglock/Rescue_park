@@ -29,6 +29,12 @@ MonoBehaviour:
   _adultAtDays: 28
   _babiesPerYearPerPair: 0.5
   _traitNote: Necesita un charco de barro
+  _requiredItems:
+  - CharcoDeBarro
+  _needsWater: 0
+  _hibernates: 0
+  _nocturnal: 0
+  _sadAlone: 0
   _foodPerDay: 50
   _waterPerDay: 60
   _funPerDay: 40

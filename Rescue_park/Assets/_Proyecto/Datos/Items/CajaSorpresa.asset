@@ -23,4 +23,6 @@ MonoBehaviour:
   _kind: 0
   _countsAsPath: 0
   _maxPerPark: 0
+  _enclosureSize: 0
+  _capacity: 0
   _ruleNote: Para el mapache.

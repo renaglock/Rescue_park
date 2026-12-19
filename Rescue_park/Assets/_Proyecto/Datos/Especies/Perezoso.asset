@@ -29,6 +29,11 @@ MonoBehaviour:
   _adultAtDays: 28
   _babiesPerYearPerPair: 0.6
   _traitNote: Se estresa si los visitantes pasan muy cerca
+  _requiredItems: []
+  _needsWater: 0
+  _hibernates: 0
+  _nocturnal: 0
+  _sadAlone: 0
   _foodPerDay: 50
   _waterPerDay: 60
   _funPerDay: 40

@@ -23,4 +23,6 @@ MonoBehaviour:
   _kind: 0
   _countsAsPath: 1
   _maxPerPark: 0
+  _enclosureSize: 0
+  _capacity: 0
   _ruleNote: 'Se puede pasar por debajo: cuenta como camino.'

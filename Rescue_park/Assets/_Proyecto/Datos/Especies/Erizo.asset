@@ -29,6 +29,11 @@ MonoBehaviour:
   _adultAtDays: 21
   _babiesPerYearPerPair: 2.9
   _traitNote: Nocturno; hiberna en invierno y come 1/4
+  _requiredItems: []
+  _needsWater: 0
+  _hibernates: 1
+  _nocturnal: 1
+  _sadAlone: 0
   _foodPerDay: 50
   _waterPerDay: 60
   _funPerDay: 40

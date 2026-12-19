@@ -23,5 +23,7 @@ MonoBehaviour:
   _kind: 3
   _countsAsPath: 0
   _maxPerPark: 0
+  _enclosureSize: 0
+  _capacity: 3
   _ruleNote: Cerca y puerta incluidas; la puerta va en cualquier lado. Hasta 3 animales
     de una especie.

@@ -24,6 +24,10 @@ namespace RescueRanch.Sanctuary
         [SerializeField] private bool _countsAsPath;
         [Tooltip("0 = sin límite")]
         [SerializeField] private int _maxPerPark;
+        [Tooltip("Solo recintos")]
+        [SerializeField] private RescueRanch.Animals.EnclosureSize _enclosureSize;
+        [Tooltip("Animales de una especie que caben; solo recintos")]
+        [SerializeField] private int _capacity;
         [Tooltip("Nota de diseño; el texto que ve el jugador va en Localization")]
         [SerializeField] private string _ruleNote;
 
@@ -46,7 +50,7 @@ namespace RescueRanch.Sanctuary
 
         /// Lo que necesita la grilla. Se arma una vez; si se edita el asset en el Editor, OnValidate la rehace.
         public ItemDefinition Definition =>
-            _definition ??= new ItemDefinition(_id, _cost, _attractiveness, _width, _height, _kind, _countsAsPath, _maxPerPark, _level);
+            _definition ??= new ItemDefinition(_id, _cost, _attractiveness, _width, _height, _kind, _countsAsPath, _maxPerPark, _level, _enclosureSize, _capacity);
 
         private void OnValidate() => _definition = null;
 
@@ -66,6 +70,8 @@ namespace RescueRanch.Sanctuary
             _kind = parsed.Kind;
             _countsAsPath = parsed.CountsAsPath;
             _maxPerPark = parsed.MaxPerPark;
+            _enclosureSize = parsed.EnclosureSize;
+            _capacity = parsed.Capacity;
             _paintedPerCell = paintedPerCell;
             _ruleNote = row["uso_o_regla"];
             _definition = null;
