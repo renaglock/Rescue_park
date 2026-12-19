@@ -178,6 +178,7 @@ namespace RescueRanch.Saving
             if (!(a.daysAtZero >= 0f)) { a.daysAtZero = 0f; problems.Add("tiempo en 0 negativo"); }
             if (!(a.daysSincePoop >= 0f)) { a.daysSincePoop = 0f; problems.Add("tiempo de heces negativo"); }
             if (!(a.pregnancyDaysLeft >= 0f)) { a.pregnancyDaysLeft = 0f; problems.Add("preñez negativa"); }
+            if (a.happyDays < 0 || a.restDaysLeft < 0) { a.happyDays = Math.Max(0, a.happyDays); a.restDaysLeft = Math.Max(0, a.restDaysLeft); problems.Add("días de crías negativos"); }
             if (problems.Count > 0) repairs.Add($"{a.name} (#{a.id}): {string.Join(", ", problems)}");
         }
 

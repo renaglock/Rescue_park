@@ -97,7 +97,7 @@ El GDD no las resolvía y elegí la opción más simple que no cierra puertas:
 
 # Segunda tanda (19 de diciembre, madrugada)
 
-Tareas de `docs/noche-19-dic-2.md`, en la rama `noche-19-dic`, sin push. Me detuve en la tarea 6 porque llegué cerca del límite de 150 turnos, como pide la meta. Las tareas 7 a 11 quedan pendientes (ver más abajo).
+Tareas de `docs/noche-19-dic-2.md`, en la rama `noche-19-dic`, sin push. Llegué hasta la tarea 7 y me detuve al llegar al límite de 150 turnos, como pide la meta. Las tareas 8 a 11 quedan pendientes (ver más abajo).
 
 ## Lo que quedó hecho
 
@@ -109,7 +109,8 @@ Tareas de `docs/noche-19-dic-2.md`, en la rama `noche-19-dic`, sin push. Me detu
 | — | Calidad | `41d52db6`, `7a2d25f5` | `.editorconfig`, `Assets/csc.rsp` (advertencias = errores; se comprobó con una advertencia de prueba) y un commit que solo cambia formato |
 | 4 | Catálogo como ScriptableObject | `6efb3562` | `Rescue Ranch/Importar catálogo` crea un `ItemData` por fila en `Datos/Items` y los junta en `Datos/Catalogo.asset`. Antes de escribir valida todo y avisa de los assets huérfanos. Regla nueva: "una por parque" |
 | 5 | Niveles y terreno | `0e427263` | `Datos/Niveles.asset` (`Rescue Ranch/Crear niveles`) con metas, premios, terreno, aforo y entrada. `LevelProgress` sube un nivel al dormir y paga el premio. Nada se coloca fuera del terreno (motivo propio `OutsideTerrain`). El guardado pasa a la versión 2 y migra la 1 |
-| 6 | Recintos y especies | ver `git log` | `EnclosureRules` revisa tamaño mínimo, aviario solo para aves, una especie por recinto y capacidad, y lista los objetos que exige cada especie (si faltan, el animal se aloja igual pero se aburre). Sirve para alojar y para mover (RF-10). `TraitRules` cubre la hibernación (come ¼ en invierno), los nocturnos (se cuidan de noche), la capibara triste si está sola y el aburrimiento cuando falta el objeto exigido |
+| 7 | Crías | ver `git log` | `BreedingRules` revisa las condiciones y devuelve el motivo para la ficha (`BreedingBlock`): hembra adulta, preñada, descansando, fuera de celo, no feliz 5 días, sin pareja feliz o sin lugar. Sorteo del 30 % con `System.Random`, gestación con el padre anotado, camada ajustada al lugar libre, descanso de la madre y crecimiento con el peso subiendo hasta el adulto medio |
+| 6 | Recintos y especies | `a278e445` | `EnclosureRules` revisa tamaño mínimo, aviario solo para aves, una especie por recinto y capacidad, y lista los objetos que exige cada especie (si faltan, el animal se aloja igual pero se aburre). Sirve para alojar y para mover (RF-10). `TraitRules` cubre la hibernación (come ¼ en invierno), los nocturnos (se cuidan de noche), la capibara triste si está sola y el aburrimiento cuando falta el objeto exigido |
 
 ## Última corrida de pruebas
 
@@ -126,6 +127,9 @@ En `Datos/AjustesAnimales.asset`, sección "Rasgos de especie":
 | `missingRequirementFunMultiplier` | 2 | A balancear: cuánto más rápido baja la diversión sin el objeto que exige (el GDD dice "se aburre") |
 | `sadAloneMargin` | 1 | A balancear: la capibara sola queda justo bajo "normal", o sea triste |
 | `nightStartHour` / `nightEndHour` | 20 / 6 | A balancear: horario en que se cuida a los nocturnos |
+| `conceiveChancePerDay` | 0,3 | GDD |
+| `happyDaysToBreed` | 5 | GDD |
+| `newbornWeightFactor` | 0,1 | A balancear: peso al nacer como parte del peso adulto medio |
 
 Los niveles (`Datos/Niveles.asset`) copian `economia.csv`, y una prueba compara la tabla por defecto con el CSV. Las especies que se desbloquean en cada nivel salen de la tabla del GDD, porque no están en el CSV.
 
@@ -182,6 +186,7 @@ Los tiempos salen de los commits.
 | 4 | Catálogo | ~9 min (03:47–03:56) | 2 | Una prueba sin día |
 | 5 | Niveles y terreno | ~8 min (03:56–04:04) | 3 | La revisión cambió el diseño del terreno al cargar |
 | 6 | Recintos y especies | ~15 min | 1 | Verde al primer intento; la revisión cambió que los objetos exigidos no bloqueen el alojamiento |
+| 7 | Crías | ~10 min | 1 | Verde al primer intento (201 pruebas) |
 
 En promedio, una tarea con revisión del subagente tomó unos 12 minutos y entre 15 y 20 turnos. El límite fueron los turnos, no el tiempo. El cálculo para planificar va en `docs/noche-reglas.md`.
 
@@ -189,13 +194,12 @@ En promedio, una tarea con revisión del subagente tomó unos 12 minutos y entre
 
 Estas tareas de `docs/noche-19-dic-2.md` no se empezaron:
 
-- 7, crías;
 - 8, atractivo y visitantes;
 - 9, día completo;
 - 10, simulación de la economía;
 - 11, rescates diarios.
 
-Siguen en ese orden. La tarea 7 puede usar `EnclosureRules.FreeSpaces` para el tamaño de la camada.
+Siguen en ese orden. Las crías (`BreedingRules`) tampoco están conectadas a la simulación del día: eso entra con la tarea 9 (día completo), que debe llamar a `EndDayMood`, `TryConceive`, `AdvanceDay` y `Grow` al cerrar cada día, y usar `EnclosureRules.FreeSpaces` para el lugar libre.
 
 `TraitRules` todavía no está conectado a `AnimalSimulation`: hoy las barras usan `SpeciesData.Rates`. Conectarlo es una línea, y conviene hacerlo junto con las estaciones (tarea 8) para probar el invierno completo.
 

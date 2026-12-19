@@ -22,6 +22,10 @@ namespace RescueRanch.Animals
         public int enclosureId;
         // 0 = no está preñada.
         public float pregnancyDaysLeft;
+        public int pregnancyFatherId;
+        // Días seguidos feliz (para las crías hacen falta 5) y días de descanso de la madre después del parto.
+        public int happyDays;
+        public int restDaysLeft;
 
         public float food = NeedsRules.Max;
         public float water = NeedsRules.Max;

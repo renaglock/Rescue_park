@@ -52,6 +52,14 @@ namespace RescueRanch.Animals
         [Tooltip("A balancear: parte del atractivo que suma un animal normal (el feliz suma todo)")]
         public float normalAttractivenessFactor = 0.5f;
 
+        [Header("Crías")]
+        [Tooltip("GDD: probabilidad al día de que la hembra quede preñada si se cumple todo")]
+        public float conceiveChancePerDay = 0.3f;
+        [Tooltip("GDD: días seguidos felices que necesitan los dos")]
+        public int happyDaysToBreed = 5;
+        [Tooltip("A balancear: peso al nacer como parte del peso adulto medio")]
+        public float newbornWeightFactor = 0.1f;
+
         [Header("Rasgos de especie")]
         [Tooltip("GDD: hiberna en invierno y come 1/4")]
         public float hibernationFoodMultiplier = 0.25f;
