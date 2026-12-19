@@ -39,6 +39,43 @@ namespace RescueRanch.Tests
             Assert.AreEqual(erizo.WaterPerDay, TraitRules.Rates(erizo, Season.Winter, true, _settings).Water, 1e-4f);
         }
 
+        // Pasa el invierno entero (días 22 a 28) con el reloj, rellenando el agua cada mañana pero nunca la comida.
+        private AnimalState SpendWinterWithoutFood(SpeciesData species)
+        {
+            var animal = new AnimalState { speciesId = species.Id, personality = Personality.Tidy, enclosureId = 1 };
+            var clock = new GameClock(22);
+            Assert.AreEqual(Season.Winter, clock.Season);
+            clock.Advanced += days => AnimalSimulation.Advance(animal, species, clock.Season, true, days, default, _settings);
+            clock.DayChanged += _ => NeedsRules.GiveWater(animal, NeedsRules.Max);
+            for (var day = 0; day < GameClock.DaysPerSeason; day++)
+            {
+                Assert.AreEqual(Season.Winter, clock.Season);
+                clock.Tick(GameClock.SecondsPerDay);
+            }
+
+            Assert.AreEqual(Season.Spring, clock.Season);
+            return animal;
+        }
+
+        [Test]
+        public void Advance_FullWinter_HedgehogHibernatesOnAQuarterOfFood()
+        {
+            var erizo = Species("Erizo");
+            var animal = SpendWinterWithoutFood(erizo);
+            var eaten = GameClock.DaysPerSeason * erizo.FoodPerDay * _settings.hibernationFoodMultiplier;
+            Assert.Less(eaten, NeedsRules.Max, "Con estos ritmos el erizo no alcanza a vaciar la barra en un invierno");
+            Assert.AreEqual(NeedsRules.Max - eaten, animal.food, 0.01f);
+            Assert.IsFalse(animal.isSick);
+        }
+
+        [Test]
+        public void Advance_FullWinter_RabbitWithoutFoodGetsSick()
+        {
+            var animal = SpendWinterWithoutFood(Species("Conejo"));
+            Assert.AreEqual(0f, animal.food);
+            Assert.IsTrue(animal.isSick);
+        }
+
         [Test]
         public void Rates_NonHibernatingSpeciesInWinter_Unchanged()
         {

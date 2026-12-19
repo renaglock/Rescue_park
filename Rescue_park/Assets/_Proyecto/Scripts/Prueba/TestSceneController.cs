@@ -33,6 +33,7 @@ namespace RescueRanch.Playtest
 
         private InputAction _interact;
         private readonly List<string> _enclosureItemIds = new List<string>();
+        private bool _rabbitRequirementsMet;
         private readonly AnimalState[] _animals = new AnimalState[1];
 
         public InputActionAsset Controls => _controls;
@@ -80,6 +81,7 @@ namespace RescueRanch.Playtest
             _animals[0] = Rabbit;
             Editor.EnclosureHasAnimals = id => id == Rabbit.enclosureId;
             PlaceRabbitInEnclosure();
+            OnParkChanged(null);
 
             _interact = _controls.FindAction("Jugador/Interactuar", true);
         }
@@ -127,7 +129,9 @@ namespace RescueRanch.Playtest
         private void OnParkChanged(PlacedItem _)
         {
             _enclosureItemIds.Clear();
-            _enclosureItemIds.AddRange(Grid.ItemsInEnclosure(Rabbit.enclosureId).Select(p => p.Item.Id));
+            var inside = Grid.ItemsInEnclosure(Rabbit.enclosureId).ToList();
+            _enclosureItemIds.AddRange(inside.Select(p => p.Item.Id));
+            _rabbitRequirementsMet = EnclosureRules.MissingItems(_rabbitSpecies, inside).Count == 0;
         }
 
         private void OnItemMoved(PlacedItem from, PlacedItem to)
@@ -146,7 +150,7 @@ namespace RescueRanch.Playtest
         {
             var calm = _enclosureItemIds.Contains("Arbusto") || _enclosureItemIds.Contains("RocaDecorativa");
             var context = new NeedsContext { HasCalmingDecoration = calm };
-            AnimalSimulation.Advance(Rabbit, _rabbitSpecies.Rates, days, context, Settings);
+            AnimalSimulation.Advance(Rabbit, _rabbitSpecies, Clock.Season, _rabbitRequirementsMet, days, context, Settings);
             Cleaning.Advance(_animals, days);
         }
 
