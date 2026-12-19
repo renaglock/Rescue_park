@@ -18,6 +18,8 @@ namespace RescueRanch.Playtest
         [SerializeField] private InputActionAsset _controls;
         [SerializeField] private SpeciesData _rabbitSpecies;
         [SerializeField] private AnimalSettingsAsset _animalSettings;
+        [SerializeField] private EconomySettingsAsset _economySettings;
+        [SerializeField] private LevelTable _levels;
         [SerializeField] private ItemCatalog _catalog;
         [SerializeField] private Transform _player;
         [SerializeField] private Transform _rabbit;
@@ -34,7 +36,7 @@ namespace RescueRanch.Playtest
         private InputAction _interact;
         private readonly List<string> _enclosureItemIds = new List<string>();
         private bool _rabbitRequirementsMet;
-        private readonly AnimalState[] _animals = new AnimalState[1];
+        private readonly List<AnimalState> _animals = new List<AnimalState>();
 
         public InputActionAsset Controls => _controls;
         public ParkGrid Grid { get; private set; }
@@ -43,6 +45,12 @@ namespace RescueRanch.Playtest
         public ParkEditor Editor { get; private set; }
         public CleaningSystem Cleaning { get; private set; }
         public AnimalSettings Settings { get; private set; }
+        public LevelProgress Level { get; private set; }
+        public DayCycle Days { get; private set; }
+        /// El recuento del último día cerrado; null hasta la primera medianoche.
+        public DaySummary LastDay { get; private set; }
+        /// Atractivo del parque, recalculado cada hora y cuando cambia el parque.
+        public float Attractiveness { get; private set; }
         public AnimalState Rabbit { get; private set; }
         /// Id del recinto del conejo; se busca en la grilla porque PlacedItem cambia al moverlo.
         public int RabbitEnclosureId { get; private set; }
@@ -51,7 +59,8 @@ namespace RescueRanch.Playtest
 
         private void Awake()
         {
-            if (_controls == null || _catalog == null || _rabbitSpecies == null || _animalSettings == null || _player == null || _rabbit == null)
+            if (_controls == null || _catalog == null || _rabbitSpecies == null || _animalSettings == null || _economySettings == null || _levels == null
+                || _player == null || _rabbit == null)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escena de prueba");
             Settings = _animalSettings.Settings;
             Catalog = _catalog.Items.Select(i => i.Definition).ToList();
@@ -78,7 +87,10 @@ namespace RescueRanch.Playtest
                 water = 60f,
                 fun = 60f
             };
-            _animals[0] = Rabbit;
+            _animals.Add(Rabbit);
+            Level = new LevelProgress(_levels);
+            // En la escena de prueba solo hay conejos: las crías de Copito también lo son.
+            Days = new DayCycle(Grid, Wallet, Level, Cleaning, _animals, _ => _rabbitSpecies, Settings, _economySettings.Settings, 1);
             Editor.EnclosureHasAnimals = id => id == Rabbit.enclosureId;
             PlaceRabbitInEnclosure();
             OnParkChanged(null);
@@ -90,6 +102,8 @@ namespace RescueRanch.Playtest
         {
             _controls.FindActionMap("Jugador", true).Enable();
             Clock.Advanced += OnAdvanced;
+            Clock.HourChanged += OnHourChanged;
+            Clock.DayChanged += OnDayChanged;
             Editor.ItemPlaced += OnParkChanged;
             Editor.ItemRemoved += OnParkChanged;
             Editor.ItemMoved += OnItemMoved;
@@ -99,6 +113,8 @@ namespace RescueRanch.Playtest
         {
             _controls.Disable();
             Clock.Advanced -= OnAdvanced;
+            Clock.HourChanged -= OnHourChanged;
+            Clock.DayChanged -= OnDayChanged;
             Editor.ItemPlaced -= OnParkChanged;
             Editor.ItemRemoved -= OnParkChanged;
             Editor.ItemMoved -= OnItemMoved;
@@ -132,7 +148,21 @@ namespace RescueRanch.Playtest
             var inside = Grid.ItemsInEnclosure(Rabbit.enclosureId).ToList();
             _enclosureItemIds.AddRange(inside.Select(p => p.Item.Id));
             _rabbitRequirementsMet = EnclosureRules.MissingItems(_rabbitSpecies, inside).Count == 0;
+            UpdateAttractiveness();
         }
+
+        private void OnHourChanged(int hour) => UpdateAttractiveness();
+
+        // A medianoche se cierra el día que terminó (en el juego será al dormir).
+        private void OnDayChanged(int day)
+        {
+            // shortcut: las crías que nazcan entran a la lista, pero solo Copito tiene barras, sprite y cuidado en la escena.
+            LastDay = Days.CloseDay(day - 1, GameClock.SeasonOf(day - 1), 0);
+            UpdateAttractiveness();
+        }
+
+        // shortcut: la escena no tiene basura todavía (0 en el suelo); llega con los visitantes de la tarea 6.
+        private void UpdateAttractiveness() => Attractiveness = Days.CurrentAttractiveness(0);
 
         private void OnItemMoved(PlacedItem from, PlacedItem to)
         {

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using RescueRanch.Core;
 using RescueRanch.Playtest;
 using RescueRanch.Sanctuary;
 using UnityEngine;
@@ -67,6 +68,19 @@ namespace RescueRanch.Tests
                 editMode.SetEditing(false);
                 Assert.IsFalse(scene.Clock.IsPaused);
                 for (var i = 0; i < 10; i++) yield return null;
+
+                // Pasa la medianoche: se cierra el día 1 con sus 3 visitantes y la ración de Copito.
+                coins = scene.Wallet.Coins;
+                Assert.IsNull(scene.LastDay);
+                Assert.Greater(scene.Attractiveness, 0f, "Copito suma atractivo");
+                scene.Clock.Tick(GameClock.SecondsPerDay);
+                Assert.IsNotNull(scene.LastDay, "El día se cierra a medianoche");
+                Assert.AreEqual(1, scene.LastDay.Day);
+                Assert.AreEqual(3, scene.LastDay.Visitors);
+                Assert.IsTrue(scene.LastDay.RationsPaid);
+                Assert.IsFalse(scene.LastDay.LeveledUp);
+                Assert.AreEqual(coins + scene.LastDay.Income - scene.LastDay.RationCost, scene.Wallet.Coins);
+                yield return null;
             }
             finally
             {

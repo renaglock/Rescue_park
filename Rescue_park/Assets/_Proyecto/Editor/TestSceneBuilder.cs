@@ -60,6 +60,8 @@ namespace RescueRanch.EditorTools
             so.FindProperty("_controls").objectReferenceValue = controls;
             so.FindProperty("_rabbitSpecies").objectReferenceValue = species;
             so.FindProperty("_animalSettings").objectReferenceValue = settings;
+            so.FindProperty("_economySettings").objectReferenceValue = AssetDatabase.LoadAssetAtPath<EconomySettingsAsset>(EconomySettingsAssetCreator.AssetPath);
+            so.FindProperty("_levels").objectReferenceValue = AssetDatabase.LoadAssetAtPath<LevelTable>(LevelTableCreator.AssetPath);
             so.FindProperty("_player").objectReferenceValue = player;
             so.FindProperty("_rabbit").objectReferenceValue = rabbit;
             var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);

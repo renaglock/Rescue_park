@@ -54,8 +54,7 @@ namespace RescueRanch.Sanctuary
             var random = new Random(unchecked(_seed * DaySeedMultiplier + day));
             var summary = new DaySummary { Day = day, Level = _level.Level };
             var animalsAttractiveness = RateAnimals(summary, out var happyMacaw);
-            var dirty = _grid.Placements.Count(p => p.Item.Kind == ItemKind.Enclosure && _cleaning.IsDirty(p.Id));
-            summary.Attractiveness = ParkAttractiveness.Total(_grid, animalsAttractiveness, litterOnGround, dirty, _economy);
+            summary.Attractiveness = ParkAttractiveness.Total(_grid, animalsAttractiveness, litterOnGround, DirtyEnclosures(), _economy);
             summary.Visitors = VisitorRules.DailyVisitors(day, summary.Attractiveness, season, _level.Current, random, _economy);
 
             var services = ParkServices.Count(_grid, _economy);
@@ -79,6 +78,16 @@ namespace RescueRanch.Sanctuary
             DayClosed?.Invoke(summary);
             return summary;
         }
+
+        /// El atractivo del parque ahora, con la misma regla que el cierre del día (para la UI y la escena de prueba).
+        public float CurrentAttractiveness(int litterOnGround)
+        {
+            if (litterOnGround < 0) throw new ArgumentOutOfRangeException(nameof(litterOnGround));
+            var animals = RateAnimals(new DaySummary(), out _);
+            return ParkAttractiveness.Total(_grid, animals, litterOnGround, DirtyEnclosures(), _economy);
+        }
+
+        private int DirtyEnclosures() => _grid.Placements.Count(p => p.Item.Kind == ItemKind.Enclosure && _cleaning.IsDirty(p.Id));
 
         // Felicidad de cada animal alojado (los de la caja de transporte no se ven) y lo que suman al atractivo.
         private float RateAnimals(DaySummary summary, out bool happyMacaw)
