@@ -1,0 +1,184 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using RescueRanch.Animals;
+using RescueRanch.Core;
+using RescueRanch.Saving;
+using RescueRanch.Sanctuary;
+using UnityEngine;
+
+namespace RescueRanch.Tests
+{
+    public class SaveTests
+    {
+        private Dictionary<string, ItemDefinition> _catalog;
+        private AnimalSettings _settings;
+        private Wallet _wallet;
+        private GameClock _clock;
+        private ParkGrid _grid;
+        private CleaningSystem _cleaning;
+        private List<AnimalState> _animals;
+        private int _enclosureId;
+        private string _tempPath;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _catalog = CatalogCsv.Parse(TestData.Read("catalogo.csv")).ToDictionary(i => i.Id);
+            _settings = new AnimalSettings();
+            _wallet = new Wallet(2000);
+            _clock = new GameClock(12, 123.4);
+            _grid = new ParkGrid(20, 16);
+            _cleaning = new CleaningSystem(_settings);
+            var editor = new ParkEditor(_grid, _wallet);
+            editor.Place(_catalog["Arbol"], 0, 0);
+            editor.Place(_catalog["RecintoPequeno"], 4, 4);
+            editor.Place(_catalog["Comedero"], 5, 5);
+            editor.Place(_catalog["Estanque"], 6, 6);
+            editor.Place(_catalog["CaminoDeTierra"], 3, 4);
+            editor.RemoveAt(0, 0);
+            editor.Place(_catalog["Banca"], 10, 10);
+            _enclosureId = _grid.GetCell(4, 4).EnclosureId;
+            _cleaning.SetPoops(_enclosureId, 2);
+            _animals = new List<AnimalState>
+            {
+                new AnimalState
+                {
+                    id = 1, name = "Copito", speciesId = "Conejo", sex = Sex.Male, ageDays = 9.5f, weightKg = 1.8f,
+                    personality = Personality.Sociable, favoriteDecoration = FavoriteDecoration.Flowers,
+                    enclosureId = _enclosureId, food = 40.25f, water = 12f, fun = 77f, daysSincePoop = 0.1f
+                },
+                new AnimalState
+                {
+                    id = 2, name = "Pelusa", speciesId = "Conejo", sex = Sex.Female, ageDays = 2f, weightKg = 0.4f,
+                    personality = Personality.Tidy, favoriteDecoration = FavoriteDecoration.Birdhouse,
+                    motherId = 7, fatherId = 1, enclosureId = _enclosureId, pregnancyDaysLeft = 1.5f,
+                    food = 0f, water = 0f, fun = 3f, isSick = true, inClinic = true, recoveryDaysLeft = 0.25f, herbsGiven = true
+                }
+            };
+            _tempPath = Path.Combine(Path.GetTempPath(), $"rescue-ranch-test-{System.Guid.NewGuid():N}.json");
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            if (File.Exists(_tempPath)) File.Delete(_tempPath);
+        }
+
+        private SaveData Capture() => SaveGame.Capture(_wallet, _clock, _grid, _cleaning, _animals);
+
+        private LoadedGame Restore(SaveData data) => SaveGame.Restore(data, id => _catalog.TryGetValue(id, out var item) ? item : null, _settings);
+
+        [Test]
+        public void RoundTripLeavesEverythingTheSame()
+        {
+            var json = SaveGame.ToJson(Capture());
+            var loaded = Restore(SaveGame.FromJson(json));
+
+            Assert.IsEmpty(loaded.Repairs);
+            Assert.AreEqual(GridSnapshot.Of(_grid, _wallet), GridSnapshot.Of(loaded.Grid, loaded.Wallet));
+            Assert.AreEqual(12, loaded.Clock.Day);
+            Assert.AreEqual(123.4, loaded.Clock.SecondsIntoDay, 1e-9);
+            Assert.AreEqual(2, loaded.Cleaning.PoopsIn(_enclosureId));
+            Assert.AreEqual(_animals.Count, loaded.Animals.Count);
+            for (var i = 0; i < _animals.Count; i++)
+                Assert.AreEqual(JsonUtility.ToJson(_animals[i]), JsonUtility.ToJson(loaded.Animals[i]));
+
+            // Guardar lo cargado da exactamente el mismo JSON.
+            var again = SaveGame.ToJson(SaveGame.Capture(loaded.Wallet, loaded.Clock, loaded.Grid, loaded.Cleaning, loaded.Animals));
+            Assert.AreEqual(json, again);
+        }
+
+        [Test]
+        public void TheFileHasAVersionAndNoSpeciesData()
+        {
+            var json = SaveGame.ToJson(Capture());
+            StringAssert.Contains("\"version\": " + SaveData.CurrentVersion, json);
+            StringAssert.Contains("\"speciesId\": \"Conejo\"", json);
+            StringAssert.DoesNotContain("dailyRation", json);
+            StringAssert.DoesNotContain("gestationDays", json);
+        }
+
+        [Test]
+        public void WritesAndReadsTheFile()
+        {
+            SaveGame.WriteFile(Capture(), _tempPath);
+            Assert.IsFalse(File.Exists(_tempPath + ".tmp"));
+            SaveGame.WriteFile(Capture(), _tempPath); // sobrescribir también funciona
+            var loaded = Restore(SaveGame.ReadFile(_tempPath));
+            Assert.AreEqual(GridSnapshot.Of(_grid, _wallet), GridSnapshot.Of(loaded.Grid, loaded.Wallet));
+        }
+
+        [Test]
+        public void MissingFileMeansNoSave()
+        {
+            Assert.IsNull(SaveGame.ReadFile(_tempPath));
+        }
+
+        [Test]
+        public void TheDefaultPathIsInPersistentDataPath()
+        {
+            StringAssert.StartsWith(Application.persistentDataPath, SaveGame.DefaultPath);
+        }
+
+        [Test]
+        public void SavesFromANewerVersionOrBrokenFilesAreRejected()
+        {
+            var data = Capture();
+            data.version = SaveData.CurrentVersion + 1;
+            Assert.Throws<InvalidDataException>(() => SaveGame.FromJson(SaveGame.ToJson(data)));
+            Assert.Throws<InvalidDataException>(() => SaveGame.FromJson("{}"));
+            Assert.Throws<InvalidDataException>(() => SaveGame.FromJson("esto no es json"));
+        }
+
+        [Test]
+        public void LoadingValidatesTheGridWithTheSameRuleAndRepairs()
+        {
+            var data = Capture();
+            var coinsBefore = data.coins;
+            // Encima del comedero, fuera de la grilla y un objeto que ya no existe en el catálogo.
+            data.placements.Add(new PlacedItemSave { id = 90, itemId = "Arbol", x = 5, y = 5, paidCost = 50 });
+            data.placements.Add(new PlacedItemSave { id = 91, itemId = "Banca", x = 19, y = 0, paidCost = 120 });
+            data.placements.Add(new PlacedItemSave { id = 92, itemId = "Teletransportador", x = 0, y = 0, paidCost = 999 });
+
+            var loaded = Restore(data);
+
+            Assert.AreEqual(3, loaded.Repairs.Count);
+            Assert.AreEqual(coinsBefore + 50 + 120 + 999, loaded.Wallet.Coins, "Lo que no cabe se devuelve");
+            Assert.IsNull(loaded.Grid.GetPlacement(90));
+            Assert.IsNull(loaded.Grid.GetPlacement(91));
+            GridSnapshot.AssertConsistent(loaded.Grid, loaded.Wallet, loaded.Wallet.Coins + loaded.Grid.Placements.Sum(p => p.PaidCost), "Carga");
+        }
+
+        [Test]
+        public void AnimalsWhoseEnclosureIsGoneWaitInTheTransportBox()
+        {
+            var data = Capture();
+            data.placements.RemoveAll(p => p.itemId != "RecintoPequeno" && p.itemId != "Banca");
+            data.placements.Single(p => p.itemId == "RecintoPequeno").x = 19; // ya no cabe
+            var loaded = Restore(data);
+            Assert.IsTrue(loaded.Animals.All(a => a.enclosureId == 0));
+            Assert.AreEqual(0, loaded.Cleaning.PoopsIn(_enclosureId));
+        }
+
+        [Test]
+        public void EnclosuresAreRestoredBeforeWhatIsInside()
+        {
+            var data = Capture();
+            data.placements.Reverse();
+            var loaded = Restore(data);
+            Assert.IsEmpty(loaded.Repairs);
+            Assert.AreEqual(GridSnapshot.Of(_grid, _wallet), GridSnapshot.Of(loaded.Grid, loaded.Wallet));
+        }
+
+        [Test]
+        public void NewItemsAfterLoadingGetFreshIds()
+        {
+            var loaded = Restore(SaveGame.FromJson(SaveGame.ToJson(Capture())));
+            var maxId = loaded.Grid.Placements.Max(p => p.Id);
+            var placed = loaded.Grid.Place(_catalog["Flores"], 15, 1, 25);
+            Assert.Greater(placed.Id, maxId);
+        }
+    }
+}
