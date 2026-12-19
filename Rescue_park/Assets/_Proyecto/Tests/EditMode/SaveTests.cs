@@ -66,7 +66,7 @@ namespace RescueRanch.Tests
             if (File.Exists(_tempPath)) File.Delete(_tempPath);
         }
 
-        private SaveData Capture() => SaveGame.Capture(_wallet, _clock, _grid, _cleaning, _animals, TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors);
+        private SaveData Capture() => SaveGame.Capture(_wallet, _clock, _grid, _cleaning, _animals, TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees);
 
         private LoadedGame Restore(SaveData data) => SaveGame.Restore(data, id => _catalog.TryGetValue(id, out var item) ? item : null, _settings, TestData.Levels);
 
@@ -86,7 +86,7 @@ namespace RescueRanch.Tests
                 Assert.AreEqual(JsonUtility.ToJson(_animals[i]), JsonUtility.ToJson(loaded.Animals[i]));
 
             // Guardar lo cargado da exactamente el mismo JSON.
-            var again = SaveGame.ToJson(SaveGame.Capture(loaded.Wallet, loaded.Clock, loaded.Grid, loaded.Cleaning, loaded.Animals, loaded.Progress, loaded.Backpack, loaded.Forest, loaded.Jungle, TestData.Missions, TestData.Neighbors));
+            var again = SaveGame.ToJson(SaveGame.Capture(loaded.Wallet, loaded.Clock, loaded.Grid, loaded.Cleaning, loaded.Animals, loaded.Progress, loaded.Backpack, loaded.Forest, loaded.Jungle, TestData.Missions, TestData.Neighbors, TestData.Employees));
             Assert.AreEqual(json, again);
         }
 
@@ -205,7 +205,7 @@ namespace RescueRanch.Tests
             var cleaning = new CleaningSystem(_settings);
             cleaning.SetPoops(id, 4);
             editor.RemoveAt(0, 0);
-            var data = SaveGame.Capture(_wallet, _clock, grid, cleaning, new List<AnimalState>(), TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors);
+            var data = SaveGame.Capture(_wallet, _clock, grid, cleaning, new List<AnimalState>(), TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees);
             Assert.IsEmpty(data.poops);
             Assert.IsEmpty(Restore(data).Repairs);
         }

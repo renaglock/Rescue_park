@@ -35,16 +35,50 @@ namespace RescueRanch.Sanctuary
         /// Alto del terreno abierto.
         public int OpenHeight { get; private set; }
 
+        /// Las áreas extra compradas en la Reserva, abiertas además del rectángulo del nivel.
+        public IReadOnlyList<RectInt> ExtraAreas => _extraAreas;
+
+        private readonly List<RectInt> _extraAreas = new List<RectInt>();
+
         /// Fija el terreno abierto. Falla si dejaría afuera algo ya colocado (al cargar se fija antes de colocar).
         public void SetOpenArea(int width, int height)
         {
-            foreach (var p in _placements.Values)
-                if (p.X + p.Item.Width > width || p.Y + p.Item.Height > height)
-                    throw new InvalidOperationException($"{p.Item.Id} #{p.Id} quedaría fuera del terreno {width}x{height}");
             if (width < 1 || width > Width) throw new ArgumentOutOfRangeException(nameof(width), $"El terreno va de 1 a {Width} de ancho");
             if (height < 1 || height > Height) throw new ArgumentOutOfRangeException(nameof(height), $"El terreno va de 1 a {Height} de alto");
+            foreach (var p in _placements.Values)
+                if (!IsOpenArea(p.X, p.Y, p.Item.Width, p.Item.Height, width, height))
+                    throw new InvalidOperationException($"{p.Item.Id} #{p.Id} quedaría fuera del terreno {width}x{height}");
             OpenWidth = width;
             OpenHeight = height;
+        }
+
+        /// Abre un área extra (se compra en la Reserva). Tiene que caber en la grilla.
+        public void AddOpenArea(RectInt area)
+        {
+            if (area.xMin < 0 || area.yMin < 0 || area.xMax > Width || area.yMax > Height || area.width < 1 || area.height < 1)
+                throw new ArgumentOutOfRangeException(nameof(area), $"El área {area} no cabe en la grilla {Width}x{Height}");
+            _extraAreas.Add(area);
+        }
+
+        /// Si la casilla es terreno abierto: el rectángulo del nivel o un área extra.
+        public bool IsOpen(int x, int y) => IsInside(x, y) && IsOpen(x, y, OpenWidth, OpenHeight);
+
+        private bool IsOpen(int x, int y, int openWidth, int openHeight)
+        {
+            if (x < openWidth && y < openHeight) return true;
+            foreach (var area in _extraAreas)
+                if (area.Contains(new Vector2Int(x, y))) return true;
+            return false;
+        }
+
+        // Todas las casillas del rectángulo abiertas; lo común (dentro del terreno del nivel) sale sin recorrerlas.
+        private bool IsOpenArea(int x, int y, int width, int height, int openWidth, int openHeight)
+        {
+            if (x + width <= openWidth && y + height <= openHeight) return true;
+            for (var cx = x; cx < x + width; cx++)
+                for (var cy = y; cy < y + height; cy++)
+                    if (!IsOpen(cx, cy, openWidth, openHeight)) return false;
+            return true;
         }
 
         /// Ordenados por id, para que el guardado y las comparaciones sean estables.
@@ -85,7 +119,7 @@ namespace RescueRanch.Sanctuary
         {
             if (item == null) throw new ArgumentNullException(nameof(item));
             if (x < 0 || y < 0 || x + item.Width > Width || y + item.Height > Height) return EditError.OutOfBounds;
-            if (x + item.Width > OpenWidth || y + item.Height > OpenHeight) return EditError.OutsideTerrain;
+            if (!IsOpenArea(x, y, item.Width, item.Height, OpenWidth, OpenHeight)) return EditError.OutsideTerrain;
             if (item.MaxPerPark > 0 && CountOf(item.Id) >= item.MaxPerPark) return EditError.OnePerPark;
 
             var occupied = false;

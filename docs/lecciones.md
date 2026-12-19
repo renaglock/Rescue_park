@@ -19,6 +19,9 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (19 dic) Si un campo falta en el JSON, `JsonUtility` le deja su valor inicial. Un campo de versión tiene que partir en 0 para poder detectar partidas sin versión.
 - (19 dic) El namespace `RescueRanch.Editor` tapa a la clase `UnityEditor.Editor`. El código de editor usa `RescueRanch.EditorTools`.
 - (19 dic) Git no guarda carpetas vacías: llevan un `.gitkeep`.
+- (19 dic, tarde) Quien trabaja hoy sale de lo que se pagó en la mañana, no de los contratados: si no, quien se contrata después del pago trabaja gratis ese día (lo encontró la revisión).
+- (19 dic, tarde) Un método público que recibe una casilla revisa primero que esté dentro de la grilla: `ParkGrid.IsOpen(-1, -1)` daba true porque solo comparaba con el ancho y el alto.
+- (19 dic, tarde) Una zona de "6 recintos" se arma con los que necesitan algo (con animales o con heces), no con todos los ids: un recinto vacío ocupaba cupo.
 
 ## Pruebas
 

@@ -24,6 +24,9 @@ namespace RescueRanch.Tests
         public static RescueRanch.Neighbors.NeighborSystem Neighbors =>
             _neighbors ??= new RescueRanch.Neighbors.NeighborSystem(RescueRanch.Neighbors.NeighborData.CreateDefaults(), new RescueRanch.Sanctuary.EconomySettings());
 
+        /// Sin empleados; compartido y sin cambios (las pruebas que lo cambian crean el suyo).
+        public static RescueRanch.Sanctuary.EmployeeSystem Employees { get; } = new RescueRanch.Sanctuary.EmployeeSystem(new RescueRanch.Sanctuary.EconomySettings());
+
         public static RescueRanch.Sanctuary.LevelProgress Reserve() => new RescueRanch.Sanctuary.LevelProgress(Levels, Levels.MaxLevel);
 
         /// Las 16 especies de especies.csv por id. Quien las pide las destruye con DestroySpecies.

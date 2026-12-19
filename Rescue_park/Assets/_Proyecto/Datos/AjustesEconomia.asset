@@ -72,6 +72,23 @@ MonoBehaviour:
     jungleBranches: 4
     jungleHerbs: 3
     freeRationsPerZone: 4
+    keeperWage: 150
+    cleanerWage: 100
+    janitorWage: 100
+    enclosuresPerKeeper: 6
+    enclosuresPerCleaner: 6
+    visitorsPerJanitor: 150
+    maxEmployeesPerKind: 10
+    extraAreaPrices: b80b0000941100006419000028230000d430000068420000d8590000
+    extraAreaSize: 12
+    extraAreaSlots:
+    - {x: 0, y: 34}
+    - {x: 12, y: 34}
+    - {x: 24, y: 34}
+    - {x: 36, y: 34}
+    - {x: 50, y: 0}
+    - {x: 50, y: 12}
+    - {x: 50, y: 24}
     talkPoints: 1
     errandPoints: 3
     heartThresholds: 050000000c00000015000000200000002d000000

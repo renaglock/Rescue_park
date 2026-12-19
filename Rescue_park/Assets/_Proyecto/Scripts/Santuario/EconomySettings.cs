@@ -113,6 +113,26 @@ namespace RescueRanch.Sanctuary
         [Tooltip("Raciones que reemplazan las bayas (bosque) y las frutas (selva) de la mochila cada día, por zona (economia.csv)")]
         public int freeRationsPerZone = 4;
 
+        [Header("Empleados de la Reserva (CSV; el tope, a balancear)")]
+        public int keeperWage = 150;
+        public int cleanerWage = 100;
+        public int janitorWage = 100;
+        public int enclosuresPerKeeper = 6;
+        public int enclosuresPerCleaner = 6;
+        public int visitorsPerJanitor = 150;
+        [Tooltip("A balancear: cuántos de cada tipo se pueden contratar")]
+        public int maxEmployeesPerKind = 10;
+
+        [Header("Áreas extra de la Reserva (CSV; los lugares, a balancear)")]
+        public int[] extraAreaPrices = { 3000, 4500, 6500, 9000, 12500, 17000, 23000 };
+        public int extraAreaSize = 12;
+        [Tooltip("A balancear: la esquina de cada área. Por defecto, 4 sobre la Reserva (50×34) y 3 a su derecha; la grilla tiene que medir 62×46")]
+        public Vector2Int[] extraAreaSlots =
+        {
+            new Vector2Int(0, 34), new Vector2Int(12, 34), new Vector2Int(24, 34), new Vector2Int(36, 34),
+            new Vector2Int(50, 0), new Vector2Int(50, 12), new Vector2Int(50, 24)
+        };
+
         [Header("Amistad (GDD; lo marcado, a balancear)")]
         public int talkPoints = 1;
         public int errandPoints = 3;
@@ -172,6 +192,17 @@ namespace RescueRanch.Sanctuary
             jungleBranches = Math.Max(0, jungleBranches);
             jungleHerbs = Math.Max(0, jungleHerbs);
             freeRationsPerZone = Math.Max(0, freeRationsPerZone);
+            keeperWage = Math.Max(0, keeperWage);
+            cleanerWage = Math.Max(0, cleanerWage);
+            janitorWage = Math.Max(0, janitorWage);
+            enclosuresPerKeeper = Math.Max(1, enclosuresPerKeeper);
+            enclosuresPerCleaner = Math.Max(1, enclosuresPerCleaner);
+            visitorsPerJanitor = Math.Max(1, visitorsPerJanitor);
+            maxEmployeesPerKind = Math.Max(0, maxEmployeesPerKind);
+            extraAreaPrices ??= new int[0];
+            for (var i = 0; i < extraAreaPrices.Length; i++) extraAreaPrices[i] = Math.Max(0, extraAreaPrices[i]);
+            extraAreaSize = Math.Max(1, extraAreaSize);
+            extraAreaSlots ??= new Vector2Int[0];
             antlerPrice = Math.Max(0, antlerPrice);
             antlerLevel = Math.Max(1, antlerLevel);
             talkPoints = Math.Max(0, talkPoints);

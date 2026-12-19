@@ -183,7 +183,7 @@ namespace RescueRanch.Tests
             TalkDays(Neighbor.Ana, 6);
             _system.Skip(Neighbor.Tito);
             var data = SaveGame.Capture(new Wallet(0), new GameClock(), new ParkGrid(4, 4), new CleaningSystem(new AnimalSettings()), new List<AnimalState>(),
-                TestData.Reserve(), new Backpack(), new ForageZone(Zone.Forest), new ForageZone(Zone.Jungle), TestData.Missions, _system);
+                TestData.Reserve(), new Backpack(), new ForageZone(Zone.Forest), new ForageZone(Zone.Jungle), TestData.Missions, _system, TestData.Employees);
             var loaded = SaveGame.Restore(SaveGame.FromJson(SaveGame.ToJson(data)), _ => null, new AnimalSettings(), TestData.Levels);
             var other = new NeighborSystem(_data, _settings);
             Assert.AreEqual(0, other.Load(loaded.Neighbors));

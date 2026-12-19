@@ -173,7 +173,7 @@ namespace RescueRanch.Tests
             var settings = new RescueRanch.Animals.AnimalSettings();
             var data = SaveGame.Capture(new Wallet(0), new GameClock(), new ParkGrid(4, 4), new RescueRanch.Animals.CleaningSystem(settings),
                 new List<RescueRanch.Animals.AnimalState>(), TestData.Reserve(), new RescueRanch.Inventory.Backpack(),
-                new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), _system, TestData.Neighbors);
+                new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), _system, TestData.Neighbors, TestData.Employees);
             var loaded = SaveGame.Restore(SaveGame.FromJson(SaveGame.ToJson(data)), _ => null, settings, TestData.Levels);
             CollectionAssert.AreEqual(_system.ToArray(), loaded.Missions);
         }

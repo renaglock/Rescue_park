@@ -20,8 +20,9 @@ namespace RescueRanch.Saving
         // Los animales van por referencia: escribe el JSON enseguida.
         public static SaveData Capture(Wallet wallet, GameClock clock, ParkGrid grid, CleaningSystem cleaning, IEnumerable<AnimalState> animals,
             LevelProgress progress, Backpack backpack, ForageZone forest, ForageZone jungle, MissionSystem missions,
-            NeighborSystem neighbors)
+            NeighborSystem neighbors, EmployeeSystem employees)
         {
+            if (employees == null) throw new ArgumentNullException(nameof(employees), "Sin los empleados, la partida perdería los contratos");
             if (neighbors == null) throw new ArgumentNullException(nameof(neighbors), "Sin los vecinos, la partida perdería la amistad");
             if (missions == null) throw new ArgumentNullException(nameof(missions), "Sin las misiones, la partida perdería la historia");
             if (backpack == null) throw new ArgumentNullException(nameof(backpack), "Sin la mochila, la partida perdería lo recolectado");
@@ -52,7 +53,9 @@ namespace RescueRanch.Saving
                 forest = forest.ToArray(),
                 jungle = jungle.ToArray(),
                 missions = missions.ToArray(),
-                neighbors = neighbors.ToArray()
+                neighbors = neighbors.ToArray(),
+                extraAreas = grid.ExtraAreas.SelectMany(a => new[] { a.x, a.y, a.width, a.height }).ToArray(),
+                employees = employees.ToArray()
             };
         }
 
@@ -93,6 +96,21 @@ namespace RescueRanch.Saving
             return File.Exists(path) ? FromJson(File.ReadAllText(path)) : null;
         }
 
+        // Las áreas extra van con el terreno, antes que los objetos; las que no caben en la grilla se descartan.
+        private static void RestoreExtraAreas(SaveData data, LoadedGame result)
+        {
+            var values = data.extraAreas ?? new int[0];
+            if (values.Length % 4 != 0) result.Repairs.Add($"Áreas extra: {values.Length} valores, sobran {values.Length % 4}");
+            for (var i = 0; i + 3 < values.Length; i += 4)
+            {
+                var area = new RectInt(values[i], values[i + 1], values[i + 2], values[i + 3]);
+                if (area.xMin < 0 || area.yMin < 0 || area.width < 1 || area.height < 1 || area.xMax > result.Grid.Width
+                    || area.yMax > result.Grid.Height || result.Grid.ExtraAreas.Contains(area))
+                    result.Repairs.Add($"Área extra {area} fuera de la grilla o repetida");
+                else result.Grid.AddOpenArea(area);
+            }
+        }
+
         // Arma los sistemas desde la partida. La grilla se valida con ParkGrid.Validate, la misma regla del editor:
         // lo que no cabe se quita y se devuelve lo que se pagó.
         public static LoadedGame Restore(SaveData data, Func<string, ItemDefinition> findItem, AnimalSettings settings, LevelTable levels)
@@ -103,6 +121,7 @@ namespace RescueRanch.Saving
             result.Progress = RestoreProgress(data, levels, result.Repairs);
             // El terreno sale del nivel y va antes que los objetos, para que Validate quite y devuelva lo que quedó afuera.
             LevelTerrain.Apply(result.Grid, result.Progress.Current);
+            RestoreExtraAreas(data, result);
             long refund = 0;
 
             // Los recintos primero, para que lo de adentro encuentre su recinto, y el agua antes que los puentes.
@@ -169,6 +188,7 @@ namespace RescueRanch.Saving
             RestoreForage(data, result);
             result.Missions = data.missions ?? new int[0];
             result.Neighbors = data.neighbors ?? new int[0];
+            result.Employees = data.employees ?? new int[0];
             return result;
         }
 

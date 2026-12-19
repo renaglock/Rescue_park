@@ -23,6 +23,8 @@ namespace RescueRanch.Saving
         public int[] Missions;
         /// La amistad tal como se guardó; NeighborSystem.Load la valida (necesita los vecinos).
         public int[] Neighbors;
+        /// Los empleados tal como se guardaron; EmployeeSystem.Load los valida (necesita los ajustes de la economía).
+        public int[] Employees;
         // Lo que no cuadraba y se reparó al cargar (texto de depuración, no para el jugador).
         public List<string> Repairs = new List<string>();
     }
