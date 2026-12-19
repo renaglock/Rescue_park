@@ -40,6 +40,15 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void ObjectsHalfOutOnTopOrRightAreOutOfBounds()
+        {
+            var big = new ItemDefinition("Fuente", 520, 14, 2, 2, ItemKind.Object);
+            Assert.AreEqual(EditError.OutOfBounds, _grid.Validate(big, 0, _grid.Height - 1, Rich));
+            Assert.AreEqual(EditError.OutOfBounds, _grid.Validate(big, _grid.Width - 1, 0, Rich));
+            Assert.AreEqual(EditError.None, _grid.Validate(big, _grid.Width - 2, _grid.Height - 2, Rich));
+        }
+
+        [Test]
         public void CellsWithObjectsOrPathsAreOccupied()
         {
             _grid.Place(Tree, 3, 3, Tree.Cost);

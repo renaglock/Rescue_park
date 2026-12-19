@@ -51,5 +51,20 @@ namespace RescueRanch.Animals
         [Header("Atractivo")]
         [Tooltip("A balancear: parte del atractivo que suma un animal normal (el feliz suma todo)")]
         public float normalAttractivenessFactor = 0.5f;
+
+        // Corrige valores que romperían las reglas (un intervalo en 0 cuelga la limpieza, un umbral en 0 enferma a todos).
+        // Lo llama AnimalSettingsAsset.OnValidate al editar en el Inspector.
+        public void Sanitize()
+        {
+            const float minDays = 0.01f;
+            poopIntervalDays = Math.Max(minDays, poopIntervalDays);
+            sickAfterEmptyDays = Math.Max(minDays, sickAfterEmptyDays);
+            clinicCureDays = Math.Max(minDays, clinicCureDays);
+            herbsCureDays = Math.Max(0f, Math.Min(herbsCureDays, clinicCureDays));
+            dirtyFromPoops = Math.Max(1, dirtyFromPoops);
+            maxPoopsPerEnclosure = Math.Max(dirtyFromPoops, maxPoopsPerEnclosure);
+            normalFrom = Math.Min(normalFrom, happyFrom);
+            normalAttractivenessFactor = Math.Max(0f, Math.Min(1f, normalAttractivenessFactor));
+        }
     }
 }

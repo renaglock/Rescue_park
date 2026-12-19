@@ -148,7 +148,66 @@ namespace RescueRanch.Tests
             Assert.AreEqual(coinsBefore + 50 + 120 + 999, loaded.Wallet.Coins, "Lo que no cabe se devuelve");
             Assert.IsNull(loaded.Grid.GetPlacement(90));
             Assert.IsNull(loaded.Grid.GetPlacement(91));
-            GridSnapshot.AssertConsistent(loaded.Grid, loaded.Wallet, loaded.Wallet.Coins + loaded.Grid.Placements.Sum(p => p.PaidCost), "Carga");
+            // Las monedas de la partida más lo pagado por todo lo que se guardó: lo cargado debe cuadrar con eso.
+            var paidInSave = data.placements.Where(p => _catalog.ContainsKey(p.itemId)).Sum(p => p.paidCost) + 999;
+            GridSnapshot.AssertConsistent(loaded.Grid, loaded.Wallet, coinsBefore + paidInSave, "Carga");
+        }
+
+        [Test]
+        public void ADuplicatedIdIsRemovedWithoutRefund()
+        {
+            var data = Capture();
+            var enclosure = data.placements.Single(p => p.itemId == "RecintoPequeno");
+            data.placements.Add(new PlacedItemSave { id = enclosure.id, itemId = "RecintoPequeno", x = 14, y = 0, paidCost = 150 });
+            var loaded = Restore(data);
+            Assert.AreEqual(1, loaded.Repairs.Count);
+            Assert.AreEqual(data.coins, loaded.Wallet.Coins, "Una copia con id repetido nunca se pagó");
+        }
+
+        [Test]
+        public void ABrokenSizeOrHugeCoinsAreRepairedInsteadOfCrashing()
+        {
+            var loaded = Restore(SaveGame.FromJson("{\"version\":1,\"coins\":2147483600,\"placements\":[{\"id\":1,\"itemId\":\"Arbol\",\"x\":50,\"y\":0,\"paidCost\":500}]}"));
+            Assert.GreaterOrEqual(loaded.Grid.Width, 1);
+            Assert.GreaterOrEqual(loaded.Grid.Height, 1);
+            Assert.AreEqual(int.MaxValue, loaded.Wallet.Coins);
+            Assert.IsTrue(loaded.Repairs.Any(r => r.Contains("Grilla")));
+        }
+
+        [Test]
+        public void BrokenAnimalStateIsRepaired()
+        {
+            var data = Capture();
+            data.animals[0].food = float.NaN;
+            data.animals[0].water = 250f;
+            data.animals[0].fun = -4f;
+            data.animals[0].inClinic = true; // en la clínica sin estar enfermo
+            data.animals[1].id = data.animals[0].id;
+            data.animals[1].recoveryDaysLeft = -3f;
+            var loaded = Restore(data);
+            var a = loaded.Animals[0];
+            Assert.AreEqual(0f, a.food);
+            Assert.AreEqual(100f, a.water);
+            Assert.AreEqual(0f, a.fun);
+            Assert.IsFalse(a.inClinic);
+            Assert.AreNotEqual(loaded.Animals[0].id, loaded.Animals[1].id);
+            Assert.GreaterOrEqual(loaded.Animals[1].recoveryDaysLeft, 0f);
+            Assert.GreaterOrEqual(loaded.Repairs.Count, 3);
+        }
+
+        [Test]
+        public void PoopsOfARemovedEnclosureAreNotSaved()
+        {
+            var grid = new ParkGrid(10, 10);
+            var editor = new ParkEditor(grid, _wallet);
+            editor.Place(_catalog["RecintoPequeno"], 0, 0);
+            var id = grid.GetCell(0, 0).EnclosureId;
+            var cleaning = new CleaningSystem(_settings);
+            cleaning.SetPoops(id, 4);
+            editor.RemoveAt(0, 0);
+            var data = SaveGame.Capture(_wallet, _clock, grid, cleaning, new List<AnimalState>());
+            Assert.IsEmpty(data.poops);
+            Assert.IsEmpty(Restore(data).Repairs);
         }
 
         [Test]

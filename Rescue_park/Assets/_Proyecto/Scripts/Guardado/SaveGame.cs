@@ -28,7 +28,8 @@ namespace RescueRanch.Saving
                 placements = grid.Placements
                     .Select(p => new PlacedItemSave { id = p.Id, itemId = p.Item.Id, x = p.X, y = p.Y, paidCost = p.PaidCost })
                     .ToList(),
-                poops = cleaning.AllPoops.OrderBy(kv => kv.Key)
+                // Solo de recintos que existen: las de un recinto quitado se quedan en memoria por si se deshace.
+                poops = cleaning.AllPoops.Where(kv => grid.GetPlacement(kv.Key)?.Item.Kind == ItemKind.Enclosure).OrderBy(kv => kv.Key)
                     .Select(kv => new PoopSave { enclosureId = kv.Key, count = kv.Value })
                     .ToList(),
                 animals = animals.ToList()
@@ -76,8 +77,9 @@ namespace RescueRanch.Saving
         // lo que no cabe se quita y se devuelve lo que se pagó.
         public static LoadedGame Restore(SaveData data, Func<string, ItemDefinition> findItem, AnimalSettings settings)
         {
-            var result = new LoadedGame { Grid = new ParkGrid(data.gridWidth, data.gridHeight) };
-            var refund = 0;
+            var result = new LoadedGame { Grid = new ParkGrid(Math.Max(1, data.gridWidth), Math.Max(1, data.gridHeight)) };
+            if (data.gridWidth < 1 || data.gridHeight < 1) result.Repairs.Add($"Grilla inválida: {data.gridWidth}x{data.gridHeight}");
+            long refund = 0;
 
             // Los recintos primero, para que lo de adentro encuentre su recinto.
             var placements = (data.placements ?? new List<PlacedItemSave>())
@@ -101,11 +103,14 @@ namespace RescueRanch.Saving
                     continue;
                 }
 
-                refund += Math.Max(0, save.paidCost);
+                // Una copia con id repetido nunca se pagó: devolverla regalaría monedas.
+                if (item == null || save.id > 0 && result.Grid.GetPlacement(save.id) == null) refund += Math.Max(0, save.paidCost);
                 result.Repairs.Add($"Se quitó {save.itemId} #{save.id} en ({save.x},{save.y}): {problem}");
             }
 
-            result.Wallet = new Wallet(checked(Math.Max(0, data.coins) + refund));
+            var coins = Math.Max(0, data.coins) + refund;
+            if (coins > int.MaxValue) result.Repairs.Add($"Monedas fuera de rango: {coins}");
+            result.Wallet = new Wallet((int)Math.Min(int.MaxValue, coins));
 
             var day = Math.Max(1, data.day);
             var seconds = data.secondsIntoDay >= 0 && data.secondsIntoDay < GameClock.SecondsPerDay ? data.secondsIntoDay : 0;
@@ -119,15 +124,48 @@ namespace RescueRanch.Saving
                 else result.Repairs.Add($"Heces en el recinto {poop.enclosureId}, que ya no existe");
             }
 
-            result.Animals = data.animals ?? new List<AnimalState>();
+            result.Animals = (data.animals ?? new List<AnimalState>()).Where(a => a != null).ToList();
+            var usedIds = new HashSet<int>();
+            var nextId = result.Animals.Select(a => a.id).DefaultIfEmpty(0).Max() + 1;
             foreach (var animal in result.Animals)
             {
+                if (animal.id <= 0 || !usedIds.Add(animal.id))
+                {
+                    result.Repairs.Add($"{animal.name}: id {animal.id} repetido o inválido, pasa a {nextId}");
+                    animal.id = nextId++;
+                    usedIds.Add(animal.id);
+                }
+
+                RepairAnimal(animal, result.Repairs);
                 if (animal.enclosureId == 0 || IsEnclosure(result.Grid, animal.enclosureId)) continue;
                 result.Repairs.Add($"{animal.name} (#{animal.id}) vuelve a la caja de transporte: su recinto {animal.enclosureId} ya no existe");
                 animal.enclosureId = 0;
             }
 
             return result;
+        }
+
+        // Barras de 0 a 100 (NaN cuenta como 0), banderas de salud coherentes y tiempos no negativos.
+        private static void RepairAnimal(AnimalState a, List<string> repairs)
+        {
+            var problems = new List<string>();
+            a.food = Bar(a.food, "comida", problems);
+            a.water = Bar(a.water, "agua", problems);
+            a.fun = Bar(a.fun, "diversión", problems);
+            if (a.inClinic && !a.isSick) { a.inClinic = false; problems.Add("en la clínica sin estar enfermo"); }
+            if (!a.inClinic && (a.herbsGiven || a.recoveryDaysLeft != 0f)) { a.herbsGiven = false; a.recoveryDaysLeft = 0f; problems.Add("cura fuera de la clínica"); }
+            if (!(a.recoveryDaysLeft >= 0f)) { a.recoveryDaysLeft = 0f; problems.Add("cura negativa"); }
+            if (!(a.daysAtZero >= 0f)) { a.daysAtZero = 0f; problems.Add("tiempo en 0 negativo"); }
+            if (!(a.daysSincePoop >= 0f)) { a.daysSincePoop = 0f; problems.Add("tiempo de heces negativo"); }
+            if (!(a.pregnancyDaysLeft >= 0f)) { a.pregnancyDaysLeft = 0f; problems.Add("preñez negativa"); }
+            if (problems.Count > 0) repairs.Add($"{a.name} (#{a.id}): {string.Join(", ", problems)}");
+        }
+
+        private static float Bar(float value, string name, List<string> problems)
+        {
+            if (value >= 0f && value <= NeedsRules.Max) return value;
+            problems.Add($"{name} {value}");
+            return float.IsNaN(value) ? 0f : Math.Max(0f, Math.Min(NeedsRules.Max, value));
         }
 
         private static bool IsEnclosure(ParkGrid grid, int id) => grid.GetPlacement(id)?.Item.Kind == ItemKind.Enclosure;

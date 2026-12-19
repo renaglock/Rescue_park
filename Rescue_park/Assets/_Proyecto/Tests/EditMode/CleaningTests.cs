@@ -106,5 +106,31 @@ namespace RescueRanch.Tests
             Assert.AreEqual(Mood.Happy, NeedsRules.MoodFor(dirty, false, _settings));
             Assert.AreEqual(80f, dirty, 0.001f);
         }
+    
+        [Test]
+        public void AZeroPoopIntervalDoesNotHang()
+        {
+            _settings.poopIntervalDays = 0f;
+            _cleaning.Advance(new List<AnimalState> { Animal(Personality.Glutton, 7) }, 1f);
+            Assert.AreEqual(0, _cleaning.PoopsIn(7));
+        }
+
+        [Test]
+        public void SanitizeFixesSettingsThatWouldBreakTheRules()
+        {
+            _settings.poopIntervalDays = 0f;
+            _settings.sickAfterEmptyDays = -1f;
+            _settings.clinicCureDays = 1f;
+            _settings.herbsCureDays = 3f;
+            _settings.dirtyFromPoops = 0;
+            _settings.Sanitize();
+            Assert.Greater(_settings.poopIntervalDays, 0f);
+            Assert.Greater(_settings.sickAfterEmptyDays, 0f);
+            Assert.LessOrEqual(_settings.herbsCureDays, _settings.clinicCureDays);
+            Assert.GreaterOrEqual(_settings.dirtyFromPoops, 1);
+
+            var animal = new AnimalState { food = 100f, water = 100f };
+            Assert.AreEqual(HealthChange.None, HealthRules.TrackEmptyBars(animal, new NeedRates(1f, 1f, 1f), 0.01f, _settings));
+        }
     }
 }

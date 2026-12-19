@@ -12,7 +12,7 @@ namespace RescueRanch.Core
         public const int SeasonsPerYear = 4;
         public const int DaysPerYear = DaysPerSeason * SeasonsPerYear;
 
-        // Se publica una vez por hora como máximo, con los días de juego que pasaron.
+        // Se publica en cada Tick (y una vez más por cada borde de hora que cruza), con los días de juego que pasaron.
         // Las necesidades, la limpieza y la enfermedad avanzan con este evento.
         public event Action<float> Advanced;
         public event Action<int> HourChanged;

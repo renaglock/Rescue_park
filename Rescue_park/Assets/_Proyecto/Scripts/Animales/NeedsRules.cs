@@ -77,6 +77,7 @@ namespace RescueRanch.Animals
         }
 
         // GDD: feliz suma su atractivo; triste o enfermo no suma. Normal suma una parte (a balancear).
+        // El doble de las raras ya viene en atractivo_feliz de especies.csv (panda rojo 20, okapi 24): no se duplica aquí.
         public static float Attractiveness(Mood mood, float happyAttractiveness, AnimalSettings s)
         {
             if (mood == Mood.Happy) return happyAttractiveness;

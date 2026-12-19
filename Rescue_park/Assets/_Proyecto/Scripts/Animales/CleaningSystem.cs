@@ -31,6 +31,7 @@ namespace RescueRanch.Animals
                 if (animal.enclosureId == 0 || animal.inClinic) continue;
                 // GDD: el ordenado ensucia la mitad.
                 var interval = _settings.poopIntervalDays * (animal.personality == Personality.Tidy ? 2f : 1f);
+                if (interval <= 0f) continue; // un ajuste en 0 colgaría el bucle; Sanitize lo evita en el Inspector
                 animal.daysSincePoop += days;
                 while (animal.daysSincePoop >= interval)
                 {

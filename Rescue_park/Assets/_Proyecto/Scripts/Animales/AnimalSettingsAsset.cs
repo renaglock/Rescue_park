@@ -9,5 +9,7 @@ namespace RescueRanch.Animals
         [SerializeField] private AnimalSettings _settings = new AnimalSettings();
 
         public AnimalSettings Settings => _settings;
+
+        private void OnValidate() => _settings.Sanitize();
     }
 }
