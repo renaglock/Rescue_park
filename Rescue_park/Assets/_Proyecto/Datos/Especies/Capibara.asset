@@ -30,7 +30,8 @@ MonoBehaviour:
   _babiesPerYearPerPair: 1.6
   _traitNote: "Sociable: triste si est\xE1 sola"
   _requiredItems: []
-  _needsWater: 0
+  _needsWater: 1
+  _needsTree: 0
   _hibernates: 0
   _nocturnal: 0
   _sadAlone: 1

@@ -22,6 +22,10 @@ namespace RescueRanch.Tests
             Assert.AreEqual(6, _settings.forestStones);
             Assert.AreEqual(4, _settings.forestHerbs);
             Assert.AreEqual(8, _settings.forestBerries);
+            // decisiones.md, 11: la selva repone cada mañana 8 frutas, 8 ramas y 4 hierbas, también en el asset que usa el juego.
+            var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<EconomySettingsAsset>("Assets/_Proyecto/Datos/AjustesEconomia.asset").Settings;
+            foreach (var s in new[] { _settings, asset })
+                Assert.AreEqual((8, 8, 4), (s.jungleFruits, s.jungleBranches, s.jungleHerbs));
             var row = TestData.Read("economia.csv").Split('\n').Single(l => l.Contains("Bayas y frutas recolectadas"));
             StringAssert.Contains($"Hasta {_settings.freeRationsPerZone} raciones gratis por zona", row);
         }

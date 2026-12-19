@@ -31,6 +31,7 @@ MonoBehaviour:
   _traitNote: Nocturno; hiberna en invierno y come 1/4
   _requiredItems: []
   _needsWater: 0
+  _needsTree: 0
   _hibernates: 1
   _nocturnal: 1
   _sadAlone: 0

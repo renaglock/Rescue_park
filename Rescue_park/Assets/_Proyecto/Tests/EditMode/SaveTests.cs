@@ -71,6 +71,14 @@ namespace RescueRanch.Tests
         private LoadedGame Restore(SaveData data) => SaveGame.Restore(data, id => _catalog.TryGetValue(id, out var item) ? item : null, _settings, TestData.Levels);
 
         [Test]
+        public void RoundTrip_AteBasicFood_IsKept()
+        {
+            // decisiones.md, 8: si se perdiera al cargar, recargar la partida borraría el castigo del día siguiente.
+            _animals[0].ateBasicFood = true;
+            Assert.IsTrue(Restore(SaveGame.FromJson(SaveGame.ToJson(Capture()))).Animals[0].ateBasicFood);
+        }
+
+        [Test]
         public void RoundTripLeavesEverythingTheSame()
         {
             var json = SaveGame.ToJson(Capture());

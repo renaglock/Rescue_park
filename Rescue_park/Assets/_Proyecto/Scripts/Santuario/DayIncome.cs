@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using RescueRanch.Animals;
 using RescueRanch.Core;
 
@@ -52,13 +53,22 @@ namespace RescueRanch.Sanctuary
             if (discount < 0f || discount > 1f) throw new ArgumentOutOfRangeException(nameof(discount));
             if (animals == null) throw new ArgumentNullException(nameof(animals));
             if (speciesOf == null) throw new ArgumentNullException(nameof(speciesOf));
-            if (freeRations < 0) throw new ArgumentOutOfRangeException(nameof(freeRations));
-            var rations = new List<float>();
-            foreach (var animal in animals) rations.Add(Ration(speciesOf(animal.speciesId), season, animalSettings, s));
-            rations.Sort();
+            var all = animals.ToList();
+            var fed = new HashSet<AnimalState>(FedByForage(all, speciesOf, season, animalSettings, s, freeRations));
             var total = 0f;
-            for (var i = 0; i < rations.Count - freeRations; i++) total += rations[i];
+            foreach (var animal in all)
+                if (!fed.Contains(animal)) total += Ration(speciesOf(animal.speciesId), season, animalSettings, s);
             return Round(total * (1f - discount));
+        }
+
+        /// A quiénes les tocan las bayas y frutas recolectadas, una ración cada uno: primero las raciones más caras.
+        public static List<AnimalState> FedByForage(IEnumerable<AnimalState> animals, Func<string, SpeciesData> speciesOf, Season season,
+            AnimalSettings animalSettings, EconomySettings s, int freeRations)
+        {
+            if (animals == null) throw new ArgumentNullException(nameof(animals));
+            if (speciesOf == null) throw new ArgumentNullException(nameof(speciesOf));
+            if (freeRations < 0) throw new ArgumentOutOfRangeException(nameof(freeRations));
+            return animals.OrderByDescending(a => Ration(speciesOf(a.speciesId), season, animalSettings, s)).Take(freeRations).ToList();
         }
 
         private static int Round(double value) => (int)Math.Round(value, MidpointRounding.AwayFromZero);

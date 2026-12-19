@@ -31,6 +31,7 @@ MonoBehaviour:
   _traitNote: Da vuelta los basureros cercanos
   _requiredItems: []
   _needsWater: 0
+  _needsTree: 0
   _hibernates: 0
   _nocturnal: 0
   _sadAlone: 0

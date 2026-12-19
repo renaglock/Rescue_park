@@ -32,6 +32,7 @@ MonoBehaviour:
   _requiredItems:
   - RocaParaAsolearse
   _needsWater: 1
+  _needsTree: 0
   _hibernates: 1
   _nocturnal: 0
   _sadAlone: 0

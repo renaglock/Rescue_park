@@ -106,10 +106,10 @@ namespace RescueRanch.Sanctuary
         public int forestStones = 6;
         public int forestHerbs = 4;
         public int forestBerries = 8;
-        [Tooltip("A balancear: el GDD dice que la selva suma frutas, ramas y hierbas, sin cantidades")]
+        [Tooltip("Lo que repone la selva cada mañana (decisiones.md, 11)")]
         public int jungleFruits = 8;
-        public int jungleBranches = 4;
-        public int jungleHerbs = 3;
+        public int jungleBranches = 8;
+        public int jungleHerbs = 4;
         [Tooltip("Raciones que reemplazan las bayas (bosque) y las frutas (selva) de la mochila cada día, por zona (economia.csv)")]
         public int freeRationsPerZone = 4;
 

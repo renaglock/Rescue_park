@@ -27,7 +27,8 @@ namespace RescueRanch.Sanctuary
         public int RationCost { get; set; }
         /// Raciones que cubrieron las bayas y frutas de la mochila (ya descontadas de RationCost).
         public int FreeRations { get; set; }
-        /// false: no alcanzaron las monedas y comieron comida básica gratis (nadie cuenta como feliz ese día).
+        /// false: no alcanzaron las monedas y los que no comieron bayas ni frutas comieron comida básica gratis; al día siguiente
+        /// quedan a lo más en normal (decisiones.md, 8).
         public bool RationsPaid { get; set; }
         /// Basura que quedó en el suelo por falta de basureros.
         public int LitterDropped { get; set; }

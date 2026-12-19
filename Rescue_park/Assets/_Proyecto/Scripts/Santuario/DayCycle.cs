@@ -67,6 +67,7 @@ namespace RescueRanch.Sanctuary
             summary.LitterDropped = LitterDropped(summary.Visitors, services, day);
 
             CollectMoney(summary, services, season);
+            MarkBasicFood(summary, season);
             _level.AddSatisfiedVisitors(summary.SatisfiedVisitors);
             _level.EndDay(summary.SickAnimals > 0);
             Breed(summary, season, random);
@@ -192,22 +193,32 @@ namespace RescueRanch.Sanctuary
             summary.RationsPaid = _wallet.TrySpend(summary.RationCost);
         }
 
-        // El último día del invierno cada ciervo adulto alojado bota sus astas, que se venden en la tienda.
+        // Sin raciones pagadas comen comida básica, salvo a los que les tocaron las bayas y frutas. Se nota al día siguiente
+        // (decisiones.md, 8), en NeedsRules.Happiness.
+        private void MarkBasicFood(DaySummary summary, Season season)
+        {
+            foreach (var animal in _animals) animal.ateBasicFood = !summary.RationsPaid;
+            if (summary.RationsPaid) return;
+            foreach (var animal in DayIncome.FedByForage(_animals, _speciesOf, season, _animalSettings, _economy, summary.FreeRations))
+                animal.ateBasicFood = false;
+        }
+
+        // El último día del invierno cada ciervo macho adulto alojado bota sus astas (decisiones.md, 13), que se venden en la tienda.
         // Sale del día y no de la estación recibida, así no se paga en otro día aunque las dos no coincidan.
         private int AntlerIncome(int day)
         {
             if (day % GameClock.DaysPerYear != 0 || _level.Level < _economy.antlerLevel) return 0;
-            return _animals.Count(a => IsHoused(a) && _speciesOf(a.speciesId).DropsAntlers && BreedingRules.IsAdult(a, _speciesOf(a.speciesId)))
+            return _animals.Count(a => IsHoused(a) && a.sex == Sex.Male && _speciesOf(a.speciesId).DropsAntlers && BreedingRules.IsAdult(a, _speciesOf(a.speciesId)))
                 * _economy.antlerPrice;
         }
 
-        // Días felices, partos, preñeces y crecimiento. Con comida básica nadie cuenta como feliz ese día.
+        // Días felices, partos, preñeces y crecimiento. La comida básica de anoche ya viene en la felicidad (a lo más normal).
         private void Breed(DaySummary summary, Season season, Random random)
         {
             var nextId = _animals.Count == 0 ? 1 : _animals.Max(a => a.id) + 1;
             foreach (var animal in _animals)
             {
-                var happy = summary.RationsPaid && _happiness.TryGetValue(animal.id, out var h) && !animal.isSick
+                var happy = _happiness.TryGetValue(animal.id, out var h) && !animal.isSick
                     && NeedsRules.MoodFor(h, false, _animalSettings) == Mood.Happy;
                 BreedingRules.EndDayMood(animal, happy);
             }

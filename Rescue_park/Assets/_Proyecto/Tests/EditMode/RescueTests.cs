@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using RescueRanch.Animals;
+using RescueRanch.Core;
 using RescueRanch.Missions;
 using RescueRanch.Sanctuary;
 
@@ -30,10 +31,11 @@ namespace RescueRanch.Tests
 
         private List<SpeciesData> Species(params string[] ids) => ids.Select(id => _species[id]).ToList();
 
-        private List<string> Picks(List<SpeciesData> unlocked, ICollection<string> inPark, int jungleAnimals = 0, int count = 2000)
+        private List<string> Picks(List<SpeciesData> unlocked, ICollection<string> inPark, int jungleAnimals = 0, int count = 2000,
+            Season season = Season.Spring)
         {
             var random = new Random(3);
-            return Enumerable.Range(0, count).Select(_ => RescueRules.PickSpecies(unlocked, inPark, jungleAnimals, 12, random, _s).Id).ToList();
+            return Enumerable.Range(0, count).Select(_ => RescueRules.PickSpecies(unlocked, inPark, jungleAnimals, 12, season, random, _s).Id).ToList();
         }
 
         private static string Csv(string rule, string column = "valor") =>
@@ -118,7 +120,22 @@ namespace RescueRanch.Tests
         [Test]
         public void PickSpecies_NothingUnlocked_Null()
         {
-            Assert.IsNull(RescueRules.PickSpecies(new List<SpeciesData>(), new HashSet<string>(), 0, 12, new Random(1), _s));
+            Assert.IsNull(RescueRules.PickSpecies(new List<SpeciesData>(), new HashSet<string>(), 0, 12, Season.Spring, new Random(1), _s));
+        }
+
+        [Test]
+        public void PickSpecies_InWinter_HibernatingSpeciesDoNotAppear()
+        {
+            // decisiones.md, 14: el erizo y la tortuga están hibernando; las demás especies siguen igual.
+            var unlocked = Species("Conejo", "Erizo", "Tortuga");
+            CollectionAssert.AreEquivalent(new[] { "Conejo" }, Picks(unlocked, new HashSet<string>(), season: Season.Winter).Distinct());
+            CollectionAssert.IsSubsetOf(new[] { "Erizo", "Tortuga" }, Picks(unlocked, new HashSet<string>(), season: Season.Autumn).Distinct().ToList());
+        }
+
+        [Test]
+        public void PickSpecies_WinterWithOnlyHibernators_Null()
+        {
+            Assert.IsNull(RescueRules.PickSpecies(Species("Erizo"), new HashSet<string>(), 0, 12, Season.Winter, new Random(1), _s));
         }
 
         [Test]

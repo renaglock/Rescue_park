@@ -36,6 +36,8 @@ namespace RescueRanch.Animals
         [Tooltip("Ids de los objetos que necesita dentro de su recinto")]
         [SerializeField] private List<string> _requiredItems = new List<string>();
         [SerializeField] private bool _needsWater;
+        [Tooltip("Necesita un árbol o un árbol grande dentro de su recinto")]
+        [SerializeField] private bool _needsTree;
         [SerializeField] private bool _hibernates;
         [SerializeField] private bool _nocturnal;
         [SerializeField] private bool _sadAlone;
@@ -67,6 +69,8 @@ namespace RescueRanch.Animals
         public IReadOnlyList<string> RequiredItems => _requiredItems;
         /// Necesita un estanque dentro del recinto.
         public bool NeedsWater => _needsWater;
+        /// Necesita un árbol o un árbol grande dentro del recinto.
+        public bool NeedsTree => _needsTree;
         /// Bota sus astas al final del invierno (el ciervo); se venden en la tienda.
         public bool DropsAntlers => _dropsAntlers;
         /// Hiberna en invierno y come menos.
@@ -120,13 +124,19 @@ namespace RescueRanch.Animals
             ("vegetación densa", "VegetacionDensa")
         };
 
+        // docs/decisiones.md, 2: requisitos que el texto del CSV no nombra.
+        // shortcut: van por id porque los CSV no se tocan; cuando especies.csv diga "estanque" y "árbol", se cambia por frases.
+        private static readonly string[] NeedsPondByDecision = { "Capibara", "Tapir" };
+        private static readonly string[] NeedsTreeByDecision = { "Ardilla", "PandaRojo", "Perezoso", "MonoCapuchino" };
+
         private void ParseTraits(string text)
         {
             var t = text.ToLowerInvariant();
             _requiredItems = new List<string>();
             foreach (var (phrase, itemId) in RequiredItemPhrases)
                 if (t.Contains(phrase)) _requiredItems.Add(itemId);
-            _needsWater = t.Contains("estanque");
+            _needsWater = t.Contains("estanque") || Array.IndexOf(NeedsPondByDecision, _id) >= 0;
+            _needsTree = Array.IndexOf(NeedsTreeByDecision, _id) >= 0;
             _hibernates = t.Contains("hiberna");
             _nocturnal = t.Contains("nocturno");
             _sadAlone = t.Contains("triste si está sola");

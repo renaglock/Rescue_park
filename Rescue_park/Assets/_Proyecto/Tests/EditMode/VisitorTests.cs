@@ -18,6 +18,14 @@ namespace RescueRanch.Tests
         [SetUp]
         public void SetUp() => _settings = new EconomySettings();
 
+        [Test]
+        public void DefaultsAndAsset_LitterAndDirtyEnclosures_KeepTheDecidedNumbers()
+        {
+            // decisiones.md, 7: se quedan estos números, a balancear jugando.
+            foreach (var s in DefaultsAndAsset())
+                Assert.AreEqual((2f, 5f, 0.2f), (s.litterAttractivenessPenalty, s.dirtyEnclosureAttractivenessPenalty, s.litterPerUnservedVisitor));
+        }
+
         private static ParkLevel Level(int level) => TestData.Levels.Get(level);
 
         private static Dictionary<string, string> Economy(string system, string rule) =>

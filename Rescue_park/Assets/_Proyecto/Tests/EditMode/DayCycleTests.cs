@@ -47,8 +47,13 @@ namespace RescueRanch.Tests
         {
             var animal = new AnimalState
             {
-                id = _animals.Count + 1, speciesId = species, sex = sex, ageDays = 30, happyDays = happyDays,
-                enclosureId = housed ? _enclosureId : 0, personality = Personality.Tidy
+                id = _animals.Count + 1,
+                speciesId = species,
+                sex = sex,
+                ageDays = 30,
+                happyDays = happyDays,
+                enclosureId = housed ? _enclosureId : 0,
+                personality = Personality.Tidy
             };
             _animals.Add(animal);
             return animal;
@@ -67,14 +72,15 @@ namespace RescueRanch.Tests
             Assert.AreEqual(summary.CoinsAtEnd, _wallet.Coins);
         }
 
-        [TestCase(28, 4, 160)]
+        [TestCase(28, 4, 80)]
         [TestCase(27, 4, 0)]
         [TestCase(21, 4, 0)]
-        [TestCase(56, 5, 160)]
+        [TestCase(56, 5, 80)]
         [TestCase(28, 3, 0)]
-        public void CloseDay_LastDayOfWinter_SellsTheAdultDeerAntlers(int day, int level, int expected)
+        public void CloseDay_LastDayOfWinter_SellsTheAdultMaleDeerAntlers(int day, int level, int expected)
         {
-            // CSV: 80 por ciervo adulto al final de cada invierno, desde el nivel 4. Las crías y los de la caja no cuentan.
+            // CSV: 80 por ciervo adulto al final de cada invierno, desde el nivel 4. Solo el macho (decisiones.md, 13); las crías y
+            // los de la caja no cuentan.
             _level = new LevelProgress(TestData.Levels, level);
             _wallet = new Wallet(5000);
             Add("Ciervo");
@@ -120,7 +126,7 @@ namespace RescueRanch.Tests
         }
 
         [Test]
-        public void CloseDay_NotEnoughCoinsForRations_ChargesNothingAndNobodyIsHappy()
+        public void CloseDay_NotEnoughCoinsForRations_ChargesNothingAndTheyEatBasicFood()
         {
             _wallet = new Wallet(0);
             var rabbit = Add(happyDays: 3);
@@ -128,7 +134,52 @@ namespace RescueRanch.Tests
             var summary = Cycle().CloseDay(1, Season.Spring, 0);
             Assert.IsFalse(summary.RationsPaid);
             Assert.AreEqual(24, _wallet.Coins);
-            Assert.AreEqual(0, rabbit.happyDays);
+            Assert.IsTrue(_animals.All(a => a.ateBasicFood));
+            Assert.AreEqual(4, rabbit.happyDays, "Ese día comió bien: la comida básica se nota al día siguiente (decisiones.md, 8)");
+        }
+
+        [Test]
+        public void CloseDay_DayAfterBasicFood_HappyStreakStarsOver()
+        {
+            var rabbit = Add(happyDays: 3);
+            rabbit.ateBasicFood = true;
+            Cycle().CloseDay(2, Season.Spring, 0);
+            Assert.AreEqual(0, rabbit.happyDays, "A lo más normal, también para las crías");
+        }
+
+        [Test]
+        public void Preview_AfterANightOfBasicFood_IsAtMostNormal()
+        {
+            var rabbit = Add();
+            var cycle = Cycle();
+            var happy = cycle.Preview(2, Season.Spring, 0);
+            rabbit.ateBasicFood = true;
+            var normal = cycle.Preview(2, Season.Spring, 0);
+            Assert.AreEqual(happy.Attractiveness * _animalSettings.normalAttractivenessFactor, normal.Attractiveness, 1e-4f);
+            Assert.Less(normal.Satisfaction, happy.Satisfaction);
+        }
+
+        [Test]
+        public void CloseDay_UnpaidRations_TheBerryGoesToTheMostExpensiveRation()
+        {
+            // Una baya vale la ración de un animal (decisiones.md, 11), y va primero a la más cara, como en DayIncome.Rations.
+            _wallet = new Wallet(0);
+            _backpack.Add(Forage.Berry);
+            var rabbit = Add();
+            var deer = Add("Ciervo", housed: false);
+            for (var i = 0; i < 8; i++) Add(housed: false); // 9 conejos de 3 y un ciervo de 9: 36 - 9 = 27, más que 24
+            Assert.IsFalse(Cycle().CloseDay(1, Season.Spring, 0).RationsPaid);
+            Assert.IsFalse(deer.ateBasicFood);
+            Assert.IsTrue(rabbit.ateBasicFood);
+        }
+
+        [Test]
+        public void CloseDay_RationsPaid_NobodyAteBasicFood()
+        {
+            var rabbit = Add();
+            rabbit.ateBasicFood = true;
+            Assert.IsTrue(Cycle().CloseDay(1, Season.Spring, 0).RationsPaid);
+            Assert.IsFalse(rabbit.ateBasicFood);
         }
 
         [Test]

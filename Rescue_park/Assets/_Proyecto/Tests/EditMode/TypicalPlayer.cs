@@ -121,7 +121,7 @@ namespace RescueRanch.Tests
             if (day > 1)
             {
                 DoMission();
-                for (var i = RescueRules.RescuesToday(day, _random, _economy); i > 0; i--) Rescue();
+                for (var i = RescueRules.RescuesToday(day, _random, _economy); i > 0; i--) Rescue(day);
                 foreach (var boxed in _animals.Where(a => a.enclosureId == 0).ToList()) House(boxed);
             }
 
@@ -155,12 +155,12 @@ namespace RescueRanch.Tests
             Arrive(_species[animal]);
         }
 
-        private void Rescue()
+        private void Rescue(int day)
         {
             var unlocked = _species.Values.Where(s => Level.IsSpeciesUnlocked(s.Id));
             var inPark = new HashSet<string>(_animals.Select(a => a.speciesId));
             var species = RescueRules.PickSpecies(unlocked, inPark, JungleAnimals, TestData.Levels.Get(TestData.Levels.MaxLevel).RequiredJungleAnimals,
-                _random, _economy);
+                GameClock.SeasonOf(day), _random, _economy);
             if (species != null) Arrive(species);
         }
 
@@ -190,6 +190,7 @@ namespace RescueRanch.Tests
             var inside = new List<string> { "Comedero", "Bebedero" };
             inside.AddRange(species.RequiredItems);
             if (species.NeedsWater) inside.Add(EnclosureRules.WaterItem);
+            if (species.NeedsTree) inside.Add(EnclosureRules.TreeItem);
             foreach (var id in inside) TryPlaceInside(id, enclosure);
         }
 

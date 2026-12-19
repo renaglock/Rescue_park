@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using RescueRanch.Animals;
 using RescueRanch.Core;
 
@@ -75,6 +76,8 @@ namespace RescueRanch.Sanctuary
             if (animals == null) throw new ArgumentNullException(nameof(animals));
             if (zoneOf == null) throw new ArgumentNullException(nameof(zoneOf));
             if (IsMaxLevel) return LevelGoal.None;
+            // Solo cuentan los alojados en un recinto; los de la caja de transporte no (decisiones.md, 9).
+            animals = animals.Where(a => a.enclosureId != 0).ToList();
             var next = _table.Get(Level + 1);
             var missing = LevelGoal.None;
             if (animals.Count < next.RequiredAnimals) missing |= LevelGoal.Animals;

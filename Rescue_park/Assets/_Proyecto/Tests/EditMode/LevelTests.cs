@@ -38,7 +38,7 @@ namespace RescueRanch.Tests
             new[] { "Tucan", "Capibara", "Coati", "Perezoso", "Guacamayo", "MonoCapuchino", "Tapir", "Okapi" }.Contains(speciesId) ? Zone.Jungle : Zone.Forest;
 
         private static List<AnimalState> Animals(params string[] species) =>
-            species.Select((s, i) => new AnimalState { id = i + 1, speciesId = s }).ToList();
+            species.Select((s, i) => new AnimalState { id = i + 1, speciesId = s, enclosureId = 1 }).ToList();
 
         private static List<AnimalState> Many(int count, string species) => Animals(Enumerable.Repeat(species, count).ToArray());
 
@@ -150,6 +150,18 @@ namespace RescueRanch.Tests
             Assert.AreEqual(LevelGoal.RequiredSpecies, progress.MissingGoals(animals, ZoneOf));
             animals[9].speciesId = "ZorroRojo";
             Assert.AreEqual(LevelGoal.None, progress.MissingGoals(animals, ZoneOf));
+        }
+
+        [Test]
+        public void MissingGoals_AnimalsInTheTransportBox_DoNotCount()
+        {
+            // decisiones.md, 9: solo cuentan los animales alojados en un recinto.
+            var progress = new LevelProgress(_table, 4, 1800);
+            var animals = Many(18, "Conejo").Concat(Many(12, "Capibara")).ToList();
+            Assert.AreEqual(LevelGoal.None, progress.MissingGoals(animals, ZoneOf));
+            animals[0].enclosureId = 0;
+            animals[29].enclosureId = 0;
+            Assert.AreEqual(LevelGoal.Animals | LevelGoal.JungleAnimals, progress.MissingGoals(animals, ZoneOf));
         }
 
         [Test]

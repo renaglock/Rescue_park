@@ -26,6 +26,8 @@ namespace RescueRanch.Animals
         // Días seguidos feliz (para las crías hacen falta 5) y días de descanso de la madre después del parto.
         public int happyDays;
         public int restDaysLeft;
+        // Anoche comió comida básica porque no alcanzó para las raciones: hoy queda a lo más en normal (decisiones.md, 8).
+        public bool ateBasicFood;
 
         public float food = NeedsRules.Max;
         public float water = NeedsRules.Max;

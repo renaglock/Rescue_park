@@ -31,6 +31,7 @@ MonoBehaviour:
   _traitNote: Bota sus astas al final del invierno
   _requiredItems: []
   _needsWater: 0
+  _needsTree: 0
   _hibernates: 0
   _nocturnal: 0
   _sadAlone: 0

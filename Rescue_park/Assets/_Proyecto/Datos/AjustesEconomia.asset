@@ -69,8 +69,8 @@ MonoBehaviour:
     forestHerbs: 4
     forestBerries: 8
     jungleFruits: 8
-    jungleBranches: 4
-    jungleHerbs: 3
+    jungleBranches: 8
+    jungleHerbs: 4
     freeRationsPerZone: 4
     keeperWage: 150
     cleanerWage: 100

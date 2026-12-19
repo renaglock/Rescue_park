@@ -30,6 +30,16 @@ namespace RescueRanch.Tests
         private static readonly NeedsContext Calm = new NeedsContext { HasSameSpeciesCompanion = true };
 
         [Test]
+        public void Happiness_AteBasicFood_AtMostNormal()
+        {
+            // decisiones.md, 8: el día después de una noche con comida básica.
+            var a = Animal(Personality.Tidy);
+            Assert.AreEqual(Mood.Happy, NeedsRules.MoodFor(NeedsRules.Happiness(a, false, false, _settings), false, _settings));
+            a.ateBasicFood = true;
+            Assert.AreEqual(Mood.Normal, NeedsRules.MoodFor(NeedsRules.Happiness(a, false, false, _settings), false, _settings));
+        }
+
+        [Test]
         public void BarsDropAtTheSpeciesRate()
         {
             var a = Animal(Personality.Tidy);

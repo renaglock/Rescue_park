@@ -66,8 +66,20 @@ namespace RescueRanch.Animals
             var value = (animal.food + animal.water + animal.fun) / 3f;
             if (enclosureDirty) value -= s.dirtyPenalty;
             if (hasFavoriteDecoration) value += s.favoriteDecorationBonus;
-            return Math.Max(0f, Math.Min(Max, value));
+            value = Math.Max(0f, Math.Min(Max, value));
+            // Después de una noche con comida básica queda a lo más en normal: atractivo, satisfacción y crías (decisiones.md, 8).
+            return animal.ateBasicFood ? Math.Min(value, TopOfNormal(s)) : value;
         }
+
+        /// La felicidad más alta que todavía es normal: el tope de quien comió comida básica (decisiones.md, 8).
+        public static float TopOfNormal(AnimalSettings s)
+        {
+            if (s == null) throw new ArgumentNullException(nameof(s));
+            return s.happyFrom - TopOfNormalMargin;
+        }
+
+        // Un punto bajo "feliz": basta para que MoodFor dé normal y la satisfacción baje lo justo.
+        private const float TopOfNormalMargin = 1f;
 
         public static Mood MoodFor(float happiness, bool sick, AnimalSettings s)
         {

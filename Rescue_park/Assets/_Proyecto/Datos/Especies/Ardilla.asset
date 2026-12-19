@@ -31,6 +31,7 @@ MonoBehaviour:
   _traitNote: Esconde nueces; a veces brota un arbolito
   _requiredItems: []
   _needsWater: 0
+  _needsTree: 1
   _hibernates: 0
   _nocturnal: 0
   _sadAlone: 0

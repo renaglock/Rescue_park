@@ -39,11 +39,14 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 
 - (19 dic) Los creadores de assets no sobrescriben los que existen: si agregas un campo a `CreateDefaults`, borra y vuelve a crear esos assets, o el campo queda en su valor por defecto.
 
+- (19 dic) Si una prueba reusa un animal de prueba con otra especie, cambia también su `speciesId`: las reglas de crías revisan que la especie sea la del animal y fallan con "La especie no es la del animal".
+
 ## Herramientas
 
 - (19 dic) Un script de Python con muchas ediciones que se corta en la segunda deja el código a medias y no se puede volver a correr igual. Antes de escribir, comprueba que todos los textos a reemplazar existan; o haz un script por archivo.
 - (19 dic) En Git Bash los `heredoc` con caracteres como `·` pueden llegar mal a Python: usa la herramienta Edit para esas líneas.
 - (19 dic) Si un script de edición y el `git commit` van en líneas separadas del mismo comando, el commit corre aunque el script falle. Encadena con `&&` o haz el commit en otra llamada.
+- (19 dic) La revisión de formato marcó en `DayCycleTests` un inicializador viejo de un commit que no revisó ese archivo. Revisa todos los `.cs` del commit (`git diff --ignore-cr-at-eol --name-only`) y arregla con el mismo comando sin `--verify-no-changes`, solo en ese archivo.
 
 ## Lo que funcionó (repetirlo)
 

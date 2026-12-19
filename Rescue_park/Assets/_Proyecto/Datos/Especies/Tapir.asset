@@ -31,7 +31,8 @@ MonoBehaviour:
   _traitNote: Necesita un charco de barro
   _requiredItems:
   - CharcoDeBarro
-  _needsWater: 0
+  _needsWater: 1
+  _needsTree: 0
   _hibernates: 0
   _nocturnal: 0
   _sadAlone: 0

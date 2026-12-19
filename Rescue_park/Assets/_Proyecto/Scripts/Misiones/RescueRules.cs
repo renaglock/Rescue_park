@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RescueRanch.Animals;
+using RescueRanch.Core;
 using RescueRanch.Sanctuary;
 
 namespace RescueRanch.Missions
@@ -24,14 +25,15 @@ namespace RescueRanch.Missions
         /// La especie del rescate, o null si no hay ninguna desbloqueada. Con 2 rescates en el día, quien llama aloja y agrega
         /// al primero (y su especie a speciesInPark) antes de sortear el segundo, para que no salgan dos de la misma especie que falta. Mientras falten animales de la selva para la Reserva,
         /// 2 de cada 3 rescates salen allá; después, mitad y mitad. La selva cuenta solo si tiene especies desbloqueadas.
+        /// En invierno no aparecen las que hibernan (decisiones.md, 14).
         public static SpeciesData PickSpecies(IEnumerable<SpeciesData> unlocked, ICollection<string> speciesInPark, int jungleAnimals,
-            int jungleAnimalsForReserve, Random random, EconomySettings s)
+            int jungleAnimalsForReserve, Season season, Random random, EconomySettings s)
         {
             if (unlocked == null) throw new ArgumentNullException(nameof(unlocked));
             if (speciesInPark == null) throw new ArgumentNullException(nameof(speciesInPark));
             if (random == null) throw new ArgumentNullException(nameof(random));
             if (s == null) throw new ArgumentNullException(nameof(s));
-            var all = unlocked.ToList();
+            var all = unlocked.Where(x => season != Season.Winter || !x.Hibernates).ToList();
             var zone = Zone.Forest;
             if (all.Any(x => x.Zone == Zone.Jungle))
             {

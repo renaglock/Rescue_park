@@ -124,6 +124,28 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void AdvanceDay_EggLayer_IncubationCountsAsGestation()
+        {
+            // decisiones.md, 6: el tucán pone huevos y sigue la misma regla; la incubación dura lo que dice gestacion_dias.
+            var row = CsvParser.ParseWithHeader(TestData.Read("especies.csv")).Single(r => r["especie"] == "Tucán");
+            var toucan = ScriptableObject.CreateInstance<SpeciesData>();
+            toucan.ApplyCsvRow(row);
+            try
+            {
+                Assert.IsTrue(toucan.LaysEggs);
+                _female.speciesId = toucan.Id;
+                _female.pregnancyDaysLeft = toucan.GestationDays;
+                var random = new System.Random(1);
+                Assert.IsEmpty(BreedingRules.AdvanceDay(_female, toucan, 6, random, () => _nextId++, _s));
+                Assert.IsNotEmpty(BreedingRules.AdvanceDay(_female, toucan, 6, random, () => _nextId++, _s));
+            }
+            finally
+            {
+                Object.DestroyImmediate(toucan);
+            }
+        }
+
+        [Test]
         public void AdvanceDay_LitterBiggerThanSpace_FitsTheFreeSpace()
         {
             _female.pregnancyDaysLeft = 1;

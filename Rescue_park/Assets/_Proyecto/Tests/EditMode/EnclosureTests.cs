@@ -144,6 +144,40 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void SpeciesParse_DecisionRequirements_PondAndTree()
+        {
+            // decisiones.md, 2: estanque para la capibara y el tapir (que sigue pidiendo su charco) y un árbol para cuatro especies.
+            Assert.IsTrue(Species("Capibara").NeedsWater && Species("Tapir").NeedsWater);
+            foreach (var id in new[] { "Ardilla", "PandaRojo", "Perezoso", "MonoCapuchino" }) Assert.IsTrue(Species(id).NeedsTree, id);
+            Assert.IsFalse(Species("Conejo").NeedsTree || Species("Capibara").NeedsTree);
+        }
+
+        [Test]
+        public void SpeciesParse_Raccoon_HasNoPlacementRule()
+        {
+            // decisiones.md, 3: el mapache lava su comida solo como animación.
+            var raccoon = Species("Mapache");
+            Assert.IsFalse(raccoon.NeedsWater || raccoon.NeedsTree);
+            CollectionAssert.IsEmpty(raccoon.RequiredItems);
+        }
+
+        [Test]
+        public void MissingItems_SquirrelWithoutTree_ListsTheTree()
+        {
+            var small = Enclosure("RecintoPequeno", 0, 0);
+            CollectionAssert.AreEqual(new[] { EnclosureRules.TreeItem }, EnclosureRules.MissingItems(Species("Ardilla"), Inside(small)));
+        }
+
+        [TestCase("Arbol")]
+        [TestCase("ArbolGrande")]
+        public void MissingItems_SquirrelWithATreeOrABigTree_ReturnsEmpty(string tree)
+        {
+            var small = Enclosure("RecintoPequeno", 0, 0);
+            Assert.AreEqual(EditError.None, _editor.Place(_catalog[tree], 1, 1));
+            CollectionAssert.IsEmpty(EnclosureRules.MissingItems(Species("Ardilla"), Inside(small)));
+        }
+
+        [Test]
         public void MissingItems_RockAndPondPlaced_ReturnsEmpty()
         {
             var small = Enclosure("RecintoPequeno", 0, 0);
