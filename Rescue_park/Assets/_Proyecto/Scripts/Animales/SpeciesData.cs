@@ -57,6 +57,7 @@ namespace RescueRanch.Animals
         public float FoodPerDay => _foodPerDay;
         public float WaterPerDay => _waterPerDay;
         public float FunPerDay => _funPerDay;
+        public NeedRates Rates => new NeedRates(_foodPerDay, _waterPerDay, _funPerDay);
 
         public bool BreedsIn(Season season) => (_breedingSeasons & (SeasonMask)(1 << (int)season)) != 0;
 

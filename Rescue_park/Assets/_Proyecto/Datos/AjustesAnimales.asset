@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88821c24ac4d2dd40a94b32c4d173d6c, type: 3}
+  m_Name: AjustesAnimales
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Animals.AnimalSettingsAsset
+  _settings:
+    gluttonFoodMultiplier: 1.25
+    playfulFunMultiplier: 1.25
+    playfulPlayMultiplier: 2
+    sleepyMultiplier: 0.85
+    shyStressedFunMultiplier: 1.5
+    sociableTogetherFunMultiplier: 0.75
+    sociableAloneFunMultiplier: 1.25
+    dirtyPenalty: 20
+    favoriteDecorationBonus: 10
+    happyFrom: 70
+    normalFrom: 40
