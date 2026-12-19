@@ -28,7 +28,7 @@ namespace RescueRanch.Animals
         {
             foreach (var animal in animals)
             {
-                if (animal.enclosureId == 0) continue;
+                if (animal.enclosureId == 0 || animal.inClinic) continue;
                 // GDD: el ordenado ensucia la mitad.
                 var interval = _settings.poopIntervalDays * (animal.personality == Personality.Tidy ? 2f : 1f);
                 animal.daysSincePoop += days;

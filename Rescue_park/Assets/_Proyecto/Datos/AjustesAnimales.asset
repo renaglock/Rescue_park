@@ -27,3 +27,8 @@ MonoBehaviour:
     poopIntervalDays: 0.25
     dirtyFromPoops: 3
     maxPoopsPerEnclosure: 20
+    sickAfterEmptyDays: 0.5
+    clinicCureDays: 1
+    herbsCureDays: 0.5
+    clinicRefill: 100
+    normalAttractivenessFactor: 0.5

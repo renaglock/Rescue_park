@@ -39,7 +39,12 @@ namespace RescueRanch.Animals
 
         public static void Decay(AnimalState animal, NeedRates rates, float days, NeedsContext context, AnimalSettings s)
         {
-            var r = EffectiveRates(animal, rates, context, s);
+            ApplyDecay(animal, EffectiveRates(animal, rates, context, s), days);
+        }
+
+        // Baja las barras con un ritmo ya ajustado por EffectiveRates.
+        public static void ApplyDecay(AnimalState animal, NeedRates r, float days)
+        {
             animal.food = Math.Max(0f, animal.food - r.Food * days);
             animal.water = Math.Max(0f, animal.water - r.Water * days);
             animal.fun = Math.Max(0f, animal.fun - r.Fun * days);
@@ -69,6 +74,13 @@ namespace RescueRanch.Animals
             if (sick) return Mood.Sick;
             if (happiness >= s.happyFrom) return Mood.Happy;
             return happiness >= s.normalFrom ? Mood.Normal : Mood.Sad;
+        }
+
+        // GDD: feliz suma su atractivo; triste o enfermo no suma. Normal suma una parte (a balancear).
+        public static float Attractiveness(Mood mood, float happyAttractiveness, AnimalSettings s)
+        {
+            if (mood == Mood.Happy) return happyAttractiveness;
+            return mood == Mood.Normal ? happyAttractiveness * s.normalAttractivenessFactor : 0f;
         }
 
         public static string ItemIdOf(FavoriteDecoration decoration)

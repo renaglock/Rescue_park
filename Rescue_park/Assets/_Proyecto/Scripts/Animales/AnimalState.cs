@@ -29,5 +29,12 @@ namespace RescueRanch.Animals
 
         // Tiempo desde la última hez (CleaningSystem).
         public float daysSincePoop;
+
+        // Salud (HealthRules). daysAtZero: tiempo seguido con la comida o el agua en 0.
+        public float daysAtZero;
+        public bool isSick;
+        public bool inClinic;
+        public float recoveryDaysLeft;
+        public bool herbsGiven;
     }
 }

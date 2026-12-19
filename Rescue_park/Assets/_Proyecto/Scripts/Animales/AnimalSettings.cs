@@ -37,5 +37,19 @@ namespace RescueRanch.Animals
         public int dirtyFromPoops = 3;
         [Tooltip("Tope de heces por recinto, para no llenar la pantalla")]
         public int maxPoopsPerEnclosure = 20;
+
+        [Header("Enfermedad y clínica")]
+        [Tooltip("GDD: se enferma con la comida o el agua en 0 durante medio día")]
+        public float sickAfterEmptyDays = 0.5f;
+        [Tooltip("GDD: la clínica cura en 1 día")]
+        public float clinicCureDays = 1f;
+        [Tooltip("GDD: con hierbas, en medio día")]
+        public float herbsCureDays = 0.5f;
+        [Tooltip("A balancear: comida y agua mínimas con que sale de la clínica")]
+        public float clinicRefill = 100f;
+
+        [Header("Atractivo")]
+        [Tooltip("A balancear: parte del atractivo que suma un animal normal (el feliz suma todo)")]
+        public float normalAttractivenessFactor = 0.5f;
     }
 }
