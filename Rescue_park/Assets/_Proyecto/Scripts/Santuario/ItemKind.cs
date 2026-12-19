@@ -9,6 +9,8 @@ namespace RescueRanch.Sanctuary
         // Se pinta casilla a casilla y deja CellContent.Water.
         Water,
         // No tapa el suelo: marca sus celdas como interior, donde se colocan comederos, juguetes y estanques.
-        Enclosure
+        Enclosure,
+        // Va sobre el agua, en su propia capa: el agua sigue debajo y la casilla se puede caminar.
+        Bridge
     }
 }

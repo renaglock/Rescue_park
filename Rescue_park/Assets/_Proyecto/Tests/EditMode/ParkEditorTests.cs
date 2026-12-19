@@ -147,6 +147,16 @@ namespace RescueRanch.Tests
 
     public class ParkEditorStressTests
     {
+        private static bool TryFindWater(ParkGrid grid, System.Random random, out (int x, int y) cell)
+        {
+            var water = new List<(int x, int y)>();
+            for (var x = 0; x < grid.Width; x++)
+            for (var y = 0; y < grid.Height; y++)
+                if (grid.GetCell(x, y).Content == CellContent.Water) water.Add((x, y));
+            cell = water.Count > 0 ? water[random.Next(water.Count)] : default;
+            return water.Count > 0;
+        }
+
         [Test]
         public void ThousandsOfRandomActionsKeepTheParkConsistent()
         {
@@ -157,22 +167,53 @@ namespace RescueRanch.Tests
             var editor = new ParkEditor(grid, wallet);
             // Foto de antes de cada acción que tuvo éxito: deshacer debe volver exactamente a ella.
             var history = new Stack<string>();
-            int placed = 0, removed = 0, undone = 0;
+            int placed = 0, removed = 0, undone = 0, moved = 0, saves = 0, movedEnclosuresWithContents = 0, bridgesPlaced = 0;
+            var byId = catalog.ToDictionary(i => i.Id);
+            var settings = new RescueRanch.Animals.AnimalSettings();
+            var clock = new GameClock();
 
             for (var step = 0; step < 5000; step++)
             {
                 var roll = random.NextDouble();
                 var before = GridSnapshot.Of(grid, wallet);
-                if (roll < 0.55)
+                if (roll < 0.45)
                 {
                     var item = catalog[random.Next(catalog.Count)];
                     var x = random.Next(-2, grid.Width);
                     var y = random.Next(-2, grid.Height);
+                    // Una de cada 10 veces, un puente sobre una casilla con agua: al azar casi nunca pasaría.
+                    if (random.NextDouble() < 0.1 && TryFindWater(grid, random, out var water))
+                    {
+                        item = byId["PuenteDeMadera"];
+                        (x, y) = (water.x, water.y - random.Next(2));
+                    }
                     var expected = grid.Validate(item, x, y, wallet.Coins);
                     var result = editor.Place(item, x, y);
                     Assert.AreEqual(expected, result, $"Paso {step}: Place no respetó a Validate");
-                    if (result == EditError.None) { history.Push(before); placed++; }
+                    if (result == EditError.None) { history.Push(before); placed++; if (item.Kind == ItemKind.Bridge) bridgesPlaced++; }
                     else Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: un Place fallido cambió algo");
+                }
+                else if (roll < 0.62)
+                {
+                    // La mitad de las veces, un recinto corrido unas casillas: es el caso difícil (se lleva lo de adentro).
+                    var enclosures = grid.Placements.Where(p => p.Item.Kind == ItemKind.Enclosure).ToList();
+                    var pickEnclosure = enclosures.Count > 0 && random.NextDouble() < 0.5;
+                    var target = pickEnclosure ? enclosures[random.Next(enclosures.Count)] : grid.GetPlacementAt(random.Next(grid.Width), random.Next(grid.Height));
+                    var x = pickEnclosure ? target.X + random.Next(-2, 3) : random.Next(-2, grid.Width);
+                    var y = pickEnclosure ? target.Y + random.Next(-2, 3) : random.Next(-2, grid.Height);
+                    var id = target?.Id ?? 0;
+                    var expected = editor.PreviewMove(id, x, y);
+                    Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: la vista previa de mover cambió algo");
+                    var result = editor.Move(id, x, y);
+                    Assert.AreEqual(expected, result, $"Paso {step}: Move no respetó a PreviewMove");
+                    // Mover al mismo lugar no deja paso en el historial.
+                    if (result == EditError.None && (x != target.X || y != target.Y))
+                    {
+                        history.Push(before);
+                        moved++;
+                        if (target.Item.Kind == ItemKind.Enclosure && grid.ItemsInEnclosure(id).Any()) movedEnclosuresWithContents++;
+                    }
+                    else Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: un Move fallido cambió algo");
                 }
                 else if (roll < 0.8)
                 {
@@ -191,12 +232,27 @@ namespace RescueRanch.Tests
                 }
 
                 GridSnapshot.AssertConsistent(grid, wallet, 5000, $"Paso {step}");
+
+                // Cada 250 pasos: guardar y cargar deja todo igual, sin reparaciones.
+                if (step % 250 == 0)
+                {
+                    var data = RescueRanch.Saving.SaveGame.Capture(wallet, clock, grid, new RescueRanch.Animals.CleaningSystem(settings), new List<RescueRanch.Animals.AnimalState>());
+                    var json = RescueRanch.Saving.SaveGame.ToJson(data);
+                    var loaded = RescueRanch.Saving.SaveGame.Restore(RescueRanch.Saving.SaveGame.FromJson(json), id => byId.TryGetValue(id, out var i) ? i : null, settings);
+                    Assert.IsEmpty(loaded.Repairs, $"Paso {step}: {string.Join("; ", loaded.Repairs)}");
+                    Assert.AreEqual(GridSnapshot.Of(grid, wallet), GridSnapshot.Of(loaded.Grid, loaded.Wallet), $"Paso {step}: guardar y cargar cambió el parque");
+                    saves++;
+                }
             }
 
             // Que la prueba de verdad haya ejercitado las tres acciones.
             Assert.Greater(placed, 300);
             Assert.Greater(removed, 100);
             Assert.Greater(undone, 100);
+            Assert.Greater(moved, 50);
+            Assert.AreEqual(20, saves);
+            Assert.Greater(movedEnclosuresWithContents, 0, "Ningún recinto con cosas adentro se movió");
+            Assert.Greater(bridgesPlaced, 0, "Ningún puente se colocó");
         }
     }
 
@@ -210,7 +266,7 @@ namespace RescueRanch.Tests
             for (var y = 0; y < grid.Height; y++)
             {
                 var c = grid.GetCell(x, y);
-                parts.Add($"{(int)c.Content}.{c.PlacementId}.{c.EnclosureId}");
+                parts.Add($"{(int)c.Content}.{c.PlacementId}.{c.EnclosureId}.{c.BridgeId}");
             }
 
             return string.Join("|", parts);
@@ -224,10 +280,11 @@ namespace RescueRanch.Tests
 
             var objectOwner = new int[grid.Width, grid.Height];
             var enclosureOwner = new int[grid.Width, grid.Height];
+            var bridgeOwner = new int[grid.Width, grid.Height];
             foreach (var p in grid.Placements)
             {
                 Assert.IsTrue(grid.IsInside(p.X, p.Y) && grid.IsInside(p.X + p.Item.Width - 1, p.Y + p.Item.Height - 1), $"{where}: {p.Item.Id} fuera de la grilla");
-                var owner = p.Item.Kind == ItemKind.Enclosure ? enclosureOwner : objectOwner;
+                var owner = p.Item.Kind == ItemKind.Enclosure ? enclosureOwner : p.Item.Kind == ItemKind.Bridge ? bridgeOwner : objectOwner;
                 for (var x = p.X; x < p.X + p.Item.Width; x++)
                 for (var y = p.Y; y < p.Y + p.Item.Height; y++)
                 {
@@ -242,7 +299,20 @@ namespace RescueRanch.Tests
                 var cell = grid.GetCell(x, y);
                 Assert.AreEqual(objectOwner[x, y], cell.PlacementId, $"{where}: celda ({x},{y})");
                 Assert.AreEqual(enclosureOwner[x, y], cell.EnclosureId, $"{where}: recinto en ({x},{y})");
+                Assert.AreEqual(bridgeOwner[x, y], cell.BridgeId, $"{where}: puente en ({x},{y})");
                 Assert.AreEqual(cell.PlacementId == 0, cell.Content == CellContent.Ground, $"{where}: contenido en ({x},{y})");
+                // Un puente solo pisa agua o suelo libre.
+                if (cell.BridgeId != 0) Assert.IsTrue(cell.Content == CellContent.Water || cell.Content == CellContent.Ground, $"{where}: puente sobre algo en ({x},{y})");
+            }
+
+            // Todo puente tiene agua debajo.
+            foreach (var b in grid.Placements.Where(p => p.Item.Kind == ItemKind.Bridge))
+            {
+                var hasWater = false;
+                for (var x = b.X; x < b.X + b.Item.Width; x++)
+                for (var y = b.Y; y < b.Y + b.Item.Height; y++)
+                    hasWater |= grid.GetCell(x, y).Content == CellContent.Water;
+                Assert.IsTrue(hasWater, $"{where}: puente #{b.Id} sin agua");
             }
 
             // Ningún objeto cruza una cerca.

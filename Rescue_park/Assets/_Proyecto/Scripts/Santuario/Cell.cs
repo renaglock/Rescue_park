@@ -6,5 +6,7 @@ namespace RescueRanch.Sanctuary
         public CellContent Content;
         public int PlacementId;
         public int EnclosureId;
+        /// Puente encima de la casilla (capa propia, como los recintos).
+        public int BridgeId;
     }
 }

@@ -24,7 +24,7 @@ namespace RescueRanch.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheTestSceneLoadsAndTheEditorWorks()
+        public IEnumerator LoadScene_PlaceMoveRemove_NoErrors()
         {
             _errors.Clear();
             Application.logMessageReceived += OnLog;
@@ -53,7 +53,13 @@ namespace RescueRanch.Tests
                 Assert.AreEqual(2, view.PlacementViewCount);
                 Assert.AreEqual(coins - bush.Cost, scene.Wallet.Coins);
 
-                Assert.AreEqual(EditError.None, scene.Editor.RemoveAt(12, 6));
+                var bushId = scene.Grid.GetPlacementAt(12, 6).Id;
+                Assert.AreEqual(EditError.None, scene.Editor.Move(bushId, 14, 8));
+                yield return null;
+                Assert.AreEqual(2, view.PlacementViewCount);
+                Assert.AreEqual(EditError.EnclosureHasAnimals, scene.Editor.Remove(scene.RabbitEnclosureId), "El recinto del conejo no se quita");
+
+                Assert.AreEqual(EditError.None, scene.Editor.RemoveAt(14, 8));
                 yield return null;
                 Assert.AreEqual(1, view.PlacementViewCount);
                 Assert.AreEqual(coins, scene.Wallet.Coins);

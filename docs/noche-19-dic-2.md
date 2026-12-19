@@ -46,3 +46,13 @@ Si se acaba el uso a mitad de camino, lo que quede hecho debe estar en verde y c
 - Al terminar:
   - agrega `docs/lecciones.md` a la tabla de documentos de `CLAUDE.md`, con la regla "léelo antes de empezar";
   - junta en `docs/noche-reglas.md` las reglas que sirven para cualquier noche (las de las dos tandas y las lecciones), para que la próxima noche solo haya que escribir la lista de tareas.
+
+## Calidad (agregado durante la noche)
+
+- Desde ahora, cada tarea cumple `docs/calidad.md`, incluida la revisión de un subagente antes de cada commit.
+- Al cerrar la tarea en curso, haz esta tarea de calidad antes de seguir:
+  - crea un `.editorconfig` en la raíz con el estilo que ya usa el código;
+  - aplica el formato al código existente en un commit aparte, que solo cambie formato;
+  - haz que las advertencias de nuestros assemblies cuenten como errores, y compruébalo con una advertencia de prueba que haga fallar el modo batch (después la quitas).
+  - Si algo de esto no queda estable en 2 intentos, anótalo en `docs/lecciones.md` y sigue con las tareas.
+- Al terminar, agrega a `CLAUDE.md` una sección corta "Calidad" que remita a `docs/calidad.md` y diga que se cumple siempre.

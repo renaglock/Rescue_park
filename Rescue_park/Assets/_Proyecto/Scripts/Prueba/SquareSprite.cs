@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RescueRanch.Playtest
 {
-    // Pone el cuadrado generado por código en el SpriteRenderer, con su color (personaje y conejo de la escena de prueba).
+    /// Pone el cuadrado generado por código en el SpriteRenderer, con su color (personaje y conejo de la escena de prueba).
     [RequireComponent(typeof(SpriteRenderer))]
     public class SquareSprite : MonoBehaviour
     {

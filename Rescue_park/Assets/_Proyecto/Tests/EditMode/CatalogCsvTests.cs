@@ -23,7 +23,7 @@ namespace RescueRanch.Tests
             AssertItem(items["RecintoPequeno"], 3, 3, 150, ItemKind.Enclosure);
             AssertItem(items["RecintoMediano"], 6, 4, 400, ItemKind.Enclosure);
             AssertItem(items["AviarioMediano"], 5, 4, 600, ItemKind.Enclosure);
-            AssertItem(items["PuenteDeMadera"], 1, 2, 80, ItemKind.Object);
+            AssertItem(items["PuenteDeMadera"], 1, 2, 80, ItemKind.Bridge);
             AssertItem(items["TiendaDeSouvenirs"], 4, 4, 600, ItemKind.Object);
             AssertItem(items["EntradaDecorada"], 3, 2, 960, ItemKind.Object);
             AssertItem(items["CaminoDeTierra"], 1, 1, 2, ItemKind.Path);

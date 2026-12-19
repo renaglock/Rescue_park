@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace RescueRanch.Playtest
 {
-    // Camina en 8 direcciones con la acción Jugador/Mover, sin salir de la grilla.
+    /// Camina en 8 direcciones con la acción Jugador/Mover, sin salir de la grilla.
     public class PlayerMover : MonoBehaviour
     {
         [SerializeField] private TestSceneController _scene;

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RescueRanch.Playtest
 {
-    // Un cuadrado blanco de 16×16 px generado por código, para dibujar la escena de prueba sin arte.
+    /// Un cuadrado blanco de 16×16 px generado por código, para dibujar la escena de prueba sin arte.
     // Se tiñe con SpriteRenderer.color.
     public static class PixelSquare
     {

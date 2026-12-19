@@ -30,8 +30,8 @@ namespace RescueRanch.EditorTools
             var light = new GameObject("Luz global").AddComponent<Light2D>();
             light.lightType = Light2D.LightType.Global;
 
-            var player = Square("Jugador", new Color32(236, 120, 72, 255), 5, new Vector3(6f, 3f), new Vector3(0.75f, 1.25f, 1f));
-            var rabbit = Square("Conejo", new Color32(245, 240, 230, 255), 4, Vector3.zero, new Vector3(0.75f, 0.75f, 1f));
+            var player = Square("Jugador", new Color32(236, 120, 72, 255), ParkView.PlayerOrder, new Vector3(6f, 3f), new Vector3(0.75f, 1.25f, 1f));
+            var rabbit = Square("Conejo", new Color32(245, 240, 230, 255), ParkView.AnimalOrder, Vector3.zero, new Vector3(0.75f, 0.75f, 1f));
 
             var cameraGo = new GameObject("Main Camera") { tag = "MainCamera" };
             cameraGo.transform.position = new Vector3(player.position.x, player.position.y, -10f);

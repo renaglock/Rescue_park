@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 
 namespace RescueRanch.Playtest
 {
-    // Escena de prueba: arma los sistemas de C# puro, avanza el reloj y conecta el cuidado del conejo.
+    /// Escena de prueba: arma los sistemas de C# puro, avanza el reloj y conecta el cuidado del conejo.
     // No es el juego final: sirve para probar a mano lo que ya hay. Lo arma Rescue Ranch > Armar escena de prueba.
     [DefaultExecutionOrder(-100)]
     public class TestSceneController : MonoBehaviour
@@ -33,6 +33,8 @@ namespace RescueRanch.Playtest
         [SerializeField] private float _interactDistance = 1.5f;
 
         private InputAction _interact;
+        private readonly List<string> _enclosureItemIds = new List<string>();
+        private readonly AnimalState[] _animals = new AnimalState[1];
 
         public InputActionAsset Controls => _controls;
         public ParkGrid Grid { get; private set; }
@@ -42,13 +44,16 @@ namespace RescueRanch.Playtest
         public CleaningSystem Cleaning { get; private set; }
         public AnimalSettings Settings { get; private set; }
         public AnimalState Rabbit { get; private set; }
-        public PlacedItem RabbitEnclosure { get; private set; }
+        /// Id del recinto del conejo; se busca en la grilla porque PlacedItem cambia al moverlo.
+        public int RabbitEnclosureId { get; private set; }
         public IReadOnlyList<ItemDefinition> Catalog { get; private set; }
         public string LastCare { get; private set; } = "";
 
         private void Awake()
         {
-            Settings = _animalSettings != null ? _animalSettings.Settings : new AnimalSettings();
+            if (_controls == null || _rabbitSpecies == null || _animalSettings == null || _player == null || _rabbit == null)
+                throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escena de prueba");
+            Settings = _animalSettings.Settings;
             Catalog = CatalogCsv.Parse(_catalogCsv);
             Grid = new ParkGrid(_width, _height);
             Wallet = new Wallet(_startCoins);
@@ -57,26 +62,36 @@ namespace RescueRanch.Playtest
             Cleaning = new CleaningSystem(Settings);
 
             // El recinto del tutorial es un regalo de Rosa: se coloca sin cobrar.
-            RabbitEnclosure = Grid.Place(FindItem(RabbitEnclosureItem), _enclosureCell.x, _enclosureCell.y, 0);
+            RabbitEnclosureId = Grid.Place(FindItem(RabbitEnclosureItem), _enclosureCell.x, _enclosureCell.y, 0).Id;
             Rabbit = new AnimalState
             {
-                id = 1, name = "Copito", speciesId = _rabbitSpecies != null ? _rabbitSpecies.Id : "Conejo", sex = Sex.Male, ageDays = 30f, weightKg = 1.8f,
-                personality = Personality.Sociable, favoriteDecoration = FavoriteDecoration.Flowers, enclosureId = RabbitEnclosure.Id,
+                id = 1, name = "Copito", speciesId = _rabbitSpecies.Id, sex = Sex.Male, ageDays = 30f, weightKg = 1.8f,
+                personality = Personality.Sociable, favoriteDecoration = FavoriteDecoration.Flowers, enclosureId = RabbitEnclosureId,
                 food = 60f, water = 60f, fun = 60f
             };
-            _rabbit.position = CellCenter(RabbitEnclosure.X + 1, RabbitEnclosure.Y + 1);
-            Clock.Advanced += OnAdvanced;
+            _animals[0] = Rabbit;
+            Editor.EnclosureHasAnimals = id => id == Rabbit.enclosureId;
+            PlaceRabbitInEnclosure();
 
             _interact = _controls.FindAction("Jugador/Interactuar", true);
         }
 
-        private void OnEnable() => _controls.FindActionMap("Jugador", true).Enable();
-
-        private void OnDisable() => _controls.Disable();
-
-        private void OnDestroy()
+        private void OnEnable()
         {
-            if (Clock != null) Clock.Advanced -= OnAdvanced;
+            _controls.FindActionMap("Jugador", true).Enable();
+            Clock.Advanced += OnAdvanced;
+            Editor.ItemPlaced += OnParkChanged;
+            Editor.ItemRemoved += OnParkChanged;
+            Editor.ItemMoved += OnItemMoved;
+        }
+
+        private void OnDisable()
+        {
+            _controls.Disable();
+            Clock.Advanced -= OnAdvanced;
+            Editor.ItemPlaced -= OnParkChanged;
+            Editor.ItemRemoved -= OnParkChanged;
+            Editor.ItemMoved -= OnItemMoved;
         }
 
         private void Update()
@@ -85,27 +100,46 @@ namespace RescueRanch.Playtest
             if (_interact.WasPressedThisFrame()) Interact();
         }
 
+        /// El objeto del catálogo con ese id; falla si no existe.
         public ItemDefinition FindItem(string id) => Catalog.First(i => i.Id == id);
 
+        /// El centro de la casilla en coordenadas del mundo (1 casilla = 1 unidad = 16 px).
         public static Vector3 CellCenter(int x, int y) => new Vector3(x + 0.5f, y + 0.5f, 0f);
 
+        /// La casilla que contiene ese punto del mundo.
         public Vector2Int CellAt(Vector3 world) => new Vector2Int(Mathf.FloorToInt(world.x), Mathf.FloorToInt(world.y));
 
         public float RabbitHappiness => NeedsRules.Happiness(Rabbit, Cleaning.IsDirty(Rabbit.enclosureId), HasFavoriteDecoration, Settings);
 
         public Mood RabbitMood => NeedsRules.MoodFor(RabbitHappiness, Rabbit.isSick, Settings);
 
-        private bool HasFavoriteDecoration => NeedsRules.HasFavoriteDecoration(Rabbit, ItemIdsInEnclosure);
+        private bool HasFavoriteDecoration => NeedsRules.HasFavoriteDecoration(Rabbit, _enclosureItemIds);
 
-        private IEnumerable<string> ItemIdsInEnclosure => Grid.ItemsInEnclosure(Rabbit.enclosureId).Select(p => p.Item.Id);
+        // Lo de adentro del recinto se recalcula solo cuando cambia el parque, no en cada cuadro.
+        private void OnParkChanged(PlacedItem _)
+        {
+            _enclosureItemIds.Clear();
+            _enclosureItemIds.AddRange(Grid.ItemsInEnclosure(Rabbit.enclosureId).Select(p => p.Item.Id));
+        }
+
+        private void OnItemMoved(PlacedItem from, PlacedItem to)
+        {
+            OnParkChanged(to);
+            if (to.Id == Rabbit.enclosureId) PlaceRabbitInEnclosure();
+        }
+
+        private void PlaceRabbitInEnclosure()
+        {
+            var enclosure = Grid.GetPlacement(Rabbit.enclosureId);
+            _rabbit.position = CellCenter(enclosure.X + enclosure.Item.Width / 2, enclosure.Y + enclosure.Item.Height / 2);
+        }
 
         private void OnAdvanced(float days)
         {
-            var ids = ItemIdsInEnclosure.ToList();
-            var context = new NeedsContext { HasCalmingDecoration = ids.Contains("Arbusto") || ids.Contains("RocaDecorativa") };
-            var rates = _rabbitSpecies != null ? _rabbitSpecies.Rates : new NeedRates(50f, 60f, 40f);
-            AnimalSimulation.Advance(Rabbit, rates, days, context, Settings);
-            Cleaning.Advance(new[] { Rabbit }, days);
+            var calm = _enclosureItemIds.Contains("Arbusto") || _enclosureItemIds.Contains("RocaDecorativa");
+            var context = new NeedsContext { HasCalmingDecoration = calm };
+            AnimalSimulation.Advance(Rabbit, _rabbitSpecies.Rates, days, context, Settings);
+            Cleaning.Advance(_animals, days);
         }
 
         // Junto al conejo: llena la barra más baja (comida, agua o juego). Dentro del recinto, lejos de él: la pala.

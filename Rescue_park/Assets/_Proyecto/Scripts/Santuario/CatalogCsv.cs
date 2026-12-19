@@ -21,7 +21,8 @@ namespace RescueRanch.Sanctuary
                     float.Parse(row["atractivo"], CultureInfo.InvariantCulture),
                     width,
                     height,
-                    KindOf(name)));
+                    KindOf(name, row["uso_o_regla"]),
+                    row["uso_o_regla"].Contains("cuenta como camino")));
             }
 
             return items;
@@ -37,8 +38,9 @@ namespace RescueRanch.Sanctuary
         }
 
         // shortcut: el tipo sale del nombre porque el CSV no tiene esa columna; pasarlo a un campo cuando exista el ScriptableObject de objetos.
-        private static ItemKind KindOf(string name)
+        private static ItemKind KindOf(string name, string rule)
         {
+            if (rule.Contains("sobre el agua")) return ItemKind.Bridge;
             if (name == "Arroyo" || name == "Estanque") return ItemKind.Water;
             if (name.StartsWith("Camino", StringComparison.Ordinal)) return ItemKind.Path;
             if (name.StartsWith("Recinto", StringComparison.Ordinal) || name.StartsWith("Aviario", StringComparison.Ordinal)) return ItemKind.Enclosure;

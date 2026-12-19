@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RescueRanch.Playtest
 {
-    // Sigue al personaje sin Cinemachine. Redondea a 1 px (1/16 de casilla) para no romper la Pixel Perfect Camera.
+    /// Sigue al personaje sin Cinemachine. Redondea a 1 px (1/16 de casilla) para no romper la Pixel Perfect Camera.
     public class CameraFollow : MonoBehaviour
     {
         private const float PixelsPerUnit = 16f;

@@ -4,13 +4,25 @@ using UnityEngine;
 
 namespace RescueRanch.Playtest
 {
-    // Dibuja la grilla, lo colocado y las heces con cuadrados de colores. Solo escucha eventos.
+    /// Dibuja la grilla, lo colocado y las heces con cuadrados de colores. Solo escucha eventos.
     public class ParkView : MonoBehaviour
     {
+        /// Orden de dibujo.
         public const int GroundOrder = 0;
+        /// Orden de dibujo.
         public const int EnclosureOrder = 1;
+        /// Orden de dibujo.
         public const int ObjectOrder = 2;
-        public const int PoopOrder = 3;
+        /// Orden de dibujo.
+        public const int BridgeOrder = 3;
+        /// Orden de dibujo.
+        public const int PoopOrder = 4;
+        /// Orden de dibujo.
+        public const int AnimalOrder = 5;
+        /// Orden de dibujo.
+        public const int PlayerOrder = 6;
+        /// Orden de dibujo.
+        public const int PreviewOrder = 10;
 
         [SerializeField] private TestSceneController _scene;
 
@@ -20,10 +32,30 @@ namespace RescueRanch.Playtest
 
         public int PlacementViewCount => _placements.Count;
 
-        private void Start()
+        private void Awake()
         {
             _root = new GameObject("Vista").transform;
             _root.SetParent(transform, false);
+        }
+
+        private void OnEnable()
+        {
+            _scene.Editor.ItemPlaced += Show;
+            _scene.Editor.ItemRemoved += Hide;
+            _scene.Editor.ItemMoved += OnMoved;
+            _scene.Cleaning.PoopsChanged += OnPoopsChanged;
+        }
+
+        private void OnDisable()
+        {
+            _scene.Editor.ItemPlaced -= Show;
+            _scene.Editor.ItemRemoved -= Hide;
+            _scene.Editor.ItemMoved -= OnMoved;
+            _scene.Cleaning.PoopsChanged -= OnPoopsChanged;
+        }
+
+        private void Start()
+        {
             for (var x = 0; x < _scene.Grid.Width; x++)
             for (var y = 0; y < _scene.Grid.Height; y++)
             {
@@ -32,25 +64,16 @@ namespace RescueRanch.Playtest
             }
 
             foreach (var placed in _scene.Grid.Placements) Show(placed);
-            _scene.Editor.ItemPlaced += Show;
-            _scene.Editor.ItemRemoved += Hide;
-            _scene.Cleaning.PoopsChanged += OnPoopsChanged;
         }
 
-        private void OnDestroy()
-        {
-            if (_scene == null || _scene.Editor == null) return;
-            _scene.Editor.ItemPlaced -= Show;
-            _scene.Editor.ItemRemoved -= Hide;
-            _scene.Cleaning.PoopsChanged -= OnPoopsChanged;
-        }
-
+        /// El color de prueba de cada objeto.
         public static Color ColorOf(ItemDefinition item)
         {
             switch (item.Kind)
             {
                 case ItemKind.Path: return new Color32(196, 164, 112, 255);
                 case ItemKind.Water: return new Color32(74, 136, 204, 255);
+                case ItemKind.Bridge: return new Color32(160, 110, 60, 255);
                 case ItemKind.Enclosure: return new Color32(150, 98, 52, 110);
                 default:
                     // Un color estable por objeto, para distinguirlos sin arte.
@@ -59,6 +82,7 @@ namespace RescueRanch.Playtest
             }
         }
 
+        /// Pone y escala el cuadrado para cubrir las casillas del objeto.
         public static void Fit(Transform t, ItemDefinition item, int x, int y)
         {
             t.localPosition = new Vector3(x + item.Width / 2f, y + item.Height / 2f, 0f);
@@ -68,10 +92,17 @@ namespace RescueRanch.Playtest
         private void Show(PlacedItem placed)
         {
             Hide(placed);
-            var order = placed.Item.Kind == ItemKind.Enclosure ? EnclosureOrder : ObjectOrder;
+            var order = placed.Item.Kind == ItemKind.Enclosure ? EnclosureOrder : placed.Item.Kind == ItemKind.Bridge ? BridgeOrder : ObjectOrder;
             var view = PixelSquare.Create($"{placed.Item.Id} #{placed.Id}", _root, ColorOf(placed.Item), order);
             Fit(view.transform, placed.Item, placed.X, placed.Y);
             _placements[placed.Id] = view;
+        }
+
+        private void OnMoved(PlacedItem from, PlacedItem to)
+        {
+            Show(to);
+            // El recinto se mueve con sus heces: se vuelven a ubicar.
+            if (to.Item.Kind == ItemKind.Enclosure) OnPoopsChanged(to.Id, _scene.Cleaning.PoopsIn(to.Id));
         }
 
         private void Hide(PlacedItem placed)

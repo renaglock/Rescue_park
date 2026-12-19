@@ -81,10 +81,10 @@ namespace RescueRanch.Saving
             if (data.gridWidth < 1 || data.gridHeight < 1) result.Repairs.Add($"Grilla inválida: {data.gridWidth}x{data.gridHeight}");
             long refund = 0;
 
-            // Los recintos primero, para que lo de adentro encuentre su recinto.
+            // Los recintos primero, para que lo de adentro encuentre su recinto, y el agua antes que los puentes.
             var placements = (data.placements ?? new List<PlacedItemSave>())
                 .Select(p => (save: p, item: findItem(p.itemId)))
-                .OrderBy(p => p.item != null && p.item.Kind == ItemKind.Enclosure ? 0 : 1)
+                .OrderBy(p => ParkGrid.PlacementOrder(p.item))
                 .ThenBy(p => p.save.id);
             foreach (var (save, item) in placements)
             {

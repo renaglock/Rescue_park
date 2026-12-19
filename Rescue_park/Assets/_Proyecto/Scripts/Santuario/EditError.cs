@@ -10,6 +10,9 @@ namespace RescueRanch.Sanctuary
         CrossesFence,
         NotEnoughCoins,
         NothingToRemove,
-        EnclosureNotEmpty
+        EnclosureNotEmpty,
+        EnclosureHasAnimals,
+        NeedsWater,
+        HoldsBridge
     }
 }

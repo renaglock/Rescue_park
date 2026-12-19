@@ -16,6 +16,11 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (19 dic) El namespace `RescueRanch.Editor` tapa a la clase `UnityEditor.Editor`. El código de editor usa `RescueRanch.EditorTools`.
 - (19 dic) Git no guarda carpetas vacías: llevan un `.gitkeep`.
 
+## Pruebas
+
+- (19 dic) Una prueba de estrés al azar casi nunca llega a los casos raros (mover un recinto con cosas adentro, puentes sobre agua): costó 4 intentos notarlo. Dirige parte de las acciones a esos casos y exige con un contador que hayan ocurrido.
+- (19 dic) Si una acción puede no hacer nada (mover al mismo lugar), la prueba de estrés guarda la foto para deshacer solo cuando de verdad cambió algo.
+
 ## Lo que funcionó (repetirlo)
 
 - (19 dic) Pruebas primero, código después, y un commit por tarea con todo en verde. Ninguna tarea de la primera tanda se trabó.
