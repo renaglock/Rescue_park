@@ -71,6 +71,13 @@ namespace RescueRanch.Tests
                 Assert.IsFalse(scene.Clock.IsPaused);
                 for (var i = 0; i < 10; i++) yield return null;
 
+                // La misión 1 ya está hecha (Copito) y ninguna otra se abre en el nivel 1.
+                Assert.IsTrue(scene.Missions.IsCompleted(1));
+                Assert.IsFalse(scene.Missions.IsOpen(2));
+                // Del arbusto salen bayas para la mochila: al cerrar el día, una reemplaza la ración de Copito.
+                for (var i = 0; i < 3; i++) scene.Forage.Forest.Gather(RescueRanch.Inventory.Forage.Berry, scene.Forage.Backpack);
+                Assert.AreEqual(3, scene.Forage.Backpack.Count(RescueRanch.Inventory.Forage.Berry));
+
                 // El día 1 vienen 3 visitantes: entran por el camino, miran a Copito y se van antes de que cierre el parque.
                 Assert.Greater(scene.Attractiveness, 0f, "Copito suma atractivo");
                 Assert.AreEqual(3, scene.Crowd.ExpectedToday);
@@ -111,6 +118,9 @@ namespace RescueRanch.Tests
                 Assert.IsTrue(scene.SummaryOpen, "Al despertar se ve el recuento");
                 Assert.IsTrue(scene.Clock.IsPaused);
                 Assert.IsNotNull(scene.LastDay, "El día se cierra al dormir");
+                Assert.AreEqual(1, scene.LastDay.FreeRations, "Una baya para Copito");
+                Assert.AreEqual(2, scene.Forage.Backpack.Count(RescueRanch.Inventory.Forage.Berry));
+                Assert.AreEqual(scene.EconomySettings.forestBerries, scene.Forage.Forest.Available(RescueRanch.Inventory.Forage.Berry), "El arbusto se repuso en la mañana");
                 scene.Sleep();
                 Assert.AreEqual(6, scene.Clock.Hour, "Con el panel abierto no se vuelve a dormir");
                 Assert.AreEqual(1, scene.LastDay.Day);

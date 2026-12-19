@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61cc81f19e46d2749b28e07801339a49, type: 3}
+  m_Name: Mision4
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Missions.MissionData
+  _number: 4
+  _zone: 1
+  _condition: 2
+  _conditionValue: 3
+  _speciesId: Coati
+  _rescueType: 0
+  _steps:
+  - kind: 0
+    amount: 1
+    textKey: mision.4.encontrar
+  - kind: 1
+    amount: 1
+    textKey: mision.4.liberar
+  - kind: 2
+    amount: 1
+    textKey: mision.4.traer
+  _clueKey: mision.4.pista
+  _rewardCoins: 600
+  _giftItems: []
+  _unlockSpecies:
+  - Tucan
+  - Capibara
+  - Coati
+  _unlockItems:
+  - AviarioMediano
+  _opensJungle: 0

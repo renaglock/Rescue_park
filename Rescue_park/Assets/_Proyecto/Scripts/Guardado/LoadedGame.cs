@@ -19,6 +19,8 @@ namespace RescueRanch.Saving
         public Backpack Backpack;
         public ForageZone Forest;
         public ForageZone Jungle;
+        /// El estado de las misiones tal como se guardó; MissionSystem.Load lo valida (necesita las misiones).
+        public int[] Missions;
         // Lo que no cuadraba y se reparó al cargar (texto de depuración, no para el jugador).
         public List<string> Repairs = new List<string>();
     }

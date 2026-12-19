@@ -1,3 +1,5 @@
+using RescueRanch.Inventory;
+using RescueRanch.Missions;
 using RescueRanch.Sanctuary;
 using UnityEngine;
 
@@ -26,6 +28,9 @@ namespace RescueRanch.Playtest
                 $"Nivel {_scene.Level.Level}  atractivo {_scene.Attractiveness:0.#}  satisfechos {_scene.Level.SatisfiedVisitors}\n" +
                 $"Visitantes: {_scene.Crowd.Visitors.Count} en el parque, {_scene.Crowd.EnteredToday} de {_scene.Crowd.ExpectedToday} hoy, satisfacción {_scene.Today.Satisfaction:P0}" +
                 $"{(_scene.Today.MissingNeed != VisitorNeed.None ? $" (falta: {_scene.Today.MissingNeed})" : "")}\n" +
+                $"Mochila: bayas {_scene.Forage.Backpack.Count(Forage.Berry)}  hierbas {_scene.Forage.Backpack.Count(Forage.Herb)}  " +
+                $"ramas {_scene.Forage.Backpack.Count(Forage.Branch)}  piedras {_scene.Forage.Backpack.Count(Forage.Stone)}  " +
+                $"(arbusto: {_scene.Forage.Forest.Available(Forage.Berry)} bayas)   {MissionLine(_scene.Missions)}\n" +
                 DayLine(_scene.LastDay);
             text += _editMode.IsEditing
                 ? $"MODO EDICIÓN  {(_editMode.Carrying != null ? $"moviendo: {_editMode.Carrying.Item.Id}" : $"objeto: {_editMode.Selected.Id} ({_editMode.Selected.Cost})")}  casilla {_editMode.Cursor}  vista previa: {_editMode.PreviewResult}" +
@@ -43,6 +48,7 @@ namespace RescueRanch.Playtest
             var text =
                 $"RECUENTO DEL DÍA {day.Day}\n\n" +
                 $"Caja: entradas {day.TicketIncome} + tienda {day.ShopIncome} + snacks {day.SnackIncome} = {day.Income}\n" +
+                $"Bayas y frutas que reemplazaron raciones: {day.FreeRations}\n" +
                 $"Raciones: {(day.RationsPaid ? $"−{day.RationCost}" : "comida básica (no alcanzó)")}   Monedas: {day.CoinsAtEnd}\n" +
                 $"Visitantes: {day.Visitors}, satisfacción {day.Satisfaction:P0}, satisfechos {day.SatisfiedVisitors}\n" +
                 $"Lo que más gustó: {(string.IsNullOrEmpty(day.FavoriteSpeciesId) ? "—" : day.FavoriteSpeciesId)}   Lo que faltó: {day.MissingNeed}\n" +
@@ -54,6 +60,15 @@ namespace RescueRanch.Playtest
             var height = Screen.height * 0.6f;
             GUI.Box(new Rect((Screen.width - width) / 2f, (Screen.height - height) / 2f, width, height), GUIContent.none);
             GUI.Label(new Rect((Screen.width - width) / 2f + 16, (Screen.height - height) / 2f + 16, width - 32, height - 32), text, _style);
+        }
+
+        // Las misiones abiertas con su paso; las claves de texto se ven tal cual hasta que llegue Localization.
+        private static string MissionLine(MissionSystem missions)
+        {
+            var line = "Misiones abiertas:";
+            foreach (var mission in missions.Missions)
+                if (missions.IsOpen(mission.Number)) line += $" {mission.Number} ({mission.Steps[missions.Step(mission.Number)].textKey})";
+            return line == "Misiones abiertas:" ? "Misiones: ninguna abierta" : line;
         }
 
         // El recuento del día anterior (RF-14), en una línea.

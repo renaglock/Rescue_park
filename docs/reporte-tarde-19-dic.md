@@ -17,7 +17,9 @@ Tareas de `docs/tarde-19-dic.md`, en la rama `noche-19-dic`, sin push. Este repo
 
 | 7 | Día y noche, y el recuento del día | `9a13c579` | `DayLight` mezcla los colores de los momentos del día según la hora: mañana dorada, día neutro, tarde naranja y noche azul, cruzando la medianoche. En la escena, `DayLightView` tiñe la luz global 2D; sus colores y horas se editan en el Inspector y quedan ordenados solos. Hay una cama roja: con E a su lado el jugador duerme hasta las 6 (`GameClock.SecondsUntil`). Si pasa la medianoche, se cierra el día y al despertar aparece el panel del recuento (RF-14) con el reloj detenido hasta pulsar E. Con el panel abierto o en modo edición no se puede dormir |
 
-| 8 | Inventario y recolección | ver el commit "Inventario y recolección" | Dentro de `Inventario/`: `Backpack` es la mochila (bayas, hierbas, ramas, piedras y frutas). `ForageZone` guarda lo que queda por recolectar en el bosque (8 ramas, 6 piedras, 4 hierbas y 8 bayas, según el GDD) o en la selva (frutas, ramas y hierbas). `ForageSystem` repone las dos zonas cada mañana. `HerbRules` usa una hierba de la mochila para acelerar la clínica. Al cerrar el día, hasta 4 bayas y 4 frutas reemplazan raciones (`economia.csv`), una por animal y primero las más caras. El guardado sube a la versión 4 con la mochila y las zonas; una partida vieja carga con todo vacío |
+| 8 | Inventario y recolección | `a5e2ecdf` | Dentro de `Inventario/`: `Backpack` es la mochila (bayas, hierbas, ramas, piedras y frutas). `ForageZone` guarda lo que queda por recolectar en el bosque (8 ramas, 6 piedras, 4 hierbas y 8 bayas, según el GDD) o en la selva (frutas, ramas y hierbas). `ForageSystem` repone las dos zonas cada mañana. `HerbRules` usa una hierba de la mochila para acelerar la clínica. Al cerrar el día, hasta 4 bayas y 4 frutas reemplazan raciones (`economia.csv`), una por animal y primero las más caras. El guardado sube a la versión 4 con la mochila y las zonas; una partida vieja carga con todo vacío |
+
+| 9 | Misiones como datos | ver el commit "Misiones como datos" | `MissionData` es un ScriptableObject con condición, especie, tipo de rescate, pasos (encontrar, liberar y traer, con su cantidad y la clave de texto) y premios (monedas, regalos, especies, objetos y la selva). Están las 6 en `Datos/Misiones` (menú **Rescue Ranch > Crear misiones**). `MissionSystem` las abre por nivel, misión anterior o animales de la selva, avanza los pasos y publica `MissionOpened`, `StepAdvanced` y `MissionCompleted`. `MissionRewards` paga y desbloquea especies. El guardado sube a la versión 5. En la escena, la misión 1 ya está hecha (Copito), hay un arbusto de bayas y el HUD muestra la mochila y las misiones abiertas |
 
 **Orden:** hice la tarea 4 antes que la 3 porque la simulación necesita los rescates: sin ellos no llegan animales y no se sube de nivel.
 
@@ -71,11 +73,14 @@ Conviene repetir la comparación cuando estén los caminos y los empleados.
 5. Pulsa **B** para entrar al modo edición y haz clic derecho sobre el camino. El HUD dice `BlocksPath` y el camino no se quita, porque dejaría a Copito sin visitas.
 6. A medianoche, la línea "Día 1" muestra el recuento: visitantes, satisfacción, caja y lo que faltó.
 7. Mira cómo cambia la luz: dorada a las 7, blanca de día, naranja a las 19 y azul de noche.
-8. Camina hasta la cama roja, a la derecha del punto de partida, y pulsa **E**. El jugador duerme hasta las 6 y aparece el panel del recuento. Otra **E** lo cierra y el reloj sigue.
+8. Camina hasta el arbusto verde oscuro, arriba a la derecha, y pulsa **E** varias veces: cada vez recoges una baya. La línea "Mochila" del HUD lo muestra, y el arbusto se agota hasta la mañana siguiente.
+9. Camina hasta la cama roja, a la derecha del punto de partida, y pulsa **E**. El jugador duerme hasta las 6 y aparece el panel del recuento. Otra **E** lo cierra y el reloj sigue. El panel dice cuántas bayas reemplazaron raciones, y el arbusto ya se repuso.
+10. Para ver una misión abierta, sube el nivel del parque: la misión 2 se abre en el nivel 2, y la línea "Misiones abiertas" muestra la clave de su paso actual. Por ahora es una clave de texto, hasta que llegue Localization.
 
 ## Última corrida de pruebas
 
-- EditMode: total 346, pasaron 346 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 8).
+- EditMode: total 355, pasaron 355 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 9).
+- La prueba PlayMode suma ahora la misión 1 terminada, 3 bayas recogidas, una ración que cubre una baya y el arbusto que se repone al despertar.
 - PlayMode: total 1, pasó 1 y fallaron 0 (`Rescue_park/Logs/tests-playmode.xml`). La prueba sigue a los 3 visitantes del día 1 por el camino hasta que se van y después cierra el día.
 
 ## Números "a balancear"
@@ -141,6 +146,12 @@ En `Datos/AjustesAnimales.asset` sigue `normalAttractivenessFactor` = 0,5: un an
   - Se comen al cerrar el día, antes de pagar, aunque después no alcance para el resto.
   - `DayCycle` recibe la mochila en el constructor y le saca las bayas directamente, como hace con la billetera.
   - La simulación de la economía no recolecta: valida el peor caso.
+- **Misiones (tarea 9):**
+  - La misión 4 no estrena un tipo de rescate (`RescueType.None`); el GDD dice que estrena el mapa de la selva.
+  - Las especies desbloqueadas se guardan en `LevelProgress`, como antes, y los objetos se consultan con `MissionSystem.IsItemUnlocked`.
+  - Los textos son claves como `mision.2.liberar`, que se llenarán desde el guion cuando llegue Localization.
+  - Los regalos (el recinto de la misión 1) los coloca quien maneja la escena.
+  - Una partida de la versión 4 carga con las misiones cerradas, y al abrir de nuevo la 1 daría sus regalos otra vez. Hay que migrarla cuando haya jugadores (`shortcut:` anotado aquí).
 - **Dormir (tarea 7):**
   - El día se sigue cerrando a medianoche, y dormir solo adelanta el reloj hasta las 6 (`_wakeHour`, a balancear). Si se duerme entre las 0 y las 6 no hay recuento nuevo.
   - Dormir todavía no guarda la partida (`shortcut:`): la escena de prueba no carga partidas.
@@ -180,6 +191,7 @@ Nuevas:
 | 2 | El día completo | ~10 min | 2 |
 | 4 | Rescates diarios | ~5 min | 1 |
 | 3 | Simulación | ~15 min | 3 (la revisión ajustó tolerancias, el caché y el jugador simulado) |
+| 9 | Misiones como datos | ~15 min | 2 (un nombre tapado en la escena y lo que pidió la revisión: tipo de rescate de la misión 4 y guardado en pares) |
 | 8 | Inventario y recolección | ~15 min | 2 (la revisión pidió reponer las zonas cada mañana, la mochila en el constructor y un tope contra desbordes) |
 | 7 | Día y noche | ~15 min | 2 (la referencia de `Light2D` está en el assembly 2D de URP, y lo que pidió la revisión: no dormir pausado, la hora exacta en double y las claves ordenadas) |
 | 6 | Visitantes en la escena | ~30 min | 3 (cuántos a la vez y lo que pidió la revisión) |

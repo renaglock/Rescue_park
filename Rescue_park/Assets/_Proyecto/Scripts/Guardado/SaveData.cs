@@ -9,7 +9,7 @@ namespace RescueRanch.Saving
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 4;
+        public const int CurrentVersion = 5;
 
         // Empieza en 0 para que un JSON sin versión se rechace; Capture pone CurrentVersion.
         public int version;
@@ -31,5 +31,7 @@ namespace RescueRanch.Saving
         public int[] backpack = new int[0];
         public int[] forest = new int[0];
         public int[] jungle = new int[0];
+        // Versión 5: por misión, el paso y después el progreso del paso (MissionSystem.ToArray).
+        public int[] missions = new int[0];
     }
 }

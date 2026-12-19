@@ -1,0 +1,91 @@
+using System.Collections.Generic;
+using RescueRanch.Animals;
+using UnityEngine;
+
+namespace RescueRanch.Missions
+{
+    /// Una misión de historia como asset (Datos/Misiones): cuándo se abre, a quién se rescata, sus pasos y sus premios.
+    /// Los textos van en Localization con las claves de cada paso.
+    [CreateAssetMenu(menuName = "Rescue Ranch/Misión", fileName = "Mision")]
+    public class MissionData : ScriptableObject
+    {
+        [SerializeField] private int _number;
+        [SerializeField] private Zone _zone;
+        [SerializeField] private MissionCondition _condition;
+        [Tooltip("El nivel, la misión anterior o los animales de la selva, según la condición")]
+        [SerializeField] private int _conditionValue;
+        [Tooltip("Id de la especie rescatada (el de especies.csv)")]
+        [SerializeField] private string _speciesId;
+        [SerializeField] private RescueType _rescueType;
+        [SerializeField] private MissionStep[] _steps = new MissionStep[0];
+        [Tooltip("Clave en Localization de la pista del misterio")]
+        [SerializeField] private string _clueKey;
+        [SerializeField] private int _rewardCoins;
+        [Tooltip("Ids de catálogo que llegan de regalo, colocados sin costo")]
+        [SerializeField] private string[] _giftItems = new string[0];
+        [Tooltip("Especies que se desbloquean al terminarla")]
+        [SerializeField] private string[] _unlockSpecies = new string[0];
+        [Tooltip("Ids de catálogo que se desbloquean al terminarla (además del nivel que piden)")]
+        [SerializeField] private string[] _unlockItems = new string[0];
+        [Tooltip("Abre el camino a la selva")]
+        [SerializeField] private bool _opensJungle;
+
+        public int Number => _number;
+        public Zone Zone => _zone;
+        public MissionCondition Condition => _condition;
+        public int ConditionValue => _conditionValue;
+        public string SpeciesId => _speciesId;
+        public RescueType RescueType => _rescueType;
+        public IReadOnlyList<MissionStep> Steps => _steps;
+        public string ClueKey => _clueKey;
+        public int RewardCoins => _rewardCoins;
+        public IReadOnlyList<string> GiftItems => _giftItems;
+        public IReadOnlyList<string> UnlockSpecies => _unlockSpecies;
+        public IReadOnlyList<string> UnlockItems => _unlockItems;
+        public bool OpensJungle => _opensJungle;
+
+        /// Las 6 misiones del GDD ("Misiones de historia"), en orden. Las usan el creador de assets y las pruebas.
+        public static List<MissionData> CreateDefaults() => new List<MissionData>
+        {
+            Create(1, Zone.Forest, MissionCondition.Start, 0, "Conejo", RescueType.NetOrFence, 1, 0,
+                new[] { "RecintoPequeno", "Comedero", "Bebedero" }, new string[0], new string[0], false),
+            Create(2, Zone.Forest, MissionCondition.Level, 2, "Tortuga", RescueType.Litter, 5, 300,
+                new string[0], new[] { "Tortuga" }, new string[0], false),
+            Create(3, Zone.Forest, MissionCondition.Level, 4, "PandaRojo", RescueType.Storm, 1, 800,
+                new string[0], new[] { "PandaRojo" }, new[] { "PlataformaAlta" }, true),
+            Create(4, Zone.Jungle, MissionCondition.AfterMission, 3, "Coati", RescueType.None, 1, 600,
+                new string[0], new[] { "Tucan", "Capibara", "Coati" }, new[] { "AviarioMediano" }, false),
+            Create(5, Zone.Jungle, MissionCondition.JungleAnimals, 3, "MonoCapuchino", RescueType.Tracks, 1, 900,
+                new string[0], new[] { "Perezoso", "Guacamayo", "MonoCapuchino" }, new string[0], false),
+            Create(6, Zone.Jungle, MissionCondition.JungleAnimals, 6, "Okapi", RescueType.Shy, 1, 1500,
+                new string[0], new[] { "Tapir", "Okapi" }, new[] { "CharcoDeBarro", "VegetacionDensa" }, false)
+        };
+
+        // freeAmount: cuántas veces se repite la acción de liberar (la misión 2 pide 5 basuras).
+        private static MissionData Create(int number, Zone zone, MissionCondition condition, int conditionValue, string species, RescueType rescue,
+            int freeAmount, int coins, string[] gifts, string[] unlockSpecies, string[] unlockItems, bool opensJungle)
+        {
+            var mission = CreateInstance<MissionData>();
+            mission.name = $"Mision{number}";
+            mission._number = number;
+            mission._zone = zone;
+            mission._condition = condition;
+            mission._conditionValue = conditionValue;
+            mission._speciesId = species;
+            mission._rescueType = rescue;
+            mission._steps = new[]
+            {
+                new MissionStep(MissionStepKind.Find, 1, $"mision.{number}.encontrar"),
+                new MissionStep(MissionStepKind.Free, freeAmount, $"mision.{number}.liberar"),
+                new MissionStep(MissionStepKind.Bring, 1, $"mision.{number}.traer")
+            };
+            mission._clueKey = $"mision.{number}.pista";
+            mission._rewardCoins = coins;
+            mission._giftItems = gifts;
+            mission._unlockSpecies = unlockSpecies;
+            mission._unlockItems = unlockItems;
+            mission._opensJungle = opensJungle;
+            return mission;
+        }
+    }
+}

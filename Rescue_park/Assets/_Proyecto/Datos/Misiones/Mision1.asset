@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61cc81f19e46d2749b28e07801339a49, type: 3}
+  m_Name: Mision1
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Missions.MissionData
+  _number: 1
+  _zone: 0
+  _condition: 0
+  _conditionValue: 0
+  _speciesId: Conejo
+  _rescueType: 1
+  _steps:
+  - kind: 0
+    amount: 1
+    textKey: mision.1.encontrar
+  - kind: 1
+    amount: 1
+    textKey: mision.1.liberar
+  - kind: 2
+    amount: 1
+    textKey: mision.1.traer
+  _clueKey: mision.1.pista
+  _rewardCoins: 0
+  _giftItems:
+  - RecintoPequeno
+  - Comedero
+  - Bebedero
+  _unlockSpecies: []
+  _unlockItems: []
+  _opensJungle: 0

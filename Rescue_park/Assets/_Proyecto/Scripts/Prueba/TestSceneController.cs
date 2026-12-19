@@ -3,6 +3,7 @@ using System.Linq;
 using RescueRanch.Animals;
 using RescueRanch.Core;
 using RescueRanch.Inventory;
+using RescueRanch.Missions;
 using RescueRanch.Sanctuary;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -26,6 +27,9 @@ namespace RescueRanch.Playtest
         [SerializeField] private Transform _player;
         [SerializeField] private Transform _rabbit;
         [SerializeField] private Transform _bed;
+        [Tooltip("Arbusto de bayas: con E se recoge una del bosque (los mapas de afuera llegan con el arte)")]
+        [SerializeField] private Transform _berryBush;
+        [SerializeField] private MissionData[] _missions;
         [Tooltip("A balancear: a qué hora despierta el jugador al dormir")]
         [SerializeField] private float _wakeHour = 6f;
         [SerializeField] private int _width = 20;
@@ -44,6 +48,7 @@ namespace RescueRanch.Playtest
         private readonly List<AnimalState> _animals = new List<AnimalState>();
 
         public InputActionAsset Controls => _controls;
+        public EconomySettings EconomySettings => _economySettings.Settings;
         public ParkGrid Grid { get; private set; }
         public Wallet Wallet { get; private set; }
         public GameClock Clock { get; private set; }
@@ -53,6 +58,8 @@ namespace RescueRanch.Playtest
         public LevelProgress Level { get; private set; }
         /// La mochila y lo que hay para recolectar en el bosque y la selva.
         public ForageSystem Forage { get; private set; }
+        /// Las misiones de historia; la 1 ya está hecha (Copito llegó con ella).
+        public MissionSystem Missions { get; private set; }
         public DayCycle Days { get; private set; }
         /// El recuento del último día cerrado; null hasta la primera medianoche.
         public DaySummary LastDay { get; private set; }
@@ -73,7 +80,7 @@ namespace RescueRanch.Playtest
         private void Awake()
         {
             if (_controls == null || _catalog == null || _rabbitSpecies == null || _animalSettings == null || _economySettings == null || _levels == null
-                || _player == null || _rabbit == null || _bed == null)
+                || _player == null || _rabbit == null || _bed == null || _berryBush == null || _missions == null || _missions.Length == 0)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escena de prueba");
             Settings = _animalSettings.Settings;
             Catalog = _catalog.Items.Select(i => i.Definition).ToList();
@@ -111,6 +118,10 @@ namespace RescueRanch.Playtest
             Days = new DayCycle(Grid, Wallet, Forage.Backpack, Level, Cleaning, _animals, _ => _rabbitSpecies, Settings, _economySettings.Settings, 1);
             Editor.EnclosureHasAnimals = id => id == Rabbit.enclosureId;
             Crowd = new VisitorCrowd(Grid, _economySettings.Settings);
+            Missions = new MissionSystem(_missions);
+            Missions.Refresh(Level.Level, 0);
+            // El rescate de Copito es la misión 1: sus regalos (recinto, y aquí también el camino) ya están colocados.
+            while (Missions.IsOpen(1)) Missions.Advance(1);
             PlaceRabbitInEnclosure();
             OnParkChanged(null);
             if (Clock.Hour >= _economySettings.Settings.openHour && Clock.Hour < _economySettings.Settings.closeHour) OpenToday();
@@ -124,6 +135,8 @@ namespace RescueRanch.Playtest
             Clock.Advanced += OnAdvanced;
             Clock.HourChanged += OnHourChanged;
             Clock.DayChanged += OnDayChanged;
+            Level.LevelChanged += OnLevelChanged;
+            Missions.MissionCompleted += OnMissionCompleted;
             Editor.ItemPlaced += OnParkChanged;
             Editor.ItemRemoved += OnParkChanged;
             Editor.ItemMoved += OnItemMoved;
@@ -135,6 +148,8 @@ namespace RescueRanch.Playtest
             Clock.Advanced -= OnAdvanced;
             Clock.HourChanged -= OnHourChanged;
             Clock.DayChanged -= OnDayChanged;
+            Level.LevelChanged -= OnLevelChanged;
+            Missions.MissionCompleted -= OnMissionCompleted;
             Editor.ItemPlaced -= OnParkChanged;
             Editor.ItemRemoved -= OnParkChanged;
             Editor.ItemMoved -= OnItemMoved;
@@ -177,6 +192,11 @@ namespace RescueRanch.Playtest
             if (hour == (int)_economySettings.Settings.openHour) OpenToday();
             UpdateAttractiveness();
         }
+
+        // shortcut: en la escena no hay animales de la selva (0); se cuentan cuando lleguen sus rescates.
+        private void OnLevelChanged(int level) => Missions.Refresh(level, 0);
+
+        private void OnMissionCompleted(MissionData mission) => MissionRewards.Apply(mission, Wallet, Level);
 
         // Al abrir se fija cuántos vienen hoy y se reparte su llegada.
         private void OpenToday()
@@ -245,6 +265,12 @@ namespace RescueRanch.Playtest
             if (Vector2.Distance(_player.position, _bed.position) <= _interactDistance)
             {
                 Sleep();
+                return;
+            }
+
+            if (Vector2.Distance(_player.position, _berryBush.position) <= _interactDistance)
+            {
+                LastCare = Forage.Forest.Gather(RescueRanch.Inventory.Forage.Berry, Forage.Backpack) ? "Baya" : "No quedan bayas hasta mañana";
                 return;
             }
 

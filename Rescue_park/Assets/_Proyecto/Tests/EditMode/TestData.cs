@@ -12,6 +12,12 @@ namespace RescueRanch.Tests
         public static RescueRanch.Sanctuary.LevelTable Levels => _levels != null ? _levels : _levels = RescueRanch.Sanctuary.LevelTable.CreateDefault();
 
         /// Progreso en la Reserva: todo el terreno abierto, para las pruebas que no tratan de niveles.
+        private static RescueRanch.Missions.MissionSystem _missions;
+
+        /// Un sistema de misiones con las 6 del GDD, sin abrir; compartido (las pruebas que lo cambian crean el suyo).
+        public static RescueRanch.Missions.MissionSystem Missions =>
+            _missions ??= new RescueRanch.Missions.MissionSystem(RescueRanch.Missions.MissionData.CreateDefaults());
+
         public static RescueRanch.Sanctuary.LevelProgress Reserve() => new RescueRanch.Sanctuary.LevelProgress(Levels, Levels.MaxLevel);
 
         /// Las 16 especies de especies.csv por id. Quien las pide las destruye con DestroySpecies.

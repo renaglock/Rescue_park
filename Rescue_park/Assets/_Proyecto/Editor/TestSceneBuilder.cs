@@ -1,5 +1,7 @@
 using System.IO;
+using System.Linq;
 using RescueRanch.Animals;
+using RescueRanch.Missions;
 using RescueRanch.Playtest;
 using RescueRanch.Sanctuary;
 using UnityEditor;
@@ -30,6 +32,7 @@ namespace RescueRanch.EditorTools
 
             var light = new GameObject("Luz global").AddComponent<Light2D>();
             light.lightType = Light2D.LightType.Global;
+            var bush = Square("Arbusto de bayas", new Color32(70, 120, 60, 255), ParkView.ObjectOrder, new Vector3(9.5f, 5.5f), new Vector3(1f, 1f, 1f));
             var bed = Square("Cama", new Color32(170, 60, 70, 255), ParkView.ObjectOrder, new Vector3(9.5f, 2.5f), new Vector3(1f, 1.5f, 1f));
 
             var player = Square("Jugador", new Color32(236, 120, 72, 255), ParkView.PlayerOrder, new Vector3(6f, 3f), new Vector3(0.75f, 1.25f, 1f));
@@ -66,6 +69,13 @@ namespace RescueRanch.EditorTools
             so.FindProperty("_player").objectReferenceValue = player;
             so.FindProperty("_rabbit").objectReferenceValue = rabbit;
             so.FindProperty("_bed").objectReferenceValue = bed;
+            so.FindProperty("_berryBush").objectReferenceValue = bush;
+            MissionAssetCreator.Create();
+            var missions = so.FindProperty("_missions");
+            var missionAssets = AssetDatabase.FindAssets("t:MissionData", new[] { MissionAssetCreator.Folder })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MissionData>(AssetDatabase.GUIDToAssetPath(guid))).OrderBy(m => m.Number).ToList();
+            missions.arraySize = missionAssets.Count;
+            for (var i = 0; i < missionAssets.Count; i++) missions.GetArrayElementAtIndex(i).objectReferenceValue = missionAssets[i];
             var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);
             if (catalog == null) throw new FileNotFoundException("Falta el catálogo: corre antes Rescue Ranch > Importar catálogo", CatalogImporter.CatalogPath);
             so.FindProperty("_catalog").objectReferenceValue = catalog;
