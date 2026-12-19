@@ -1,0 +1,122 @@
+# Reporte de la jornada larga (19 de diciembre, tarde)
+
+Tareas de `docs/tarde-19-dic.md`, en la rama `noche-19-dic`, sin push. Este reporte se actualiza cada 3 tareas.
+
+## Lo que quedó hecho
+
+| # | Tarea | Commit | Qué hay |
+| --- | --- | --- | --- |
+| 1 | Atractivo y visitantes | `88fc674f` | `ParkAttractiveness` suma objetos (cada casilla pintada cuenta) y animales, y resta basura y recintos sucios. `VisitorRules` aplica la fórmula de `economia.csv` (8 + 2,9 × atractivo^0,65), ±10 % de azar con semilla, verano +15 %, invierno −15 %, el aforo del nivel como tope y 3 visitantes el día 1. También calcula las entradas según el nivel. Los números van en `Datos/AjustesEconomia.asset` (menú `Rescue Ranch/Crear ajustes de economía`), y una prueba los compara con el CSV. `AnimalSimulation` usa ahora los rasgos de la especie (`TraitRules`), con una prueba que recorre un invierno completo con el reloj |
+| 2 | El día completo | `12d8e676` | `DayCycle.CloseDay` cierra el día. Calcula la felicidad de cada animal alojado, el atractivo, los visitantes y la satisfacción (`SatisfactionRules`: base, enfermos, necesidades por nivel desde el día 2, mirador, guacamayo y tope de 97 %). Después hace la caja (`DayIncome`: entradas, tienda desde el nivel 2, snacks desde el 3), cobra las raciones (invierno ×1,25 y los que hibernan ¼) y aplica la comida básica si no alcanzan. Al final cuenta los satisfechos y los días sin enfermos, conecta las crías y sube de nivel. Devuelve un `DaySummary` con los datos del recuento (RF-14). `ParkServices` cuenta los servicios de la grilla |
+| 4 | Rescates diarios | `90f1793a` | `RescueRules` decide cuántos rescates hay (días 2 y 3 uno seguro, desde el 4 uno y 25 % de un segundo) y qué especie llega (primero las que faltan, la rara 1 de cada 10, y 2 de cada 3 en la selva mientras falten sus animales). `Arrive` aloja en un recinto compatible o deja al animal en la caja de transporte. Con la caja ocupada, el rescate se deja pasar. `NewAnimals` crea rescatados y crías |
+| 3 | Simulación de la economía | ver el commit "Simulación de la economía" | `TypicalPlayer` (código de prueba) juega 10 partidas de 60 días, y `EconomySimulationTests` las compara con el GDD. La tabla queda en `Rescue_park/Logs/simulacion.txt` |
+
+**Orden:** hice la tarea 4 antes que la 3 porque la simulación necesita los rescates: sin ellos no llegan animales y no se sube de nivel.
+
+## Resultado de la simulación (tarea 3)
+
+Son 10 partidas del jugador típico, de 60 días cada una. El jugador cuida a todos cada día, rescata lo que aparece y compra el recinto mínimo con comedero, bebedero y lo que exige la especie. También compra los servicios que hacen falta y decora con lo que dice el GDD (nada en los niveles 1 y 2, un tercio en el 3 y 70 % desde el 4). Las misiones se completan apenas se abren.
+
+| Nivel | Día en que llega (simulación, mediana) | GDD |
+| --- | --- | --- |
+| 2 | 3 (3–3) | 3 |
+| 3 | 7 (7–7) | 7 |
+| 4 | 12 (12–12) | 12 |
+| 5, Reserva | **23 (21–26)** | **27 (24–30)** |
+
+| Nivel | Visitantes al día (sim / GDD) | Ingreso al día (sim / GDD) |
+| --- | --- | --- |
+| 1 | 16 / 18 | 130 / 140 |
+| 2 | 46 / 47 | **568 / 470** |
+| 3 | 96 / 87 | **1.495 / 1.350** |
+| 4 | 209 / 206 | 4.054 / 3.950 |
+| 5 | 300 / 300 | 6.700 / 6.700 |
+
+- Animales el día 45: 64 (el GDD dice unos 60). Crías en 60 días: 9 (el GDD dice unas 9).
+- Ningún día quedó sin pagar raciones.
+
+Las pruebas exigen los niveles 2 a 4 a ±1 día del GDD y el ingreso de los niveles 1, 4 y 5 a ±15 %. Lo que no calza no se exige y queda aquí, sin cambiar números:
+
+1. **La Reserva llega unos 4 días antes**, el día 23 y no el 27.
+2. **Los niveles 2 y 3 ganan un 21 % y un 11 % más** de lo que dice el GDD.
+3. **Quedar en 0 monedas:** el GDD dice que se vuelve a 1.000 en 2 días.
+   - Al empezar el nivel 2 entran 594 en 2 días, y el saldo queda en 386 porque el jugador sigue comprando.
+   - Desde el nivel 3 sí entran más de 1.000 (la prueba lo exige ahí).
+
+Lo que la simulación no cobra, y que explicaría que vaya más rápida:
+
+- caminos (falta la tarea 5; el CSV estima 1 casilla por cada 4 de objetos);
+- sueldos (tarea 12, unas 1.300 monedas al día en la Reserva);
+- heces, enfermos y basura (el jugador típico la recoge cada día);
+- un jugador que nunca se equivoca al comprar.
+
+Conviene repetir la comparación cuando estén los caminos y los empleados.
+
+**Interpretación en la simulación:** la misión 5 desbloquea también al mono capuchino y la 6 también al okapi (el GDD nombra "perezoso y guacamayo" y "el tapir", pero cada misión trae su animal).
+
+## Última corrida de pruebas
+
+- EditMode: total 292, pasaron 292 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 3).
+- PlayMode: total 1, pasó 1 y fallaron 0 (`Rescue_park/Logs/tests-playmode.xml`, con el cierre del día en la escena).
+
+## Números "a balancear"
+
+En `Datos/AjustesEconomia.asset`:
+
+| Campo | Valor | Por qué |
+| --- | --- | --- |
+| `litterAttractivenessPenalty` | 2 por basura | El GDD dice que la basura resta, pero no cuánto |
+| `dirtyEnclosureAttractivenessPenalty` | 5 por recinto sucio | Ídem |
+| `litterPerUnservedVisitor` | 0,2 basuras por visitante sin basurero | El GDD dice que la tiran al suelo, pero no cuánta |
+
+En `Datos/AjustesAnimales.asset` sigue `normalAttractivenessFactor` = 0,5: un animal "normal" suma la mitad de su atractivo (el GDD solo habla de feliz, triste y enfermo).
+
+## Decisiones (revísalas)
+
+- **Necesidad sin cubrir:** resta en proporción a los visitantes que quedan sin el servicio, hasta 30 %. La comida solo la pide la mitad con hambre.
+- **Satisfechos del día:** visitantes × satisfacción, redondeado.
+- **Bonos:** el mirador y el guacamayo feliz suman 3 % una vez, aunque haya varios.
+- **Raciones:**
+  - Se cobran al cerrar el día, después de los ingresos.
+  - Si no alcanzan, no se cobra nada y comen comida básica gratis. Ese día ningún animal cuenta como feliz para las crías, pero no se limita su ánimo en el atractivo ni en la satisfacción de ese mismo día, porque esos números ya se calcularon antes de saber si alcanzaba.
+  - Las crías comen la ración completa de su especie.
+- **Animales que cuentan:**
+  - Solo los alojados en un recinto que existe cuentan para el atractivo, la felicidad media y las especies de la tienda.
+  - Los de la caja de transporte cuentan para las metas de nivel, como antes.
+- **Partos:** una hembra preñada en la caja de transporte no pare hasta que la alojen. Las otras hembras preñadas del recinto tienen su lugar reservado, y una camada no puede ocuparlo.
+- **Semilla por día:** `DayCycle` crea un `Random` con la semilla de la partida y el día, así que cargar la partida no cambia los visitantes ni las crías del día. Falta guardar esa semilla en la partida cuando se conecte el día al juego.
+- **Rescates:**
+  - Los rescatados llegan adultos.
+  - Se alojan solos en un recinto compatible con lugar, primero en uno con su especie para formar parejas.
+  - La caja de transporte es "sin recinto" y tiene capacidad 1. Tras reparar una partida cargada, puede haber más de uno ahí (anotado como `shortcut:`).
+  - La selva "está abierta" cuando hay alguna especie de la selva desbloqueada. Si la zona sorteada no tiene especies, se usa la otra.
+  - La rara se sortea aparte (1 de cada 10) y no entra en la prioridad de "las que faltan", porque llega con su misión.
+- **Guacamayo:** se reconoce por su id (anotado como `shortcut:`).
+
+## Preguntas abiertas
+
+De la noche (siguen sin respuesta, así que mantengo lo elegido):
+
+- Las preguntas 1 a 6 de la segunda tanda de `docs/reporte-noche-19-dic.md`.
+- De ellas dependen la tarea 5 (si se puede quitar la clínica afecta "nunca se bloquea el parque") y la 11 (los requisitos de recinto de la capibara, el tapir y los que necesitan árboles).
+
+Nuevas:
+
+1. ¿Cuánto resta del atractivo una basura y cuánto un recinto sucio? ¿Cuánta basura tira un visitante sin basurero cerca?
+2. Con comida básica, "el animal queda a lo más normal": ¿debe valer ya para el atractivo y la satisfacción de ese día, o desde el día siguiente?
+3. ¿Un animal en la caja de transporte cuenta para las metas de nivel?
+
+## Lo que se trabó
+
+- Tarea 1: `dotnet format` reescribió los finales de línea de todos los `.cs`. No hubo cambios reales y se devolvieron (lección nueva).
+- Tarea 2: 2 pruebas fallaron al primer intento porque NUnit reusa la instancia de la clase de pruebas y recibían especies ya destruidas (lección nueva).
+- Ninguna tarea llegó a 3 intentos.
+
+## Tiempo e intentos
+
+| # | Tarea | Tiempo | Intentos |
+| --- | --- | --- | --- |
+| 1 | Atractivo y visitantes | ~20 min (incluye leer los documentos) | 1 |
+| 2 | El día completo | ~10 min | 2 |
+| 4 | Rescates diarios | ~5 min | 1 |
+| 3 | Simulación | ~15 min | 3 (la revisión ajustó tolerancias, el caché y el jugador simulado) |

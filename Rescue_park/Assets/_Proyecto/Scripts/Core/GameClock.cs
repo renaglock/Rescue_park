@@ -35,7 +35,9 @@ namespace RescueRanch.Core
         public int Hour { get; private set; }
         public double SecondsIntoDay => _secondsIntoDay;
         public float DayProgress => (float)(_secondsIntoDay / SecondsPerDay);
-        public Season Season => (Season)((Day - 1) / DaysPerSeason % SeasonsPerYear);
+        public Season Season => SeasonOf(Day);
+        /// La estación de cualquier día (empieza en 1).
+        public static Season SeasonOf(int day) => (Season)((day - 1) / DaysPerSeason % SeasonsPerYear);
         public int DayOfSeason => (Day - 1) % DaysPerSeason + 1;
         public int Year => (Day - 1) / DaysPerYear + 1;
 
