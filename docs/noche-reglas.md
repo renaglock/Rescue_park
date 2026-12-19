@@ -1,0 +1,69 @@
+# Reglas para cualquier noche
+
+Estas reglas juntan las de las dos tandas del 19 de diciembre (`docs/noche-19-dic.md` y `docs/noche-19-dic-2.md`) y lo aprendido en `docs/lecciones.md`. Para la próxima noche basta con escribir la lista de tareas en orden y remitir a este archivo.
+
+## Antes de empezar
+
+- Lee `CLAUDE.md`, `docs/calidad.md` y `docs/lecciones.md`. Vuelve a leer las lecciones antes de cada tarea que toque lo mismo.
+- Trabaja en la rama de la noche, creada desde `main` (por ejemplo `git switch -c noche-<fecha>`). No toques `main` y no hagas push.
+- Unity Hub va abierto (sin él, el modo batch falla con el código 198 por la licencia) y Unity va cerrado.
+- Si existe `Rescue_park/Temp/UnityLockfile`, Unity puede estar abierto. Confírmalo con `tasklist` antes de borrarlo. Si está abierto, anótalo en el reporte y detente.
+
+## Cada tarea, en este orden
+
+1. Primero las pruebas, después el código.
+2. Compila en modo batch. El código de salida 1 significa que hay errores. Las advertencias cuentan como errores (`Assets/csc.rsp`).
+3. Corre las pruebas EditMode y, si hay escenas, también las PlayMode. Después de cada corrida, muestra en la conversación el total, las que pasaron y las que fallaron, leídos del XML (`Logs/tests.xml` y `Logs/tests-playmode.xml`).
+4. Pide la revisión del diff a un subagente, según `docs/calidad.md`, y aplica lo que corresponda.
+5. Haz un commit por tarea, con mensaje en español. Los `.meta` van en el mismo commit que sus archivos: después de crear archivos en `Assets`, corre el modo batch para que Unity los genere.
+6. Anota cuánto tardó la tarea y cuántos intentos necesitó (para el reporte).
+
+Comandos:
+
+```bash
+# Compilar
+"E:/Unity/Editores/6000.3.30f1/Editor/Unity.exe" -batchmode -quit -projectPath "E:/Rena/Rescue_park/Rescue_park" -logFile "E:/Rena/Rescue_park/Rescue_park/Logs/compile.log"
+# Pruebas EditMode (el comando de CLAUDE.md); para PlayMode:
+#   -testPlatform PlayMode -testResults "E:/Rena/Rescue_park/Rescue_park/Logs/tests-playmode.xml"
+# Un script de editor (importadores, armar escenas):
+#   -batchmode -quit -projectPath ... -executeMethod RescueRanch.EditorTools.<Clase>.<Metodo> -logFile ...
+```
+
+## Qué se puede y qué no
+
+- Las reglas salen de `docs/gdd.md` y los números de `docs/datos/`. No cambies los CSV. Si un número falta, propón uno, déjalo editable en un ScriptableObject y anótalo como "a balancear".
+- Si el GDD o el CSV no dicen algo, no lo inventes: implementa lo que sí dicen y deja la duda como pregunta en el reporte.
+- Las escenas y los prefabs se arman solo con scripts de editor corridos con `-executeMethod`. Nunca se edita su YAML a mano.
+- No instales paquetes ni cambies `ProjectSettings` sin preguntar.
+- No borres `Assets/Settings/InputSystem_Actions.inputactions`.
+- Si una tarea sigue fallando después de 3 intentos, anótala en el reporte con el error y sigue con la siguiente.
+- Si el uso se acaba, lo que esté hecho tiene que quedar en verde y con su commit.
+- Si se llega al límite de turnos que fije la noche, detente y anótalo en el reporte.
+
+## Lecciones y calidad
+
+- Cada vez que algo falle o cueste más de un intento, agrega una línea en `docs/lecciones.md`, en el mismo commit de la tarea, con lo que pasó y la regla para que no se repita.
+- `docs/calidad.md` se cumple siempre.
+- Las lecciones que más ahorran:
+  - Los borradores de la tarea siguiente van fuera de `Assets`, en el scratchpad, hasta cerrar la tarea en curso. Si no, ensucian su compilación y su commit.
+  - Un script con muchas ediciones comprueba todos los reemplazos antes de escribir el primero.
+  - Una prueba de estrés al azar necesita sesgo y contadores para llegar a los casos raros.
+  - Una `SaveData` armada a mano en una prueba lleva `day = 1` y el nivel, o `Restore` anota reparaciones que la prueba no espera.
+
+## Al terminar
+
+- Agrega una sección al reporte de la noche, con la misma estructura de siempre:
+  - lo que quedó hecho;
+  - la última corrida de pruebas;
+  - los números "a balancear";
+  - las decisiones y preguntas;
+  - lo que se trabó;
+  - el tiempo y los intentos de cada tarea;
+  - lo pendiente;
+  - qué probar en el Editor.
+- Actualiza "Estado del proyecto" en `CLAUDE.md` y haz el commit.
+
+## Tamaño de una noche
+
+- Primera tanda: 9 tareas de lógica pura en unos 25 minutos.
+- Segunda tanda: 6 tareas en unos 60 minutos y unos 130 turnos. Pesaron más las escenas, la revisión con subagente y el formato. Con revisión por tarea, calcula unos 15 a 20 turnos por tarea mediana.

@@ -20,6 +20,9 @@ Léelos antes de diseñar un sistema. Si algo no está en ellos o se contradicen
 | `docs/musica.md` | Dirección musical, pistas, capas y cómo funciona el MusicManager |
 | `docs/privacidad.md` | Política de privacidad: el juego no recoge datos, y nada que agregues puede recogerlos |
 | `docs/plan-remoto.md` | Cómo se trabaja desde el móvil y las tareas pendientes de la semana 1 |
+| `docs/lecciones.md` | Lo que falló antes y cómo evitarlo. Léelo antes de empezar |
+| `docs/calidad.md` | Reglas de calidad del código y del proceso (ver "Calidad") |
+| `docs/noche-reglas.md` | Reglas para trabajar de noche sin supervisión; la noche solo agrega su lista de tareas |
 
 Tono de los textos: cálido y con humor, pero sin chistes en los momentos emotivos (ver "Humor y emoción" en el guion).
 
@@ -102,6 +105,10 @@ Assemblies: `RescueRanch` (Scripts), `RescueRanch.Editor` (Editor) y `RescueRanc
 
   Con Unity abierto ese comando falla porque el proyecto está tomado: pide que las corran en Window > General > Test Runner.
 
+## Calidad
+
+`docs/calidad.md` se cumple siempre, en cada tarea: compila sin errores ni advertencias nuevas (`Assets/csc.rsp` las vuelve errores), todas las pruebas en verde, revisión del diff antes del commit y formato según `.editorconfig`.
+
 ## Git
 
 - Rama `main` y remoto `origin` en GitHub (privado). Git LFS guarda imágenes, audio, fuentes y archivos de Aseprite (ver `.gitattributes`).
@@ -134,3 +141,4 @@ Actualiza esta lista al cerrar cada tarea grande.
 
 - 7 dic: proyecto creado con la plantilla Universal 2D; Pixel Perfect Camera configurada en `Assets/Scenes/SampleScene.unity`. Todavía no hay gameplay.
 - 19 dic (rama `noche-19-dic`, sin fusionar): estructura de `Assets/_Proyecto` y los 3 assemblies; lógica en C# puro con 107 pruebas EditMode para el reloj (`Core/GameClock`), la grilla con validación única (`Santuario/ParkGrid.Validate`), colocar, quitar y deshacer (`ParkEditor`, `Core/Wallet`), las especies como ScriptableObject con su importador (`Rescue Ranch/Importar especies`, 16 assets en `Datos/Especies`), necesidades, limpieza, enfermedad y clínica (`Animales/`, números en `Datos/AjustesAnimales.asset`) y el guardado (`Guardado/SaveGame`). El namespace del editor es `RescueRanch.EditorTools`. Todavía ningún MonoBehaviour conecta esto con una escena. Detalle, decisiones y números "a balancear" en `docs/reporte-noche-19-dic.md`. Para el modo batch, Unity Hub tiene que estar abierto (si no, falla la licencia).
+- 19 dic, segunda tanda (misma rama): escena de prueba jugable (`Escenas/Prueba.unity`, armada con `Rescue Ranch/Armar escena de prueba`) con Input Actions propias (`Settings/Controles.inputactions`), cámara que sigue y modo edición; el editor completo (mover, puentes, recintos con animales); el catálogo como ScriptableObject (`Datos/Items`, `Datos/Catalogo.asset`); niveles, metas, premios y terreno (`Datos/Niveles.asset`, guardado versión 2), y recintos con especies y rasgos (`Animales/EnclosureRules`, `TraitRules`). 187 pruebas EditMode y 1 PlayMode. Quedan pendientes las tareas 7 a 11 de `docs/noche-19-dic-2.md` (crías, visitantes, día completo, simulación de la economía y rescates). Detalle en la sección "Segunda tanda" de `docs/reporte-noche-19-dic.md`. Calidad: `.editorconfig` y advertencias como errores.
