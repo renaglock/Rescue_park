@@ -29,5 +29,13 @@ namespace RescueRanch.Animals
         public float favoriteDecorationBonus = 10f;
         public float happyFrom = 70f;
         public float normalFrom = 40f;
+
+        [Header("Limpieza (a balancear)")]
+        [Tooltip("Días de juego entre una hez y la siguiente; el ordenado tarda el doble (GDD)")]
+        public float poopIntervalDays = 0.25f;
+        [Tooltip("Desde cuántas heces el recinto cuenta como sucio")]
+        public int dirtyFromPoops = 3;
+        [Tooltip("Tope de heces por recinto, para no llenar la pantalla")]
+        public int maxPoopsPerEnclosure = 20;
     }
 }

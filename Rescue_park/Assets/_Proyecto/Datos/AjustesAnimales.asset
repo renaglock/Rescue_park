@@ -24,3 +24,6 @@ MonoBehaviour:
     favoriteDecorationBonus: 10
     happyFrom: 70
     normalFrom: 40
+    poopIntervalDays: 0.25
+    dirtyFromPoops: 3
+    maxPoopsPerEnclosure: 20

@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace RescueRanch.EditorTools
 {
-    // Crea Datos/AjustesAnimales.asset si no existe. En modo batch:
+    // Crea Datos/AjustesAnimales.asset si no existe. Si existe, lo vuelve a guardar sin cambiar sus valores,
+    // para que aparezcan los campos nuevos con su valor inicial. En modo batch:
     // -executeMethod RescueRanch.EditorTools.AnimalSettingsAssetCreator.Create
     public static class AnimalSettingsAssetCreator
     {
@@ -13,9 +14,12 @@ namespace RescueRanch.EditorTools
         [MenuItem("Rescue Ranch/Crear ajustes de animales")]
         public static void Create()
         {
-            if (AssetDatabase.LoadAssetAtPath<AnimalSettingsAsset>(AssetPath) != null)
+            var existing = AssetDatabase.LoadAssetAtPath<AnimalSettingsAsset>(AssetPath);
+            if (existing != null)
             {
-                Debug.Log($"[AnimalSettingsAssetCreator] Ya existe {AssetPath}; no se toca");
+                EditorUtility.SetDirty(existing);
+                AssetDatabase.SaveAssets();
+                Debug.Log($"[AnimalSettingsAssetCreator] Actualizado {AssetPath}");
                 return;
             }
 

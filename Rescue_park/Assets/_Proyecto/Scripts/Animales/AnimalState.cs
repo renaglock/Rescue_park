@@ -26,5 +26,8 @@ namespace RescueRanch.Animals
         public float food = NeedsRules.Max;
         public float water = NeedsRules.Max;
         public float fun = NeedsRules.Max;
+
+        // Tiempo desde la última hez (CleaningSystem).
+        public float daysSincePoop;
     }
 }
