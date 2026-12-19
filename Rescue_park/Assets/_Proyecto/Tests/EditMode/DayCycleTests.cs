@@ -1,0 +1,206 @@
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using RescueRanch.Animals;
+using RescueRanch.Core;
+using RescueRanch.Sanctuary;
+
+namespace RescueRanch.Tests
+{
+    /// El cierre del día: caja, satisfechos, metas, protecciones del saldo y crías conectadas.
+    public class DayCycleTests
+    {
+        private static readonly ItemDefinition SmallEnclosure = new ItemDefinition("RecintoPequeno", 150, 0f, 3, 3, ItemKind.Enclosure, capacity: 3);
+
+        private Dictionary<string, SpeciesData> _species;
+        private AnimalSettings _animalSettings;
+        private EconomySettings _economy;
+        private ParkGrid _grid;
+        private Wallet _wallet;
+        private LevelProgress _level;
+        private List<AnimalState> _animals;
+        private int _enclosureId;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _species = TestData.AllSpecies();
+            _animalSettings = new AnimalSettings();
+            _economy = new EconomySettings();
+            _grid = new ParkGrid(20, 20);
+            _enclosureId = _grid.Place(SmallEnclosure, 0, 0, 0).Id;
+            _wallet = new Wallet(600);
+            _level = new LevelProgress(TestData.Levels);
+            _animals = new List<AnimalState>();
+        }
+
+        [TearDown]
+        public void TearDown() => TestData.DestroySpecies(_species);
+
+        private DayCycle Cycle(int seed = 1) =>
+            new DayCycle(_grid, _wallet, _level, new CleaningSystem(_animalSettings), _animals, id => _species[id], _animalSettings, _economy, seed);
+
+        private AnimalState Add(string species = "Conejo", Sex sex = Sex.Male, bool housed = true, int happyDays = 0)
+        {
+            var animal = new AnimalState
+            {
+                id = _animals.Count + 1, speciesId = species, sex = sex, ageDays = 30, happyDays = happyDays,
+                enclosureId = housed ? _enclosureId : 0, personality = Personality.Tidy
+            };
+            _animals.Add(animal);
+            return animal;
+        }
+
+        [Test]
+        public void CloseDay_Day1_ThreeVisitorsPayTicketsThenRations()
+        {
+            Add();
+            var summary = Cycle().CloseDay(1, Season.Spring, 0);
+            Assert.AreEqual(3, summary.Visitors);
+            Assert.AreEqual(3 * 8, summary.TicketIncome);
+            Assert.AreEqual(3, summary.RationCost);
+            Assert.IsTrue(summary.RationsPaid);
+            Assert.AreEqual(600 + 24 - 3, _wallet.Coins);
+            Assert.AreEqual(summary.CoinsAtEnd, _wallet.Coins);
+        }
+
+        [Test]
+        public void CloseDay_HappyAnimal_CountsHappyDayAndAttractiveness()
+        {
+            var rabbit = Add();
+            var summary = Cycle().CloseDay(1, Season.Spring, 0);
+            Assert.AreEqual(1, rabbit.happyDays);
+            Assert.AreEqual(_species["Conejo"].HappyAttractiveness, summary.Attractiveness, 1e-4f);
+            Assert.AreEqual("Conejo", summary.FavoriteSpeciesId);
+        }
+
+        [Test]
+        public void CloseDay_NotEnoughCoinsForRations_ChargesNothingAndNobodyIsHappy()
+        {
+            _wallet = new Wallet(0);
+            var rabbit = Add(happyDays: 3);
+            for (var i = 0; i < 9; i++) Add(housed: false); // 10 raciones de 3 = 30, más que las 24 monedas de entrada
+            var summary = Cycle().CloseDay(1, Season.Spring, 0);
+            Assert.IsFalse(summary.RationsPaid);
+            Assert.AreEqual(24, _wallet.Coins);
+            Assert.AreEqual(0, rabbit.happyDays);
+        }
+
+        [Test]
+        public void CloseDay_SatisfiedVisitorsReachGoal_LevelUpPaysPrize()
+        {
+            _level = new LevelProgress(TestData.Levels, 1, 39);
+            Add();
+            Add();
+            Add();
+            var summary = Cycle().CloseDay(1, Season.Spring, 0);
+            Assert.IsTrue(summary.LeveledUp);
+            Assert.AreEqual(2, summary.Level);
+            Assert.AreEqual(600 + 24 - 9 + 500, _wallet.Coins);
+        }
+
+        [Test]
+        public void CloseDay_SickAnimal_BreaksDaysWithoutSick()
+        {
+            _level = new LevelProgress(TestData.Levels, 1, 0, 2);
+            Add().isSick = true;
+            var summary = Cycle().CloseDay(1, Season.Spring, 0);
+            Assert.AreEqual(1, summary.SickAnimals);
+            Assert.AreEqual(0, _level.DaysWithoutSick);
+            Assert.AreEqual(0f, summary.Attractiveness);
+        }
+
+        [Test]
+        public void CloseDay_NoBinsOnDay2_DropsLitterAndReportsIt()
+        {
+            Add();
+            var summary = Cycle().CloseDay(2, Season.Spring, 0);
+            Assert.Greater(summary.LitterDropped, 0);
+            Assert.AreEqual(VisitorNeed.Litter, summary.MissingNeed);
+        }
+
+        [Test]
+        public void CloseDay_SameSeedAndDay_SameVisitors()
+        {
+            Add();
+            var first = Cycle(5).CloseDay(9, Season.Spring, 0).Visitors;
+            Assert.AreEqual(first, Cycle(5).CloseDay(9, Season.Spring, 0).Visitors);
+        }
+
+        [Test]
+        public void CloseDay_HappyPairInSeason_BabiesAreBornAndGrow()
+        {
+            _wallet = new Wallet(100000);
+            var female = Add(sex: Sex.Female, happyDays: 5);
+            Add(sex: Sex.Male, happyDays: 5);
+            var cycle = Cycle();
+            var births = new List<AnimalState>();
+            for (var day = 1; day <= 14 && births.Count == 0; day++)
+            {
+                foreach (var a in _animals) a.food = a.water = a.fun = NeedsRules.Max; // el jugador los cuida cada día
+                births.AddRange(cycle.CloseDay(day, Season.Spring, 0).Births);
+            }
+
+            Assert.AreEqual(1, births.Count, "Recinto pequeño para 3: la camada se ajusta al único lugar libre");
+            Assert.Contains(births[0], _animals);
+            Assert.AreEqual(female.id, births[0].motherId);
+            Assert.AreEqual(_enclosureId, births[0].enclosureId);
+            Assert.AreEqual(3, _animals.Select(a => a.id).Distinct().Count());
+            Assert.Greater(female.restDaysLeft, 0);
+
+            var weight = births[0].weightKg;
+            cycle.CloseDay(15, Season.Spring, 0);
+            Assert.Greater(births[0].weightKg, weight);
+        }
+
+        [Test]
+        public void CloseDay_PairOutOfSeason_NoConception()
+        {
+            _wallet = new Wallet(100000);
+            Add(sex: Sex.Female, happyDays: 5);
+            Add(sex: Sex.Male, happyDays: 5);
+            var cycle = Cycle();
+            var conceptions = Enumerable.Range(22, 7).Sum(day => cycle.CloseDay(day, Season.Winter, 0).Conceptions);
+            Assert.AreEqual(0, conceptions);
+            Assert.AreEqual(BreedingBlock.NotSeason, BreedingRules.Check(_animals[0], new[] { _animals[1] }, _species["Conejo"], Season.Winter, 1, _animalSettings));
+        }
+
+        [Test]
+        public void CloseDay_TwoPregnantFemales_FirstLitterLeavesTheReservedPlace()
+        {
+            _grid = new ParkGrid(20, 20);
+            _enclosureId = _grid.Place(new ItemDefinition("RecintoPequeno", 150, 0f, 3, 3, ItemKind.Enclosure, capacity: 5), 0, 0, 0).Id;
+            _wallet = new Wallet(100000);
+            var male = Add(sex: Sex.Male);
+            var first = Add(sex: Sex.Female);
+            var second = Add(sex: Sex.Female);
+            first.pregnancyDaysLeft = second.pregnancyDaysLeft = 1;
+            first.pregnancyFatherId = second.pregnancyFatherId = male.id;
+            var summary = Cycle().CloseDay(5, Season.Spring, 0);
+            Assert.AreEqual(2, summary.Births.Count, "Cada madre tiene una cría en los 2 lugares libres");
+            Assert.AreEqual(0f, second.pregnancyDaysLeft);
+        }
+
+        [Test]
+        public void CloseDay_PregnantFemaleInTheBox_BirthWaits()
+        {
+            var female = Add(sex: Sex.Female, housed: false);
+            female.pregnancyDaysLeft = 1;
+            var summary = Cycle().CloseDay(5, Season.Spring, 0);
+            Assert.IsEmpty(summary.Births);
+            Assert.AreEqual(1f, female.pregnancyDaysLeft);
+        }
+
+        [Test]
+        public void CloseDay_Level3WithShopAndStall_SellsSouvenirsAndSnacks()
+        {
+            _level = new LevelProgress(TestData.Levels, 3);
+            _grid.Place(new ItemDefinition(ParkServices.ShopItem, 600, 5f, 4, 4, ItemKind.Object), 5, 0, 600);
+            _grid.Place(new ItemDefinition(ParkServices.FoodStallItem, 350, 2f, 2, 2, ItemKind.Object), 10, 0, 350);
+            Add();
+            var summary = Cycle().CloseDay(5, Season.Spring, 0);
+            Assert.Greater(summary.ShopIncome, 0);
+            Assert.AreEqual(DayIncome.Snacks(summary.Visitors, 1, 3, _economy), summary.SnackIncome);
+        }
+    }
+}

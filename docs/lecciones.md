@@ -26,6 +26,8 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (19 dic) Si una acción puede no hacer nada (mover al mismo lugar), la prueba de estrés guarda la foto para deshacer solo cuando de verdad cambió algo.
 - (19 dic) Una `SaveData` armada a mano en una prueba necesita `day = 1`: si no, `Restore` anota también la reparación del reloj y la cuenta de `Repairs` falla.
 
+- (19 dic, tarde) NUnit usa la misma instancia de la clase para todas sus pruebas. Un campo que se llena a pedido (`_x ??= ...`) tiene que volver a `null` en el `TearDown`, o la prueba siguiente recibe ScriptableObjects ya destruidos.
+
 ## Herramientas
 
 - (19 dic) Un script de Python con muchas ediciones que se corta en la segunda deja el código a medias y no se puede volver a correr igual. Antes de escribir, comprueba que todos los textos a reemplazar existan; o haz un script por archivo.

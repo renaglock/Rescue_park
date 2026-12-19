@@ -27,6 +27,61 @@ namespace RescueRanch.Sanctuary
         [Tooltip("Atractivo que resta cada recinto sucio")]
         public float dirtyEnclosureAttractivenessPenalty = 5f;
 
+        [Header("Satisfacción (CSV: 60 % + 40 % × felicidad media, −3 % por enfermo hasta 5, tope 97 %)")]
+        public float satisfactionBase = 0.6f;
+        public float satisfactionFromHappiness = 0.4f;
+        public float sickAnimalPenalty = 0.03f;
+        public int maxSickAnimalsCounted = 5;
+        [Tooltip("CSV: cada necesidad activa que no alcanza para todos resta hasta 30 %")]
+        public float unmetNeedMaxPenalty = 0.3f;
+        [Tooltip("CSV: mirador +3 %")]
+        public float viewpointBonus = 0.03f;
+        [Tooltip("CSV: guacamayo feliz +3 %")]
+        public float happyMacawBonus = 0.03f;
+        public float satisfactionCap = 0.97f;
+
+        [Header("Necesidades de los visitantes (CSV)")]
+        [Tooltip("CSV: las necesidades cuentan desde el día 2")]
+        public int needsFromDay = 2;
+        public int litterNeedFromLevel = 1;
+        public int restNeedFromLevel = 2;
+        public int toiletNeedFromLevel = 2;
+        public int foodNeedFromLevel = 3;
+
+        [Header("Servicios (CSV)")]
+        public int visitorsPerBin = 25;
+        public int visitorsPerSeat = 8;
+        public int benchSeats = 2;
+        public int picnicTableSeats = 4;
+        public int gazeboSeats = 6;
+        public int visitorsPerToilet = 40;
+        public int salesPerFoodStall = 60;
+
+        [Header("Tienda y snacks (CSV)")]
+        public int shopFromLevel = 2;
+        [Tooltip("CSV: compra el 25 % + 35 % × satisfacción")]
+        public float shopBuyersBase = 0.25f;
+        public float shopBuyersFromSatisfaction = 0.35f;
+        [Tooltip("CSV: gasto medio 4 + 0,5 por especie + 2 por especie rara")]
+        public float shopSpendBase = 4f;
+        public float shopSpendPerSpecies = 0.5f;
+        public float shopSpendPerRareSpecies = 2f;
+        public float shopSpendCap = 12f;
+        [Tooltip("CSV: tope de 15 en la Reserva, que trae más productos")]
+        public float reserveShopSpendCap = 15f;
+        public int buyersPerShop = 120;
+        public int snacksFromLevel = 3;
+        [Tooltip("CSV: la mitad de los visitantes tiene hambre")]
+        public float hungryVisitors = 0.5f;
+        public int snackPrice = 3;
+
+        [Header("Raciones (CSV; la hibernación come ¼, en AjustesAnimales)")]
+        public float winterRationMultiplier = 1.25f;
+
+        [Header("Basura (a balancear)")]
+        [Tooltip("Basuras que deja en el suelo cada visitante que no alcanza a usar un basurero")]
+        public float litterPerUnservedVisitor = 0.2f;
+
         /// Corrige valores que romperían la fórmula (un azar de 100 % o más puede dar cero visitantes).
         /// Lo llama EconomySettingsAsset.OnValidate al editar en el Inspector.
         public void Sanitize()
@@ -40,6 +95,31 @@ namespace RescueRanch.Sanctuary
             firstDayVisitors = Math.Max(0, firstDayVisitors);
             litterAttractivenessPenalty = Math.Max(0f, litterAttractivenessPenalty);
             dirtyEnclosureAttractivenessPenalty = Math.Max(0f, dirtyEnclosureAttractivenessPenalty);
+            satisfactionCap = Math.Max(0f, Math.Min(1f, satisfactionCap));
+            maxSickAnimalsCounted = Math.Max(0, maxSickAnimalsCounted);
+            unmetNeedMaxPenalty = Math.Max(0f, Math.Min(1f, unmetNeedMaxPenalty));
+            visitorsPerBin = Math.Max(1, visitorsPerBin);
+            visitorsPerSeat = Math.Max(1, visitorsPerSeat);
+            visitorsPerToilet = Math.Max(1, visitorsPerToilet);
+            salesPerFoodStall = Math.Max(1, salesPerFoodStall);
+            buyersPerShop = Math.Max(1, buyersPerShop);
+            hungryVisitors = Math.Max(0f, Math.Min(1f, hungryVisitors));
+            snackPrice = Math.Max(0, snackPrice);
+            shopSpendCap = Math.Max(0f, shopSpendCap);
+            reserveShopSpendCap = Math.Max(0f, reserveShopSpendCap);
+            winterRationMultiplier = Math.Max(0f, winterRationMultiplier);
+            litterPerUnservedVisitor = Math.Max(0f, litterPerUnservedVisitor);
+            satisfactionBase = Math.Max(0f, satisfactionBase);
+            satisfactionFromHappiness = Math.Max(0f, satisfactionFromHappiness);
+            sickAnimalPenalty = Math.Max(0f, sickAnimalPenalty);
+            benchSeats = Math.Max(0, benchSeats);
+            picnicTableSeats = Math.Max(0, picnicTableSeats);
+            gazeboSeats = Math.Max(0, gazeboSeats);
+            shopBuyersBase = Math.Max(0f, shopBuyersBase);
+            shopBuyersFromSatisfaction = Math.Max(0f, shopBuyersFromSatisfaction);
+            shopSpendBase = Math.Max(0f, shopSpendBase);
+            shopSpendPerSpecies = Math.Max(0f, shopSpendPerSpecies);
+            shopSpendPerRareSpecies = Math.Max(0f, shopSpendPerRareSpecies);
         }
     }
 }

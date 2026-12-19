@@ -14,6 +14,27 @@ namespace RescueRanch.Tests
         /// Progreso en la Reserva: todo el terreno abierto, para las pruebas que no tratan de niveles.
         public static RescueRanch.Sanctuary.LevelProgress Reserve() => new RescueRanch.Sanctuary.LevelProgress(Levels, Levels.MaxLevel);
 
+        /// Las 16 especies de especies.csv por id. Quien las pide las destruye con DestroySpecies.
+        public static System.Collections.Generic.Dictionary<string, RescueRanch.Animals.SpeciesData> AllSpecies()
+        {
+            var all = new System.Collections.Generic.Dictionary<string, RescueRanch.Animals.SpeciesData>();
+            foreach (var row in RescueRanch.Core.CsvParser.ParseWithHeader(Read("especies.csv")))
+            {
+                var species = ScriptableObject.CreateInstance<RescueRanch.Animals.SpeciesData>();
+                species.ApplyCsvRow(row);
+                all.Add(species.Id, species);
+            }
+
+            return all;
+        }
+
+        /// Destruye las especies de AllSpecies.
+        public static void DestroySpecies(System.Collections.Generic.Dictionary<string, RescueRanch.Animals.SpeciesData> all)
+        {
+            if (all == null) return;
+            foreach (var species in all.Values) Object.DestroyImmediate(species);
+        }
+
         public static string Read(string fileName)
         {
             return File.ReadAllText(Path.Combine(Application.dataPath, "..", "..", "docs", "datos", fileName));

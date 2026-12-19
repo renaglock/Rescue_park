@@ -1,0 +1,40 @@
+using System.Collections.Generic;
+using RescueRanch.Animals;
+
+namespace RescueRanch.Sanctuary
+{
+    /// Los datos del recuento del día (RF-14): caja, visitantes, lo que más gustó y lo que faltó, animales y metas.
+    /// La pantalla del recuento los muestra; los textos van en Localization.
+    public class DaySummary
+    {
+        public int Day { get; set; }
+        public float Attractiveness { get; set; }
+        public int Visitors { get; set; }
+        /// De 0 a 1.
+        public float Satisfaction { get; set; }
+        public int SatisfiedVisitors { get; set; }
+        /// La necesidad de los visitantes que más faltó; None si alcanzó todo.
+        public VisitorNeed MissingNeed { get; set; }
+        /// La especie que más atractivo sumó ("lo que más gustó"); null si ninguna sumó.
+        public string FavoriteSpeciesId { get; set; }
+        public int TicketIncome { get; set; }
+        public int ShopIncome { get; set; }
+        public int SnackIncome { get; set; }
+        /// Ingresos del día.
+        public int Income => TicketIncome + ShopIncome + SnackIncome;
+        public int RationCost { get; set; }
+        /// false: no alcanzaron las monedas y comieron comida básica gratis (nadie cuenta como feliz ese día).
+        public bool RationsPaid { get; set; }
+        /// Basura que quedó en el suelo por falta de basureros.
+        public int LitterDropped { get; set; }
+        public int Animals { get; set; }
+        public int SickAnimals { get; set; }
+        public int Conceptions { get; set; }
+        public List<AnimalState> Births { get; } = new List<AnimalState>();
+        public bool LeveledUp { get; set; }
+        public int Level { get; set; }
+        /// Lo que falta para el siguiente nivel, después de dormir.
+        public LevelGoal MissingGoals { get; set; }
+        public int CoinsAtEnd { get; set; }
+    }
+}

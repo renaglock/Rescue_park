@@ -22,3 +22,37 @@ MonoBehaviour:
     firstDayVisitors: 3
     litterAttractivenessPenalty: 2
     dirtyEnclosureAttractivenessPenalty: 5
+    satisfactionBase: 0.6
+    satisfactionFromHappiness: 0.4
+    sickAnimalPenalty: 0.03
+    maxSickAnimalsCounted: 5
+    unmetNeedMaxPenalty: 0.3
+    viewpointBonus: 0.03
+    happyMacawBonus: 0.03
+    satisfactionCap: 0.97
+    needsFromDay: 2
+    litterNeedFromLevel: 1
+    restNeedFromLevel: 2
+    toiletNeedFromLevel: 2
+    foodNeedFromLevel: 3
+    visitorsPerBin: 25
+    visitorsPerSeat: 8
+    benchSeats: 2
+    picnicTableSeats: 4
+    gazeboSeats: 6
+    visitorsPerToilet: 40
+    salesPerFoodStall: 60
+    shopFromLevel: 2
+    shopBuyersBase: 0.25
+    shopBuyersFromSatisfaction: 0.35
+    shopSpendBase: 4
+    shopSpendPerSpecies: 0.5
+    shopSpendPerRareSpecies: 2
+    shopSpendCap: 12
+    reserveShopSpendCap: 15
+    buyersPerShop: 120
+    snacksFromLevel: 3
+    hungryVisitors: 0.5
+    snackPrice: 3
+    winterRationMultiplier: 1.25
+    litterPerUnservedVisitor: 0.2
