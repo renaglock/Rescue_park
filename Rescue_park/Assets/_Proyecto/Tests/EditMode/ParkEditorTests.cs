@@ -236,9 +236,9 @@ namespace RescueRanch.Tests
                 // Cada 250 pasos: guardar y cargar deja todo igual, sin reparaciones.
                 if (step % 250 == 0)
                 {
-                    var data = RescueRanch.Saving.SaveGame.Capture(wallet, clock, grid, new RescueRanch.Animals.CleaningSystem(settings), new List<RescueRanch.Animals.AnimalState>());
+                    var data = RescueRanch.Saving.SaveGame.Capture(wallet, clock, grid, new RescueRanch.Animals.CleaningSystem(settings), new List<RescueRanch.Animals.AnimalState>(), TestData.Reserve());
                     var json = RescueRanch.Saving.SaveGame.ToJson(data);
-                    var loaded = RescueRanch.Saving.SaveGame.Restore(RescueRanch.Saving.SaveGame.FromJson(json), id => byId.TryGetValue(id, out var i) ? i : null, settings);
+                    var loaded = RescueRanch.Saving.SaveGame.Restore(RescueRanch.Saving.SaveGame.FromJson(json), id => byId.TryGetValue(id, out var i) ? i : null, settings, TestData.Levels);
                     Assert.IsEmpty(loaded.Repairs, $"Paso {step}: {string.Join("; ", loaded.Repairs)}");
                     Assert.AreEqual(GridSnapshot.Of(grid, wallet), GridSnapshot.Of(loaded.Grid, loaded.Wallet), $"Paso {step}: guardar y cargar cambió el parque");
                     saves++;

@@ -20,10 +20,28 @@ namespace RescueRanch.Sanctuary
             Width = width;
             Height = height;
             _cells = new Cell[width, height];
+            OpenWidth = width;
+            OpenHeight = height;
         }
 
         public int Width { get; }
         public int Height { get; }
+        /// Terreno abierto: un rectángulo desde la esquina (0, 0). Crece con el nivel del parque.
+        public int OpenWidth { get; private set; }
+        /// Alto del terreno abierto.
+        public int OpenHeight { get; private set; }
+
+        /// Fija el terreno abierto. Falla si dejaría afuera algo ya colocado (al cargar se fija antes de colocar).
+        public void SetOpenArea(int width, int height)
+        {
+            foreach (var p in _placements.Values)
+                if (p.X + p.Item.Width > width || p.Y + p.Item.Height > height)
+                    throw new InvalidOperationException($"{p.Item.Id} #{p.Id} quedaría fuera del terreno {width}x{height}");
+            if (width < 1 || width > Width) throw new ArgumentOutOfRangeException(nameof(width), $"El terreno va de 1 a {Width} de ancho");
+            if (height < 1 || height > Height) throw new ArgumentOutOfRangeException(nameof(height), $"El terreno va de 1 a {Height} de alto");
+            OpenWidth = width;
+            OpenHeight = height;
+        }
 
         /// Ordenados por id, para que el guardado y las comparaciones sean estables.
         public IEnumerable<PlacedItem> Placements => _placements.Values.OrderBy(p => p.Id);
@@ -63,6 +81,7 @@ namespace RescueRanch.Sanctuary
         {
             if (item == null) throw new ArgumentNullException(nameof(item));
             if (x < 0 || y < 0 || x + item.Width > Width || y + item.Height > Height) return EditError.OutOfBounds;
+            if (x + item.Width > OpenWidth || y + item.Height > OpenHeight) return EditError.OutsideTerrain;
             if (item.MaxPerPark > 0 && CountOf(item.Id) >= item.MaxPerPark) return EditError.OnePerPark;
 
             var occupied = false;

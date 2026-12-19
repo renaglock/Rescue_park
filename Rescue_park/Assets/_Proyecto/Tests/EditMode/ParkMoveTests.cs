@@ -122,8 +122,8 @@ namespace RescueRanch.Tests
                 [Bridge.Id] = Bridge
             };
             var settings = new RescueRanch.Animals.AnimalSettings();
-            var data = RescueRanch.Saving.SaveGame.Capture(_wallet, new GameClock(), _grid, new RescueRanch.Animals.CleaningSystem(settings), new System.Collections.Generic.List<RescueRanch.Animals.AnimalState>());
-            var loaded = RescueRanch.Saving.SaveGame.Restore(data, id => items[id], settings);
+            var data = RescueRanch.Saving.SaveGame.Capture(_wallet, new GameClock(), _grid, new RescueRanch.Animals.CleaningSystem(settings), new System.Collections.Generic.List<RescueRanch.Animals.AnimalState>(), TestData.Reserve());
+            var loaded = RescueRanch.Saving.SaveGame.Restore(data, id => items[id], settings, TestData.Levels);
             Assert.IsEmpty(loaded.Repairs);
             Assert.AreEqual(GridSnapshot.Of(_grid, _wallet), GridSnapshot.Of(loaded.Grid, loaded.Wallet));
         }

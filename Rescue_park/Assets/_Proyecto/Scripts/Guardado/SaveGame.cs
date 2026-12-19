@@ -15,11 +15,17 @@ namespace RescueRanch.Saving
         public static string DefaultPath => Path.Combine(Application.persistentDataPath, "partida.json");
 
         // Los animales van por referencia: escribe el JSON enseguida.
-        public static SaveData Capture(Wallet wallet, GameClock clock, ParkGrid grid, CleaningSystem cleaning, IEnumerable<AnimalState> animals)
+        public static SaveData Capture(Wallet wallet, GameClock clock, ParkGrid grid, CleaningSystem cleaning, IEnumerable<AnimalState> animals,
+            LevelProgress progress)
         {
+            if (progress == null) throw new ArgumentNullException(nameof(progress), "Sin el progreso, la partida perdería el nivel");
             return new SaveData
             {
                 version = SaveData.CurrentVersion,
+                level = progress.Level,
+                satisfiedVisitors = progress.SatisfiedVisitors,
+                daysWithoutSick = progress.DaysWithoutSick,
+                missionSpecies = progress.MissionSpecies.OrderBy(s => s).ToList(),
                 coins = wallet.Coins,
                 day = clock.Day,
                 secondsIntoDay = clock.SecondsIntoDay,
@@ -75,10 +81,14 @@ namespace RescueRanch.Saving
 
         // Arma los sistemas desde la partida. La grilla se valida con ParkGrid.Validate, la misma regla del editor:
         // lo que no cabe se quita y se devuelve lo que se pagó.
-        public static LoadedGame Restore(SaveData data, Func<string, ItemDefinition> findItem, AnimalSettings settings)
+        public static LoadedGame Restore(SaveData data, Func<string, ItemDefinition> findItem, AnimalSettings settings, LevelTable levels)
         {
+            if (levels == null) throw new ArgumentNullException(nameof(levels));
             var result = new LoadedGame { Grid = new ParkGrid(Math.Max(1, data.gridWidth), Math.Max(1, data.gridHeight)) };
             if (data.gridWidth < 1 || data.gridHeight < 1) result.Repairs.Add($"Grilla inválida: {data.gridWidth}x{data.gridHeight}");
+            result.Progress = RestoreProgress(data, levels, result.Repairs);
+            // El terreno sale del nivel y va antes que los objetos, para que Validate quite y devuelva lo que quedó afuera.
+            LevelTerrain.Apply(result.Grid, result.Progress.Current);
             long refund = 0;
 
             // Los recintos primero, para que lo de adentro encuentre su recinto, y el agua antes que los puentes.
@@ -143,6 +153,16 @@ namespace RescueRanch.Saving
             }
 
             return result;
+        }
+
+        private static LevelProgress RestoreProgress(SaveData data, LevelTable levels, List<string> repairs)
+        {
+            var level = data.version < 2 ? 1 : Math.Max(1, Math.Min(levels.MaxLevel, data.level));
+            if (data.version >= 2 && level != data.level) repairs.Add($"Nivel inválido: {data.level}");
+            var progress = new LevelProgress(levels, level, Math.Max(0, data.satisfiedVisitors), Math.Max(0, data.daysWithoutSick));
+            foreach (var species in data.missionSpecies ?? new List<string>())
+                if (!string.IsNullOrEmpty(species)) progress.UnlockSpecies(species);
+            return progress;
         }
 
         // Barras de 0 a 100 (NaN cuenta como 0), banderas de salud coherentes y tiempos no negativos.

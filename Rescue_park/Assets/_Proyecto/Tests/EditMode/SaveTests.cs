@@ -66,9 +66,9 @@ namespace RescueRanch.Tests
             if (File.Exists(_tempPath)) File.Delete(_tempPath);
         }
 
-        private SaveData Capture() => SaveGame.Capture(_wallet, _clock, _grid, _cleaning, _animals);
+        private SaveData Capture() => SaveGame.Capture(_wallet, _clock, _grid, _cleaning, _animals, TestData.Reserve());
 
-        private LoadedGame Restore(SaveData data) => SaveGame.Restore(data, id => _catalog.TryGetValue(id, out var item) ? item : null, _settings);
+        private LoadedGame Restore(SaveData data) => SaveGame.Restore(data, id => _catalog.TryGetValue(id, out var item) ? item : null, _settings, TestData.Levels);
 
         [Test]
         public void RoundTripLeavesEverythingTheSame()
@@ -86,7 +86,7 @@ namespace RescueRanch.Tests
                 Assert.AreEqual(JsonUtility.ToJson(_animals[i]), JsonUtility.ToJson(loaded.Animals[i]));
 
             // Guardar lo cargado da exactamente el mismo JSON.
-            var again = SaveGame.ToJson(SaveGame.Capture(loaded.Wallet, loaded.Clock, loaded.Grid, loaded.Cleaning, loaded.Animals));
+            var again = SaveGame.ToJson(SaveGame.Capture(loaded.Wallet, loaded.Clock, loaded.Grid, loaded.Cleaning, loaded.Animals, loaded.Progress));
             Assert.AreEqual(json, again);
         }
 
@@ -205,7 +205,7 @@ namespace RescueRanch.Tests
             var cleaning = new CleaningSystem(_settings);
             cleaning.SetPoops(id, 4);
             editor.RemoveAt(0, 0);
-            var data = SaveGame.Capture(_wallet, _clock, grid, cleaning, new List<AnimalState>());
+            var data = SaveGame.Capture(_wallet, _clock, grid, cleaning, new List<AnimalState>(), TestData.Reserve());
             Assert.IsEmpty(data.poops);
             Assert.IsEmpty(Restore(data).Repairs);
         }

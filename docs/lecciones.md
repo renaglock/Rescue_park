@@ -25,6 +25,11 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (19 dic) Si una acción puede no hacer nada (mover al mismo lugar), la prueba de estrés guarda la foto para deshacer solo cuando de verdad cambió algo.
 - (19 dic) Una `SaveData` armada a mano en una prueba necesita `day = 1`: si no, `Restore` anota también la reparación del reloj y la cuenta de `Repairs` falla.
 
+## Herramientas
+
+- (19 dic) Un script de Python con muchas ediciones que se corta en la segunda deja el código a medias y no se puede volver a correr igual. Antes de escribir, comprueba que todos los textos a reemplazar existan; o haz un script por archivo.
+- (19 dic) En Git Bash los `heredoc` con caracteres como `·` pueden llegar mal a Python: usa la herramienta Edit para esas líneas.
+
 ## Lo que funcionó (repetirlo)
 
 - (19 dic) Pruebas primero, código después, y un commit por tarea con todo en verde. Ninguna tarea de la primera tanda se trabó.

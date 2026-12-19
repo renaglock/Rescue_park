@@ -14,6 +14,7 @@ namespace RescueRanch.Sanctuary
         EnclosureHasAnimals,
         NeedsWater,
         HoldsBridge,
-        OnePerPark
+        OnePerPark,
+        OutsideTerrain
     }
 }

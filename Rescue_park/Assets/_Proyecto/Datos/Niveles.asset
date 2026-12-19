@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62ffd73d6d727024a9caa3f40a89ecf9, type: 3}
+  m_Name: Niveles
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Sanctuary.LevelTable
+  _levels:
+  - _requiredAnimals: 0
+    _requiredSatisfiedVisitors: 0
+    _requiredDaysWithoutSick: 0
+    _requiredSpecies: []
+    _requiredJungleAnimals: 0
+    _prize: 0
+    _terrain: {x: 16, y: 12}
+    _dailyCapacity: 50
+    _ticketPrice: 8
+    _unlockedSpecies:
+    - Conejo
+    - Erizo
+  - _requiredAnimals: 3
+    _requiredSatisfiedVisitors: 40
+    _requiredDaysWithoutSick: 0
+    _requiredSpecies: []
+    _requiredJungleAnimals: 0
+    _prize: 500
+    _terrain: {x: 24, y: 14}
+    _dailyCapacity: 100
+    _ticketPrice: 9
+    _unlockedSpecies:
+    - Ardilla
+    - Tortuga
+  - _requiredAnimals: 6
+    _requiredSatisfiedVisitors: 200
+    _requiredDaysWithoutSick: 3
+    _requiredSpecies: []
+    _requiredJungleAnimals: 0
+    _prize: 800
+    _terrain: {x: 24, y: 21}
+    _dailyCapacity: 160
+    _ticketPrice: 10
+    _unlockedSpecies:
+    - Mapache
+    - ZorroRojo
+  - _requiredAnimals: 10
+    _requiredSatisfiedVisitors: 600
+    _requiredDaysWithoutSick: 0
+    _requiredSpecies:
+    - Conejo
+    - Erizo
+    - Ardilla
+    - Tortuga
+    - Mapache
+    - ZorroRojo
+    _requiredJungleAnimals: 0
+    _prize: 1500
+    _terrain: {x: 50, y: 25}
+    _dailyCapacity: 230
+    _ticketPrice: 11
+    _unlockedSpecies:
+    - Ciervo
+  - _requiredAnimals: 30
+    _requiredSatisfiedVisitors: 1800
+    _requiredDaysWithoutSick: 0
+    _requiredSpecies: []
+    _requiredJungleAnimals: 12
+    _prize: 3000
+    _terrain: {x: 50, y: 34}
+    _dailyCapacity: 300
+    _ticketPrice: 12
+    _unlockedSpecies: []

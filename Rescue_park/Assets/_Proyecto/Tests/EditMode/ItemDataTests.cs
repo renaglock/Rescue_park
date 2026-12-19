@@ -138,10 +138,10 @@ namespace RescueRanch.Tests
         public void Restore_TwoClinics_RemovesTheSecondWithARepair()
         {
             var clinic = FromRow("Clínica veterinaria").Definition;
-            var data = new RescueRanch.Saving.SaveData { version = RescueRanch.Saving.SaveData.CurrentVersion, day = 1, gridWidth = 12, gridHeight = 8 };
+            var data = new RescueRanch.Saving.SaveData { version = RescueRanch.Saving.SaveData.CurrentVersion, day = 1, level = 5, gridWidth = 12, gridHeight = 8 };
             data.placements.Add(new RescueRanch.Saving.PlacedItemSave { id = 1, itemId = clinic.Id, x = 0, y = 0 });
             data.placements.Add(new RescueRanch.Saving.PlacedItemSave { id = 2, itemId = clinic.Id, x = 6, y = 0 });
-            var loaded = RescueRanch.Saving.SaveGame.Restore(data, id => id == clinic.Id ? clinic : null, new RescueRanch.Animals.AnimalSettings());
+            var loaded = RescueRanch.Saving.SaveGame.Restore(data, id => id == clinic.Id ? clinic : null, new RescueRanch.Animals.AnimalSettings(), TestData.Levels);
             Assert.AreEqual(1, loaded.Grid.CountOf(clinic.Id));
             Assert.AreEqual(1, loaded.Repairs.Count);
             StringAssert.Contains("OnePerPark", loaded.Repairs[0]);

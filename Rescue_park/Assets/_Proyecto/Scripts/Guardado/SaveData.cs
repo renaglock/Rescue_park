@@ -9,7 +9,7 @@ namespace RescueRanch.Saving
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
 
         // Empieza en 0 para que un JSON sin versión se rechace; Capture pone CurrentVersion.
         public int version;
@@ -18,6 +18,11 @@ namespace RescueRanch.Saving
         public double secondsIntoDay;
         public int gridWidth;
         public int gridHeight;
+        // Desde la versión 2. Las partidas de la versión 1 cargan en el nivel 1. El terreno abierto sale del nivel.
+        public int level;
+        public int satisfiedVisitors;
+        public int daysWithoutSick;
+        public List<string> missionSpecies = new List<string>();
         public List<PlacedItemSave> placements = new List<PlacedItemSave>();
         public List<PoopSave> poops = new List<PoopSave>();
         // Solo el estado propio de cada animal; los datos de la especie se buscan por speciesId.
