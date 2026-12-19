@@ -78,6 +78,10 @@ namespace RescueRanch.Sanctuary
         [Header("Raciones (CSV; la hibernación come ¼, en AjustesAnimales)")]
         public float winterRationMultiplier = 1.25f;
 
+        [Header("Astas del ciervo (CSV: 80 por ciervo adulto al final de cada invierno, desde el nivel 4)")]
+        public int antlerPrice = 80;
+        public int antlerLevel = 4;
+
         [Header("Rescates (CSV)")]
         [Tooltip("CSV: el primer rescate diario es el día 2 (el día 1 es la misión de Copito)")]
         public int firstRescueDay = 2;
@@ -168,6 +172,8 @@ namespace RescueRanch.Sanctuary
             jungleBranches = Math.Max(0, jungleBranches);
             jungleHerbs = Math.Max(0, jungleHerbs);
             freeRationsPerZone = Math.Max(0, freeRationsPerZone);
+            antlerPrice = Math.Max(0, antlerPrice);
+            antlerLevel = Math.Max(1, antlerLevel);
             talkPoints = Math.Max(0, talkPoints);
             errandPoints = Math.Max(0, errandPoints);
             heartThresholds ??= new int[0];

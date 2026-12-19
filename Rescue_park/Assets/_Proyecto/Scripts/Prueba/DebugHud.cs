@@ -47,7 +47,7 @@ namespace RescueRanch.Playtest
         {
             var text =
                 $"RECUENTO DEL DÍA {day.Day}\n\n" +
-                $"Caja: entradas {day.TicketIncome} + tienda {day.ShopIncome} + snacks {day.SnackIncome} = {day.Income}\n" +
+                $"Caja: entradas {day.TicketIncome} + tienda {day.ShopIncome} + snacks {day.SnackIncome} + astas {day.AntlerIncome} = {day.Income}\n" +
                 $"Bayas y frutas que reemplazaron raciones: {day.FreeRations}\n" +
                 $"Raciones: {(day.RationsPaid ? $"−{day.RationCost}" : "comida básica (no alcanzó)")}   Monedas: {day.CoinsAtEnd}\n" +
                 $"Visitantes: {day.Visitors}, satisfacción {day.Satisfaction:P0}, satisfechos {day.SatisfiedVisitors}\n" +

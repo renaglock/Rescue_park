@@ -19,7 +19,8 @@ Tareas de `docs/tarde-19-dic.md`, en la rama `noche-19-dic`, sin push. Este repo
 
 | 8 | Inventario y recolección | `a5e2ecdf` | Dentro de `Inventario/`: `Backpack` es la mochila (bayas, hierbas, ramas, piedras y frutas). `ForageZone` guarda lo que queda por recolectar en el bosque (8 ramas, 6 piedras, 4 hierbas y 8 bayas, según el GDD) o en la selva (frutas, ramas y hierbas). `ForageSystem` repone las dos zonas cada mañana. `HerbRules` usa una hierba de la mochila para acelerar la clínica. Al cerrar el día, hasta 4 bayas y 4 frutas reemplazan raciones (`economia.csv`), una por animal y primero las más caras. El guardado sube a la versión 4 con la mochila y las zonas; una partida vieja carga con todo vacío |
 
-| 10 | Vecinos y amistad | ver el commit "Vecinos y amistad" | Dentro de `Vecinos/`: `NeighborData` (assets en `Datos/Vecinos`, menú **Rescue Ranch > Crear vecinos**) trae los 6 encargos de Rosa, Ana y Tito del GDD, el objeto del cuarto corazón y el nivel que espera la escena del quinto. `NeighborSystem` suma 1 punto por conversar (una vez al día) y 3 por encargo, da corazones con 5, 12, 21, 32 y 45 puntos, pide un encargo a la vez (el siguiente llega a la mañana), deja saltarlos sin castigo y entrega una recompensa por corazón cada mañana. Los beneficios del tercer corazón valen desde que llega la recompensa: el −20 % de Tito en la comida (`DayCycle`), la cura más corta de Ana (`HealthRules.SendToClinic`) y las marcas de Rosa (`ShowsRescueMarks`, para cuando haya mapa). El guardado sube a la versión 6. El jugador típico conversa y cumple un encargo cada 2 días, y llega a 3, 4 y 5 corazones en los días 9, 13 y 18, como dice el GDD |
+| 11 | Estaciones completas | ver el commit "Estaciones completas" | Visitantes ±15 %, raciones de invierno ×1,25, hibernación (comida ¼) y celo por especie ya estaban; la selva se reproduce todo el año (prueba nueva). Lo nuevo son las astas: el último día de cada invierno (día 28, 56...) cada ciervo adulto alojado vende sus astas por 80 desde el nivel 4 (`AntlerIncome` dentro de los ingresos, y en el HUD). Las especies se reimportaron con el rasgo `DropsAntlers` |
+| 10 | Vecinos y amistad | `4e4bc3e7` | Dentro de `Vecinos/`: `NeighborData` (assets en `Datos/Vecinos`, menú **Rescue Ranch > Crear vecinos**) trae los 6 encargos de Rosa, Ana y Tito del GDD, el objeto del cuarto corazón y el nivel que espera la escena del quinto. `NeighborSystem` suma 1 punto por conversar (una vez al día) y 3 por encargo, da corazones con 5, 12, 21, 32 y 45 puntos, pide un encargo a la vez (el siguiente llega a la mañana), deja saltarlos sin castigo y entrega una recompensa por corazón cada mañana. Los beneficios del tercer corazón valen desde que llega la recompensa: el −20 % de Tito en la comida (`DayCycle`), la cura más corta de Ana (`HealthRules.SendToClinic`) y las marcas de Rosa (`ShowsRescueMarks`, para cuando haya mapa). El guardado sube a la versión 6. El jugador típico conversa y cumple un encargo cada 2 días, y llega a 3, 4 y 5 corazones en los días 9, 13 y 18, como dice el GDD |
 | 9 | Misiones como datos | `f579c44c` | `MissionData` es un ScriptableObject con condición, especie, tipo de rescate, pasos (encontrar, liberar y traer, con su cantidad y la clave de texto) y premios (monedas, regalos, especies, objetos y la selva). Están las 6 en `Datos/Misiones` (menú **Rescue Ranch > Crear misiones**). `MissionSystem` las abre por nivel, misión anterior o animales de la selva, avanza los pasos y publica `MissionOpened`, `StepAdvanced` y `MissionCompleted`. `MissionRewards` paga y desbloquea especies. El guardado sube a la versión 5. En la escena, la misión 1 ya está hecha (Copito), hay un arbusto de bayas y el HUD muestra la mochila y las misiones abiertas |
 
 **Orden:** hice la tarea 4 antes que la 3 porque la simulación necesita los rescates: sin ellos no llegan animales y no se sube de nivel.
@@ -80,7 +81,7 @@ Conviene repetir la comparación cuando estén los caminos y los empleados.
 
 ## Última corrida de pruebas
 
-- EditMode: total 371, pasaron 371 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 10).
+- EditMode: total 379, pasaron 379 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 11).
 - PlayMode: total 1, pasó 1 y falló 0 (`Rescue_park/Logs/tests-playmode.xml`).
 - La simulación no cambió con el descuento de Tito (la Reserva sigue cerca del día 23), y una prueba nueva confirma que un jugador sin amistad tampoco deja de pagar raciones.
 - La prueba PlayMode suma ahora la misión 1 terminada, 3 bayas recogidas, una ración que cubre una baya y el arbusto que se repone al despertar.
@@ -177,6 +178,8 @@ Nuevas:
 3. ¿Un animal en la caja de transporte cuenta para las metas de nivel?
 5. "Hasta 4 bayas o frutas por zona reemplazan raciones": ¿una baya es la ración completa de un animal? ¿Y cuántas frutas, ramas y hierbas repone la selva? ¿La mochila tiene límite?
 6. Los objetos de 4 corazones (`BancaTallada`, `FuenteParaAves` y `CarritoDeHelados`) no están en `catalogo.csv`. ¿Se agregan como objetos de amistad, que vuelven al inventario sin monedas? "FuenteParaAves" no es la "Fuente" del catálogo. Lo que pasa "después del 5" depende de otros sistemas y queda pendiente.
+7. Astas: el CSV dice "80 por ciervo adulto", así que hoy pagan también las hembras. En la naturaleza solo el macho bota astas: ¿solo machos?
+8. El GDD dice que las estaciones cambian "los animales que aparecen para rescatar", pero no cómo. `RescueRules` todavía no recibe la estación: ¿qué especies aparecen más o menos en cada estación?
 4. ¿Dónde va la entrada del parque? Elegí la esquina (0, 0), que tiene que ser camino. ¿La clínica, los baños y las bancas también necesitan camino (hoy no se revisan)?
 
 ## Lo que se trabó
@@ -197,6 +200,7 @@ Nuevas:
 | 2 | El día completo | ~10 min | 2 |
 | 4 | Rescates diarios | ~5 min | 1 |
 | 3 | Simulación | ~15 min | 3 (la revisión ajustó tolerancias, el caché y el jugador simulado) |
+| 11 | Estaciones completas | ~10 min | 2 (la revisión pidió que las astas dependan del día y no de la estación, la prueba de la selva y las astas en el HUD; además hubo que reimportar las especies) |
 | 10 | Vecinos y amistad | ~20 min | 2 (la revisión pidió los beneficios desde la recompensa, la escena del quinto corazón según el nivel, conectar la clínica, repetir sin agrandar los encargos de una vez y pruebas del guardado y de un jugador sin amistad) |
 | 9 | Misiones como datos | ~15 min | 2 (un nombre tapado en la escena y lo que pidió la revisión: tipo de rescate de la misión 4 y guardado en pares) |
 | 8 | Inventario y recolección | ~15 min | 2 (la revisión pidió reponer las zonas cada mañana, la mochila en el constructor y un tope contra desbordes) |

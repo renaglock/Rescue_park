@@ -184,11 +184,21 @@ namespace RescueRanch.Sanctuary
             summary.ShopIncome = DayIncome.Shop(summary.Visitors, summary.Satisfaction, services.Shops, _level.Level, _level.IsMaxLevel,
                 species.Count, rare, _economy);
             summary.SnackIncome = DayIncome.Snacks(summary.Visitors, services.FoodStalls, _level.Level, _economy);
+            summary.AntlerIncome = AntlerIncome(summary.Day);
             _wallet.Add(summary.Income);
             summary.FreeRations = EatForage();
             summary.RationCost = DayIncome.Rations(_animals, _speciesOf, season, _animalSettings, _economy, summary.FreeRations,
                 _neighbors.RationDiscount);
             summary.RationsPaid = _wallet.TrySpend(summary.RationCost);
+        }
+
+        // El último día del invierno cada ciervo adulto alojado bota sus astas, que se venden en la tienda.
+        // Sale del día y no de la estación recibida, así no se paga en otro día aunque las dos no coincidan.
+        private int AntlerIncome(int day)
+        {
+            if (day % GameClock.DaysPerYear != 0 || _level.Level < _economy.antlerLevel) return 0;
+            return _animals.Count(a => IsHoused(a) && _speciesOf(a.speciesId).DropsAntlers && BreedingRules.IsAdult(a, _speciesOf(a.speciesId)))
+                * _economy.antlerPrice;
         }
 
         // Días felices, partos, preñeces y crecimiento. Con comida básica nadie cuenta como feliz ese día.

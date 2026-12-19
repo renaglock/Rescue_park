@@ -67,6 +67,48 @@ namespace RescueRanch.Tests
             Assert.AreEqual(summary.CoinsAtEnd, _wallet.Coins);
         }
 
+        [TestCase(28, 4, 160)]
+        [TestCase(27, 4, 0)]
+        [TestCase(21, 4, 0)]
+        [TestCase(56, 5, 160)]
+        [TestCase(28, 3, 0)]
+        public void CloseDay_LastDayOfWinter_SellsTheAdultDeerAntlers(int day, int level, int expected)
+        {
+            // CSV: 80 por ciervo adulto al final de cada invierno, desde el nivel 4. Las crías y los de la caja no cuentan.
+            _level = new LevelProgress(TestData.Levels, level);
+            _wallet = new Wallet(5000);
+            Add("Ciervo");
+            Add("Ciervo", Sex.Female);
+            Add("Ciervo").ageDays = 3;
+            Add("Ciervo", housed: false);
+            Add();
+            var summary = Cycle().CloseDay(day, GameClock.SeasonOf(day), 0);
+            Assert.AreEqual(expected, summary.AntlerIncome);
+            Assert.AreEqual(summary.TicketIncome + summary.ShopIncome + summary.SnackIncome + expected, summary.Income);
+        }
+
+        [Test]
+        public void CloseDay_SeasonThatDoesNotMatchTheDay_PaysNoAntlers()
+        {
+            _level = new LevelProgress(TestData.Levels, 4);
+            Add("Ciervo");
+            Assert.AreEqual(0, Cycle().CloseDay(14, Season.Winter, 0).AntlerIncome);
+        }
+
+        [Test]
+        public void Species_TheJungleBreedsAllYear()
+        {
+            var jungle = _species.Values.Where(s => s.Zone == Zone.Jungle).ToList();
+            Assert.AreEqual(8, jungle.Count);
+            Assert.IsTrue(jungle.All(s => s.BreedsIn(Season.Winter) && s.BreedsIn(Season.Summer)));
+        }
+
+        [Test]
+        public void Species_OnlyTheDeerDropsAntlers()
+        {
+            CollectionAssert.AreEqual(new[] { "Ciervo" }, _species.Values.Where(s => s.DropsAntlers).Select(s => s.Id));
+        }
+
         [Test]
         public void CloseDay_HappyAnimal_CountsHappyDayAndAttractiveness()
         {

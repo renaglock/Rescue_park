@@ -39,6 +39,7 @@ namespace RescueRanch.Animals
         [SerializeField] private bool _hibernates;
         [SerializeField] private bool _nocturnal;
         [SerializeField] private bool _sadAlone;
+        [SerializeField] private bool _dropsAntlers;
 
         [Header("Ritmo de las barras (puntos por día de juego; a balancear)")]
         [SerializeField] private float _foodPerDay = 50f;
@@ -66,6 +67,8 @@ namespace RescueRanch.Animals
         public IReadOnlyList<string> RequiredItems => _requiredItems;
         /// Necesita un estanque dentro del recinto.
         public bool NeedsWater => _needsWater;
+        /// Bota sus astas al final del invierno (el ciervo); se venden en la tienda.
+        public bool DropsAntlers => _dropsAntlers;
         /// Hiberna en invierno y come menos.
         public bool Hibernates => _hibernates;
         /// Duerme de día.
@@ -127,6 +130,7 @@ namespace RescueRanch.Animals
             _hibernates = t.Contains("hiberna");
             _nocturnal = t.Contains("nocturno");
             _sadAlone = t.Contains("triste si está sola");
+            _dropsAntlers = t.Contains("astas");
         }
 
         // "Primavera, verano y otoño" → Spring | Summer | Autumn; "Todo el año" → All.

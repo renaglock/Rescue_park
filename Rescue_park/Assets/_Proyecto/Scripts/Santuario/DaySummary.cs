@@ -20,8 +20,10 @@ namespace RescueRanch.Sanctuary
         public int TicketIncome { get; set; }
         public int ShopIncome { get; set; }
         public int SnackIncome { get; set; }
+        /// Las astas de los ciervos adultos, solo el último día del invierno.
+        public int AntlerIncome { get; set; }
         /// Ingresos del día.
-        public int Income => TicketIncome + ShopIncome + SnackIncome;
+        public int Income => TicketIncome + ShopIncome + SnackIncome + AntlerIncome;
         public int RationCost { get; set; }
         /// Raciones que cubrieron las bayas y frutas de la mochila (ya descontadas de RationCost).
         public int FreeRations { get; set; }

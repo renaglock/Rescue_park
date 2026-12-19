@@ -55,6 +55,8 @@ MonoBehaviour:
     hungryVisitors: 0.5
     snackPrice: 3
     winterRationMultiplier: 1.25
+    antlerPrice: 80
+    antlerLevel: 4
     firstRescueDay: 2
     guaranteedRescueUntilDay: 3
     secondRescueChance: 0.25
