@@ -15,7 +15,9 @@ Tareas de `docs/tarde-19-dic.md`, en la rama `noche-19-dic`, sin push. Este repo
 
 | 6 | Visitantes en la escena de prueba | `5c83da77` | `VisitorCrowd` mueve a los visitantes del día. Llegan por la entrada entre las 7 y las 19, van de un recinto o servicio a otro solo por los caminos, se detienen a mirar y se van a tiempo para volver. Si quitan su destino eligen otro, y si sigue alguno al empezar el día siguiente se va. `DayCycle.OpenDay` fija al abrir cuántos vienen, y `CloseDay` cobra a esos mismos aunque el parque cambie. `Preview` da atractivo, visitantes y satisfacción sin cambiar nada. En la escena hay un camino de regalo desde la entrada hasta Copito, `VisitorView` dibuja a los visitantes y el HUD muestra cuántos hay, cuántos entraron y la satisfacción. Una prueba con 300 visitantes en la grilla de la Reserva confirma que hay unos 50 a la vez y que un día entero de cuadros tarda menos de 0,1 s |
 
-| 7 | Día y noche, y el recuento del día | ver el commit "Día y noche" | `DayLight` mezcla los colores de los momentos del día según la hora: mañana dorada, día neutro, tarde naranja y noche azul, cruzando la medianoche. En la escena, `DayLightView` tiñe la luz global 2D; sus colores y horas se editan en el Inspector y quedan ordenados solos. Hay una cama roja: con E a su lado el jugador duerme hasta las 6 (`GameClock.SecondsUntil`). Si pasa la medianoche, se cierra el día y al despertar aparece el panel del recuento (RF-14) con el reloj detenido hasta pulsar E. Con el panel abierto o en modo edición no se puede dormir |
+| 7 | Día y noche, y el recuento del día | `9a13c579` | `DayLight` mezcla los colores de los momentos del día según la hora: mañana dorada, día neutro, tarde naranja y noche azul, cruzando la medianoche. En la escena, `DayLightView` tiñe la luz global 2D; sus colores y horas se editan en el Inspector y quedan ordenados solos. Hay una cama roja: con E a su lado el jugador duerme hasta las 6 (`GameClock.SecondsUntil`). Si pasa la medianoche, se cierra el día y al despertar aparece el panel del recuento (RF-14) con el reloj detenido hasta pulsar E. Con el panel abierto o en modo edición no se puede dormir |
+
+| 8 | Inventario y recolección | ver el commit "Inventario y recolección" | Dentro de `Inventario/`: `Backpack` es la mochila (bayas, hierbas, ramas, piedras y frutas). `ForageZone` guarda lo que queda por recolectar en el bosque (8 ramas, 6 piedras, 4 hierbas y 8 bayas, según el GDD) o en la selva (frutas, ramas y hierbas). `ForageSystem` repone las dos zonas cada mañana. `HerbRules` usa una hierba de la mochila para acelerar la clínica. Al cerrar el día, hasta 4 bayas y 4 frutas reemplazan raciones (`economia.csv`), una por animal y primero las más caras. El guardado sube a la versión 4 con la mochila y las zonas; una partida vieja carga con todo vacío |
 
 **Orden:** hice la tarea 4 antes que la 3 porque la simulación necesita los rescates: sin ellos no llegan animales y no se sube de nivel.
 
@@ -73,7 +75,7 @@ Conviene repetir la comparación cuando estén los caminos y los empleados.
 
 ## Última corrida de pruebas
 
-- EditMode: total 333, pasaron 333 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 7).
+- EditMode: total 346, pasaron 346 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 8).
 - PlayMode: total 1, pasó 1 y fallaron 0 (`Rescue_park/Logs/tests-playmode.xml`). La prueba sigue a los 3 visitantes del día 1 por el camino hasta que se van y después cierra el día.
 
 ## Números "a balancear"
@@ -94,6 +96,8 @@ Visitantes caminando, también en `AjustesEconomia.asset`:
 | `visitHours` | 2 horas, con la vuelta | Sale de las mismas cuentas (300 × 2 / 12 = 50) |
 | `visitorWalkCellsPerHour` | 60 casillas (1,6 por segundo real) | Un paso tranquilo |
 | `lookHours` | 0,25 horas (9 s reales) frente a cada destino | Sin dato en el GDD |
+
+Recolección en la selva, también en `AjustesEconomia.asset`: `jungleFruits` 8, `jungleBranches` 4 y `jungleHerbs` 3. El GDD dice que la selva "suma frutas, ramas y hierbas", pero sin cantidades.
 
 En `Datos/AjustesAnimales.asset` sigue `normalAttractivenessFactor` = 0,5: un animal "normal" suma la mitad de su atractivo (el GDD solo habla de feliz, triste y enfermo).
 
@@ -131,6 +135,12 @@ En `Datos/AjustesAnimales.asset` sigue `normalAttractivenessFactor` = 0,5: un an
   - Los visitantes fijados al abrir no se guardan todavía (`shortcut:`).
   - Las rutas crean sus arreglos cada vez que un visitante elige destino (`shortcut:`, revisar con el perfilador en Android).
   - En la escena de prueba hay un solo destino, así que los visitantes miran a Copito una y otra vez.
+- **Inventario (tarea 8):**
+  - La mochila no tiene límite, porque el GDD no da uno. `MaxPerKind` = 9.999 solo protege de partidas alteradas.
+  - Cada baya o fruta reemplaza la ración de un animal, empezando por las más caras.
+  - Se comen al cerrar el día, antes de pagar, aunque después no alcance para el resto.
+  - `DayCycle` recibe la mochila en el constructor y le saca las bayas directamente, como hace con la billetera.
+  - La simulación de la economía no recolecta: valida el peor caso.
 - **Dormir (tarea 7):**
   - El día se sigue cerrando a medianoche, y dormir solo adelanta el reloj hasta las 6 (`_wakeHour`, a balancear). Si se duerme entre las 0 y las 6 no hay recuento nuevo.
   - Dormir todavía no guarda la partida (`shortcut:`): la escena de prueba no carga partidas.
@@ -149,6 +159,7 @@ Nuevas:
 1. ¿Cuánto resta del atractivo una basura y cuánto un recinto sucio? ¿Cuánta basura tira un visitante sin basurero cerca?
 2. Con comida básica, "el animal queda a lo más normal": ¿debe valer ya para el atractivo y la satisfacción de ese día, o desde el día siguiente?
 3. ¿Un animal en la caja de transporte cuenta para las metas de nivel?
+5. "Hasta 4 bayas o frutas por zona reemplazan raciones": ¿una baya es la ración completa de un animal? ¿Y cuántas frutas, ramas y hierbas repone la selva? ¿La mochila tiene límite?
 4. ¿Dónde va la entrada del parque? Elegí la esquina (0, 0), que tiene que ser camino. ¿La clínica, los baños y las bancas también necesitan camino (hoy no se revisan)?
 
 ## Lo que se trabó
@@ -169,6 +180,7 @@ Nuevas:
 | 2 | El día completo | ~10 min | 2 |
 | 4 | Rescates diarios | ~5 min | 1 |
 | 3 | Simulación | ~15 min | 3 (la revisión ajustó tolerancias, el caché y el jugador simulado) |
+| 8 | Inventario y recolección | ~15 min | 2 (la revisión pidió reponer las zonas cada mañana, la mochila en el constructor y un tope contra desbordes) |
 | 7 | Día y noche | ~15 min | 2 (la referencia de `Light2D` está en el assembly 2D de URP, y lo que pidió la revisión: no dormir pausado, la hora exacta en double y las claves ordenadas) |
 | 6 | Visitantes en la escena | ~30 min | 3 (cuántos a la vez y lo que pidió la revisión) |
 | 5 | Caminos | ~25 min | 3 (la prueba de estrés y lo que pidió la revisión: consulta sin tocar la grilla, entrada, vista previa de quitar) |

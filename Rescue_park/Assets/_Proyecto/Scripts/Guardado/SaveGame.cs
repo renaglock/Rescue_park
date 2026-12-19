@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using RescueRanch.Animals;
 using RescueRanch.Core;
+using RescueRanch.Inventory;
 using RescueRanch.Sanctuary;
 using UnityEngine;
 
@@ -16,8 +17,11 @@ namespace RescueRanch.Saving
 
         // Los animales van por referencia: escribe el JSON enseguida.
         public static SaveData Capture(Wallet wallet, GameClock clock, ParkGrid grid, CleaningSystem cleaning, IEnumerable<AnimalState> animals,
-            LevelProgress progress)
+            LevelProgress progress, Backpack backpack, ForageZone forest, ForageZone jungle)
         {
+            if (backpack == null) throw new ArgumentNullException(nameof(backpack), "Sin la mochila, la partida perdería lo recolectado");
+            if (forest == null) throw new ArgumentNullException(nameof(forest));
+            if (jungle == null) throw new ArgumentNullException(nameof(jungle));
             if (progress == null) throw new ArgumentNullException(nameof(progress), "Sin el progreso, la partida perdería el nivel");
             return new SaveData
             {
@@ -38,7 +42,10 @@ namespace RescueRanch.Saving
                 poops = cleaning.AllPoops.Where(kv => grid.GetPlacement(kv.Key)?.Item.Kind == ItemKind.Enclosure).OrderBy(kv => kv.Key)
                     .Select(kv => new PoopSave { enclosureId = kv.Key, count = kv.Value })
                     .ToList(),
-                animals = animals.ToList()
+                animals = animals.ToList(),
+                backpack = backpack.ToArray(),
+                forest = forest.ToArray(),
+                jungle = jungle.ToArray()
             };
         }
 
@@ -152,7 +159,19 @@ namespace RescueRanch.Saving
                 animal.enclosureId = 0;
             }
 
+            RestoreForage(data, result);
             return result;
+        }
+
+        // Antes de la versión 4 no había mochila: queda vacía, y las zonas se reponen a la mañana siguiente (ForageSystem).
+        private static void RestoreForage(SaveData data, LoadedGame result)
+        {
+            result.Backpack = new Backpack();
+            result.Forest = new ForageZone(Zone.Forest);
+            result.Jungle = new ForageZone(Zone.Jungle);
+            if (result.Backpack.Load(data.backpack) > 0) result.Repairs.Add("Mochila con valores inválidos");
+            if (result.Forest.Load(data.forest) > 0) result.Repairs.Add("Bosque con valores inválidos");
+            if (result.Jungle.Load(data.jungle) > 0) result.Repairs.Add("Selva con valores inválidos");
         }
 
         private static LevelProgress RestoreProgress(SaveData data, LevelTable levels, List<string> repairs)

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using RescueRanch.Animals;
 using RescueRanch.Core;
+using RescueRanch.Inventory;
 using RescueRanch.Sanctuary;
 
 namespace RescueRanch.Saving
@@ -15,6 +16,9 @@ namespace RescueRanch.Saving
         public List<AnimalState> Animals;
         /// Nivel y metas; null si Restore no recibió la tabla de niveles.
         public LevelProgress Progress;
+        public Backpack Backpack;
+        public ForageZone Forest;
+        public ForageZone Jungle;
         // Lo que no cuadraba y se reparó al cargar (texto de depuración, no para el jugador).
         public List<string> Repairs = new List<string>();
     }

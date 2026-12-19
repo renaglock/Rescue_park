@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RescueRanch.Animals;
 using RescueRanch.Core;
+using RescueRanch.Inventory;
 
 namespace RescueRanch.Sanctuary
 {
@@ -17,6 +18,7 @@ namespace RescueRanch.Sanctuary
 
         private readonly ParkGrid _grid;
         private readonly Wallet _wallet;
+        private readonly Backpack _backpack;
         private readonly LevelProgress _level;
         private readonly CleaningSystem _cleaning;
         private readonly List<AnimalState> _animals;
@@ -33,12 +35,14 @@ namespace RescueRanch.Sanctuary
         /// El recuento, al cerrar cada día.
         public event Action<DaySummary> DayClosed;
 
-        /// animals: la lista del santuario; las crías que nacen se agregan a ella. seed: semilla de la partida.
-        public DayCycle(ParkGrid grid, Wallet wallet, LevelProgress level, CleaningSystem cleaning, List<AnimalState> animals,
+        /// animals: la lista del santuario; las crías que nacen se agregan a ella. backpack: sus bayas y frutas reemplazan
+        /// raciones al cerrar el día. seed: semilla de la partida.
+        public DayCycle(ParkGrid grid, Wallet wallet, Backpack backpack, LevelProgress level, CleaningSystem cleaning, List<AnimalState> animals,
             Func<string, SpeciesData> speciesOf, AnimalSettings animalSettings, EconomySettings economy, int seed)
         {
             _grid = grid ?? throw new ArgumentNullException(nameof(grid));
             _wallet = wallet ?? throw new ArgumentNullException(nameof(wallet));
+            _backpack = backpack ?? throw new ArgumentNullException(nameof(backpack));
             _level = level ?? throw new ArgumentNullException(nameof(level));
             _cleaning = cleaning ?? throw new ArgumentNullException(nameof(cleaning));
             _animals = animals ?? throw new ArgumentNullException(nameof(animals));
@@ -112,6 +116,17 @@ namespace RescueRanch.Sanctuary
             return summary;
         }
 
+        // Hasta freeRationsPerZone bayas (bosque) y otras tantas frutas (selva) salen de la mochila, una por animal. Se comen
+        // aunque después no alcance para pagar el resto: los animales las comieron igual.
+        private int EatForage()
+        {
+            var berries = Math.Min(Math.Min(_backpack.Count(Forage.Berry), _economy.freeRationsPerZone), _animals.Count);
+            var fruits = Math.Min(Math.Min(_backpack.Count(Forage.Fruit), _economy.freeRationsPerZone), _animals.Count - berries);
+            _backpack.TryTake(Forage.Berry, berries);
+            _backpack.TryTake(Forage.Fruit, fruits);
+            return berries + fruits;
+        }
+
         private int DirtyEnclosures() => _grid.Placements.Count(p => p.Item.Kind == ItemKind.Enclosure && _cleaning.IsDirty(p.Id));
 
         // Felicidad de cada animal alojado (los de la caja de transporte no se ven) y lo que suman al atractivo.
@@ -167,7 +182,8 @@ namespace RescueRanch.Sanctuary
                 species.Count, rare, _economy);
             summary.SnackIncome = DayIncome.Snacks(summary.Visitors, services.FoodStalls, _level.Level, _economy);
             _wallet.Add(summary.Income);
-            summary.RationCost = DayIncome.Rations(_animals, _speciesOf, season, _animalSettings, _economy);
+            summary.FreeRations = EatForage();
+            summary.RationCost = DayIncome.Rations(_animals, _speciesOf, season, _animalSettings, _economy, summary.FreeRations);
             summary.RationsPaid = _wallet.TrySpend(summary.RationCost);
         }
 

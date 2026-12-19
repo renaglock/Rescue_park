@@ -44,14 +44,19 @@ namespace RescueRanch.Sanctuary
             return species.DailyRation * (species.Hibernates ? animalSettings.hibernationFoodMultiplier : s.winterRationMultiplier);
         }
 
-        /// Lo que cuestan las raciones del día de todos los animales.
+        /// Lo que cuestan las raciones del día de todos los animales. freeRations: cuántas cubren las bayas y frutas
+        /// recolectadas; cubren las más caras.
         public static int Rations(IEnumerable<AnimalState> animals, Func<string, SpeciesData> speciesOf, Season season, AnimalSettings animalSettings,
-            EconomySettings s)
+            EconomySettings s, int freeRations = 0)
         {
             if (animals == null) throw new ArgumentNullException(nameof(animals));
             if (speciesOf == null) throw new ArgumentNullException(nameof(speciesOf));
+            if (freeRations < 0) throw new ArgumentOutOfRangeException(nameof(freeRations));
+            var rations = new List<float>();
+            foreach (var animal in animals) rations.Add(Ration(speciesOf(animal.speciesId), season, animalSettings, s));
+            rations.Sort();
             var total = 0f;
-            foreach (var animal in animals) total += Ration(speciesOf(animal.speciesId), season, animalSettings, s);
+            for (var i = 0; i < rations.Count - freeRations; i++) total += rations[i];
             return Round(total);
         }
 

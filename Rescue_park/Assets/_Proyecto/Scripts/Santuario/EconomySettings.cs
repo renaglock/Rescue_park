@@ -96,6 +96,19 @@ namespace RescueRanch.Sanctuary
         [Tooltip("Basuras que deja en el suelo cada visitante que no alcanza a usar un basurero")]
         public float litterPerUnservedVisitor = 0.2f;
 
+        [Header("Recolección (GDD, vecinos; la selva, a balancear)")]
+        [Tooltip("Lo que repone el bosque cada mañana")]
+        public int forestBranches = 8;
+        public int forestStones = 6;
+        public int forestHerbs = 4;
+        public int forestBerries = 8;
+        [Tooltip("A balancear: el GDD dice que la selva suma frutas, ramas y hierbas, sin cantidades")]
+        public int jungleFruits = 8;
+        public int jungleBranches = 4;
+        public int jungleHerbs = 3;
+        [Tooltip("Raciones que reemplazan las bayas (bosque) y las frutas (selva) de la mochila cada día, por zona (economia.csv)")]
+        public int freeRationsPerZone = 4;
+
         [Header("Visitantes caminando (a balancear)")]
         [Tooltip("Hora en que abre el parque (el GDD dice que los visitantes llegan solo de día)")]
         public float openHour = 7f;
@@ -135,6 +148,14 @@ namespace RescueRanch.Sanctuary
             reserveShopSpendCap = Math.Max(0f, reserveShopSpendCap);
             winterRationMultiplier = Math.Max(0f, winterRationMultiplier);
             litterPerUnservedVisitor = Math.Max(0f, litterPerUnservedVisitor);
+            forestBranches = Math.Max(0, forestBranches);
+            forestStones = Math.Max(0, forestStones);
+            forestHerbs = Math.Max(0, forestHerbs);
+            forestBerries = Math.Max(0, forestBerries);
+            jungleFruits = Math.Max(0, jungleFruits);
+            jungleBranches = Math.Max(0, jungleBranches);
+            jungleHerbs = Math.Max(0, jungleHerbs);
+            freeRationsPerZone = Math.Max(0, freeRationsPerZone);
             openHour = Math.Max(0f, Math.Min(23f, openHour));
             closeHour = Math.Max(openHour + 1f, Math.Min(24f, closeHour));
             visitHours = Math.Max(0.1f, Math.Min(closeHour - openHour, visitHours));

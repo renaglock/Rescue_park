@@ -62,6 +62,14 @@ MonoBehaviour:
     jungleRescueShareWhileMissing: 0.6666667
     jungleRescueShareAfter: 0.5
     litterPerUnservedVisitor: 0.2
+    forestBranches: 8
+    forestStones: 6
+    forestHerbs: 4
+    forestBerries: 8
+    jungleFruits: 8
+    jungleBranches: 4
+    jungleHerbs: 3
+    freeRationsPerZone: 4
     openHour: 7
     closeHour: 21
     visitHours: 2

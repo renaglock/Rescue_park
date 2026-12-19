@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using RescueRanch.Animals;
 using RescueRanch.Core;
+using RescueRanch.Inventory;
 using RescueRanch.Sanctuary;
 
 namespace RescueRanch.Tests
@@ -17,6 +18,7 @@ namespace RescueRanch.Tests
         private EconomySettings _economy;
         private ParkGrid _grid;
         private Wallet _wallet;
+        private Backpack _backpack;
         private LevelProgress _level;
         private List<AnimalState> _animals;
         private int _enclosureId;
@@ -32,13 +34,14 @@ namespace RescueRanch.Tests
             _wallet = new Wallet(600);
             _level = new LevelProgress(TestData.Levels);
             _animals = new List<AnimalState>();
+            _backpack = new Backpack();
         }
 
         [TearDown]
         public void TearDown() => TestData.DestroySpecies(_species);
 
         private DayCycle Cycle(int seed = 1) =>
-            new DayCycle(_grid, _wallet, _level, new CleaningSystem(_animalSettings), _animals, id => _species[id], _animalSettings, _economy, seed);
+            new DayCycle(_grid, _wallet, _backpack, _level, new CleaningSystem(_animalSettings), _animals, id => _species[id], _animalSettings, _economy, seed);
 
         private AnimalState Add(string species = "Conejo", Sex sex = Sex.Male, bool housed = true, int happyDays = 0)
         {
@@ -225,6 +228,54 @@ namespace RescueRanch.Tests
             Assert.AreEqual(preview.Visitors, closed.Visitors);
             Assert.AreEqual(preview.Satisfaction, closed.Satisfaction);
             Assert.AreEqual(preview.Attractiveness, closed.Attractiveness);
+        }
+
+        [Test]
+        public void CloseDay_BerriesInTheBackpack_ReplaceRations()
+        {
+            var cycle = Cycle();
+            Add();
+            Add(sex: Sex.Female);
+            _backpack.Add(Forage.Berry, 10);
+            _backpack.Add(Forage.Fruit, 1);
+            var day = cycle.CloseDay(2, Season.Spring, 0);
+            Assert.AreEqual(2, day.FreeRations, "Una por animal");
+            Assert.AreEqual(0, day.RationCost);
+            Assert.AreEqual(8, _backpack.Count(Forage.Berry), "Se comen las bayas primero");
+            Assert.AreEqual(1, _backpack.Count(Forage.Fruit));
+        }
+
+        [Test]
+        public void CloseDay_ManyAnimals_AtMostFourPerZone_FruitsCoverWhatBerriesDoNot()
+        {
+            var cycle = Cycle();
+            for (var i = 0; i < 9; i++) Add();
+            _backpack.Add(Forage.Berry, 2);
+            _backpack.Add(Forage.Fruit, 10);
+            var day = cycle.CloseDay(2, Season.Spring, 0);
+            Assert.AreEqual(2 + 4, day.FreeRations, "2 bayas y el tope de 4 frutas");
+            Assert.AreEqual(0, _backpack.Count(Forage.Berry));
+            Assert.AreEqual(6, _backpack.Count(Forage.Fruit));
+        }
+
+        [Test]
+        public void CloseDay_NoAnimals_KeepsTheBerries()
+        {
+            _backpack.Add(Forage.Berry, 3);
+            Assert.AreEqual(0, Cycle().CloseDay(2, Season.Spring, 0).FreeRations);
+            Assert.AreEqual(3, _backpack.Count(Forage.Berry));
+        }
+
+        [Test]
+        public void CloseDay_ForageIsEatenBeforePaying()
+        {
+            var cycle = Cycle();
+            Add();
+            Add();
+            _backpack.Add(Forage.Berry, 1);
+            var day = cycle.CloseDay(30, Season.Spring, 0);
+            Assert.AreEqual(1, day.FreeRations);
+            Assert.AreEqual(0, _backpack.Count(Forage.Berry), "Se comen antes de pagar, alcance o no para el resto");
         }
     }
 }

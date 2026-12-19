@@ -61,7 +61,8 @@ namespace RescueRanch.Tests
             Wallet = new Wallet(600);
             Level = new LevelProgress(TestData.Levels);
             LevelTerrain.Apply(Grid, Level.Current);
-            _cycle = new DayCycle(Grid, Wallet, Level, new CleaningSystem(new AnimalSettings()), _animals, id => _species[id], new AnimalSettings(),
+            // El jugador simulado no recolecta: valida el peor caso, con todas las raciones pagadas.
+            _cycle = new DayCycle(Grid, Wallet, new RescueRanch.Inventory.Backpack(), Level, new CleaningSystem(new AnimalSettings()), _animals, id => _species[id], new AnimalSettings(),
                 _economy, seed);
 
             TryPlace("ClinicaVeterinaria", free: true);

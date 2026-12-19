@@ -23,6 +23,8 @@ namespace RescueRanch.Sanctuary
         /// Ingresos del día.
         public int Income => TicketIncome + ShopIncome + SnackIncome;
         public int RationCost { get; set; }
+        /// Raciones que cubrieron las bayas y frutas de la mochila (ya descontadas de RationCost).
+        public int FreeRations { get; set; }
         /// false: no alcanzaron las monedas y comieron comida básica gratis (nadie cuenta como feliz ese día).
         public bool RationsPaid { get; set; }
         /// Basura que quedó en el suelo por falta de basureros.

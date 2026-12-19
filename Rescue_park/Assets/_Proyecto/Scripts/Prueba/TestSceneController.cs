@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RescueRanch.Animals;
 using RescueRanch.Core;
+using RescueRanch.Inventory;
 using RescueRanch.Sanctuary;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -50,6 +51,8 @@ namespace RescueRanch.Playtest
         public CleaningSystem Cleaning { get; private set; }
         public AnimalSettings Settings { get; private set; }
         public LevelProgress Level { get; private set; }
+        /// La mochila y lo que hay para recolectar en el bosque y la selva.
+        public ForageSystem Forage { get; private set; }
         public DayCycle Days { get; private set; }
         /// El recuento del último día cerrado; null hasta la primera medianoche.
         public DaySummary LastDay { get; private set; }
@@ -103,7 +106,9 @@ namespace RescueRanch.Playtest
             _animals.Add(Rabbit);
             Level = new LevelProgress(_levels);
             // En la escena de prueba solo hay conejos: las crías de Copito también lo son.
-            Days = new DayCycle(Grid, Wallet, Level, Cleaning, _animals, _ => _rabbitSpecies, Settings, _economySettings.Settings, 1);
+            Forage = new ForageSystem(Clock, _economySettings.Settings, new Backpack(), new ForageZone(Zone.Forest), new ForageZone(Zone.Jungle));
+            Forage.ReplenishZones();
+            Days = new DayCycle(Grid, Wallet, Forage.Backpack, Level, Cleaning, _animals, _ => _rabbitSpecies, Settings, _economySettings.Settings, 1);
             Editor.EnclosureHasAnimals = id => id == Rabbit.enclosureId;
             Crowd = new VisitorCrowd(Grid, _economySettings.Settings);
             PlaceRabbitInEnclosure();
