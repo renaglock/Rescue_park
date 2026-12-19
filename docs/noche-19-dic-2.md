@@ -37,3 +37,12 @@ Si se acaba el uso a mitad de camino, lo que quede hecho debe estar en verde y c
 
 - Agrega una sección "Segunda tanda" a `docs/reporte-noche-19-dic.md` con lo mismo que la primera: lo hecho, el resumen de las pruebas, los números "a balancear", las decisiones, lo trabado y qué probar en el Editor. Para la escena de prueba, explica paso a paso cómo abrirla y qué tocar.
 - Actualiza "Estado del proyecto" en `CLAUDE.md` y haz el commit.
+
+## Lecciones (agregado durante la noche)
+
+- Lee `docs/lecciones.md` ahora, y otra vez antes de cada tarea que toque lo mismo.
+- Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea en `docs/lecciones.md`, en el mismo commit de la tarea: qué pasó y la regla para que no se repita.
+- En el reporte, anota cuánto tardó cada tarea y cuántos intentos necesitó, para calcular cuántas tareas caben en una noche.
+- Al terminar:
+  - agrega `docs/lecciones.md` a la tabla de documentos de `CLAUDE.md`, con la regla "léelo antes de empezar";
+  - junta en `docs/noche-reglas.md` las reglas que sirven para cualquier noche (las de las dos tandas y las lecciones), para que la próxima noche solo haya que escribir la lista de tareas.

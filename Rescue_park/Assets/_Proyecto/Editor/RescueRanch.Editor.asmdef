@@ -2,7 +2,10 @@
     "name": "RescueRanch.Editor",
     "rootNamespace": "RescueRanch.EditorTools",
     "references": [
-        "RescueRanch"
+        "RescueRanch",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Universal.2D.Runtime"
     ],
     "includePlatforms": [
         "Editor"

@@ -1,0 +1,102 @@
+using System.IO;
+using RescueRanch.Animals;
+using RescueRanch.Playtest;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+
+namespace RescueRanch.EditorTools
+{
+    // Arma Escenas/Prueba.unity desde cero: cámara Pixel Perfect que sigue al personaje, luz global,
+    // la grilla de prueba con el conejo y el modo edición. En modo batch:
+    // -executeMethod RescueRanch.EditorTools.TestSceneBuilder.Build
+    public static class TestSceneBuilder
+    {
+        public const string ScenePath = "Assets/_Proyecto/Escenas/Prueba.unity";
+        public const string ControlsPath = "Assets/_Proyecto/Settings/Controles.inputactions";
+
+        [MenuItem("Rescue Ranch/Armar escena de prueba")]
+        public static void Build()
+        {
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            var controls = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath);
+            if (controls == null) throw new FileNotFoundException("Faltan los controles", ControlsPath);
+
+            var light = new GameObject("Luz global").AddComponent<Light2D>();
+            light.lightType = Light2D.LightType.Global;
+
+            var player = Square("Jugador", new Color32(236, 120, 72, 255), 5, new Vector3(6f, 3f), new Vector3(0.75f, 1.25f, 1f));
+            var rabbit = Square("Conejo", new Color32(245, 240, 230, 255), 4, Vector3.zero, new Vector3(0.75f, 0.75f, 1f));
+
+            var cameraGo = new GameObject("Main Camera") { tag = "MainCamera" };
+            cameraGo.transform.position = new Vector3(player.position.x, player.position.y, -10f);
+            var camera = cameraGo.AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = 180f / 16f / 2f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color32(40, 44, 52, 255);
+            cameraGo.AddComponent<AudioListener>();
+            cameraGo.AddComponent<UniversalAdditionalCameraData>();
+            // Los mismos valores que la Main Camera de SampleScene (CLAUDE.md: no se cambian).
+            var pixelPerfect = cameraGo.AddComponent<PixelPerfectCamera>();
+            pixelPerfect.assetsPPU = 16;
+            pixelPerfect.refResolutionX = 320;
+            pixelPerfect.refResolutionY = 180;
+            pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.Letterbox;
+            pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
+            Set(cameraGo.AddComponent<CameraFollow>(), "_target", player);
+
+            var park = new GameObject("Parque");
+            var controller = park.AddComponent<TestSceneController>();
+            var settings = AssetDatabase.LoadAssetAtPath<AnimalSettingsAsset>(AnimalSettingsAssetCreator.AssetPath);
+            var species = AssetDatabase.LoadAssetAtPath<SpeciesData>($"{SpeciesImporter.AssetFolder}/Conejo.asset");
+            var so = new SerializedObject(controller);
+            so.FindProperty("_controls").objectReferenceValue = controls;
+            so.FindProperty("_rabbitSpecies").objectReferenceValue = species;
+            so.FindProperty("_animalSettings").objectReferenceValue = settings;
+            so.FindProperty("_player").objectReferenceValue = player;
+            so.FindProperty("_rabbit").objectReferenceValue = rabbit;
+            so.FindProperty("_catalogCsv").stringValue = File.ReadAllText(CatalogCsvPath);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            Set(park.AddComponent<ParkView>(), "_scene", controller);
+            var editMode = park.AddComponent<EditModeController>();
+            Set(editMode, "_scene", controller);
+            Set(editMode, "_camera", camera);
+            var hud = park.AddComponent<DebugHud>();
+            Set(hud, "_scene", controller);
+            Set(hud, "_editMode", editMode);
+            Set(player.gameObject.AddComponent<PlayerMover>(), "_scene", controller);
+
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            Debug.Log($"[TestSceneBuilder] Escena guardada en {ScenePath}");
+        }
+
+        private static string CatalogCsvPath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "docs", "datos", "catalogo.csv"));
+
+        private static Transform Square(string name, Color color, int order, Vector3 position, Vector3 scale)
+        {
+            var go = new GameObject(name);
+            go.transform.position = position;
+            go.transform.localScale = scale;
+            // El sprite se genera al jugar (PixelSquare); aquí solo queda el renderer con su color.
+            go.AddComponent<SpriteRenderer>().sortingOrder = order;
+            var so = new SerializedObject(go.AddComponent<SquareSprite>());
+            so.FindProperty("_color").colorValue = color;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return go.transform;
+        }
+
+        private static void Set(Object target, string field, Object value)
+        {
+            var so = new SerializedObject(target);
+            so.FindProperty(field).objectReferenceValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+}

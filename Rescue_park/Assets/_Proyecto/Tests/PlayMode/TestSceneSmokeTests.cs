@@ -1,0 +1,73 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using RescueRanch.Playtest;
+using RescueRanch.Sanctuary;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+#if UNITY_EDITOR
+using UnityEditor.SceneManagement;
+#endif
+
+namespace RescueRanch.Tests
+{
+    public class TestSceneSmokeTests
+    {
+        private const string ScenePath = "Assets/_Proyecto/Escenas/Prueba.unity";
+        private readonly List<string> _errors = new List<string>();
+
+        private void OnLog(string message, string stackTrace, LogType type)
+        {
+            if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) _errors.Add($"{type}: {message}");
+        }
+
+        [UnityTest]
+        public IEnumerator TheTestSceneLoadsAndTheEditorWorks()
+        {
+            _errors.Clear();
+            Application.logMessageReceived += OnLog;
+            try
+            {
+#if UNITY_EDITOR
+                yield return EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+                Assert.Ignore("Solo corre en el Editor");
+#endif
+                for (var i = 0; i < 10; i++) yield return null;
+
+                var scene = Object.FindFirstObjectByType<TestSceneController>();
+                var view = Object.FindFirstObjectByType<ParkView>();
+                var editMode = Object.FindFirstObjectByType<EditModeController>();
+                Assert.IsNotNull(scene, "Falta TestSceneController");
+                Assert.IsNotNull(scene.Rabbit, "Falta el conejo");
+                Assert.AreEqual(1, view.PlacementViewCount, "Se dibuja el recinto del conejo");
+
+                editMode.SetEditing(true);
+                Assert.IsTrue(scene.Clock.IsPaused, "El modo edición pausa el reloj");
+                var coins = scene.Wallet.Coins;
+                var bush = scene.FindItem("Arbusto");
+                Assert.AreEqual(EditError.None, scene.Editor.Place(bush, 12, 6));
+                yield return null;
+                Assert.AreEqual(2, view.PlacementViewCount);
+                Assert.AreEqual(coins - bush.Cost, scene.Wallet.Coins);
+
+                Assert.AreEqual(EditError.None, scene.Editor.RemoveAt(12, 6));
+                yield return null;
+                Assert.AreEqual(1, view.PlacementViewCount);
+                Assert.AreEqual(coins, scene.Wallet.Coins);
+
+                editMode.SetEditing(false);
+                Assert.IsFalse(scene.Clock.IsPaused);
+                for (var i = 0; i < 10; i++) yield return null;
+            }
+            finally
+            {
+                Application.logMessageReceived -= OnLog;
+            }
+
+            Assert.IsEmpty(_errors, string.Join("\n", _errors));
+        }
+    }
+}

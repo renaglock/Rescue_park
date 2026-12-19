@@ -1,0 +1,28 @@
+# Lecciones aprendidas
+
+Son reglas que salieron de errores o de tiempo perdido. Léelas antes de empezar a trabajar.
+
+Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea aquí, en el mismo commit de la tarea: qué pasó y la regla para que no se repita. Si una lección deja de servir, bórrala. Que cada lección quepa en una o dos líneas.
+
+## Unity en modo batch
+
+- (19 dic) Sin Unity Hub abierto, el modo batch termina con el código 198 ("No valid Unity Editor license found"). Antes de la primera compilación, revisa que Unity Hub esté corriendo. Si no lo está, ábrelo y espera a que cargue la sesión.
+- (19 dic) Una corrida fallida puede dejar `Temp/UnityLockfile` aunque no haya ningún Unity abierto. Antes de borrarlo, confirma con `tasklist` que no hay un proceso `Unity.exe`.
+- (19 dic) Los `.meta` los crea Unity al importar. Después de crear archivos dentro de `Assets`, corre el modo batch antes del commit.
+
+## C# en Unity
+
+- (19 dic) Si un campo falta en el JSON, `JsonUtility` le deja su valor inicial. Un campo de versión tiene que partir en 0 para poder detectar partidas sin versión.
+- (19 dic) El namespace `RescueRanch.Editor` tapa a la clase `UnityEditor.Editor`. El código de editor usa `RescueRanch.EditorTools`.
+- (19 dic) Git no guarda carpetas vacías: llevan un `.gitkeep`.
+
+## Lo que funcionó (repetirlo)
+
+- (19 dic) Pruebas primero, código después, y un commit por tarea con todo en verde. Ninguna tarea de la primera tanda se trabó.
+- (19 dic) La prueba de estrés con semilla fija encuentra errores del editor sin que nadie mire. Cada regla nueva del editor entra también en ella.
+- (19 dic) Una prueba PlayMode carga una escena sin ponerla en Build Settings con `EditorSceneManager.LoadSceneAsyncInPlayMode` (dentro de `#if UNITY_EDITOR`), y así no se toca `ProjectSettings`.
+- (19 dic) Si la tarea siguiente se adelanta mientras se espera otra cosa, sus archivos van fuera de `Assets` (en el scratchpad) hasta cerrar la tarea actual, para que su compilación y su commit no se mezclen.
+
+## Tamaño de una noche
+
+- (19 dic) Primera tanda: 9 tareas de lógica en unos 30 minutos, con el 34 % del uso del plan.
