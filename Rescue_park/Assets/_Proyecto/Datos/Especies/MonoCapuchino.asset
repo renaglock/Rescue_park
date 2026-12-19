@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5e18044a1af0a64b8211f8bc8898021, type: 3}
+  m_Name: MonoCapuchino
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Animals.SpeciesData
+  _id: MonoCapuchino
+  _zone: 1
+  _isRare: 0
+  _minEnclosure: 1
+  _happyAttractiveness: 9
+  _dailyRation: 6
+  _adultWeightMinKg: 2.5
+  _adultWeightMaxKg: 4
+  _breedingSeasons: 15
+  _gestationDays: 12
+  _laysEggs: 0
+  _litterMin: 1
+  _litterMax: 1
+  _motherRestDays: 44
+  _adultAtDays: 28
+  _babiesPerYearPerPair: 0.5
+  _traitNote: Si se aburre, roba gorros
+  _foodPerDay: 50
+  _waterPerDay: 60
+  _funPerDay: 40

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5e18044a1af0a64b8211f8bc8898021, type: 3}
+  m_Name: Ardilla
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Animals.SpeciesData
+  _id: Ardilla
+  _zone: 0
+  _isRare: 0
+  _minEnclosure: 0
+  _happyAttractiveness: 5
+  _dailyRation: 3
+  _adultWeightMinKg: 0.25
+  _adultWeightMaxKg: 0.35
+  _breedingSeasons: 3
+  _gestationDays: 3
+  _laysEggs: 0
+  _litterMin: 1
+  _litterMax: 3
+  _motherRestDays: 7
+  _adultAtDays: 21
+  _babiesPerYearPerPair: 2.9
+  _traitNote: Esconde nueces; a veces brota un arbolito
+  _foodPerDay: 50
+  _waterPerDay: 60
+  _funPerDay: 40
