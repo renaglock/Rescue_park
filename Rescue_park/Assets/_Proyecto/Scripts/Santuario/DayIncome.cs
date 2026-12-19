@@ -45,10 +45,11 @@ namespace RescueRanch.Sanctuary
         }
 
         /// Lo que cuestan las raciones del día de todos los animales. freeRations: cuántas cubren las bayas y frutas
-        /// recolectadas; cubren las más caras.
+        /// recolectadas; cubren las más caras. discount: la fracción que se descuenta del resto (Tito con 3 corazones).
         public static int Rations(IEnumerable<AnimalState> animals, Func<string, SpeciesData> speciesOf, Season season, AnimalSettings animalSettings,
-            EconomySettings s, int freeRations = 0)
+            EconomySettings s, int freeRations = 0, float discount = 0f)
         {
+            if (discount < 0f || discount > 1f) throw new ArgumentOutOfRangeException(nameof(discount));
             if (animals == null) throw new ArgumentNullException(nameof(animals));
             if (speciesOf == null) throw new ArgumentNullException(nameof(speciesOf));
             if (freeRations < 0) throw new ArgumentOutOfRangeException(nameof(freeRations));
@@ -57,7 +58,7 @@ namespace RescueRanch.Sanctuary
             rations.Sort();
             var total = 0f;
             for (var i = 0; i < rations.Count - freeRations; i++) total += rations[i];
-            return Round(total);
+            return Round(total * (1f - discount));
         }
 
         private static int Round(double value) => (int)Math.Round(value, MidpointRounding.AwayFromZero);

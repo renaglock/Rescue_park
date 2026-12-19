@@ -19,12 +19,14 @@ namespace RescueRanch.Animals
             return HealthChange.GotSick;
         }
 
-        public static bool SendToClinic(AnimalState animal, AnimalSettings s)
+        /// daysMultiplier: Ana con 3 corazones acorta la cura (NeighborSystem.ClinicDaysMultiplier).
+        public static bool SendToClinic(AnimalState animal, AnimalSettings s, float daysMultiplier = 1f)
         {
+            if (daysMultiplier <= 0f || daysMultiplier > 1f) throw new ArgumentOutOfRangeException(nameof(daysMultiplier));
             if (!animal.isSick || animal.inClinic) return false;
             animal.inClinic = true;
             animal.herbsGiven = false;
-            animal.recoveryDaysLeft = s.clinicCureDays;
+            animal.recoveryDaysLeft = s.clinicCureDays * daysMultiplier;
             return true;
         }
 

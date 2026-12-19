@@ -70,6 +70,12 @@ MonoBehaviour:
     jungleBranches: 4
     jungleHerbs: 3
     freeRationsPerZone: 4
+    talkPoints: 1
+    errandPoints: 3
+    heartThresholds: 050000000c00000015000000200000002d000000
+    titoRationDiscount: 0.2
+    anaClinicSpeedup: 0.25
+    errandRepeatExtra: 1
     openHour: 7
     closeHour: 21
     visitHours: 2

@@ -41,7 +41,7 @@ namespace RescueRanch.Tests
         public void TearDown() => TestData.DestroySpecies(_species);
 
         private DayCycle Cycle(int seed = 1) =>
-            new DayCycle(_grid, _wallet, _backpack, _level, new CleaningSystem(_animalSettings), _animals, id => _species[id], _animalSettings, _economy, seed);
+            new DayCycle(_grid, _wallet, _backpack, TestData.Neighbors, _level, new CleaningSystem(_animalSettings), _animals, id => _species[id], _animalSettings, _economy, seed);
 
         private AnimalState Add(string species = "Conejo", Sex sex = Sex.Male, bool housed = true, int happyDays = 0)
         {

@@ -76,6 +76,12 @@ namespace RescueRanch.EditorTools
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MissionData>(AssetDatabase.GUIDToAssetPath(guid))).OrderBy(m => m.Number).ToList();
             missions.arraySize = missionAssets.Count;
             for (var i = 0; i < missionAssets.Count; i++) missions.GetArrayElementAtIndex(i).objectReferenceValue = missionAssets[i];
+            NeighborAssetCreator.Create();
+            var neighbors = so.FindProperty("_neighbors");
+            var neighborAssets = AssetDatabase.FindAssets("t:NeighborData", new[] { NeighborAssetCreator.Folder })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<RescueRanch.Neighbors.NeighborData>(AssetDatabase.GUIDToAssetPath(guid))).ToList();
+            neighbors.arraySize = neighborAssets.Count;
+            for (var i = 0; i < neighborAssets.Count; i++) neighbors.GetArrayElementAtIndex(i).objectReferenceValue = neighborAssets[i];
             var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);
             if (catalog == null) throw new FileNotFoundException("Falta el catálogo: corre antes Rescue Ranch > Importar catálogo", CatalogImporter.CatalogPath);
             so.FindProperty("_catalog").objectReferenceValue = catalog;

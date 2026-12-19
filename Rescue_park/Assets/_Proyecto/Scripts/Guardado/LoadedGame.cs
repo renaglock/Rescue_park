@@ -21,6 +21,8 @@ namespace RescueRanch.Saving
         public ForageZone Jungle;
         /// El estado de las misiones tal como se guardó; MissionSystem.Load lo valida (necesita las misiones).
         public int[] Missions;
+        /// La amistad tal como se guardó; NeighborSystem.Load la valida (necesita los vecinos).
+        public int[] Neighbors;
         // Lo que no cuadraba y se reparó al cargar (texto de depuración, no para el jugador).
         public List<string> Repairs = new List<string>();
     }

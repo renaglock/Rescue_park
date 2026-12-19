@@ -18,6 +18,12 @@ namespace RescueRanch.Tests
         public static RescueRanch.Missions.MissionSystem Missions =>
             _missions ??= new RescueRanch.Missions.MissionSystem(RescueRanch.Missions.MissionData.CreateDefaults());
 
+        private static RescueRanch.Neighbors.NeighborSystem _neighbors;
+
+        /// Vecinos sin amistad todavía; compartido y sin cambios (las pruebas que lo cambian crean el suyo).
+        public static RescueRanch.Neighbors.NeighborSystem Neighbors =>
+            _neighbors ??= new RescueRanch.Neighbors.NeighborSystem(RescueRanch.Neighbors.NeighborData.CreateDefaults(), new RescueRanch.Sanctuary.EconomySettings());
+
         public static RescueRanch.Sanctuary.LevelProgress Reserve() => new RescueRanch.Sanctuary.LevelProgress(Levels, Levels.MaxLevel);
 
         /// Las 16 especies de especies.csv por id. Quien las pide las destruye con DestroySpecies.

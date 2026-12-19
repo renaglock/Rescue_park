@@ -34,6 +34,8 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 
 - (19 dic) Dentro de una clase con una propiedad llamada igual que un enum (`Forage`), el nombre apunta a la propiedad: usa el nombre completo del enum.
 
+- (19 dic) Los creadores de assets no sobrescriben los que existen: si agregas un campo a `CreateDefaults`, borra y vuelve a crear esos assets, o el campo queda en su valor por defecto.
+
 ## Herramientas
 
 - (19 dic) Un script de Python con muchas ediciones que se corta en la segunda deja el código a medias y no se puede volver a correr igual. Antes de escribir, comprueba que todos los textos a reemplazar existan; o haz un script por archivo.

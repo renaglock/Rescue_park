@@ -219,7 +219,7 @@ namespace RescueRanch.Tests
             LevelTerrain.Apply(grid, progress.Current);
             progress.UnlockSpecies("Tortuga");
             var settings = new AnimalSettings();
-            var data = SaveGame.Capture(_wallet, new GameClock(), grid, new CleaningSystem(settings), new List<AnimalState>(), progress, new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions);
+            var data = SaveGame.Capture(_wallet, new GameClock(), grid, new CleaningSystem(settings), new List<AnimalState>(), progress, new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors);
             var loaded = SaveGame.Restore(SaveGame.FromJson(SaveGame.ToJson(data)), _ => null, settings, _table);
             Assert.AreEqual(24, loaded.Grid.OpenWidth);
             Assert.AreEqual(14, loaded.Grid.OpenHeight);

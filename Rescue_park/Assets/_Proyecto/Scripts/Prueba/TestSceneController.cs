@@ -4,6 +4,7 @@ using RescueRanch.Animals;
 using RescueRanch.Core;
 using RescueRanch.Inventory;
 using RescueRanch.Missions;
+using RescueRanch.Neighbors;
 using RescueRanch.Sanctuary;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -30,6 +31,7 @@ namespace RescueRanch.Playtest
         [Tooltip("Arbusto de bayas: con E se recoge una del bosque (los mapas de afuera llegan con el arte)")]
         [SerializeField] private Transform _berryBush;
         [SerializeField] private MissionData[] _missions;
+        [SerializeField] private NeighborData[] _neighbors;
         [Tooltip("A balancear: a qué hora despierta el jugador al dormir")]
         [SerializeField] private float _wakeHour = 6f;
         [SerializeField] private int _width = 20;
@@ -60,6 +62,8 @@ namespace RescueRanch.Playtest
         public ForageSystem Forage { get; private set; }
         /// Las misiones de historia; la 1 ya está hecha (Copito llegó con ella).
         public MissionSystem Missions { get; private set; }
+        /// Rosa, Ana y Tito; la amistad todavía no se juega en la escena.
+        public NeighborSystem Neighbors { get; private set; }
         public DayCycle Days { get; private set; }
         /// El recuento del último día cerrado; null hasta la primera medianoche.
         public DaySummary LastDay { get; private set; }
@@ -80,7 +84,8 @@ namespace RescueRanch.Playtest
         private void Awake()
         {
             if (_controls == null || _catalog == null || _rabbitSpecies == null || _animalSettings == null || _economySettings == null || _levels == null
-                || _player == null || _rabbit == null || _bed == null || _berryBush == null || _missions == null || _missions.Length == 0)
+                || _player == null || _rabbit == null || _bed == null || _berryBush == null || _missions == null || _missions.Length == 0
+                || _neighbors == null || _neighbors.Length == 0)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escena de prueba");
             Settings = _animalSettings.Settings;
             Catalog = _catalog.Items.Select(i => i.Definition).ToList();
@@ -115,7 +120,8 @@ namespace RescueRanch.Playtest
             // En la escena de prueba solo hay conejos: las crías de Copito también lo son.
             Forage = new ForageSystem(Clock, _economySettings.Settings, new Backpack(), new ForageZone(Zone.Forest), new ForageZone(Zone.Jungle));
             Forage.ReplenishZones();
-            Days = new DayCycle(Grid, Wallet, Forage.Backpack, Level, Cleaning, _animals, _ => _rabbitSpecies, Settings, _economySettings.Settings, 1);
+            Neighbors = new NeighborSystem(_neighbors, _economySettings.Settings);
+            Days = new DayCycle(Grid, Wallet, Forage.Backpack, Neighbors, Level, Cleaning, _animals, _ => _rabbitSpecies, Settings, _economySettings.Settings, 1);
             Editor.EnclosureHasAnimals = id => id == Rabbit.enclosureId;
             Crowd = new VisitorCrowd(Grid, _economySettings.Settings);
             Missions = new MissionSystem(_missions);
@@ -210,6 +216,7 @@ namespace RescueRanch.Playtest
         {
             // shortcut: las crías que nazcan entran a la lista, pero solo Copito tiene barras, sprite y cuidado en la escena.
             LastDay = Days.CloseDay(day - 1, GameClock.SeasonOf(day - 1), 0);
+            Neighbors.NewDay(Level.Level);
             UpdateAttractiveness();
         }
 

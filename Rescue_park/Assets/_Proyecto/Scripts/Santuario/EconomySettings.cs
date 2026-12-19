@@ -109,6 +109,18 @@ namespace RescueRanch.Sanctuary
         [Tooltip("Raciones que reemplazan las bayas (bosque) y las frutas (selva) de la mochila cada día, por zona (economia.csv)")]
         public int freeRationsPerZone = 4;
 
+        [Header("Amistad (GDD; lo marcado, a balancear)")]
+        public int talkPoints = 1;
+        public int errandPoints = 3;
+        [Tooltip("Puntos en total para cada corazón, de 1 a 5")]
+        public int[] heartThresholds = { 5, 12, 21, 32, 45 };
+        [Tooltip("Tito con 3 corazones: la comida de los animales cuesta menos (economia.csv)")]
+        public float titoRationDiscount = 0.2f;
+        [Tooltip("A balancear: Ana con 3 corazones, las curas en la clínica tardan esta fracción menos")]
+        public float anaClinicSpeedup = 0.25f;
+        [Tooltip("A balancear: después del sexto encargo se repiten pidiendo esta cantidad más por vuelta")]
+        public int errandRepeatExtra = 1;
+
         [Header("Visitantes caminando (a balancear)")]
         [Tooltip("Hora en que abre el parque (el GDD dice que los visitantes llegan solo de día)")]
         public float openHour = 7f;
@@ -156,6 +168,12 @@ namespace RescueRanch.Sanctuary
             jungleBranches = Math.Max(0, jungleBranches);
             jungleHerbs = Math.Max(0, jungleHerbs);
             freeRationsPerZone = Math.Max(0, freeRationsPerZone);
+            talkPoints = Math.Max(0, talkPoints);
+            errandPoints = Math.Max(0, errandPoints);
+            heartThresholds ??= new int[0];
+            titoRationDiscount = Math.Max(0f, Math.Min(1f, titoRationDiscount));
+            anaClinicSpeedup = Math.Max(0f, Math.Min(0.9f, anaClinicSpeedup));
+            errandRepeatExtra = Math.Max(0, errandRepeatExtra);
             openHour = Math.Max(0f, Math.Min(23f, openHour));
             closeHour = Math.Max(openHour + 1f, Math.Min(24f, closeHour));
             visitHours = Math.Max(0.1f, Math.Min(closeHour - openHour, visitHours));

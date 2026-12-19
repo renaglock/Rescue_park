@@ -4,6 +4,7 @@ using System.Linq;
 using RescueRanch.Animals;
 using RescueRanch.Core;
 using RescueRanch.Missions;
+using RescueRanch.Neighbors;
 using RescueRanch.Sanctuary;
 
 namespace RescueRanch.Tests
@@ -43,13 +44,19 @@ namespace RescueRanch.Tests
         private readonly EconomySettings _economy = new EconomySettings();
         private readonly Random _random;
         private readonly DayCycle _cycle;
+        private readonly List<NeighborData> _neighborData = NeighborData.CreateDefaults();
+        private readonly NeighborSystem _neighbors;
+        private readonly bool _friendly;
         private readonly List<AnimalState> _animals = new List<AnimalState>();
         private int _missionsDone;
         private int _expectedVisitors = FirstDayExpected;
 
         /// Partida nueva: 600 monedas, la clínica, el kit del tutorial y Copito.
-        public TypicalPlayer(int seed, Dictionary<string, SpeciesData> species, IReadOnlyList<(ItemDefinition item, ItemCategory category)> catalog)
+        /// friendly: si conversa y cumple encargos (el jugador del GDD); sin amistad no tiene el descuento de Tito.
+        public TypicalPlayer(int seed, Dictionary<string, SpeciesData> species, IReadOnlyList<(ItemDefinition item, ItemCategory category)> catalog,
+            bool friendly = true)
         {
+            _friendly = friendly;
             _species = species;
             _items = catalog.ToDictionary(c => c.item.Id, c => c.item);
             _decorations = catalog.Where(c => (c.category == ItemCategory.Nature || c.category == ItemCategory.Decoration)
@@ -62,7 +69,8 @@ namespace RescueRanch.Tests
             Level = new LevelProgress(TestData.Levels);
             LevelTerrain.Apply(Grid, Level.Current);
             // El jugador simulado no recolecta: valida el peor caso, con todas las raciones pagadas.
-            _cycle = new DayCycle(Grid, Wallet, new RescueRanch.Inventory.Backpack(), Level, new CleaningSystem(new AnimalSettings()), _animals, id => _species[id], new AnimalSettings(),
+            _neighbors = new NeighborSystem(_neighborData, _economy);
+            _cycle = new DayCycle(Grid, Wallet, new RescueRanch.Inventory.Backpack(), _neighbors, Level, new CleaningSystem(new AnimalSettings()), _animals, id => _species[id], new AnimalSettings(),
                 _economy, seed);
 
             TryPlace("ClinicaVeterinaria", free: true);
@@ -82,6 +90,30 @@ namespace RescueRanch.Tests
         public Dictionary<int, int> LevelDay { get; } = new Dictionary<int, int> { { 1, 1 } };
         public List<DaySummary> Days { get; } = new List<DaySummary>();
 
+        /// Los vecinos que la simulación del GDD supone: conversa con todos cada día y cumple un encargo cada 2 días
+        /// (lo que pida lo trae de afuera, sin simular la recolección).
+        private void BeFriendly(int day)
+        {
+            if (day > 1) _neighbors.NewDay(Level.Level);
+            if (!_friendly) return;
+            foreach (Neighbor n in System.Enum.GetValues(typeof(Neighbor)))
+            {
+                _neighbors.Talk(n, day);
+                if (day % 2 != 0 || !_neighbors.HasErrand(n)) continue;
+                var errand = _neighbors.CurrentErrand(n);
+                if (errand.kind == ErrandKind.Task) _neighbors.CompleteTask(n);
+                else
+                {
+                    var bag = new RescueRanch.Inventory.Backpack();
+                    bag.Add(errand.forage, errand.amount);
+                    _neighbors.TryDeliver(n, bag);
+                }
+            }
+        }
+
+        /// Los corazones de Tito, para comparar el ritmo con el GDD.
+        public int TitoHearts => _neighbors.Hearts(Neighbor.Tito);
+
         /// Juega un día completo y lo cierra al dormir.
         public DaySummary PlayDay()
         {
@@ -93,6 +125,7 @@ namespace RescueRanch.Tests
                 foreach (var boxed in _animals.Where(a => a.enclosureId == 0).ToList()) House(boxed);
             }
 
+            BeFriendly(day);
             BuyServices();
             Decorate();
             foreach (var a in _animals) a.food = a.water = a.fun = NeedsRules.Max; // el jugador típico cuida a todos

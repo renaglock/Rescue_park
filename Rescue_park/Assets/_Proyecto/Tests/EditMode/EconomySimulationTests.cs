@@ -104,6 +104,17 @@ namespace RescueRanch.Tests
             Assert.That(Players().SelectMany(p => p.Days), Has.All.Matches<DaySummary>(d => d.RationsPaid));
         }
 
+        [Test]
+        public void Simulation_PlayerWithoutFriends_NeverMissesRationsEither()
+        {
+            // Sin el descuento de Tito las raciones cuestan un 20 % más: la economía no puede depender de la amistad.
+            for (var seed = 1; seed <= 3; seed++)
+            {
+                var player = new TypicalPlayer(seed, _species, _catalog, false);
+                for (var day = 1; day <= 60; day++) Assert.IsTrue(player.PlayDay().RationsPaid, $"Semilla {seed}, día {day}");
+            }
+        }
+
         [TestCase(2)]
         [TestCase(3)]
         [TestCase(4)]

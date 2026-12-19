@@ -4,6 +4,7 @@ using System.Linq;
 using RescueRanch.Animals;
 using RescueRanch.Core;
 using RescueRanch.Inventory;
+using RescueRanch.Neighbors;
 
 namespace RescueRanch.Sanctuary
 {
@@ -19,6 +20,7 @@ namespace RescueRanch.Sanctuary
         private readonly ParkGrid _grid;
         private readonly Wallet _wallet;
         private readonly Backpack _backpack;
+        private readonly NeighborSystem _neighbors;
         private readonly LevelProgress _level;
         private readonly CleaningSystem _cleaning;
         private readonly List<AnimalState> _animals;
@@ -36,13 +38,14 @@ namespace RescueRanch.Sanctuary
         public event Action<DaySummary> DayClosed;
 
         /// animals: la lista del santuario; las crías que nacen se agregan a ella. backpack: sus bayas y frutas reemplazan
-        /// raciones al cerrar el día. seed: semilla de la partida.
-        public DayCycle(ParkGrid grid, Wallet wallet, Backpack backpack, LevelProgress level, CleaningSystem cleaning, List<AnimalState> animals,
+        /// raciones al cerrar el día. neighbors: Tito con 3 corazones abarata la comida. seed: semilla de la partida.
+        public DayCycle(ParkGrid grid, Wallet wallet, Backpack backpack, NeighborSystem neighbors, LevelProgress level, CleaningSystem cleaning, List<AnimalState> animals,
             Func<string, SpeciesData> speciesOf, AnimalSettings animalSettings, EconomySettings economy, int seed)
         {
             _grid = grid ?? throw new ArgumentNullException(nameof(grid));
             _wallet = wallet ?? throw new ArgumentNullException(nameof(wallet));
             _backpack = backpack ?? throw new ArgumentNullException(nameof(backpack));
+            _neighbors = neighbors ?? throw new ArgumentNullException(nameof(neighbors));
             _level = level ?? throw new ArgumentNullException(nameof(level));
             _cleaning = cleaning ?? throw new ArgumentNullException(nameof(cleaning));
             _animals = animals ?? throw new ArgumentNullException(nameof(animals));
@@ -183,7 +186,8 @@ namespace RescueRanch.Sanctuary
             summary.SnackIncome = DayIncome.Snacks(summary.Visitors, services.FoodStalls, _level.Level, _economy);
             _wallet.Add(summary.Income);
             summary.FreeRations = EatForage();
-            summary.RationCost = DayIncome.Rations(_animals, _speciesOf, season, _animalSettings, _economy, summary.FreeRations);
+            summary.RationCost = DayIncome.Rations(_animals, _speciesOf, season, _animalSettings, _economy, summary.FreeRations,
+                _neighbors.RationDiscount);
             summary.RationsPaid = _wallet.TrySpend(summary.RationCost);
         }
 

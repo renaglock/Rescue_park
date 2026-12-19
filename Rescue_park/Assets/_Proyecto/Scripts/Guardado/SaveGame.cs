@@ -6,6 +6,7 @@ using RescueRanch.Animals;
 using RescueRanch.Core;
 using RescueRanch.Inventory;
 using RescueRanch.Missions;
+using RescueRanch.Neighbors;
 using RescueRanch.Sanctuary;
 using UnityEngine;
 
@@ -18,8 +19,10 @@ namespace RescueRanch.Saving
 
         // Los animales van por referencia: escribe el JSON enseguida.
         public static SaveData Capture(Wallet wallet, GameClock clock, ParkGrid grid, CleaningSystem cleaning, IEnumerable<AnimalState> animals,
-            LevelProgress progress, Backpack backpack, ForageZone forest, ForageZone jungle, MissionSystem missions)
+            LevelProgress progress, Backpack backpack, ForageZone forest, ForageZone jungle, MissionSystem missions,
+            NeighborSystem neighbors)
         {
+            if (neighbors == null) throw new ArgumentNullException(nameof(neighbors), "Sin los vecinos, la partida perdería la amistad");
             if (missions == null) throw new ArgumentNullException(nameof(missions), "Sin las misiones, la partida perdería la historia");
             if (backpack == null) throw new ArgumentNullException(nameof(backpack), "Sin la mochila, la partida perdería lo recolectado");
             if (forest == null) throw new ArgumentNullException(nameof(forest));
@@ -48,7 +51,8 @@ namespace RescueRanch.Saving
                 backpack = backpack.ToArray(),
                 forest = forest.ToArray(),
                 jungle = jungle.ToArray(),
-                missions = missions.ToArray()
+                missions = missions.ToArray(),
+                neighbors = neighbors.ToArray()
             };
         }
 
@@ -164,6 +168,7 @@ namespace RescueRanch.Saving
 
             RestoreForage(data, result);
             result.Missions = data.missions ?? new int[0];
+            result.Neighbors = data.neighbors ?? new int[0];
             return result;
         }
 

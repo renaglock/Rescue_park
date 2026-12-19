@@ -119,7 +119,7 @@ namespace RescueRanch.Tests
             var jungle = new ForageZone(Zone.Jungle);
             var settings = new AnimalSettings();
             var data = SaveGame.Capture(new Wallet(100), new GameClock(), new ParkGrid(4, 4), new CleaningSystem(settings), new List<AnimalState>(),
-                TestData.Reserve(), backpack, forest, jungle, TestData.Missions);
+                TestData.Reserve(), backpack, forest, jungle, TestData.Missions, TestData.Neighbors);
             var loaded = SaveGame.Restore(SaveGame.FromJson(SaveGame.ToJson(data)), _ => null, settings, TestData.Levels);
             Assert.IsEmpty(loaded.Repairs);
             CollectionAssert.AreEqual(backpack.ToArray(), loaded.Backpack.ToArray());
