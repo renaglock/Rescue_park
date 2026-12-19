@@ -13,7 +13,9 @@ Tareas de `docs/tarde-19-dic.md`, en la rama `noche-19-dic`, sin push. Este repo
 | — | Escena: cierre del día | `0d1368a3` | A medianoche la escena de prueba cierra el día con `DayCycle`, y el HUD muestra nivel, atractivo, satisfechos y el recuento del día anterior |
 | 5 | Caminos de los visitantes | `93a26d72` | `ParkPaths` busca rutas por los caminos (en anchura: en una grilla sin costos da la misma ruta más corta que A\*) desde la entrada. La regla "nunca se bloquea el parque" vive en `ParkGrid.CanRemove` y `ParkGrid.Move`, que usan quitar, mover y sus vistas previas (`ParkEditor.PreviewRemove` es nueva). Va con `EditError.BlocksPath`, pruebas propias, una segunda prueba de estrés solo de caminos (2.000 acciones, más de 30 rechazadas por bloquear) y la revisión de acceso sumada a la prueba de estrés de siempre. La prueba de rendimiento hace 50 rutas en la grilla de la Reserva (50×34) en unos 3 ms |
 
-| 6 | Visitantes en la escena de prueba | ver el commit "Visitantes en la escena de prueba" | `VisitorCrowd` mueve a los visitantes del día. Llegan por la entrada entre las 7 y las 19, van de un recinto o servicio a otro solo por los caminos, se detienen a mirar y se van a tiempo para volver. Si quitan su destino eligen otro, y si sigue alguno al empezar el día siguiente se va. `DayCycle.OpenDay` fija al abrir cuántos vienen, y `CloseDay` cobra a esos mismos aunque el parque cambie. `Preview` da atractivo, visitantes y satisfacción sin cambiar nada. En la escena hay un camino de regalo desde la entrada hasta Copito, `VisitorView` dibuja a los visitantes y el HUD muestra cuántos hay, cuántos entraron y la satisfacción. Una prueba con 300 visitantes en la grilla de la Reserva confirma que hay unos 50 a la vez y que un día entero de cuadros tarda menos de 0,1 s |
+| 6 | Visitantes en la escena de prueba | `5c83da77` | `VisitorCrowd` mueve a los visitantes del día. Llegan por la entrada entre las 7 y las 19, van de un recinto o servicio a otro solo por los caminos, se detienen a mirar y se van a tiempo para volver. Si quitan su destino eligen otro, y si sigue alguno al empezar el día siguiente se va. `DayCycle.OpenDay` fija al abrir cuántos vienen, y `CloseDay` cobra a esos mismos aunque el parque cambie. `Preview` da atractivo, visitantes y satisfacción sin cambiar nada. En la escena hay un camino de regalo desde la entrada hasta Copito, `VisitorView` dibuja a los visitantes y el HUD muestra cuántos hay, cuántos entraron y la satisfacción. Una prueba con 300 visitantes en la grilla de la Reserva confirma que hay unos 50 a la vez y que un día entero de cuadros tarda menos de 0,1 s |
+
+| 7 | Día y noche, y el recuento del día | ver el commit "Día y noche" | `DayLight` mezcla los colores de los momentos del día según la hora: mañana dorada, día neutro, tarde naranja y noche azul, cruzando la medianoche. En la escena, `DayLightView` tiñe la luz global 2D; sus colores y horas se editan en el Inspector y quedan ordenados solos. Hay una cama roja: con E a su lado el jugador duerme hasta las 6 (`GameClock.SecondsUntil`). Si pasa la medianoche, se cierra el día y al despertar aparece el panel del recuento (RF-14) con el reloj detenido hasta pulsar E. Con el panel abierto o en modo edición no se puede dormir |
 
 **Orden:** hice la tarea 4 antes que la 3 porque la simulación necesita los rescates: sin ellos no llegan animales y no se sube de nivel.
 
@@ -66,10 +68,12 @@ Conviene repetir la comparación cuando estén los caminos y los empleados.
 4. Mira la línea "Visitantes" del HUD: el día 1 vienen 3. Los cuadrados azules caminan, los amarillos miran a Copito y los grises se van.
 5. Pulsa **B** para entrar al modo edición y haz clic derecho sobre el camino. El HUD dice `BlocksPath` y el camino no se quita, porque dejaría a Copito sin visitas.
 6. A medianoche, la línea "Día 1" muestra el recuento: visitantes, satisfacción, caja y lo que faltó.
+7. Mira cómo cambia la luz: dorada a las 7, blanca de día, naranja a las 19 y azul de noche.
+8. Camina hasta la cama roja, a la derecha del punto de partida, y pulsa **E**. El jugador duerme hasta las 6 y aparece el panel del recuento. Otra **E** lo cierra y el reloj sigue.
 
 ## Última corrida de pruebas
 
-- EditMode: total 324, pasaron 324 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 6).
+- EditMode: total 333, pasaron 333 y fallaron 0 (`Rescue_park/Logs/tests.xml`, tras la tarea 7).
 - PlayMode: total 1, pasó 1 y fallaron 0 (`Rescue_park/Logs/tests-playmode.xml`). La prueba sigue a los 3 visitantes del día 1 por el camino hasta que se van y después cierra el día.
 
 ## Números "a balancear"
@@ -127,6 +131,11 @@ En `Datos/AjustesAnimales.asset` sigue `normalAttractivenessFactor` = 0,5: un an
   - Los visitantes fijados al abrir no se guardan todavía (`shortcut:`).
   - Las rutas crean sus arreglos cada vez que un visitante elige destino (`shortcut:`, revisar con el perfilador en Android).
   - En la escena de prueba hay un solo destino, así que los visitantes miran a Copito una y otra vez.
+- **Dormir (tarea 7):**
+  - El día se sigue cerrando a medianoche, y dormir solo adelanta el reloj hasta las 6 (`_wakeHour`, a balancear). Si se duerme entre las 0 y las 6 no hay recuento nuevo.
+  - Dormir todavía no guarda la partida (`shortcut:`): la escena de prueba no carga partidas.
+  - El panel no tiene el "dato curioso" ni "lo que viene mañana" (`shortcut:`), que llegan con los textos del guion.
+  - Los colores de la luz son una propuesta "a balancear" en el Inspector de `DayLightView`.
 
 ## Preguntas abiertas
 
@@ -160,5 +169,6 @@ Nuevas:
 | 2 | El día completo | ~10 min | 2 |
 | 4 | Rescates diarios | ~5 min | 1 |
 | 3 | Simulación | ~15 min | 3 (la revisión ajustó tolerancias, el caché y el jugador simulado) |
+| 7 | Día y noche | ~15 min | 2 (la referencia de `Light2D` está en el assembly 2D de URP, y lo que pidió la revisión: no dormir pausado, la hora exacta en double y las claves ordenadas) |
 | 6 | Visitantes en la escena | ~30 min | 3 (cuántos a la vez y lo que pidió la revisión) |
 | 5 | Caminos | ~25 min | 3 (la prueba de estrés y lo que pidió la revisión: consulta sin tocar la grilla, entrada, vista previa de quitar) |

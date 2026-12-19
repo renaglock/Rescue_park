@@ -31,8 +31,29 @@ namespace RescueRanch.Playtest
                 ? $"MODO EDICIÓN  {(_editMode.Carrying != null ? $"moviendo: {_editMode.Carrying.Item.Id}" : $"objeto: {_editMode.Selected.Id} ({_editMode.Selected.Cost})")}  casilla {_editMode.Cursor}  vista previa: {_editMode.PreviewResult}" +
                   (_editMode.LastResult != EditError.None ? $"  último: {_editMode.LastResult}" : "") +
                   "\nClic coloca · clic derecho quita · M toma y suelta (mover) · Ctrl+Z deshace · Q/E cambia de objeto · B sale"
-                : "WASD camina · E junto al conejo lo cuida, dentro del recinto usa la pala · B modo edición";
+                : "WASD camina · E junto al conejo lo cuida, dentro del recinto usa la pala, junto a la cama duerme · B modo edición";
             GUI.Label(new Rect(8, 8, Screen.width - 16, Screen.height - 16), text, _style);
+            if (_scene.SummaryOpen) SummaryPanel(_scene.LastDay);
+        }
+
+        // Panel de depuración con los datos del recuento al despertar (RF-14). El texto final saldrá del guion y de Localization.
+        // shortcut: faltan el dato curioso y "lo que viene mañana" de RF-14; llegan con los textos del guion y la UI final.
+        private void SummaryPanel(DaySummary day)
+        {
+            var text =
+                $"RECUENTO DEL DÍA {day.Day}\n\n" +
+                $"Caja: entradas {day.TicketIncome} + tienda {day.ShopIncome} + snacks {day.SnackIncome} = {day.Income}\n" +
+                $"Raciones: {(day.RationsPaid ? $"−{day.RationCost}" : "comida básica (no alcanzó)")}   Monedas: {day.CoinsAtEnd}\n" +
+                $"Visitantes: {day.Visitors}, satisfacción {day.Satisfaction:P0}, satisfechos {day.SatisfiedVisitors}\n" +
+                $"Lo que más gustó: {(string.IsNullOrEmpty(day.FavoriteSpeciesId) ? "—" : day.FavoriteSpeciesId)}   Lo que faltó: {day.MissingNeed}\n" +
+                $"Animales: {day.Animals}, enfermos {day.SickAnimals}, preñeces {day.Conceptions}, crías {day.Births.Count}\n" +
+                $"Nivel {day.Level}{(day.LeveledUp ? " (¡subió!)" : "")}   Metas que faltan: {day.MissingGoals}\n" +
+                $"Basura que cayó: {day.LitterDropped}   Atractivo: {day.Attractiveness:0.#}\n\n" +
+                "E cierra el panel";
+            var width = Screen.width * 0.6f;
+            var height = Screen.height * 0.6f;
+            GUI.Box(new Rect((Screen.width - width) / 2f, (Screen.height - height) / 2f, width, height), GUIContent.none);
+            GUI.Label(new Rect((Screen.width - width) / 2f + 16, (Screen.height - height) / 2f + 16, width - 32, height - 32), text, _style);
         }
 
         // El recuento del día anterior (RF-14), en una línea.

@@ -108,5 +108,29 @@ namespace RescueRanch.Tests
             Assert.AreEqual(10, clock.Hour);
             Assert.AreEqual(GameClock.SecondsPerHour * 10.5, clock.SecondsIntoDay, 0.0001);
         }
+
+        [Test]
+        public void SecondsUntil_LaterToday_OrTomorrow()
+        {
+            var clock = new GameClock(3, GameClock.SecondsPerHour * 22);
+            Assert.AreEqual(GameClock.SecondsPerHour * 8, clock.SecondsUntil(6f), 0.01f, "De las 22 a las 6 de mañana");
+            clock.Tick(clock.SecondsUntil(6f));
+            Assert.AreEqual(4, clock.Day);
+            Assert.AreEqual(6, clock.Hour);
+            Assert.AreEqual(GameClock.SecondsPerHour * 2, clock.SecondsUntil(8f), 0.01f, "Más tarde hoy");
+            Assert.AreEqual(GameClock.SecondsPerDay, clock.SecondsUntil(6f), 0.01f, "Ya son las 6: hasta mañana");
+            Assert.Throws<System.ArgumentOutOfRangeException>(() => clock.SecondsUntil(24f));
+        }
+
+        [Test]
+        public void SecondsUntil_FromAnOddTime_WakesExactlyOnTheHour()
+        {
+            // Una hora con decimales que un float no guarda exacto: igual despierta a las 6 en punto.
+            var clock = new GameClock(1, GameClock.SecondsPerHour * 22.3333);
+            clock.Tick(clock.SecondsUntil(6f));
+            Assert.AreEqual(2, clock.Day);
+            Assert.AreEqual(6, clock.Hour);
+            Assert.AreEqual(GameClock.SecondsPerHour * 6, clock.SecondsIntoDay, 1e-6);
+        }
     }
 }

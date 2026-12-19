@@ -30,6 +30,7 @@ namespace RescueRanch.EditorTools
 
             var light = new GameObject("Luz global").AddComponent<Light2D>();
             light.lightType = Light2D.LightType.Global;
+            var bed = Square("Cama", new Color32(170, 60, 70, 255), ParkView.ObjectOrder, new Vector3(9.5f, 2.5f), new Vector3(1f, 1.5f, 1f));
 
             var player = Square("Jugador", new Color32(236, 120, 72, 255), ParkView.PlayerOrder, new Vector3(6f, 3f), new Vector3(0.75f, 1.25f, 1f));
             var rabbit = Square("Conejo", new Color32(245, 240, 230, 255), ParkView.AnimalOrder, Vector3.zero, new Vector3(0.75f, 0.75f, 1f));
@@ -64,6 +65,7 @@ namespace RescueRanch.EditorTools
             so.FindProperty("_levels").objectReferenceValue = AssetDatabase.LoadAssetAtPath<LevelTable>(LevelTableCreator.AssetPath);
             so.FindProperty("_player").objectReferenceValue = player;
             so.FindProperty("_rabbit").objectReferenceValue = rabbit;
+            so.FindProperty("_bed").objectReferenceValue = bed;
             var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);
             if (catalog == null) throw new FileNotFoundException("Falta el catálogo: corre antes Rescue Ranch > Importar catálogo", CatalogImporter.CatalogPath);
             so.FindProperty("_catalog").objectReferenceValue = catalog;
@@ -71,6 +73,9 @@ namespace RescueRanch.EditorTools
 
             Set(park.AddComponent<ParkView>(), "_scene", controller);
             Set(park.AddComponent<VisitorView>(), "_scene", controller);
+            var dayLight = light.gameObject.AddComponent<DayLightView>();
+            Set(dayLight, "_scene", controller);
+            Set(dayLight, "_light", light);
             var editMode = park.AddComponent<EditModeController>();
             Set(editMode, "_scene", controller);
             Set(editMode, "_camera", camera);

@@ -98,7 +98,7 @@ namespace RescueRanch.Playtest
         {
             if (IsEditing == editing) return;
             IsEditing = editing;
-            _scene.Clock.IsPaused = editing;
+            _scene.Clock.IsPaused = editing || _scene.SummaryOpen; // el panel del recuento también detiene el reloj
             _preview.gameObject.SetActive(editing);
             _previewKey = default;
             LastResult = EditError.None;

@@ -41,7 +41,17 @@ namespace RescueRanch.Core
         public int DayOfSeason => (Day - 1) % DaysPerSeason + 1;
         public int Year => (Day - 1) / DaysPerYear + 1;
 
-        public void Tick(float realSeconds)
+        /// Segundos reales hasta la próxima vez que el reloj marque esa hora (hoy si aún no llega, si no mañana). Para dormir.
+        public double SecondsUntil(float hour)
+        {
+            if (hour < 0f || hour >= 24f) throw new ArgumentOutOfRangeException(nameof(hour));
+            var target = hour * (double)SecondsPerHour;
+            var wait = target - _secondsIntoDay;
+            return wait > 0 ? wait : wait + SecondsPerDay;
+        }
+
+        // En double para que dormir hasta una hora exacta llegue justo a esa hora (un float puede quedar unos µs antes).
+        public void Tick(double realSeconds)
         {
             if (IsPaused || realSeconds <= 0) return;
             double remaining = realSeconds;

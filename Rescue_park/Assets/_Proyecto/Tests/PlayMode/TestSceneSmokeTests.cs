@@ -76,6 +76,8 @@ namespace RescueRanch.Tests
                 Assert.AreEqual(3, scene.Crowd.ExpectedToday);
                 var visitorView = Object.FindFirstObjectByType<VisitorView>();
                 var sawVisitorOnPath = false;
+                var light = Object.FindFirstObjectByType<DayLightView>();
+                Color? noon = null;
                 // El reloj solo avanza con Tick: así la vista y la prueba ven lo mismo en cada cuadro.
                 Time.timeScale = 0f;
                 while (scene.Clock.Hour < 22)
@@ -90,17 +92,27 @@ namespace RescueRanch.Tests
 
                     yield return null;
                     Assert.AreEqual(scene.Crowd.Visitors.Count, visitorView.ActiveCount);
+                    if (scene.Clock.Hour == 12) noon = light.Current;
                 }
 
                 Assert.IsTrue(sawVisitorOnPath, "Ningún visitante caminó");
                 Assert.AreEqual(3, scene.Crowd.EnteredToday);
                 Assert.AreEqual(0, scene.Crowd.Visitors.Count, "A las 22 ya se fueron todos");
 
-                // Pasa la medianoche: se cierra el día 1 con sus 3 visitantes y la ración de Copito.
+                Assert.AreNotEqual(noon, light.Current, "De noche la luz cambia");
+
+                // Duerme: pasa la medianoche, se cierra el día 1 con sus 3 visitantes y la ración de Copito, y despierta
+                // a las 6 del día 2 con el recuento abierto y el reloj detenido.
                 coins = scene.Wallet.Coins;
                 Assert.IsNull(scene.LastDay);
-                scene.Clock.Tick(GameClock.SecondsPerDay - (float)scene.Clock.SecondsIntoDay);
-                Assert.IsNotNull(scene.LastDay, "El día se cierra a medianoche");
+                scene.Sleep();
+                Assert.AreEqual(2, scene.Clock.Day);
+                Assert.AreEqual(6, scene.Clock.Hour);
+                Assert.IsTrue(scene.SummaryOpen, "Al despertar se ve el recuento");
+                Assert.IsTrue(scene.Clock.IsPaused);
+                Assert.IsNotNull(scene.LastDay, "El día se cierra al dormir");
+                scene.Sleep();
+                Assert.AreEqual(6, scene.Clock.Hour, "Con el panel abierto no se vuelve a dormir");
                 Assert.AreEqual(1, scene.LastDay.Day);
                 Assert.AreEqual(3, scene.LastDay.Visitors);
                 Assert.IsTrue(scene.LastDay.RationsPaid);

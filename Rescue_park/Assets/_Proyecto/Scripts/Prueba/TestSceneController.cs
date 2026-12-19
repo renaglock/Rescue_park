@@ -24,6 +24,9 @@ namespace RescueRanch.Playtest
         [SerializeField] private ItemCatalog _catalog;
         [SerializeField] private Transform _player;
         [SerializeField] private Transform _rabbit;
+        [SerializeField] private Transform _bed;
+        [Tooltip("A balancear: a qué hora despierta el jugador al dormir")]
+        [SerializeField] private float _wakeHour = 6f;
         [SerializeField] private int _width = 20;
         [SerializeField] private int _height = 12;
         [SerializeField] private int _startCoins = 600;
@@ -61,11 +64,13 @@ namespace RescueRanch.Playtest
         public int RabbitEnclosureId { get; private set; }
         public IReadOnlyList<ItemDefinition> Catalog { get; private set; }
         public string LastCare { get; private set; } = "";
+        /// Si se ve el panel del recuento (al despertar, hasta interactuar de nuevo). Con el panel abierto el reloj se detiene.
+        public bool SummaryOpen { get; private set; }
 
         private void Awake()
         {
             if (_controls == null || _catalog == null || _rabbitSpecies == null || _animalSettings == null || _economySettings == null || _levels == null
-                || _player == null || _rabbit == null)
+                || _player == null || _rabbit == null || _bed == null)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escena de prueba");
             Settings = _animalSettings.Settings;
             Catalog = _catalog.Items.Select(i => i.Definition).ToList();
@@ -207,9 +212,37 @@ namespace RescueRanch.Playtest
             Crowd.Advance((float)(Clock.SecondsIntoDay / GameClock.SecondsPerHour), days * 24f);
         }
 
-        // Junto al conejo: llena la barra más baja (comida, agua o juego). Dentro del recinto, lejos de él: la pala.
+        /// Duerme hasta la mañana: el día se cierra al pasar la medianoche (en el juego también se guardará) y, al despertar,
+        /// aparece el recuento. Se puede dormir a cualquier hora y no hay castigo por no hacerlo (GDD).
+        // shortcut: dormir todavía no guarda la partida (la escena no carga partidas); va con el guardado conectado al juego.
+        public void Sleep()
+        {
+            // En modo edición o con el panel abierto el reloj está detenido: no se duerme.
+            if (Clock.IsPaused) return;
+            var before = LastDay;
+            Clock.Tick(Clock.SecondsUntil(_wakeHour));
+            // Entre las 0 y las 6 no se cruza la medianoche: no hay recuento nuevo que mostrar.
+            SummaryOpen = LastDay != before;
+            Clock.IsPaused = SummaryOpen;
+        }
+
+        // Con el panel abierto, cierra el panel. Junto a la cama: duerme. Junto al conejo: llena la barra más baja (comida,
+        // agua o juego). Dentro del recinto, lejos de él: la pala.
         private void Interact()
         {
+            if (SummaryOpen)
+            {
+                SummaryOpen = false;
+                Clock.IsPaused = false;
+                return;
+            }
+
+            if (Vector2.Distance(_player.position, _bed.position) <= _interactDistance)
+            {
+                Sleep();
+                return;
+            }
+
             if (Vector2.Distance(_player.position, _rabbit.position) <= _interactDistance)
             {
                 if (Rabbit.isSick) { LastCare = "Está enfermo: necesita la clínica"; return; }

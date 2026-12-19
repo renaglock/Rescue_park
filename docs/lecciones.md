@@ -30,6 +30,8 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 
 - (19 dic) Cambiar el sorteo de una prueba de estrés con semilla fija cambia toda su secuencia, y lo que antes ejercitaba (mover recintos con cosas) puede dejar de pasar. Una regla nueva entra en la prueba de siempre solo como revisión; si necesita su propio sorteo, va en una prueba de estrés aparte.
 
+- (19 dic) `Light2D` está en el assembly `Unity.RenderPipelines.Universal.2D.Runtime`, no en `Unity.RenderPipelines.Universal.Runtime`. Antes de sumar una referencia al asmdef, mira cuál usa el de `Editor`.
+
 ## Herramientas
 
 - (19 dic) Un script de Python con muchas ediciones que se corta en la segunda deja el código a medias y no se puede volver a correr igual. Antes de escribir, comprueba que todos los textos a reemplazar existan; o haz un script por archivo.
