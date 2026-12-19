@@ -78,6 +78,20 @@ namespace RescueRanch.Sanctuary
         [Header("Raciones (CSV; la hibernación come ¼, en AjustesAnimales)")]
         public float winterRationMultiplier = 1.25f;
 
+        [Header("Rescates (CSV)")]
+        [Tooltip("CSV: el primer rescate diario es el día 2 (el día 1 es la misión de Copito)")]
+        public int firstRescueDay = 2;
+        [Tooltip("CSV: días 2 y 3, uno seguro cada día")]
+        public int guaranteedRescueUntilDay = 3;
+        [Tooltip("CSV: desde el día 4, 25 % de probabilidad de un segundo")]
+        public float secondRescueChance = 0.25f;
+        [Tooltip("CSV: las raras, en 1 de cada 10 rescates de su zona")]
+        public float rareRescueChance = 0.1f;
+        [Tooltip("CSV: 2 de cada 3 en la selva mientras falten sus animales para la Reserva")]
+        public float jungleRescueShareWhileMissing = 2f / 3f;
+        [Tooltip("CSV: después, mitad y mitad")]
+        public float jungleRescueShareAfter = 0.5f;
+
         [Header("Basura (a balancear)")]
         [Tooltip("Basuras que deja en el suelo cada visitante que no alcanza a usar un basurero")]
         public float litterPerUnservedVisitor = 0.2f;
@@ -120,6 +134,12 @@ namespace RescueRanch.Sanctuary
             shopSpendBase = Math.Max(0f, shopSpendBase);
             shopSpendPerSpecies = Math.Max(0f, shopSpendPerSpecies);
             shopSpendPerRareSpecies = Math.Max(0f, shopSpendPerRareSpecies);
+            firstRescueDay = Math.Max(1, firstRescueDay);
+            guaranteedRescueUntilDay = Math.Max(firstRescueDay - 1, guaranteedRescueUntilDay);
+            secondRescueChance = Math.Max(0f, Math.Min(1f, secondRescueChance));
+            rareRescueChance = Math.Max(0f, Math.Min(1f, rareRescueChance));
+            jungleRescueShareWhileMissing = Math.Max(0f, Math.Min(1f, jungleRescueShareWhileMissing));
+            jungleRescueShareAfter = Math.Max(0f, Math.Min(1f, jungleRescueShareAfter));
         }
     }
 }

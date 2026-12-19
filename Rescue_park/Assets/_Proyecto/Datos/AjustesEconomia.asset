@@ -55,4 +55,10 @@ MonoBehaviour:
     hungryVisitors: 0.5
     snackPrice: 3
     winterRationMultiplier: 1.25
+    firstRescueDay: 2
+    guaranteedRescueUntilDay: 3
+    secondRescueChance: 0.25
+    rareRescueChance: 0.1
+    jungleRescueShareWhileMissing: 0.6666667
+    jungleRescueShareAfter: 0.5
     litterPerUnservedVisitor: 0.2

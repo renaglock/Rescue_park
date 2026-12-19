@@ -98,26 +98,15 @@ namespace RescueRanch.Animals
             if (s == null) throw new ArgumentNullException(nameof(s));
         }
 
-        private static readonly int PersonalityCount = Enum.GetValues(typeof(Personality)).Length;
-        private static readonly int DecorationCount = Enum.GetValues(typeof(FavoriteDecoration)).Length;
-
         private static float AdultWeight(SpeciesData species) => (species.AdultWeightMinKg + species.AdultWeightMaxKg) / 2f;
 
         private static AnimalState Newborn(AnimalState mother, SpeciesData species, Random random, int id, AnimalSettings s)
         {
-            return new AnimalState
-            {
-                id = id,
-                speciesId = species.Id,
-                sex = random.Next(2) == 0 ? Sex.Female : Sex.Male,
-                ageDays = 0,
-                weightKg = AdultWeight(species) * s.newbornWeightFactor,
-                personality = (Personality)random.Next(PersonalityCount), // GDD: personalidad y gusto al azar al llegar
-                favoriteDecoration = (FavoriteDecoration)random.Next(DecorationCount),
-                motherId = mother.id,
-                fatherId = mother.pregnancyFatherId,
-                enclosureId = mother.enclosureId
-            };
+            var baby = NewAnimals.Create(id, species, random, 0f, AdultWeight(species) * s.newbornWeightFactor);
+            baby.motherId = mother.id;
+            baby.fatherId = mother.pregnancyFatherId;
+            baby.enclosureId = mother.enclosureId;
+            return baby;
         }
 
         private static AnimalState FindPartner(AnimalState female, IEnumerable<AnimalState> mates, SpeciesData species, AnimalSettings s)
