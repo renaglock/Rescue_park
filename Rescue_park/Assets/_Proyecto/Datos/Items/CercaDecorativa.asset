@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 485bd631985734049a5163acf1e5c8fe, type: 3}
+  m_Name: CercaDecorativa
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Sanctuary.ItemData
+  _id: CercaDecorativa
+  _category: 6
+  _level: 1
+  _cost: 5
+  _attractiveness: 0
+  _width: 1
+  _height: 1
+  _paintedPerCell: 1
+  _kind: 0
+  _countsAsPath: 0
+  _maxPerPark: 0
+  _ruleNote: Separa zonas; no forma un recinto.

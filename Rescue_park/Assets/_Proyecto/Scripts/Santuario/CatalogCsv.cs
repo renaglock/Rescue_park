@@ -5,27 +5,57 @@ using RescueRanch.Core;
 
 namespace RescueRanch.Sanctuary
 {
-    // Lee docs/datos/catalogo.csv y arma las definiciones de objetos.
+    /// Lee docs/datos/catalogo.csv y arma las definiciones de objetos.
     public static class CatalogCsv
     {
+        /// Todas las filas del CSV como definiciones.
         public static List<ItemDefinition> Parse(string csvText)
         {
             var items = new List<ItemDefinition>();
-            foreach (var row in CsvParser.ParseWithHeader(csvText))
-            {
-                var name = row["objeto"];
-                var (width, height) = ParseSize(row["tamano"]);
-                items.Add(new ItemDefinition(
-                    IdUtil.ToId(name),
-                    int.Parse(row["costo"], CultureInfo.InvariantCulture),
-                    float.Parse(row["atractivo"], CultureInfo.InvariantCulture),
-                    width,
-                    height,
-                    KindOf(name, row["uso_o_regla"]),
-                    row["uso_o_regla"].Contains("cuenta como camino")));
-            }
-
+            foreach (var row in CsvParser.ParseWithHeader(csvText)) items.Add(ParseRow(row));
             return items;
+        }
+
+        /// Una fila del CSV como definición. Las reglas que salen del texto (puente, camino, una por parque) viven aquí.
+        public static ItemDefinition ParseRow(IReadOnlyDictionary<string, string> row)
+        {
+            var name = row["objeto"];
+            var rule = row["uso_o_regla"];
+            var (width, height) = ParseSize(row["tamano"]);
+            return new ItemDefinition(
+                IdUtil.ToId(name),
+                int.Parse(row["costo"], CultureInfo.InvariantCulture),
+                float.Parse(row["atractivo"], CultureInfo.InvariantCulture),
+                width,
+                height,
+                KindOf(name, rule),
+                rule.Contains("cuenta como camino"),
+                rule.Contains("Una por parque") ? 1 : 0,
+                int.Parse(row["nivel"], CultureInfo.InvariantCulture));
+        }
+
+        /// "Caminos y agua" → PathsAndWater, y así con las 7 categorías.
+        public static ItemCategory ParseCategory(string text)
+        {
+            switch (text)
+            {
+                case "Caminos y agua": return ItemCategory.PathsAndWater;
+                case "Naturaleza": return ItemCategory.Nature;
+                case "Recintos y cuidado": return ItemCategory.EnclosuresAndCare;
+                case "Juguetes": return ItemCategory.Toys;
+                case "Servicios": return ItemCategory.Services;
+                case "Negocios": return ItemCategory.Businesses;
+                case "Decoración": return ItemCategory.Decoration;
+                default: throw new FormatException($"Categoría no reconocida: '{text}'");
+            }
+        }
+
+        /// "Casilla" → se pinta casilla por casilla; "Objeto" → se coloca entero.
+        public static bool ParseChargedPerCell(string text)
+        {
+            if (text == "Casilla") return true;
+            if (text == "Objeto") return false;
+            throw new FormatException($"Se cobra por no reconocido: '{text}'");
         }
 
         // "2x1" → ancho 2, alto 1.
@@ -37,7 +67,7 @@ namespace RescueRanch.Sanctuary
             return (w, h);
         }
 
-        // shortcut: el tipo sale del nombre porque el CSV no tiene esa columna; pasarlo a un campo cuando exista el ScriptableObject de objetos.
+        // El tipo sale del nombre y del texto de la regla porque el CSV no tiene esa columna; el asset lo guarda en un campo editable.
         private static ItemKind KindOf(string name, string rule)
         {
             if (rule.Contains("sobre el agua")) return ItemKind.Bridge;

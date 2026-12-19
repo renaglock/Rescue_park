@@ -10,6 +10,7 @@ namespace RescueRanch.Sanctuary
     {
         private readonly Cell[,] _cells;
         private readonly Dictionary<int, PlacedItem> _placements = new Dictionary<int, PlacedItem>();
+        private readonly Dictionary<string, int> _countById = new Dictionary<string, int>();
         private int _nextId = 1;
 
         /// Grilla vacía de width × height casillas.
@@ -48,6 +49,9 @@ namespace RescueRanch.Sanctuary
         /// Si los visitantes pueden pisar la casilla: caminos, puentes y objetos que cuentan como camino.
         public bool IsWalkable(int x, int y) => IsInside(x, y) && (_cells[x, y].Content == CellContent.Path || _cells[x, y].BridgeId != 0);
 
+        /// Cuántos objetos con ese id hay colocados.
+        public int CountOf(string itemId) => _countById.TryGetValue(itemId, out var n) ? n : 0;
+
         /// Lo que está dentro del recinto (según su casilla de arriba a la izquierda), sin el recinto.
         public IEnumerable<PlacedItem> ItemsInEnclosure(int enclosureId)
         {
@@ -59,6 +63,7 @@ namespace RescueRanch.Sanctuary
         {
             if (item == null) throw new ArgumentNullException(nameof(item));
             if (x < 0 || y < 0 || x + item.Width > Width || y + item.Height > Height) return EditError.OutOfBounds;
+            if (item.MaxPerPark > 0 && CountOf(item.Id) >= item.MaxPerPark) return EditError.OnePerPark;
 
             var occupied = false;
             var water = false;
@@ -96,6 +101,7 @@ namespace RescueRanch.Sanctuary
 
             var placed = new PlacedItem(id, item, x, y, paidCost);
             _placements.Add(id, placed);
+            _countById[item.Id] = CountOf(item.Id) + 1;
             SetCells(placed, true);
             return placed;
         }
@@ -178,6 +184,7 @@ namespace RescueRanch.Sanctuary
         {
             var placed = _placements[id];
             _placements.Remove(id);
+            _countById[placed.Item.Id] = CountOf(placed.Item.Id) - 1;
             SetCells(placed, false);
             return placed;
         }

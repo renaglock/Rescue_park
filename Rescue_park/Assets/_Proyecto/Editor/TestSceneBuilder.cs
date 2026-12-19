@@ -1,6 +1,7 @@
 using System.IO;
 using RescueRanch.Animals;
 using RescueRanch.Playtest;
+using RescueRanch.Sanctuary;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -61,7 +62,9 @@ namespace RescueRanch.EditorTools
             so.FindProperty("_animalSettings").objectReferenceValue = settings;
             so.FindProperty("_player").objectReferenceValue = player;
             so.FindProperty("_rabbit").objectReferenceValue = rabbit;
-            so.FindProperty("_catalogCsv").stringValue = File.ReadAllText(CatalogCsvPath);
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);
+            if (catalog == null) throw new FileNotFoundException("Falta el catálogo: corre antes Rescue Ranch > Importar catálogo", CatalogImporter.CatalogPath);
+            so.FindProperty("_catalog").objectReferenceValue = catalog;
             so.ApplyModifiedPropertiesWithoutUndo();
 
             Set(park.AddComponent<ParkView>(), "_scene", controller);
@@ -76,8 +79,6 @@ namespace RescueRanch.EditorTools
             EditorSceneManager.SaveScene(scene, ScenePath);
             Debug.Log($"[TestSceneBuilder] Escena guardada en {ScenePath}");
         }
-
-        private static string CatalogCsvPath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "docs", "datos", "catalogo.csv"));
 
         private static Transform Square(string name, Color color, int order, Vector3 position, Vector3 scale)
         {

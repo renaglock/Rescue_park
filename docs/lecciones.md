@@ -23,6 +23,7 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 
 - (19 dic) Una prueba de estrés al azar casi nunca llega a los casos raros (mover un recinto con cosas adentro, puentes sobre agua): costó 4 intentos notarlo. Dirige parte de las acciones a esos casos y exige con un contador que hayan ocurrido.
 - (19 dic) Si una acción puede no hacer nada (mover al mismo lugar), la prueba de estrés guarda la foto para deshacer solo cuando de verdad cambió algo.
+- (19 dic) Una `SaveData` armada a mano en una prueba necesita `day = 1`: si no, `Restore` anota también la reparación del reloj y la cuenta de `Repairs` falla.
 
 ## Lo que funcionó (repetirlo)
 

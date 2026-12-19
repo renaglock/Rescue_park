@@ -13,6 +13,7 @@ namespace RescueRanch.Sanctuary
         EnclosureNotEmpty,
         EnclosureHasAnimals,
         NeedsWater,
-        HoldsBridge
+        HoldsBridge,
+        OnePerPark
     }
 }

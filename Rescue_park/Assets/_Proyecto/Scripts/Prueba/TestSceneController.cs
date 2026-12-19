@@ -18,8 +18,7 @@ namespace RescueRanch.Playtest
         [SerializeField] private InputActionAsset _controls;
         [SerializeField] private SpeciesData _rabbitSpecies;
         [SerializeField] private AnimalSettingsAsset _animalSettings;
-        // shortcut: copia de catalogo.csv puesta por el armador de la escena; cambiarla por los assets del catálogo (tarea 4).
-        [SerializeField, HideInInspector] private string _catalogCsv;
+        [SerializeField] private ItemCatalog _catalog;
         [SerializeField] private Transform _player;
         [SerializeField] private Transform _rabbit;
         [SerializeField] private int _width = 20;
@@ -51,10 +50,10 @@ namespace RescueRanch.Playtest
 
         private void Awake()
         {
-            if (_controls == null || _rabbitSpecies == null || _animalSettings == null || _player == null || _rabbit == null)
+            if (_controls == null || _catalog == null || _rabbitSpecies == null || _animalSettings == null || _player == null || _rabbit == null)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escena de prueba");
             Settings = _animalSettings.Settings;
-            Catalog = CatalogCsv.Parse(_catalogCsv);
+            Catalog = _catalog.Items.Select(i => i.Definition).ToList();
             Grid = new ParkGrid(_width, _height);
             Wallet = new Wallet(_startCoins);
             Clock = new GameClock(1, GameClock.SecondsPerHour * 8);

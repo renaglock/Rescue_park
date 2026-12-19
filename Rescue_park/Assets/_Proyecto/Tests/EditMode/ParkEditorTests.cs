@@ -305,6 +305,10 @@ namespace RescueRanch.Tests
                     if (cell.BridgeId != 0) Assert.IsTrue(cell.Content == CellContent.Water || cell.Content == CellContent.Ground, $"{where}: puente sobre algo en ({x},{y})");
                 }
 
+            // El conteo por id calza con lo colocado (lo usa "una por parque").
+            foreach (var group in grid.Placements.GroupBy(p => p.Item.Id))
+                Assert.AreEqual(group.Count(), grid.CountOf(group.Key), $"{where}: conteo de {group.Key}");
+
             // Todo puente tiene agua debajo.
             foreach (var b in grid.Placements.Where(p => p.Item.Kind == ItemKind.Bridge))
             {
