@@ -109,12 +109,12 @@ Tareas de `docs/noche-19-dic-2.md`, en la rama `noche-19-dic`, sin push. Llegué
 | — | Calidad | `41d52db6`, `7a2d25f5` | `.editorconfig`, `Assets/csc.rsp` (advertencias = errores; se comprobó con una advertencia de prueba) y un commit que solo cambia formato |
 | 4 | Catálogo como ScriptableObject | `6efb3562` | `Rescue Ranch/Importar catálogo` crea un `ItemData` por fila en `Datos/Items` y los junta en `Datos/Catalogo.asset`. Antes de escribir valida todo y avisa de los assets huérfanos. Regla nueva: "una por parque" |
 | 5 | Niveles y terreno | `0e427263` | `Datos/Niveles.asset` (`Rescue Ranch/Crear niveles`) con metas, premios, terreno, aforo y entrada. `LevelProgress` sube un nivel al dormir y paga el premio. Nada se coloca fuera del terreno (motivo propio `OutsideTerrain`). El guardado pasa a la versión 2 y migra la 1 |
-| 7 | Crías | ver `git log` | `BreedingRules` revisa las condiciones y devuelve el motivo para la ficha (`BreedingBlock`): hembra adulta, preñada, descansando, fuera de celo, no feliz 5 días, sin pareja feliz o sin lugar. Sorteo del 30 % con `System.Random`, gestación con el padre anotado, camada ajustada al lugar libre, descanso de la madre y crecimiento con el peso subiendo hasta el adulto medio |
+| 7 | Crías | `689aa694` | El guardado pasa a la versión 3 con los días felices, el descanso y el padre. `BreedingRules` revisa las condiciones y devuelve el motivo para la ficha (`BreedingBlock`): hembra adulta, preñada, descansando, fuera de celo, no feliz 5 días, sin pareja feliz o sin lugar. Sorteo del 30 % con `System.Random`, gestación con el padre anotado, camada ajustada al lugar libre, descanso de la madre y crecimiento con el peso subiendo hasta el adulto medio |
 | 6 | Recintos y especies | `a278e445` | `EnclosureRules` revisa tamaño mínimo, aviario solo para aves, una especie por recinto y capacidad, y lista los objetos que exige cada especie (si faltan, el animal se aloja igual pero se aburre). Sirve para alojar y para mover (RF-10). `TraitRules` cubre la hibernación (come ¼ en invierno), los nocturnos (se cuidan de noche), la capibara triste si está sola y el aburrimiento cuando falta el objeto exigido |
 
 ## Última corrida de pruebas
 
-- EditMode: total 187, pasaron 187 y fallaron 0 (`Rescue_park/Logs/tests.xml`).
+- EditMode: total 208, pasaron 208 y fallaron 0 (`Rescue_park/Logs/tests.xml`).
 - PlayMode: total 1, pasaron 1 y fallaron 0 (`Rescue_park/Logs/tests-playmode.xml`).
 
 ## Números "a balancear"
@@ -163,6 +163,8 @@ Los niveles (`Datos/Niveles.asset`) copian `economia.csv`, y una prueba compara 
 2. El GDD y el CSV no calzan en los requisitos del recinto. La tabla de especies del GDD pide "con estanque" para la capibara y el tapir, y árboles para la ardilla, el panda rojo, el perezoso y el mono. `recinto_minimo` en el CSV solo trae el tamaño. No exigí lo que falta en el CSV. ¿Agregamos esos requisitos al CSV (por ejemplo, al texto del rasgo)? El importador ya entiende "estanque".
 3. El mapache "lava su comida: agua junto al comedero". ¿Es una regla de colocación (agua al lado del comedero) o solo una animación?
 4. ¿Dentro de un recinto se puede poner cualquier objeto (bancas, basureros), o solo los de "Recintos y cuidado"?
+5. Crías sin lugar: cada hembra preñada reserva un lugar del recinto y, si al parir no queda ninguno (porque se movió otro animal adentro), el parto espera un día. ¿Te parece, o prefieres otra regla?
+6. Las crías de especies que ponen huevos siguen la misma regla (la "gestación" es la incubación). ¿Debería verse distinto?
 
 ## Lo que se trabó o falló
 
@@ -186,7 +188,7 @@ Los tiempos salen de los commits.
 | 4 | Catálogo | ~9 min (03:47–03:56) | 2 | Una prueba sin día |
 | 5 | Niveles y terreno | ~8 min (03:56–04:04) | 3 | La revisión cambió el diseño del terreno al cargar |
 | 6 | Recintos y especies | ~15 min | 1 | Verde al primer intento; la revisión cambió que los objetos exigidos no bloqueen el alojamiento |
-| 7 | Crías | ~10 min | 1 | Verde al primer intento (201 pruebas) |
+| 7 | Crías | ~15 min | 1 | Verde al primer intento; la revisión agregó el lugar reservado, la personalidad al azar, validaciones y 7 pruebas |
 
 En promedio, una tarea con revisión del subagente tomó unos 12 minutos y entre 15 y 20 turnos. El límite fueron los turnos, no el tiempo. El cálculo para planificar va en `docs/noche-reglas.md`.
 
