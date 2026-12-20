@@ -39,6 +39,7 @@ namespace RescueRanch.Playtest
         [SerializeField] private VisitorCrowdView _visitors;
         [SerializeField] private HudView _hud;
         [SerializeField] private SummaryView _summary;
+        [SerializeField] private RescueRanch.Audio.SoundPlayer _sounds;
         [SerializeField] private int _width = 20;
         [SerializeField] private int _height = 12;
         [SerializeField] private int _startCoins = 600;
@@ -48,6 +49,8 @@ namespace RescueRanch.Playtest
         [SerializeField] private float _interactDistance = 1.5f;
 
         private InputAction _interact;
+        private AnimalView _rabbitView;
+        private int _coins;
 
         /// La partida: todos los sistemas y lo que hace el jugador.
         public SanctuarySession Session { get; private set; }
@@ -113,16 +116,19 @@ namespace RescueRanch.Playtest
                 FirstAnimalSpecies = _rabbitSpecies.Id
             });
             Rabbit = Session.Animals[0];
+            _rabbitView = _rabbit.GetComponent<AnimalView>();
             _ground.Bind(Session);
             _objects.Bind(Session);
             _visitors.Bind(Session.Crowd);
-            PlaceRabbitInEnclosure();
             _interact = _controls.FindAction("Jugador/Interactuar", true);
         }
 
         // La UI se conecta en Start: los UIDocument arman su árbol en su OnEnable, después del Awake de este controlador.
         private void Start()
         {
+            PlaceRabbitInEnclosure();
+            _coins = Wallet.Coins;
+            Wallet.CoinsChanged += OnCoinsChanged;
             _hud.Bind(Session);
             _hud.MenuRequested += BackToMenu;
             _summary.Closed += Session.CloseSummary;
@@ -138,6 +144,12 @@ namespace RescueRanch.Playtest
         {
             _controls.Disable();
             Editor.ItemMoved -= OnItemMoved;
+        }
+
+        // La partida sigue viva en GameRoot al salir de la escena: no puede quedar llamando a esta.
+        private void OnDestroy()
+        {
+            if (Session != null) Wallet.CoinsChanged -= OnCoinsChanged;
         }
 
         private void Update()
@@ -175,7 +187,25 @@ namespace RescueRanch.Playtest
         private void PlaceRabbitInEnclosure()
         {
             var enclosure = Grid.GetPlacement(Rabbit.enclosureId);
-            _rabbit.position = CellCenter(enclosure.X + enclosure.Item.Width / 2, enclosure.Y + enclosure.Item.Height / 2);
+            _rabbitView.SetHome(new Rect(enclosure.X, enclosure.Y, enclosure.Item.Width, enclosure.Item.Height));
+        }
+
+        // Suena la moneda cuando entra plata (no cuando se gasta).
+        private void OnCoinsChanged(int coins)
+        {
+            if (coins > _coins && _sounds != null) _sounds.Play(RescueRanch.Audio.Sfx.Coin);
+            _coins = coins;
+        }
+
+        /// Cuida a Copito y muestra su reacción: comida da un corazón, juego una nota y agua una gota.
+        public CareKind CareForRabbit()
+        {
+            var kind = Session.Care(Rabbit, _careAmount);
+            if (kind == CareKind.Food) _rabbitView.React("corazon", true);
+            else if (kind == CareKind.Play) _rabbitView.React("nota", false);
+            else if (kind == CareKind.Water) _rabbitView.React("gota", false);
+            LastCare = kind.ToString();
+            return kind;
         }
 
         /// Duerme hasta la mañana desde las 20:00 (decisiones.md, 17); antes, la cama se niega.
@@ -218,7 +248,7 @@ namespace RescueRanch.Playtest
 
             if (Vector2.Distance(_player.position, _rabbit.position) <= _interactDistance)
             {
-                LastCare = Session.Care(Rabbit, _careAmount).ToString();
+                CareForRabbit();
                 return;
             }
 

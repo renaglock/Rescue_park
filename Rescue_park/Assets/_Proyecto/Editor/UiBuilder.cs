@@ -45,14 +45,16 @@ namespace RescueRanch.EditorTools
             return document;
         }
 
-        /// El ScreenLayoutView que pasa los documentos a la versión de PC o de móvil.
-        public static void Layout(GameObject host, PanelSettings settings, params UIDocument[] documents)
+        /// El ScreenLayoutView que pasa los documentos a la versión de PC o de móvil, y el clic de sus botones.
+        public static void Layout(GameObject host, PanelSettings settings, RescueRanch.Audio.SoundPlayer sounds, params UIDocument[] documents)
         {
             var so = new SerializedObject(host.AddComponent<ScreenLayoutView>());
             so.FindProperty("_settings").objectReferenceValue = settings;
-            var list = so.FindProperty("_documents");
-            list.arraySize = documents.Length;
-            for (var i = 0; i < documents.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = documents[i];
+            TestSceneBuilder.SetArray(so.FindProperty("_documents"), documents);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            so = new SerializedObject(host.AddComponent<UiSounds>());
+            so.FindProperty("_sounds").objectReferenceValue = sounds;
+            TestSceneBuilder.SetArray(so.FindProperty("_documents"), documents);
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

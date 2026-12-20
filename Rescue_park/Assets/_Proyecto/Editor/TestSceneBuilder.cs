@@ -46,14 +46,23 @@ namespace RescueRanch.EditorTools
                 art = AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
             }
 
+            var feel = Feel();
+            var sounds = Sounds();
             var bush = Prop("Arbusto de bayas", art, art.Get("objetos/objetos", "arbusto_bayas"), new Vector3(9.5f, 5.2f));
             var bed = Prop("Cama", art, art.Get("objetos/cama", "cama"), new Vector3(9.5f, 2.2f));
 
             var player = new GameObject("Jugador").transform;
             player.position = new Vector3(6f, 3f);
             Set(player.gameObject.AddComponent<CharacterView>(), "_art", art);
+            var playerFeel = player.gameObject.AddComponent<PlayerFeel>();
+            Set(playerFeel, "_art", art);
+            Set(playerFeel, "_feel", feel);
+            Set(playerFeel, "_sounds", sounds);
             var rabbit = new GameObject("Conejo").transform;
-            Set(rabbit.gameObject.AddComponent<AnimalView>(), "_art", art);
+            var rabbitView = rabbit.gameObject.AddComponent<AnimalView>();
+            Set(rabbitView, "_art", art);
+            Set(rabbitView, "_feel", feel);
+            Set(rabbitView, "_sounds", sounds);
 
             var cameraGo = new GameObject("Main Camera") { tag = "MainCamera" };
             cameraGo.transform.position = new Vector3(player.position.x, player.position.y, -10f);
@@ -73,7 +82,9 @@ namespace RescueRanch.EditorTools
             pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
             // Muestra más parque en las pantallas alargadas en vez de franjas (PixelFit).
             cameraGo.AddComponent<RescueRanch.View.PixelPerfectFit>();
-            Set(cameraGo.AddComponent<CameraFollow>(), "_target", player);
+            var follow = cameraGo.AddComponent<CameraFollow>();
+            Set(follow, "_target", player);
+            Set(follow, "_feel", feel);
 
             var park = new GameObject("Parque");
             var controller = park.AddComponent<TestSceneController>();
@@ -96,6 +107,9 @@ namespace RescueRanch.EditorTools
             var objects = park.AddComponent<ParkObjectsView>();
             var visitors = park.AddComponent<VisitorCrowdView>();
             foreach (var view in new Object[] { ground, objects, visitors }) Set(view, "_art", art);
+            Set(objects, "_feel", feel);
+            Set(objects, "_sounds", sounds);
+            Set(visitors, "_feel", feel);
             so.FindProperty("_ground").objectReferenceValue = ground;
             so.FindProperty("_objects").objectReferenceValue = objects;
             so.FindProperty("_visitors").objectReferenceValue = visitors;
@@ -114,7 +128,9 @@ namespace RescueRanch.EditorTools
                 Set(hud, "_editMode", editMode);
             }
 
-            Set(player.gameObject.AddComponent<PlayerMover>(), "_scene", controller);
+            var mover = player.gameObject.AddComponent<PlayerMover>();
+            Set(mover, "_scene", controller);
+            Set(mover, "_feel", feel);
 
             // La UI del juego: el HUD y el recuento del día.
             var ui = new GameObject("UI");
@@ -124,7 +140,8 @@ namespace RescueRanch.EditorTools
             Set(gameHud, "_art", art);
             var summaryDocument = UiBuilder.Document(ui.transform, panel, "Recuento.uxml", 10);
             var summary = summaryDocument.gameObject.AddComponent<RescueRanch.UI.SummaryView>();
-            UiBuilder.Layout(ui, panel, hudDocument, summaryDocument);
+            UiBuilder.Layout(ui, panel, sounds, hudDocument, summaryDocument);
+            Set(controller, "_sounds", sounds);
             Set(controller, "_hud", gameHud);
             Set(controller, "_summary", summary);
 
@@ -143,6 +160,34 @@ namespace RescueRanch.EditorTools
             renderer.sprite = sprite;
             renderer.sortingOrder = SpriteSort.ForY(position.y);
             return go.transform;
+        }
+
+        public const string FeelPath = "Assets/_Proyecto/Datos/Sensaciones.asset";
+
+        /// Los ajustes de sensación (Datos/Sensaciones.asset); lo crea con los valores por defecto si falta.
+        public static FeelSettings Feel()
+        {
+            var feel = AssetDatabase.LoadAssetAtPath<FeelSettings>(FeelPath);
+            if (feel != null) return feel;
+            feel = ScriptableObject.CreateInstance<FeelSettings>();
+            AssetDatabase.CreateAsset(feel, FeelPath);
+            AssetDatabase.SaveAssets();
+            return feel;
+        }
+
+        /// Un objeto "Sonido" con el SoundPlayer de la escena, por el grupo Efectos del mezclador.
+        public static RescueRanch.Audio.SoundPlayer Sounds()
+        {
+            if (SoundGenerator.Mixer() == null || SoundGenerator.Clips().Any(c => c == null)) SoundGenerator.Generate();
+            var go = new GameObject("Sonido");
+            var source = go.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.outputAudioMixerGroup = SoundGenerator.Group("Efectos");
+            var player = go.AddComponent<RescueRanch.Audio.SoundPlayer>();
+            var so = new SerializedObject(player);
+            SetArray(so.FindProperty("_clips"), SoundGenerator.Clips());
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return player;
         }
 
         /// Las misiones, en orden (las crea si faltan).

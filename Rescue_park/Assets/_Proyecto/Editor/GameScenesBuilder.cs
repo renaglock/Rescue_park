@@ -52,6 +52,7 @@ namespace RescueRanch.EditorTools
             so.FindProperty("_levels").objectReferenceValue = AssetDatabase.LoadAssetAtPath<LevelTable>(LevelTableCreator.AssetPath);
             TestSceneBuilder.SetArray(so.FindProperty("_missions"), TestSceneBuilder.Missions());
             TestSceneBuilder.SetArray(so.FindProperty("_neighbors"), TestSceneBuilder.Neighbors());
+            so.FindProperty("_mixer").objectReferenceValue = SoundGenerator.Mixer();
             // El fundido va encima de todas las pantallas.
             var document = go.AddComponent<UIDocument>();
             document.panelSettings = panel;
@@ -69,8 +70,9 @@ namespace RescueRanch.EditorTools
             var ui = new GameObject("UI");
             var menuDocument = UiBuilder.Document(ui.transform, panel, "Menu.uxml", 0);
             var optionsDocument = UiBuilder.Document(ui.transform, panel, "Opciones.uxml", 10);
-            UiBuilder.Layout(ui, panel, menuDocument, optionsDocument);
+            UiBuilder.Layout(ui, panel, TestSceneBuilder.Sounds(), menuDocument, optionsDocument);
             var controller = ui.AddComponent<MainMenuController>();
+            TestSceneBuilder.Set(controller, "_mixer", SoundGenerator.Mixer());
             TestSceneBuilder.Set(controller, "_menu", menuDocument.gameObject.AddComponent<MenuView>());
             TestSceneBuilder.Set(controller, "_options", optionsDocument.gameObject.AddComponent<OptionsView>());
             EditorSceneManager.SaveScene(scene, MenuPath);

@@ -29,6 +29,7 @@ namespace RescueRanch.Game
         [SerializeField] private MissionData[] _missions;
         [SerializeField] private NeighborData[] _neighbors;
         [SerializeField] private SceneFader _fader;
+        [SerializeField] private UnityEngine.Audio.AudioMixer _mixer;
 
         /// El que está vivo; null si se abrió una escena directo en el Editor, sin pasar por Boot.
         public static GameRoot Instance { get; private set; }
@@ -58,6 +59,8 @@ namespace RescueRanch.Game
 
         private IEnumerator Start()
         {
+            // Los volúmenes guardados en Opciones valen desde el arranque.
+            foreach (var slider in UI.OptionsView.Volumes) Audio.AudioVolumes.Apply(_mixer, slider, UI.OptionsView.Volume(slider));
             // En la Web los textos no se pueden pedir sin esperar: se cargan aquí antes de mostrar nada.
             yield return LocalizationSettings.InitializationOperation;
             if (SceneManager.GetActiveScene().name != MenuScene) yield return Go(MenuScene);

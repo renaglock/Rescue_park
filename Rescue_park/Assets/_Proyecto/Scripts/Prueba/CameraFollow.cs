@@ -8,8 +8,8 @@ namespace RescueRanch.Playtest
         private const float PixelsPerUnit = 16f;
 
         [SerializeField] private Transform _target;
-        [Tooltip("Qué tan rápido alcanza al personaje; 0 = pegada")]
-        [SerializeField] private float _smoothTime = 0.12f;
+        [Tooltip("De aquí sale qué tan rápido alcanza al personaje (cameraSmooth)")]
+        [SerializeField] private RescueRanch.View.FeelSettings _feel;
 
         private Vector3 _velocity;
         private Vector3 _position;
@@ -21,7 +21,8 @@ namespace RescueRanch.Playtest
             if (_target == null) return;
             var goal = new Vector3(_target.position.x, _target.position.y, transform.position.z);
             // La posición sin redondear se guarda aparte; si se redondeara la misma, la cámara se trabaría en pasos chicos.
-            _position = _smoothTime > 0f ? Vector3.SmoothDamp(_position, goal, ref _velocity, _smoothTime) : goal;
+            var smooth = _feel != null ? _feel.cameraSmooth : 0f;
+            _position = smooth > 0f ? Vector3.SmoothDamp(_position, goal, ref _velocity, smooth) : goal;
             transform.position = new Vector3(Snap(_position.x), Snap(_position.y), goal.z);
         }
 

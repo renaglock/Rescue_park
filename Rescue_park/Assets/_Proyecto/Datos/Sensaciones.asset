@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bacd21c98eccfc144b276e15bf89eae5, type: 3}
+  m_Name: Sensaciones
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.FeelSettings
+  walkSpeed: 4
+  dustEvery: 0.22
+  dustSeconds: 0.3
+  stepEvery: 0.3
+  cameraSmooth: 0.12
+  wanderSpeed: 1.2
+  wanderPause: {x: 1.5, y: 4}
+  eatChance: 0.3
+  eatSeconds: 2
+  hopHeight: 0.125
+  reactionSeconds: 1.2
+  reactionRise: 0.75
+  bobHeight: 0.0625
+  bobSpeed: 5
+  likeSeconds: 1.5
+  placeBounceSeconds: 0.15
+  placeStretch: 0.2

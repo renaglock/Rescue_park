@@ -8,6 +8,7 @@ namespace RescueRanch.Game
     {
         [SerializeField] private MenuView _menu;
         [SerializeField] private OptionsView _options;
+        [SerializeField] private UnityEngine.Audio.AudioMixer _mixer;
 
         private void Start()
         {
@@ -24,6 +25,7 @@ namespace RescueRanch.Game
             _menu.Quit += GameRoot.Quit;
             _menu.Options += () => _options.SetVisible(true);
             _options.Back += () => _options.SetVisible(false);
+            _options.VolumeChanged += (slider, volume) => Audio.AudioVolumes.Apply(_mixer, slider, volume);
         }
     }
 }

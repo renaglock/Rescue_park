@@ -14,6 +14,8 @@ namespace RescueRanch.View
         [SerializeField] private int _forestEvery = 3;
         [Tooltip("El mismo borde que ParkGroundView: afuera de la grilla también hay bosque")]
         [SerializeField] private int _margin = 14;
+        [SerializeField] private FeelSettings _feel;
+        [SerializeField] private Audio.SoundPlayer _sounds;
 
         private readonly Dictionary<int, GameObject> _placements = new Dictionary<int, GameObject>();
         private readonly List<SpriteRenderer> _poops = new List<SpriteRenderer>();
@@ -36,7 +38,7 @@ namespace RescueRanch.View
                 _root.SetParent(transform, false);
             }
 
-            session.Editor.ItemPlaced += Show;
+            session.Editor.ItemPlaced += OnPlaced;
             session.Editor.ItemRemoved += Hide;
             session.Editor.ItemMoved += OnMoved;
             session.Cleaning.PoopsChanged += OnPoopsChanged;
@@ -50,7 +52,7 @@ namespace RescueRanch.View
         private void Unbind()
         {
             if (_session == null) return;
-            _session.Editor.ItemPlaced -= Show;
+            _session.Editor.ItemPlaced -= OnPlaced;
             _session.Editor.ItemRemoved -= Hide;
             _session.Editor.ItemMoved -= OnMoved;
             _session.Cleaning.PoopsChanged -= OnPoopsChanged;
@@ -85,6 +87,14 @@ namespace RescueRanch.View
             _placements[placed.Id] = root;
             if (item.Kind == ItemKind.Enclosure) DrawFence(placed, root.transform);
             else if (item.Kind == ItemKind.Object) AddSprite(root.transform, SpriteFor(item.Id), placed.Y, item.Width >= 2 || IsTree(item.Id));
+        }
+
+        // Lo recién puesto rebota y suena un pop.
+        private void OnPlaced(PlacedItem placed)
+        {
+            Show(placed);
+            if (_feel != null) PlaceBounce.Play(_placements[placed.Id], _feel);
+            if (_sounds != null) _sounds.Play(Audio.Sfx.Pop);
         }
 
         private void OnMoved(PlacedItem from, PlacedItem to)

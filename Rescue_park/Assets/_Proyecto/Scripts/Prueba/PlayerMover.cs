@@ -7,7 +7,7 @@ namespace RescueRanch.Playtest
     public class PlayerMover : MonoBehaviour
     {
         [SerializeField] private TestSceneController _scene;
-        [SerializeField] private float _speed = 4f;
+        [SerializeField] private RescueRanch.View.FeelSettings _feel;
 
         private InputAction _move;
 
@@ -17,7 +17,7 @@ namespace RescueRanch.Playtest
         {
             // El mapa Jugador se apaga en el modo edición, y entonces Mover lee cero.
             var input = Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f);
-            var p = transform.position + (Vector3)(input * (_speed * Time.deltaTime));
+            var p = transform.position + (Vector3)(input * (_feel.walkSpeed * Time.deltaTime));
             p.x = Mathf.Clamp(p.x, 0.5f, _scene.Grid.OpenWidth - 0.5f);
             p.y = Mathf.Clamp(p.y, 0.5f, _scene.Grid.OpenHeight - 0.5f);
             transform.position = p;
