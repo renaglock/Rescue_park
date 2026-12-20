@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Diario del santuario (PC)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A4E2E}a:hover{color:#3B2A2E}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: 'Pixelify Sans', system-ui, sans-serif; color: #3B2A2E; background: #9BBF5A">
+<img src="arte/parque3.png" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated">
+<div style="position: absolute; inset: 0; background: rgba(36,24,28,0.55)"></div>
+
+<div style="position: absolute; left: 96px; top: 12px; display: flex; gap: 6px">
+<button aria-pressed="{{ esAnimales }}" style="height: 44px; padding: 0 18px; border: 3px solid #7A4E2E; border-bottom: none; border-radius: 6px 6px 0 0; background: {{ tabAnimalesFondo }}; color: #3B2A2E; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="9" r="2.5"></circle><circle cx="16" cy="9" r="2.5"></circle><path d="M5 19c0-3 1.8-5 4-5h6c2.2 0 4 2 4 5"></path></svg>Animales</button>
+<button aria-pressed="{{ esEspecies }}" style="height: 44px; padding: 0 18px; border: 3px solid #7A4E2E; border-bottom: none; border-radius: 6px 6px 0 0; background: {{ tabEspeciesFondo }}; color: #3B2A2E; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>Especies</button>
+</div>
+<button aria-label="Cerrar diario" style="position: absolute; right: 70px; top: 4px; width: 44px; height: 44px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+
+<div style="position: absolute; left: 70px; top: 56px; width: 1140px; height: 648px; box-sizing: border-box; padding: 12px; background: #7A4E2E; border-radius: 10px; box-shadow: 0 6px 0 #4A2E1B; display: flex">
+
+<sc-if value="{{ esAnimales }}" hint-placeholder-val="{{ true }}">
+<section aria-label="Animales del santuario" style="flex: 1; min-width: 0; box-sizing: border-box; padding: 18px 20px; background: #F6E9CC; border-radius: 4px 0 0 4px; display: flex; flex-direction: column; gap: 12px">
+<div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">Diario del santuario</h1>
+<p style="margin: 4px 0 0; font-size: 14px; color: #6B4A3A">16 animales · 8 de 16 especies descubiertas · día 14</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ filtros }}" as="f" hint-placeholder-count="5">
+<button aria-pressed="{{ f.activo }}" style="height: 36px; padding: 0 10px; border-radius: 4px; border: 2px solid {{ f.borde }}; background: {{ f.fondo }}; color: {{ f.texto }}; font-size: 13px; font-weight: 700">{{ f.nombre }} <span style="font-weight: 400">{{ f.cuenta }}</span></button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ animales }}" as="x" hint-placeholder-count="12">
+<button aria-label="{{ x.etiqueta }}" style="position: relative; height: 124px; box-sizing: border-box; padding: 8px 6px 6px; background: {{ x.fondo }}; border: 3px solid {{ x.borde }}; border-radius: 6px; box-shadow: {{ x.sombra }}; color: #3B2A2E; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: #CFE0A0; border-radius: 4px"><img src="{{ x.retrato }}" alt="" style="width: 50px; height: 50px; image-rendering: pixelated"></span>
+<span style="font-size: 15px; font-weight: 700">{{ x.nombre }}</span>
+<span style="font-size: 12px; color: #6B4A3A">{{ x.sexoCorto }} · {{ x.especie }}</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: {{ x.estadoTexto }}"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{ x.estadoColor }}"></span>{{ x.estado }}</span>
+<sc-if value="{{ x.rara }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 4px; top: 4px; display: flex; align-items: center; gap: 2px; padding: 1px 4px; background: #F3D58A; color: #5E3E06; border-radius: 3px; font-size: 11px; font-weight: 700"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>Rara</span></sc-if>
+<sc-if value="{{ x.cria }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 4px; top: 4px; padding: 1px 4px; background: #E9DDF4; color: #4A2F66; border-radius: 3px; font-size: 11px; font-weight: 700">Cría</span></sc-if>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 14px">
+<button aria-label="Página anterior" disabled="true" style="width: 40px; height: 40px; border: 2px solid #E0CCA2; border-radius: 4px; background: #EFE2C4; color: #9A8466; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span>Página 1 de 2</span>
+<button aria-label="Página siguiente" style="width: 40px; height: 40px; border: 2px solid #7A4E2E; border-radius: 4px; background: #F6E9CC; color: #3B2A2E; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</section>
+<div aria-hidden="true" style="width: 10px; flex: none; background: #E2CFA6; border-left: 2px solid #C9B48A; border-right: 2px solid #C9B48A"></div>
+<section aria-label="Animal elegido: Brasa" style="flex: 1; min-width: 0; box-sizing: border-box; padding: 18px 20px; background: #F6E9CC; border-radius: 0 4px 4px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<div style="position: relative; width: 132px; height: 132px; flex: none; box-sizing: border-box; background: #CFE0A0; border: 4px solid #C8962E; border-radius: 6px; box-shadow: 0 0 0 2px #7A4E2E; display: flex; align-items: center; justify-content: center">
+<img src="arte/retrato_panda_rojo.png" alt="Brasa, panda rojo de cara blanca y cola con anillos" style="width: 120px; height: 120px; image-rendering: pixelated">
+<span style="position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 2px 8px; background: #F3D58A; color: #5E3E06; border: 2px solid #C8962E; border-radius: 4px; font-size: 12px; font-weight: 700; white-space: nowrap"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>Especie rara</span>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 700; line-height: 1">Brasa</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px">
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 4px; background: #F5E3EC; color: #7A2C55; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"></circle><path d="M12 14.5V22M8.5 18.5h7"></path></svg>Hembra</span>
+<span style="display: inline-flex; align-items: center; height: 28px; padding: 0 9px; border-radius: 4px; background: #EFE2C4">Panda rojo</span>
+<span style="display: inline-flex; align-items: center; height: 28px; padding: 0 9px; border-radius: 4px; background: #EFE2C4">Adulta</span>
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 4px; background: #DDEBC4; color: #2B5627; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 10h.01M15 10h.01M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"></path></svg>Feliz</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #6B4A3A; line-height: 1.3">Llegó el día 14 en la misión El invernadero · 4,4 kg</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.3"><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; background: #E9DDF4; color: #4A2F66; font-weight: 700">Tímida</span> Con visitantes pegados a la cerca se aburre más; las ramas la calman.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin-top: 8px">
+<sc-for list="{{ barrasBrasa }}" as="b" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px">
+<span style="width: 72px">{{ b.nombre }}</span>
+<div style="flex: 1; height: 10px; background: #E3D2AE; border-radius: 2px"><div style="width: {{ b.ancho }}; height: 10px; background: {{ b.color }}; border-radius: 2px"></div></div>
+<span style="width: 26px; text-align: right; font-weight: 700">{{ b.valor }}</span>
+</div>
+</sc-for>
+</div>
+<div style="height: 2px; background: #E0CCA2"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.35">
+<p style="margin: 0"><span style="font-weight: 700">Le gusta:</span> bambú (comida), hamaca (juguete) y hongos (decoración favorita, ya en su recinto).</p>
+<p style="margin: 0"><span style="font-weight: 700">Familia:</span> sin pareja, porque es el único panda rojo del santuario. Desde que llegó, los pandas rojos aparecen en 1 de cada 10 rescates del bosque.</p>
+<p style="margin: 0"><span style="font-weight: 700">Crías:</span> su celo es en invierno; la cría nace 9 días después.</p>
+<p style="margin: 0; color: #6B4A3A"><span style="font-weight: 700; color: #3B2A2E">Rasgo:</span> solo come bambú y necesita una plataforma alta para dormir.</p>
+</div>
+<div style="margin-top: auto; display: flex; gap: 10px; justify-content: flex-end">
+<button style="display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822; font-size: 15px; font-weight: 700">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg>Ver en el parque</button>
+<button style="display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px; background: #3F7D3A; color: #FFFFFF; border: 3px solid #2B5627; border-radius: 6px; box-shadow: 0 3px 0 #1F3F1C; font-size: 15px; font-weight: 700">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 11h7M9 15h7"></path></svg>Abrir ficha completa</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ esEspecies }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Especies descubiertas" style="flex: 1; min-width: 0; box-sizing: border-box; padding: 18px 20px; background: #F6E9CC; border-radius: 4px 0 0 4px; display: flex; flex-direction: column; gap: 12px">
+<div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">Especies</h1>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 14px">
+<span style="font-weight: 700">8 de 16 descubiertas</span>
+<div style="flex: 1; height: 10px; background: #E3D2AE; border-radius: 2px"><div style="width: 50%; height: 10px; background: #6A9F45; border-radius: 2px"></div></div>
+<span style="color: #6B4A3A">Bosque 8/8 · Selva 0/8</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ especies }}" as="e" hint-placeholder-count="16">
+<button aria-label="{{ e.etiqueta }}" style="position: relative; height: 100px; box-sizing: border-box; padding: 6px; background: {{ e.fondo }}; border: 3px solid {{ e.borde }}; border-radius: 6px; box-shadow: {{ e.sombra }}; color: {{ e.texto }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<sc-if value="{{ e.descubierta }}" hint-placeholder-val="{{ true }}">
+<img src="{{ e.retrato }}" alt="" style="width: 44px; height: 44px; image-rendering: pixelated">
+<span style="font-size: 14px; font-weight: 700">{{ e.nombre }}</span>
+<span style="font-size: 12px; color: #6B4A3A">En el santuario: {{ e.cuenta }}</span>
+</sc-if>
+<sc-if value="{{ e.oculta }}" hint-placeholder-val="{{ false }}">
+<span style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: #5E5048; color: #F6E9CC; border-radius: 4px; font-size: 22px; font-weight: 700">?</span>
+<span style="font-size: 14px; font-weight: 700">???</span>
+<span style="font-size: 12px">{{ e.pista }}</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</section>
+<div aria-hidden="true" style="width: 10px; flex: none; background: #E2CFA6; border-left: 2px solid #C9B48A; border-right: 2px solid #C9B48A"></div>
+<section aria-label="Especie elegida: Conejo" style="flex: 1; min-width: 0; box-sizing: border-box; padding: 18px 20px; background: #F6E9CC; border-radius: 0 4px 4px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 16px; align-items: center">
+<div style="width: 112px; height: 112px; flex: none; box-sizing: border-box; background: #CFE0A0; border: 3px solid #7A4E2E; border-radius: 6px; display: flex; align-items: center; justify-content: center">
+<img src="arte/retrato_trebol.png" alt="Conejo gris" style="width: 100px; height: 100px; image-rendering: pixelated">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 700; line-height: 1">Conejo</h2>
+<p style="margin: 0; font-size: 15px; color: #6B4A3A">Bosque · recinto pequeño · atractivo 5 · ración 3 monedas</p>
+<p style="margin: 0; font-size: 15px">Come zanahorias y juega con el túnel.</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.35"><span style="font-weight: 700">Rasgo:</span> excava, así que necesita tierra blanda en su recinto o se aburre rápido.</p>
+<div style="box-sizing: border-box; padding: 12px 14px; background: #FBF3E1; border: 2px solid #E0CCA2; border-radius: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 14px">
+<span><span style="color: #6B4A3A">Celo</span><br><span style="font-weight: 700">Primavera a otoño</span></span>
+<span><span style="color: #6B4A3A">Gestación</span><br><span style="font-weight: 700">3 días</span></span>
+<span><span style="color: #6B4A3A">Crías por parto</span><br><span style="font-weight: 700">2 a 4, según el lugar</span></span>
+<span><span style="color: #6B4A3A">Adulta a los</span><br><span style="font-weight: 700">7 días</span></span>
+<span><span style="color: #6B4A3A">Crías al año por pareja</span><br><span style="font-weight: 700">Unas 7</span></span>
+<span><span style="color: #6B4A3A">La madre descansa</span><br><span style="font-weight: 700">4 días</span></span>
+</div>
+<h3 style="margin: 2px 0 0; font-size: 17px; font-weight: 700">En tu santuario: 4 (2 machos y 2 hembras)</h3>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ conejos }}" as="c" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; background: #FBF3E1; border: 2px solid #E0CCA2; border-radius: 4px">
+<img src="{{ c.retrato }}" alt="" style="width: 40px; height: 40px; image-rendering: pixelated">
+<span style="font-size: 14px; font-weight: 700">{{ c.nombre }}</span>
+<span style="font-size: 12px; color: #6B4A3A">{{ c.detalle }}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; color: #6B4A3A">Crías nacidas en el santuario: 1 (Brote, hijo de Nube y Copito).</p>
+</section>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pestana":{"editor":"enum","options":["Animales","Especies"],"default":"Animales"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+const pestana = this.props.pestana ?? 'Animales';
+const esAnimales = pestana !== 'Especies';
+const R = {
+copito: 'arte/retrato_copito.png', nube: 'arte/retrato_nube.png',
+trebol: 'arte/retrato_trebol.png', brote: 'arte/retrato_brote.png',
+erizo: 'arte/retrato_erizo.png', ardilla: 'arte/retrato_ardilla.png',
+tortuga: 'arte/retrato_tortuga.png', mapache: 'arte/retrato_mapache.png',
+zorro: 'arte/retrato_zorro.png', ciervo: 'arte/retrato_ciervo.png',
+panda: 'arte/retrato_panda_rojo.png'
+};
+const ESTADO = {
+Feliz: { color: '#4E8A3E', texto: '#2B5627' }, Normal: { color: '#C99A2E', texto: '#6E4510' },
+Triste: { color: '#4F6F96', texto: '#2F4A66' }, Enfermo: { color: '#B0503C', texto: '#7A2A1E' }
+};
+const lista = [
+['Brasa', 'Panda rojo', 'H', 'Feliz', R.panda, true, false, true],
+['Copito', 'Conejo', 'M', 'Feliz', R.copito, false, false, false],
+['Nube', 'Conejo', 'H', 'Feliz', R.nube, false, false, false],
+['Brote', 'Conejo', 'M', 'Feliz', R.brote, false, true, false],
+['Trébol', 'Conejo', 'H', 'Normal', R.trebol, false, false, false],
+['Púas', 'Erizo', 'M', 'Normal', R.erizo, false, false, false],
+['Bellota', 'Erizo', 'H', 'Feliz', R.erizo, false, false, false],
+['Avellana', 'Ardilla', 'H', 'Feliz', R.ardilla, false, false, false],
+['Ramita', 'Ardilla', 'M', 'Feliz', R.ardilla, false, false, false],
+['Placa', 'Tortuga', 'H', 'Feliz', R.tortuga, false, false, false],
+['Antifaz', 'Mapache', 'M', 'Triste', R.mapache, false, false, false],
+['Canela', 'Zorro rojo', 'H', 'Feliz', R.zorro, false, false, false]
+];
+const animales = lista.map((a) => {
+const e = ESTADO[a[3]];
+const elegido = a[7];
+return {
+nombre: a[0], especie: a[1], sexoCorto: a[2] === 'M' ? 'Macho' : 'Hembra', estado: a[3], retrato: a[4], rara: a[5], cria: a[6],
+estadoColor: e.color, estadoTexto: e.texto,
+etiqueta: a[0] + ', ' + a[1].toLowerCase() + ', ' + (a[2] === 'M' ? 'macho' : 'hembra') + ', ' + a[3].toLowerCase(),
+fondo: elegido ? '#FFF7E4' : '#FBF3E1', borde: a[5] ? '#C8962E' : '#E0CCA2',
+sombra: elegido ? '0 0 0 3px #3F7D3A' : 'none'
+};
+});
+const filtros = [['Todos', '16', true], ['Bosque', '16', false], ['Selva', '0', false], ['Crías', '1', false], ['Necesitan ayuda', '1', false]]
+.map((f) => ({ nombre: f[0], cuenta: f[1], activo: f[2], fondo: f[2] ? '#3F7D3A' : '#FBF3E1', texto: f[2] ? '#FFFFFF' : '#3B2A2E', borde: f[2] ? '#2B5627' : '#C9B48A' }));
+const barra = (nombre, valor, color) => ({ nombre: nombre, valor: String(valor), ancho: valor + '%', color: color });
+const barrasBrasa = [barra('Comida', 85, '#6A9F45'), barra('Agua', 90, '#3E8FA8'), barra('Diversión', 70, '#C9762B'), barra('Limpieza', 80, '#6A9F45')];
+const especiesDatos = [
+['Conejo', R.trebol, '4', false], ['Erizo', R.erizo, '2', false], ['Ardilla', R.ardilla, '3', false], ['Tortuga', R.tortuga, '2', false],
+['Mapache', R.mapache, '2', false], ['Zorro rojo', R.zorro, '1', false], ['Ciervo', R.ciervo, '1', false], ['Panda rojo', R.panda, '1', true]
+];
+const ocultas = [['Selva · misión 1', false], ['Selva · misión 1', false], ['Selva · misión 1', false], ['Selva · misión 2', false],
+['Selva · misión 2', false], ['Selva · misión 2', false], ['Selva · misión 3', false], ['Selva · misión 3', true]];
+const especies = especiesDatos.map((s, i) => ({
+nombre: s[0], retrato: s[1], cuenta: s[2], descubierta: true, oculta: false, pista: '',
+etiqueta: s[0] + ', ' + s[2] + ' en el santuario' + (s[3] ? ', especie rara' : ''),
+fondo: i === 0 ? '#FFF7E4' : '#FBF3E1', borde: s[3] ? '#C8962E' : '#E0CCA2', sombra: i === 0 ? '0 0 0 3px #3F7D3A' : 'none', texto: '#3B2A2E'
+})).concat(ocultas.map((o) => ({
+nombre: '', retrato: '', cuenta: '', descubierta: false, oculta: true, pista: o[0],
+etiqueta: 'Especie sin descubrir, ' + o[0].toLowerCase() + (o[1] ? ', especie rara' : ''),
+fondo: '#E8DCC2', borde: o[1] ? '#C8962E' : '#C9B48A', sombra: 'none', texto: '#5A4636'
+})));
+const conejos = [
+{ nombre: 'Copito', detalle: 'Macho', retrato: R.copito }, { nombre: 'Nube', detalle: 'Hembra', retrato: R.nube },
+{ nombre: 'Trébol', detalle: 'Hembra', retrato: R.trebol }, { nombre: 'Brote', detalle: 'Macho · cría', retrato: R.brote }
+];
+return {
+esAnimales: esAnimales, esEspecies: !esAnimales,
+tabAnimalesFondo: esAnimales ? '#F6E9CC' : '#D9C49C', tabEspeciesFondo: esAnimales ? '#D9C49C' : '#F6E9CC',
+animales: animales, filtros: filtros, barrasBrasa: barrasBrasa, especies: especies, conejos: conejos
+};
+}
+}
+</script>
+</body>
+</html>

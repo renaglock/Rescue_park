@@ -1,6 +1,6 @@
 # Calidad del código
 
-Estas reglas se cumplen siempre, también de noche y sin nadie mirando. Si una tarea no se puede terminar sin romperlas, se anota en el reporte. No se entrega código a medias.
+Estas reglas se cumplen siempre, también en una tanda sin nadie mirando. Si una tarea no se puede terminar sin romperlas, se anota en el reporte. No se entrega código a medias.
 
 ## Antes de cada commit
 

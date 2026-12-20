@@ -15,13 +15,13 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (19 dic) `Assets/csc.rsp` con `-warnaserror+` hace que las advertencias de nuestros assemblies sean errores (no toca los paquetes). Probado: una variable sin usar hace fallar el modo batch con código 1.
 - (19 dic) El formato se aplica con `dotnet format whitespace Rescue_park/Assets/_Proyecto --folder`, sin abrir Unity ni usar los `.csproj`. Revisa con `git diff -w` que solo cambie formato.
 
-- (19 dic, tarde) `dotnet format whitespace` reescribe los finales de línea de todos los `.cs`, y `git status` los marca como cambiados aunque `git diff` no muestre nada. Agrega al commit solo los archivos de la tarea, nunca `git add -A`.
+- (19 dic, tanda 3) `dotnet format whitespace` reescribe los finales de línea de todos los `.cs`, y `git status` los marca como cambiados aunque `git diff` no muestre nada. Agrega al commit solo los archivos de la tarea, nunca `git add -A`.
 - (19 dic) Si un campo falta en el JSON, `JsonUtility` le deja su valor inicial. Un campo de versión tiene que partir en 0 para poder detectar partidas sin versión.
 - (19 dic) El namespace `RescueRanch.Editor` tapa a la clase `UnityEditor.Editor`. El código de editor usa `RescueRanch.EditorTools`.
 - (19 dic) Git no guarda carpetas vacías: llevan un `.gitkeep`.
-- (19 dic, tarde) Quien trabaja hoy sale de lo que se pagó en la mañana, no de los contratados: si no, quien se contrata después del pago trabaja gratis ese día (lo encontró la revisión).
-- (19 dic, tarde) Un método público que recibe una casilla revisa primero que esté dentro de la grilla: `ParkGrid.IsOpen(-1, -1)` daba true porque solo comparaba con el ancho y el alto.
-- (19 dic, tarde) Una zona de "6 recintos" se arma con los que necesitan algo (con animales o con heces), no con todos los ids: un recinto vacío ocupaba cupo.
+- (19 dic, tanda 3) Quien trabaja hoy sale de lo que se pagó en la mañana, no de los contratados: si no, quien se contrata después del pago trabaja gratis ese día (lo encontró la revisión).
+- (19 dic, tanda 3) Un método público que recibe una casilla revisa primero que esté dentro de la grilla: `ParkGrid.IsOpen(-1, -1)` daba true porque solo comparaba con el ancho y el alto.
+- (19 dic, tanda 3) Una zona de "6 recintos" se arma con los que necesitan algo (con animales o con heces), no con todos los ids: un recinto vacío ocupaba cupo.
 - (20 dic) Una regla nueva de `Validate` cambia también lo que se quita al cargar una partida vieja. Si algo no se puede quitar (la clínica), la carga lo cambia de lugar en vez de borrarlo (lo encontró la revisión).
 - (20 dic) Si una acción del editor hace varios cambios en la grilla (la entrada decorada quita caminos y se coloca), los eventos se publican al final, con la grilla ya completa: si no, quien escucha ve un parque que nunca existió, por ejemplo sin entrada (lo encontró la revisión).
 
@@ -31,7 +31,7 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (19 dic) Si una acción puede no hacer nada (mover al mismo lugar), la prueba de estrés guarda la foto para deshacer solo cuando de verdad cambió algo.
 - (19 dic) Una `SaveData` armada a mano en una prueba necesita `day = 1`: si no, `Restore` anota también la reparación del reloj y la cuenta de `Repairs` falla.
 
-- (19 dic, tarde) NUnit usa la misma instancia de la clase para todas sus pruebas. Un campo que se llena a pedido (`_x ??= ...`) tiene que volver a `null` en el `TearDown`, o la prueba siguiente recibe ScriptableObjects ya destruidos.
+- (19 dic, tanda 3) NUnit usa la misma instancia de la clase para todas sus pruebas. Un campo que se llena a pedido (`_x ??= ...`) tiene que volver a `null` en el `TearDown`, o la prueba siguiente recibe ScriptableObjects ya destruidos.
 
 - (19 dic) Cambiar el sorteo de una prueba de estrés con semilla fija cambia toda su secuencia, y lo que antes ejercitaba (mover recintos con cosas) puede dejar de pasar. Una regla nueva entra en la prueba de siempre solo como revisión; si necesita su propio sorteo, va en una prueba de estrés aparte.
 
@@ -60,6 +60,6 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (19 dic) Una prueba PlayMode carga una escena sin ponerla en Build Settings con `EditorSceneManager.LoadSceneAsyncInPlayMode` (dentro de `#if UNITY_EDITOR`), y así no se toca `ProjectSettings`.
 - (19 dic) Si la tarea siguiente se adelanta mientras se espera otra cosa, sus archivos van fuera de `Assets` (en el scratchpad) hasta cerrar la tarea actual, para que su compilación y su commit no se mezclen.
 
-## Tamaño de una noche
+## Tamaño de una tanda
 
 - (19 dic) Primera tanda: 9 tareas de lógica en unos 30 minutos, con el 34 % del uso del plan.

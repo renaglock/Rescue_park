@@ -1,11 +1,11 @@
-# Reglas para cualquier noche
+# Reglas para cualquier tanda
 
-Estas reglas juntan las de las dos tandas del 19 de diciembre (`docs/noche-19-dic.md` y `docs/noche-19-dic-2.md`) y lo aprendido en `docs/lecciones.md`. Para la próxima noche basta con escribir la lista de tareas en orden y remitir a este archivo.
+Estas reglas juntan las de las dos tandas del 19 de diciembre (`docs/tandas/2026-12-19-1.md` y `docs/tandas/2026-12-19-2.md`) y lo aprendido en `docs/lecciones.md`. Para la próxima tanda basta con escribir la lista de tareas en orden y remitir a este archivo.
 
 ## Antes de empezar
 
 - Lee `CLAUDE.md`, `docs/calidad.md` y `docs/lecciones.md`. Vuelve a leer las lecciones antes de cada tarea que toque lo mismo.
-- Trabaja en la rama de la noche, creada desde `main` (por ejemplo `git switch -c noche-<fecha>`), salvo que el archivo de la noche indique otra. No toques `main`.
+- Trabaja en la rama de trabajo, `desarrollo`, salvo que el archivo de la tanda indique otra. Junta el trabajo de varios días y se fusiona con `main` cuando el usuario lo apruebe. No toques `main`.
 - Unity Hub va abierto (sin él, el modo batch falla con el código 198 por la licencia) y Unity va cerrado.
 - Si existe `Rescue_park/Temp/UnityLockfile`, Unity puede estar abierto. Confírmalo con `tasklist` antes de borrarlo. Si está abierto, anótalo en el reporte y detente.
 
@@ -40,7 +40,7 @@ Comandos:
 - No borres `Assets/Settings/InputSystem_Actions.inputactions`.
 - Si una tarea sigue fallando después de 3 intentos, anótala en el reporte con el error y sigue con la siguiente.
 - Si el uso se acaba, lo que esté hecho tiene que quedar en verde y con su commit.
-- Si se llega al límite de turnos que fije la noche, detente y anótalo en el reporte.
+- Si se llega al límite de turnos que fije la tanda, detente y anótalo en el reporte.
 
 ## Lecciones y calidad
 
@@ -54,7 +54,7 @@ Comandos:
 
 ## Al terminar
 
-- Agrega una sección al reporte de la noche, con la misma estructura de siempre:
+- Agrega una sección al reporte del día (`docs/reportes/AAAA-MM-DD.md`, una sección por tanda), con la misma estructura de siempre:
   - lo que quedó hecho;
   - la última corrida de pruebas;
   - los números "a balancear";
@@ -65,8 +65,8 @@ Comandos:
   - qué probar en el Editor.
 - Actualiza "Estado del proyecto" en `CLAUDE.md` y haz el commit.
 
-## Tamaño de una noche
+## Tamaño de una tanda
 
 - Primera tanda: 9 tareas de lógica pura en unos 25 minutos.
 - Segunda tanda: 6 tareas en unos 60 minutos y unos 130 turnos. Pesaron más las escenas, la revisión con subagente y el formato. Con revisión por tarea, calcula unos 15 a 20 turnos por tarea mediana.
-- Jornada larga de la tarde: 11 tareas en unas 2 horas según los commits, todas con revisión. La revisión sumó un segundo intento en casi todas y ninguna llegó a 3. La tarea 12 se cerró después de una pausa y un `/clear`; para retomar sirvieron el reporte y el diff sin commit.
+- Tercera tanda del 19 (jornada larga): 11 tareas en unas 2 horas según los commits, todas con revisión. La revisión sumó un segundo intento en casi todas y ninguna llegó a 3. La tarea 12 se cerró después de una pausa y un `/clear`; para retomar sirvieron el reporte y el diff sin commit.

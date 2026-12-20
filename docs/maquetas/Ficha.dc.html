@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha del animal (PC)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A4E2E}a:hover{color:#3B2A2E}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: 'Pixelify Sans', system-ui, sans-serif; color: #3B2A2E; background: #9BBF5A">
+<img src="arte/parque3.png" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated">
+<div style="position: absolute; inset: 0; background: rgba(36,24,28,0.55)"></div>
+
+<section aria-label="Ficha de {{ a.nombre }}" style="position: absolute; left: 170px; top: 20px; width: 940px; height: 680px; box-sizing: border-box; padding: 22px 24px; background: #F6E9CC; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 6px 0 #5A3822; display: flex; flex-direction: column; gap: 16px">
+
+<button aria-label="Cerrar ficha" style="position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+
+<div style="display: flex; gap: 20px; align-items: flex-start; padding-right: 56px">
+<div style="width: 150px; height: 150px; flex: none; box-sizing: border-box; background: #CFE0A0; border: 3px solid #7A4E2E; border-radius: 6px; display: flex; align-items: center; justify-content: center">
+<img src="{{ a.retrato }}" alt="{{ a.retratoAlt }}" style="width: 138px; height: 138px; image-rendering: pixelated">
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px">
+<h1 style="margin: 0; font-size: 38px; font-weight: 700; line-height: 1">{{ a.nombre }}</h1>
+<button aria-label="Cambiar nombre" style="width: 44px; height: 44px; background: transparent; color: #6B4A3A; border: 2px solid #C9B48A; border-radius: 6px; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 4px; background: {{ a.sexoFondo }}; color: {{ a.sexoTexto }}; font-weight: 700">
+<sc-if value="{{ a.esMacho }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="14" r="5.5"></circle><path d="M14 10l6-6M15 4h5v5"></path></svg></sc-if>
+<sc-if value="{{ a.esHembra }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"></circle><path d="M12 14.5V22M8.5 18.5h7"></path></svg></sc-if>
+{{ a.sexo }}</span>
+<span style="display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 4px; background: #EFE2C4">{{ a.especie }}</span>
+<span style="display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 4px; background: #EFE2C4">{{ a.edad }}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 4px; background: {{ a.estadoFondo }}; color: {{ a.estadoTexto }}; font-weight: 700">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 10h.01M15 10h.01"></path><path d="{{ a.estadoBoca }}"></path></svg>
+{{ a.estado }}</span>
+</div>
+<p style="margin: 0; font-size: 15px; color: #6B4A3A">{{ a.llegada }} · Peso {{ a.peso }}</p>
+<div style="display: flex; align-items: baseline; gap: 10px; font-size: 15px">
+<span style="flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 4px; background: #E9DDF4; color: #4A2F66; font-weight: 700">{{ a.personalidad }}</span>
+<span style="line-height: 1.3">{{ a.personalidadTexto }}</span>
+</div>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+
+<div style="box-sizing: border-box; padding: 14px 16px; background: #FBF3E1; border: 2px solid #E0CCA2; border-radius: 6px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 700">Necesidades</h2>
+<sc-for list="{{ a.barras }}" as="b" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 15px">
+<span style="width: 132px">{{ b.nombre }}</span>
+<div style="flex: 1; height: 12px; background: #E3D2AE; border-radius: 2px"><div style="width: {{ b.ancho }}; height: 12px; background: {{ b.color }}; border-radius: 2px"></div></div>
+<span style="width: 34px; text-align: right; font-weight: 700">{{ b.valor }}</span>
+</div>
+</sc-for>
+<div style="height: 2px; background: #E0CCA2"></div>
+<div style="display: flex; align-items: baseline; gap: 10px">
+<span style="font-size: 17px; font-weight: 700">Felicidad</span>
+<span style="font-size: 26px; font-weight: 700">{{ a.felicidad }}</span>
+<span style="font-size: 14px; color: #6B4A3A">de 100 · feliz desde 70</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #6B4A3A; line-height: 1.3">{{ a.felicidadDetalle }}</p>
+<div style="margin-top: auto; display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: #FFF7E4; border: 2px solid #C9902B; border-radius: 6px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5E1A" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg>
+<p style="margin: 0; font-size: 14px; line-height: 1.3">{{ a.aviso }}</p>
+</div>
+</div>
+
+<div style="box-sizing: border-box; padding: 14px 16px; background: #FBF3E1; border: 2px solid #E0CCA2; border-radius: 6px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 700">Le gusta</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ a.gustos }}" as="g" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 8px; background: #F6E9CC; border: 2px solid #E0CCA2; border-radius: 4px; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; flex: none; border-radius: 3px; background: {{ g.color }}"></span><span style="font-size: 15px; font-weight: 700">{{ g.nombre }}</span></div>
+<span style="color: #6B4A3A">{{ g.tipo }}</span>
+<span style="display: flex; align-items: center; gap: 4px; color: #2B5627"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>{{ g.estado }}</span>
+</div>
+</sc-for>
+</div>
+<h2 style="margin: 2px 0 0; font-size: 19px; font-weight: 700">Crías</h2>
+<p style="margin: 0; font-size: 14px; color: #6B4A3A">Celo de su especie: {{ a.celo }}</p>
+<div style="display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 1.3">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ a.criasColor }}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="{{ a.criasIcono }}"></path></svg>
+<span><span style="font-weight: 700">{{ a.criasEstado }}.</span> {{ a.criasMotivo }}</span>
+</div>
+<sc-if value="{{ a.esperando }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px">
+<span style="width: 132px">Gestación</span>
+<div style="flex: 1; height: 12px; background: #E3D2AE; border-radius: 2px"><div style="width: {{ a.gestacionAncho }}; height: 12px; background: #8E5BB0; border-radius: 2px"></div></div>
+<span style="font-weight: 700">{{ a.gestacionTexto }}</span>
+</div>
+</sc-if>
+<h2 style="margin: 2px 0 0; font-size: 19px; font-weight: 700">Historia</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.35">{{ a.historia }}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.35; color: #6B4A3A">Rasgo de su especie: {{ a.rasgo }}</p>
+</div>
+</div>
+
+<div style="display: flex; justify-content: flex-end; gap: 10px">
+<button style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822; font-size: 16px; font-weight: 700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-4a2 2 0 0 0-2 2"></path></svg>Ver en el diario <span style="font-weight: 400">J</span></button>
+<button style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822; font-size: 16px; font-weight: 700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></svg>Llevar a otro recinto</button>
+<button style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; background: #3F7D3A; color: #FFFFFF; border: 3px solid #2B5627; border-radius: 6px; box-shadow: 0 3px 0 #1F3F1C; font-size: 16px; font-weight: 700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"></path></svg>Jugar con {{ a.nombre }} <span style="font-weight: 400; opacity: .9">E</span></button>
+</div>
+</section>
+
+<sc-if value="{{ renombrando }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(36,24,28,0.5)"></div>
+<section role="dialog" aria-label="Cambiar nombre de {{ a.nombre }}" style="position: absolute; left: 370px; top: 150px; width: 540px; box-sizing: border-box; padding: 20px 22px; background: #F6E9CC; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 6px 0 #5A3822; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">Cambiar nombre</h2>
+<button aria-label="Cancelar" style="width: 44px; height: 44px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: flex; gap: 14px; align-items: center">
+<div style="width: 76px; height: 76px; flex: none; box-sizing: border-box; background: #CFE0A0; border: 3px solid #7A4E2E; border-radius: 6px; display: flex; align-items: center; justify-content: center">
+<img src="{{ a.retrato }}" alt="" aria-hidden="true" style="width: 66px; height: 66px; image-rendering: pixelated">
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<label for="nombre-nuevo" style="font-size: 15px; font-weight: 700">Nombre nuevo</label>
+<div style="display: flex; align-items: center; height: 52px; box-sizing: border-box; padding: 0 12px; background: #FFFDF6; border: 3px solid #3F7D3A; border-radius: 6px">
+<input id="nombre-nuevo" type="text" maxlength="12" value="{{ a.nuevo }}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 24px; font-weight: 700; color: #3B2A2E">
+<span style="font-size: 15px; color: #6B4A3A">{{ a.nuevoLargo }}/12</span>
+</div>
+<span style="font-size: 14px; color: #6B4A3A">Antes: {{ a.nombre }}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700">Ideas para {{ a.ideasPara }}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ a.ideas }}" as="i" hint-placeholder-count="4">
+<button style="height: 40px; padding: 0 14px; background: #FBF3E1; color: #3B2A2E; border: 2px solid #C9B48A; border-radius: 6px; font-size: 16px">{{ i }}</button>
+</sc-for>
+<button style="display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; background: #FBF3E1; color: #3B2A2E; border: 2px solid #C9B48A; border-radius: 6px; font-size: 16px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="3" stroke-linecap="round"></path></svg>Otra idea</button>
+</div>
+</div>
+<ul style="margin: 0; padding: 10px 12px 10px 30px; background: #FBF3E1; border: 2px solid #E0CCA2; border-radius: 6px; font-size: 14px; line-height: 1.45">
+<li>Es gratis y lo puedes cambiar las veces que quieras.</li>
+<li>De 1 a 12 letras, y no puede repetirse con otro animal del santuario.</li>
+<li>El diario, su historia y los diálogos de los vecinos usan el nombre nuevo.</li>
+</ul>
+<div style="display: flex; justify-content: flex-end; gap: 10px">
+<button style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822; font-size: 16px; font-weight: 700">Cancelar <span style="font-weight: 400">Esc</span></button>
+<button style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; background: #3F7D3A; color: #FFFFFF; border: 3px solid #2B5627; border-radius: 6px; box-shadow: 0 3px 0 #1F3F1C; font-size: 16px; font-weight: 700">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Guardar nombre <span style="font-weight: 400; opacity: .9">Enter</span></button>
+</div>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"animal":{"editor":"enum","options":["Copito","Nube"],"default":"Copito"},"vista":{"editor":"enum","options":["Ficha","Cambiar nombre"],"default":"Ficha"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+const barra = (nombre, valor, color) => ({ nombre: nombre, valor: String(valor), ancho: valor + '%', color: color });
+const caraNormal = 'M8.5 15h7';
+const caraFeliz = 'M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2';
+const animales = {
+Copito: {
+nombre: 'Copito', retrato: 'arte/retrato_copito.png', retratoAlt: 'Copito, conejo blanco de orejas rosadas',
+sexo: 'Macho', esMacho: true, esHembra: false, sexoFondo: '#E3ECF7', sexoTexto: '#244B78',
+especie: 'Conejo', edad: 'Adulto', estado: 'Normal', estadoFondo: '#F6DFA8', estadoTexto: '#6E4510', estadoBoca: caraNormal,
+llegada: 'En el santuario desde el día 1', peso: '1,8 kg',
+personalidad: 'Sociable', personalidadTexto: 'Con otro conejo en su recinto, su diversión baja más lento; solo, más rápido.',
+barras: [barra('Comida', 80, '#6A9F45'), barra('Agua', 55, '#3E8FA8'), barra('Diversión', 40, '#C9762B'), barra('Limpieza', 35, '#B0503C')],
+felicidad: '48', felicidadDetalle: 'Promedio de sus barras: 58. Recinto sucio: −20. Flores en su recinto: +10.',
+aviso: 'Está solo y es sociable, así que se aburre rápido. Limpia su recinto con la pala y juega con él.',
+gustos: [
+{ nombre: 'Zanahorias', tipo: 'Comida', estado: 'En el comedero', color: '#E0803C' },
+{ nombre: 'Túnel', tipo: 'Juguete', estado: 'En su recinto', color: '#8A6A4A' },
+{ nombre: 'Flores', tipo: 'Decoración favorita', estado: 'En su recinto', color: '#D86A9A' }],
+celo: 'primavera a otoño', criasEstado: 'Todavía no puede tener crías', criasMotivo: 'Le falta pareja: lleva una coneja a su recinto.',
+criasColor: '#A2462F', criasIcono: 'M9 9l6 6M15 9l-6 6', esperando: false, gestacionAncho: '0%', gestacionTexto: '',
+nuevo: 'Algodón', nuevoLargo: '7', ideasPara: 'un conejo macho', ideas: ['Pompón', 'Trufa', 'Bigotes', 'Nieve'],
+historia: 'Rescatado el día 1 en la misión La red del sendero: fue el primer animal del santuario. Crías: ninguna todavía.',
+rasgo: 'excava, así que necesita tierra blanda en su recinto.'
+},
+Nube: {
+nombre: 'Nube', retrato: 'arte/retrato_nube.png', retratoAlt: 'Nube, coneja café de panza clara',
+sexo: 'Hembra', esMacho: false, esHembra: true, sexoFondo: '#F5E3EC', sexoTexto: '#7A2C55',
+especie: 'Conejo', edad: 'Adulta', estado: 'Feliz', estadoFondo: '#DDEBC4', estadoTexto: '#2B5627', estadoBoca: caraFeliz,
+llegada: 'En el santuario desde el día 5', peso: '1,6 kg',
+personalidad: 'Dormilona', personalidadTexto: 'Duerme más horas: sus barras bajan 15 % más lento.',
+barras: [barra('Comida', 90, '#6A9F45'), barra('Agua', 85, '#3E8FA8'), barra('Diversión', 75, '#C9762B'), barra('Limpieza', 90, '#6A9F45')],
+felicidad: '93', felicidadDetalle: 'Promedio de sus barras: 83. Recinto limpio. Arbusto en su recinto: +10.',
+aviso: 'Va a tener crías: deja lugar libre en su recinto. En uno mediano caben más.',
+gustos: [
+{ nombre: 'Zanahorias', tipo: 'Comida', estado: 'En el comedero', color: '#E0803C' },
+{ nombre: 'Túnel', tipo: 'Juguete', estado: 'En su recinto', color: '#8A6A4A' },
+{ nombre: 'Arbusto', tipo: 'Decoración favorita', estado: 'En su recinto', color: '#4E8A46' }],
+celo: 'primavera a otoño', criasEstado: 'Espera crías con Copito', criasMotivo: 'Nacen en 2 días. Hoy hay lugar para 1 cría; en un recinto mediano cabrían hasta 3.',
+criasColor: '#2B5627', criasIcono: 'M12 7v5l3 2', esperando: true, gestacionAncho: '33%', gestacionTexto: 'Día 1 de 3',
+nuevo: 'Canela', nuevoLargo: '6', ideasPara: 'una coneja', ideas: ['Luna', 'Miel', 'Frambuesa', 'Pelusa'],
+historia: 'Rescatada el día 5 en el bosque, enredada en una cerca vieja. Pareja: Copito. Crías: ninguna todavía.',
+rasgo: 'excava, así que necesita tierra blanda en su recinto.'
+}
+};
+const elegido = this.props.animal ?? 'Copito';
+return { a: animales[elegido] || animales.Copito, renombrando: this.props.vista === 'Cambiar nombre' };
+}
+}
+</script>
+</body>
+</html>

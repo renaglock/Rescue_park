@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Parque a pie (Android)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A4E2E}a:hover{color:#3B2A2E}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; font-family: 'Pixelify Sans', system-ui, sans-serif; color: #3B2A2E; background: #9BBF5A">
+<img src="arte/parque3.png" alt="Parque con recintos, estanque, tienda de souvenirs y visitantes" style="position: absolute; left: 0; top: -42px; width: 844px; height: 475px; image-rendering: pixelated">
+
+<div style="position: absolute; left: 12px; top: 10px; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: #F6E9CC; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822; width: 200px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 700">Día 3</span><span>08:40</span></div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="font-weight: 700">Nivel 2</span><div style="flex: 1; height: 8px; background: #E3D2AE; border-radius: 2px"><div style="width: 38%; height: 8px; background: #6A9F45; border-radius: 2px"></div></div></div>
+</div>
+
+<div style="position: absolute; right: 12px; top: 10px; display: flex; gap: 8px">
+<div style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; box-sizing: border-box; background: #F6E9CC; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A86A14" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v8M9.5 10h3.5a1.5 1.5 0 0 1 0 3h-2a1.5 1.5 0 0 0 0 3h3.5"></path></svg>
+<span style="font-size: 16px; font-weight: 700">1.250</span>
+</div>
+<button aria-label="Menú" style="width: 44px; height: 44px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+
+<div aria-label="Joystick para moverse" role="img" style="position: absolute; left: 24px; bottom: 20px; width: 120px; height: 120px; border-radius: 60px; background: rgba(246,233,204,0.55); border: 3px solid rgba(122,78,46,0.8); display: flex; align-items: center; justify-content: center">
+<div style="width: 52px; height: 52px; border-radius: 26px; background: #F6E9CC; border: 3px solid #7A4E2E; box-shadow: 0 3px 0 #5A3822"></div>
+</div>
+
+<div style="position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; background: #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="5">
+<button aria-label="{{ s.label }}" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #F6E9CC; color: #3B2A2E; border-radius: 4px; border: 3px solid {{ s.border }}">
+<span style="width: 20px; height: 20px; border-radius: 4px; background: {{ s.color }}"></span>
+<span style="position: absolute; right: 3px; bottom: 1px; font-size: 11px; font-weight: 700">{{ s.count }}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="position: absolute; right: 20px; bottom: 18px; display: flex; align-items: flex-end; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button aria-label="Construir" style="width: 48px; height: 48px; background: #3F7D3A; color: #FFFFFF; border: 3px solid #2B5627; border-radius: 6px; box-shadow: 0 3px 0 #1F3F1C; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"></path></svg></button>
+<button aria-label="Diario" style="width: 48px; height: 48px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 3px 0 #5A3822; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-4a2 2 0 0 0-2 2"></path></svg></button>
+</div>
+<button style="width: 84px; height: 84px; border-radius: 42px; background: #E8B13A; color: #3B2A2E; border: 3px solid #8A5E1A; box-shadow: 0 4px 0 #6B4814; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 15px; font-weight: 700">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"></path></svg>Jugar</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() {
+const items = [['Zanahorias', '#E0803C', '12'], ['Agua', '#5FB7C9', ''], ['Pala', '#8A8F96', ''], ['Pelota', '#D64C5C', ''], ['Hierbas', '#6A9F45', '3']];
+const slots = items.map((it, i) => ({ label: it[0], color: it[1], count: it[2], border: i === 3 ? '#E8B13A' : '#5A3822' }));
+return { slots };
+}
+}
+</script>
+</body>
+</html>

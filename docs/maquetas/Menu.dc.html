@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Menú principal (PC)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+@keyframes latido{0%,100%{opacity:1}50%{opacity:.45}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: 'Pixelify Sans', system-ui, sans-serif; color: #3B2A2E; background: #241F45">
+<img src="arte/titulo.png" alt="Amanecer en Aguas Tibias: el volcán Dormilón con nieve en la cumbre ronca tres zetas, el sol sale detrás, y abajo hay araucarias, un lago y la reja vieja de la reserva" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated">
+
+<div style="position: absolute; left: 72px; top: 58px">
+<h1 style="margin: 0; font-size: 76px; font-weight: 700; line-height: 1; letter-spacing: 2px; text-shadow: 4px 0 #3B2A2E, -4px 0 #3B2A2E, 0 4px #3B2A2E, 0 -4px #3B2A2E, 4px 4px #3B2A2E, -4px 4px #3B2A2E, 4px -4px #3B2A2E, -4px -4px #3B2A2E, 0 10px 0 rgba(20,12,30,0.45)"><span style="color: #FFE7A8">Rescue</span> <span style="color: #B8E07A">Ranch</span></h1>
+<p style="margin: 18px 0 0 4px; font-size: 22px; color: #FFF4D8; text-shadow: 2px 2px 0 #3B2A2E">Un santuario al pie del Dormilón</p>
+</div>
+
+<sc-if value="{{ v.hayMenu }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Menú principal" style="position: absolute; left: 72px; top: {{ v.menuTop }}; width: 340px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{ v.hayPartida }}" hint-placeholder-val="{{ true }}">
+<button style="display: flex; align-items: center; gap: 12px; height: 66px; padding: 0 18px; box-sizing: border-box; background: #3F7D3A; color: #FFFFFF; border: 3px solid #2B5627; border-radius: 6px; box-shadow: 0 4px 0 #1F3F1C; text-align: left">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M7 4.5v15l12-7.5z"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 22px; font-weight: 700">Continuar</span><span style="font-size: 13px; opacity: .9">Día 14 · Parque popular · 16 animales</span></span></button>
+</sc-if>
+<button style="display: flex; align-items: center; gap: 12px; height: {{ v.nuevaAlto }}; padding: 0 18px; box-sizing: border-box; background: {{ v.nuevaFondo }}; color: {{ v.nuevaTexto }}; border: 3px solid {{ v.nuevaBorde }}; border-radius: 6px; box-shadow: 0 4px 0 {{ v.nuevaSombra }}; text-align: left">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 20px; font-weight: 700">Nueva partida</span>
+<sc-if value="{{ v.primeraVez }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; opacity: .9">Rosa dejó un aviso en el almacén de Tito</span></sc-if></span></button>
+<button style="display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 18px; box-sizing: border-box; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 4px 0 #5A3822; font-size: 20px; font-weight: 700">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6"></path></svg>Opciones</button>
+<button style="display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 18px; box-sizing: border-box; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 4px 0 #5A3822; font-size: 20px; font-weight: 700">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>Créditos</button>
+<sc-if value="{{ v.haySalir }}" hint-placeholder-val="{{ true }}">
+<button style="display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 18px; box-sizing: border-box; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 4px 0 #5A3822; font-size: 20px; font-weight: 700">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"></path></svg>Salir</button>
+</sc-if>
+</nav>
+</sc-if>
+
+<sc-if value="{{ v.esWeb }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 72px; top: 420px; display: flex; align-items: center; gap: 12px; padding: 14px 22px; background: rgba(36,31,69,0.78); border: 3px solid #FFE7A8; border-radius: 6px; color: #FFF4D8; animation: latido 1.6s steps(2) infinite">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6l10-2v12"></path><circle cx="6.5" cy="18" r="2.5"></circle><circle cx="16.5" cy="16" r="2.5"></circle></svg>
+<span style="font-size: 26px; font-weight: 700">Haz clic para empezar</span></div>
+</sc-if>
+
+<img src="arte/bandida_marraqueta.png" alt="Bandida, la ardilla, comiéndose la marraqueta de Rosa" style="position: absolute; left: 446px; top: 600px; width: 96px; height: 96px; image-rendering: pixelated">
+
+<p style="position: absolute; right: 20px; bottom: 14px; margin: 0; font-size: 14px; color: #FFF4D8; text-shadow: 2px 2px 0 #3B2A2E">Versión 0.1 · MVP</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Con partida guardada","Primera vez","Web: clic para empezar","Web: menú"],"default":"Con partida guardada"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+const estado = this.props.estado ?? 'Con partida guardada';
+const hayPartida = estado === 'Con partida guardada' || estado === 'Web: menú';
+const primeraVez = estado === 'Primera vez';
+const esWeb = estado === 'Web: clic para empezar';
+// en el navegador no hay ventana que cerrar: la versión Web no tiene botón Salir
+const haySalir = estado === 'Con partida guardada' || estado === 'Primera vez';
+return {
+v: {
+hayMenu: !esWeb, hayPartida: hayPartida, primeraVez: primeraVez, esWeb: esWeb, haySalir: haySalir,
+menuTop: !haySalir ? '330px' : (hayPartida ? '300px' : '320px'),
+nuevaAlto: primeraVez ? '66px' : '52px',
+nuevaFondo: primeraVez ? '#3F7D3A' : '#F6E9CC', nuevaTexto: primeraVez ? '#FFFFFF' : '#3B2A2E',
+nuevaBorde: primeraVez ? '#2B5627' : '#7A4E2E', nuevaSombra: primeraVez ? '#1F3F1C' : '#5A3822'
+}
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Parque a pie (PC)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A4E2E}a:hover{color:#3B2A2E}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: 'Pixelify Sans', system-ui, sans-serif; color: #3B2A2E; background: #9BBF5A">
+<img src="arte/parque3.png" alt="Parque con recinto de conejo, recinto de erizo, estanque con tortuga, tienda de souvenirs y visitantes en el camino" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated">
+
+<div style="position: absolute; left: 20px; top: 16px; width: 300px; box-sizing: border-box; padding: 12px 14px; background: #F6E9CC; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 4px 0 #5A3822; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9762B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>
+<span style="font-size: 18px; font-weight: 700">Día 3</span>
+<span style="margin-left: auto; font-size: 18px">08:40</span>
+</div>
+<div style="height: 2px; background: #E0CCA2"></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<span style="font-size: 16px; font-weight: 700">Nivel 2 · Santuario</span>
+<span style="font-size: 13px; color: #6B4A3A">Para el nivel 3</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 5px; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 118px">Animales</span><div style="flex: 1; height: 8px; background: #E3D2AE; border-radius: 2px"><div style="width: 50%; height: 8px; background: #6A9F45; border-radius: 2px"></div></div><span style="width: 44px; text-align: right">3/6</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 118px">Visitantes felices</span><div style="flex: 1; height: 8px; background: #E3D2AE; border-radius: 2px"><div style="width: 31%; height: 8px; background: #6A9F45; border-radius: 2px"></div></div><span style="width: 44px; text-align: right">62/200</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 118px">Días sin enfermos</span><div style="flex: 1; height: 8px; background: #E3D2AE; border-radius: 2px"><div style="width: 33%; height: 8px; background: #6A9F45; border-radius: 2px"></div></div><span style="width: 44px; text-align: right">1/3</span></div>
+</div>
+</div>
+
+<div style="position: absolute; right: 20px; top: 16px; display: flex; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: #F6E9CC; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 4px 0 #5A3822">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A86A14" stroke-width="2" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>
+<span style="font-size: 16px">Atractivo</span><span style="font-size: 18px; font-weight: 700">86</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: #F6E9CC; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 4px 0 #5A3822">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A86A14" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v8M9.5 10h3.5a1.5 1.5 0 0 1 0 3h-2a1.5 1.5 0 0 0 0 3h3.5"></path></svg>
+<span style="font-size: 18px; font-weight: 700">1.250</span>
+</div>
+</div>
+
+<sc-if value="{{ showTip }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 400px; top: 16px; width: 420px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #FFF7E4; border: 3px solid #C9902B; border-radius: 6px; box-shadow: 0 4px 0 #8A5E1A">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A5E1A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg>
+<p style="margin: 0; font-size: 15px; line-height: 1.3; flex: 1">El erizo es nocturno: aliméntalo y juega con él de noche.</p>
+<button aria-label="Cerrar consejo" style="width: 44px; height: 44px; border: none; background: transparent; color: #3B2A2E; font-size: 20px">×</button>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 336px; top: 186px; width: 214px; box-sizing: border-box; padding: 12px; background: #F6E9CC; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 4px 0 #5A3822; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: 17px; font-weight: 700">Copito</span><span style="font-size: 13px; color: #6B4A3A">Conejo · Normal</span></div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 66px">Comida</span><div style="flex: 1; height: 8px; background: #E3D2AE; border-radius: 2px"><div style="width: 80%; height: 8px; background: #6A9F45; border-radius: 2px"></div></div></div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 66px">Agua</span><div style="flex: 1; height: 8px; background: #E3D2AE; border-radius: 2px"><div style="width: 55%; height: 8px; background: #3E8FA8; border-radius: 2px"></div></div></div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 66px">Diversión</span><div style="flex: 1; height: 8px; background: #E3D2AE; border-radius: 2px"><div style="width: 40%; height: 8px; background: #C9762B; border-radius: 2px"></div></div></div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 66px">Limpieza</span><div style="flex: 1; height: 8px; background: #E3D2AE; border-radius: 2px"><div style="width: 35%; height: 8px; background: #B0503C; border-radius: 2px"></div></div></div>
+<p style="margin: 2px 0 0; font-size: 13px; color: #6B4A3A">Hay heces en el recinto. Usa la pala.</p>
+</div>
+
+<div style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; background: #7A4E2E; border-radius: 6px; box-shadow: 0 4px 0 #5A3822">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="8">
+<button aria-label="{{ s.label }}" style="position: relative; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: #F6E9CC; color: #3B2A2E; border-radius: 4px; border: 3px solid {{ s.border }}; box-shadow: {{ s.ring }}">
+<span style="width: 22px; height: 22px; border-radius: 4px; background: {{ s.color }}"></span>
+<span style="position: absolute; left: 4px; top: 2px; font-size: 11px">{{ s.key }}</span>
+<span style="position: absolute; right: 4px; bottom: 2px; font-size: 12px; font-weight: 700">{{ s.count }}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="position: absolute; right: 20px; bottom: 16px; display: flex; gap: 8px">
+<button style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 14px; background: #3F7D3A; color: #FFFFFF; border: 3px solid #2B5627; border-radius: 6px; box-shadow: 0 4px 0 #1F3F1C; font-size: 16px; font-weight: 700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"></path></svg>Construir <span style="font-weight: 400; opacity: .85">B</span></button>
+<button style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 14px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 4px 0 #5A3822; font-size: 16px; font-weight: 700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-4a2 2 0 0 0-2 2"></path></svg>Diario <span style="font-weight: 400">J</span></button>
+<button aria-label="Menú" style="width: 48px; height: 48px; background: #F6E9CC; color: #3B2A2E; border: 3px solid #7A4E2E; border-radius: 6px; box-shadow: 0 4px 0 #5A3822; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showTip":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+const items = [
+['Zanahorias', '#E0803C', '12'], ['Agua', '#5FB7C9', ''], ['Pala', '#8A8F96', ''], ['Pelota', '#D64C5C', ''],
+['Hierbas', '#6A9F45', '3'], ['Bayas', '#8E3B6A', '8'], ['Lechuga', '#A9C26A', '5'], ['Vacío', 'transparent', '']
+];
+const slots = items.map((it, i) => ({
+label: it[0], color: it[1], count: it[2], key: String(i + 1),
+border: i === 0 ? '#E8B13A' : '#5A3822', ring: i === 0 ? '0 0 0 2px #FFF7E4' : 'none'
+}));
+return { showTip: this.props.showTip ?? true, slots };
+}
+}
+</script>
+</body>
+</html>
