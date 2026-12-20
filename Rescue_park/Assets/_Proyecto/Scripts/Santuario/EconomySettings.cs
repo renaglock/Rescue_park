@@ -152,6 +152,10 @@ namespace RescueRanch.Sanctuary
         public float openHour = 7f;
         [Tooltip("Hora en que se va el último visitante")]
         public float closeHour = 21f;
+        [Tooltip("Desde qué hora se puede dormir (decisiones.md, 17); antes, la cama responde con una frase")]
+        public float sleepFromHour = 20f;
+        [Tooltip("A qué hora despierta el cuidador después de dormir (a balancear)")]
+        public float wakeHour = 6f;
         [Tooltip("Horas que dura una visita, con la vuelta a la entrada: llegan durante 12 horas y con 300 al día hay unos 50 a la vez (economia.csv)")]
         public float visitHours = 2f;
         [Tooltip("Casillas que camina un visitante por hora de juego (1 hora = 37,5 s reales)")]
@@ -217,6 +221,9 @@ namespace RescueRanch.Sanctuary
             openHour = Math.Max(0f, Math.Min(23f, openHour));
             closeHour = Math.Max(openHour + 1f, Math.Min(24f, closeHour));
             visitHours = Math.Max(0.1f, Math.Min(closeHour - openHour, visitHours));
+            // Horas enteras: el aviso de "ya puedes dormir" llega con el cambio de hora (GameClock.HourChanged).
+            wakeHour = (float)Math.Round(Math.Max(0f, Math.Min(22f, wakeHour)), MidpointRounding.AwayFromZero);
+            sleepFromHour = (float)Math.Round(Math.Max(wakeHour + 1f, Math.Min(23f, sleepFromHour)), MidpointRounding.AwayFromZero);
             visitorWalkCellsPerHour = Math.Max(1f, visitorWalkCellsPerHour);
             lookHours = Math.Max(0f, lookHours);
             satisfactionBase = Math.Max(0f, satisfactionBase);
