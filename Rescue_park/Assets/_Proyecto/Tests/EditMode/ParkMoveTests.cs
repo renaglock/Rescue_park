@@ -104,22 +104,20 @@ namespace RescueRanch.Tests
         }
 
         [Test]
-        public void Move_EnclosureWithBridgeOverPond_CarriesBothAndSaves()
+        public void Move_EnclosureWithPond_CarriesItAndSaves()
         {
+            // El puente ya no va dentro de un recinto (decisiones.md, 4); el agua sí, y se mueve con él.
             _editor.Place(ParkGridTests.SmallEnclosure, 0, 0);
             _editor.Place(ParkGridTests.Pond, 1, 1);
-            _editor.Place(Bridge, 1, 0);
             var enclosure = _grid.GetCell(0, 0).EnclosureId;
             Assert.AreEqual(EditError.None, _editor.Move(enclosure, 6, 5));
-            Assert.AreNotEqual(0, _grid.GetCell(7, 5).BridgeId);
             Assert.AreEqual(CellContent.Water, _grid.GetCell(7, 6).Content);
-            GridSnapshot.AssertConsistent(_grid, _wallet, 2000, "Recinto con puente");
+            GridSnapshot.AssertConsistent(_grid, _wallet, 2000, "Recinto con estanque");
 
             var items = new System.Collections.Generic.Dictionary<string, ItemDefinition>
             {
                 [ParkGridTests.SmallEnclosure.Id] = ParkGridTests.SmallEnclosure,
-                [ParkGridTests.Pond.Id] = ParkGridTests.Pond,
-                [Bridge.Id] = Bridge
+                [ParkGridTests.Pond.Id] = ParkGridTests.Pond
             };
             var settings = new RescueRanch.Animals.AnimalSettings();
             var data = RescueRanch.Saving.SaveGame.Capture(_wallet, new GameClock(), _grid, new RescueRanch.Animals.CleaningSystem(settings), new System.Collections.Generic.List<RescueRanch.Animals.AnimalState>(), TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees);

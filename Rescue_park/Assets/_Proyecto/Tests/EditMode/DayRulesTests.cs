@@ -98,10 +98,12 @@ namespace RescueRanch.Tests
         {
             var grid = new ParkGrid(20, 20);
             var catalog = CatalogCsv.Parse(TestData.Read("catalogo.csv")).ToDictionary(i => i.Id);
-            grid.Place(catalog[ParkServices.BenchItem], 0, 0, 0);
-            grid.Place(catalog[ParkServices.PicnicTableItem], 3, 0, 0);
-            grid.Place(catalog[ParkServices.GazeboItem], 6, 0, 0);
-            grid.Place(catalog[ParkServices.ViewpointItem], 10, 0, 0);
+            // Todos pegados a un camino desde la entrada: sin camino no atienden (decisiones.md, 10).
+            for (var x = 0; x < 12; x++) grid.Place(catalog["CaminoDeTierra"], x, 0, 0);
+            grid.Place(catalog[ParkServices.BenchItem], 0, 1, 0);
+            grid.Place(catalog[ParkServices.PicnicTableItem], 3, 1, 0);
+            grid.Place(catalog[ParkServices.GazeboItem], 6, 1, 0);
+            grid.Place(catalog[ParkServices.ViewpointItem], 10, 1, 0);
             var services = ParkServices.Count(grid, _s);
             Assert.AreEqual(2 + 4 + 6, services.Seats);
             Assert.IsTrue(services.HasViewpoint);

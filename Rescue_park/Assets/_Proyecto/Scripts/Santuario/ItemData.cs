@@ -50,7 +50,8 @@ namespace RescueRanch.Sanctuary
 
         /// Lo que necesita la grilla. Se arma una vez; si se edita el asset en el Editor, OnValidate la rehace.
         public ItemDefinition Definition =>
-            _definition ??= new ItemDefinition(_id, _cost, _attractiveness, _width, _height, _kind, _countsAsPath, _maxPerPark, _level, _enclosureSize, _capacity);
+            _definition ??= new ItemDefinition(_id, _cost, _attractiveness, _width, _height, _kind, _countsAsPath, _maxPerPark, _level, _enclosureSize, _capacity,
+                _category);
 
         private void OnValidate() => _definition = null;
 
@@ -58,10 +59,9 @@ namespace RescueRanch.Sanctuary
         public void ApplyCsvRow(IReadOnlyDictionary<string, string> row)
         {
             var parsed = CatalogCsv.ParseRow(row);
-            var category = CatalogCsv.ParseCategory(row["categoria"]);
             var paintedPerCell = CatalogCsv.ParseChargedPerCell(row["se_cobra_por"]);
             _id = parsed.Id;
-            _category = category;
+            _category = parsed.Category;
             _level = parsed.Level;
             _cost = parsed.Cost;
             _attractiveness = parsed.Attractiveness;

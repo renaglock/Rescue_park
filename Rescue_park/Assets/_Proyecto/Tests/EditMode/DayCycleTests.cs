@@ -291,8 +291,12 @@ namespace RescueRanch.Tests
         public void CloseDay_Level3WithShopAndStall_SellsSouvenirsAndSnacks()
         {
             _level = new LevelProgress(TestData.Levels, 3);
-            _grid.Place(new ItemDefinition(ParkServices.ShopItem, 600, 5f, 4, 4, ItemKind.Object), 5, 0, 600);
-            _grid.Place(new ItemDefinition(ParkServices.FoodStallItem, 350, 2f, 2, 2, ItemKind.Object), 10, 0, 350);
+            // La tienda y el puesto, pegados a un camino desde la entrada (decisiones.md, 10); el recinto, lejos de él.
+            _grid = new ParkGrid(20, 20);
+            _enclosureId = _grid.Place(SmallEnclosure, 0, 10, 0).Id;
+            for (var x = 0; x < 12; x++) _grid.Place(new ItemDefinition("CaminoDeTierra", 2, 0f, 1, 1, ItemKind.Path), x, 0, 2);
+            _grid.Place(new ItemDefinition(ParkServices.ShopItem, 600, 5f, 4, 4, ItemKind.Object), 5, 1, 600);
+            _grid.Place(new ItemDefinition(ParkServices.FoodStallItem, 350, 2f, 2, 2, ItemKind.Object), 10, 1, 350);
             Add();
             var summary = Cycle().CloseDay(5, Season.Spring, 0);
             Assert.Greater(summary.ShopIncome, 0);

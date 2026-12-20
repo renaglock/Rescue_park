@@ -72,7 +72,7 @@ namespace RescueRanch.Sanctuary
             _targets.Clear();
             var reachable = ParkPaths.Reachable(_grid);
             foreach (var placed in _grid.Placements)
-                if ((placed.Item.Kind == ItemKind.Enclosure || ParkServices.IsService(placed.Item)) && ParkPaths.HasAccess(_grid, placed, reachable))
+                if (ParkPaths.NeedsVisitorAccess(placed.Item) && ParkPaths.HasAccess(_grid, placed, reachable))
                     _targets.Add(placed);
             foreach (var visitor in _visitors)
             {

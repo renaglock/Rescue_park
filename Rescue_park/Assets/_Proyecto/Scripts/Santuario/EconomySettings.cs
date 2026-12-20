@@ -50,6 +50,8 @@ namespace RescueRanch.Sanctuary
 
         [Header("Servicios (CSV)")]
         public int visitorsPerBin = 25;
+        [Tooltip("Casillas hasta un camino, sin diagonales, para que los visitantes usen el basurero (catálogo y decisiones.md, 10)")]
+        public int binReach = 4;
         public int visitorsPerSeat = 8;
         public int benchSeats = 2;
         public int picnicTableSeats = 4;
@@ -174,6 +176,7 @@ namespace RescueRanch.Sanctuary
             maxSickAnimalsCounted = Math.Max(0, maxSickAnimalsCounted);
             unmetNeedMaxPenalty = Math.Max(0f, Math.Min(1f, unmetNeedMaxPenalty));
             visitorsPerBin = Math.Max(1, visitorsPerBin);
+            binReach = Math.Max(0, binReach);
             visitorsPerSeat = Math.Max(1, visitorsPerSeat);
             visitorsPerToilet = Math.Max(1, visitorsPerToilet);
             salesPerFoodStall = Math.Max(1, salesPerFoodStall);

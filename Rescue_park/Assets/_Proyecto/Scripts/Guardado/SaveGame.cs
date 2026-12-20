@@ -123,6 +123,7 @@ namespace RescueRanch.Saving
             LevelTerrain.Apply(result.Grid, result.Progress.Current);
             RestoreExtraAreas(data, result);
             long refund = 0;
+            (PlacedItemSave save, ItemDefinition item, string problem) lostClinic = default;
 
             // Los recintos primero, para que lo de adentro encuentre su recinto, y el agua antes que los puentes.
             var placements = (data.placements ?? new List<PlacedItemSave>())
@@ -146,9 +147,32 @@ namespace RescueRanch.Saving
                     continue;
                 }
 
+                // La clínica no se quita (decisiones.md, 1): si ya no cabe donde estaba, al final se busca otro lugar.
+                if (item?.Id == ParkServices.ClinicItem && lostClinic.item == null && save.id > 0 && result.Grid.GetPlacement(save.id) == null)
+                {
+                    lostClinic = (save, item, problem);
+                    continue;
+                }
+
                 // Una copia con id repetido nunca se pagó: devolverla regalaría monedas.
                 if (item == null || save.id > 0 && result.Grid.GetPlacement(save.id) == null) refund += Math.Max(0, save.paidCost);
                 result.Repairs.Add($"Se quitó {save.itemId} #{save.id} en ({save.x},{save.y}): {problem}");
+            }
+
+            if (lostClinic.item != null)
+            {
+                var (save, item, problem) = lostClinic;
+                var spot = result.Grid.CountOf(item.Id) == 0 ? FirstFreeSpot(result.Grid, item) : null;
+                if (spot != null)
+                {
+                    result.Grid.Place(item, spot.Value.x, spot.Value.y, Math.Max(0, save.paidCost), save.id);
+                    result.Repairs.Add($"La clínica no cabía en ({save.x},{save.y}) ({problem}): pasó a ({spot.Value.x},{spot.Value.y})");
+                }
+                else
+                {
+                    refund += Math.Max(0, save.paidCost);
+                    result.Repairs.Add($"Se quitó {save.itemId} #{save.id} en ({save.x},{save.y}): {problem}");
+                }
             }
 
             var coins = Math.Max(0, data.coins) + refund;
@@ -190,6 +214,15 @@ namespace RescueRanch.Saving
             result.Neighbors = data.neighbors ?? new int[0];
             result.Employees = data.employees ?? new int[0];
             return result;
+        }
+
+        // La primera esquina, recorriendo desde la entrada, donde el objeto pasa la validación de siempre; null si no cabe.
+        private static (int x, int y)? FirstFreeSpot(ParkGrid grid, ItemDefinition item)
+        {
+            for (var y = 0; y + item.Height <= grid.Height; y++)
+                for (var x = 0; x + item.Width <= grid.Width; x++)
+                    if (grid.Validate(item, x, y, int.MaxValue) == EditError.None) return (x, y);
+            return null;
         }
 
         // Antes de la versión 4 no había mochila: queda vacía, y las zonas se reponen a la mañana siguiente (ForageSystem).

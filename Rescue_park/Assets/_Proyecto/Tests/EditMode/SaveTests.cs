@@ -141,6 +141,42 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void Restore_BenchInsideAnEnclosure_IsRemovedAndRefunded()
+        {
+            // Una partida de antes de decisiones.md, 4 puede tener una banca dentro de un recinto: la carga usa la misma regla.
+            var data = Capture();
+            data.placements.Add(new PlacedItemSave { id = 90, itemId = "Banca", x = 5, y = 4, paidCost = 120 });
+            var loaded = Restore(data);
+            Assert.IsNull(loaded.Grid.GetPlacement(90));
+            Assert.AreEqual(data.coins + 120, loaded.Wallet.Coins);
+            Assert.IsTrue(loaded.Repairs.Any(r => r.Contains(nameof(EditError.OutsideEnclosuresOnly))), string.Join("; ", loaded.Repairs));
+        }
+
+        [Test]
+        public void Restore_ClinicThatNoLongerFits_MovesInsteadOfDisappearing()
+        {
+            // La clínica no se quita (decisiones.md, 1); antes de la decisión 4 podía estar dentro de un recinto.
+            var data = Capture();
+            data.placements.Add(new PlacedItemSave { id = 90, itemId = "RecintoGrande", x = 10, y = 2, paidCost = 0 });
+            data.placements.Add(new PlacedItemSave { id = 91, itemId = ParkServices.ClinicItem, x = 11, y = 3, paidCost = 0 });
+            var loaded = Restore(data);
+            var clinic = loaded.Grid.GetPlacement(91);
+            Assert.IsNotNull(clinic);
+            Assert.AreEqual(0, loaded.Grid.GetCell(clinic.X, clinic.Y).EnclosureId, "Quedó afuera de los recintos");
+        }
+
+        [Test]
+        public void RoundTrip_BridgeOverWater_IsKept()
+        {
+            var editor = new ParkEditor(_grid, _wallet);
+            Assert.AreEqual(EditError.None, editor.Place(_catalog["Estanque"], 14, 6));
+            Assert.AreEqual(EditError.None, editor.Place(_catalog["PuenteDeMadera"], 14, 5));
+            var loaded = Restore(SaveGame.FromJson(SaveGame.ToJson(Capture())));
+            Assert.IsEmpty(loaded.Repairs);
+            Assert.AreEqual(GridSnapshot.Of(_grid, _wallet), GridSnapshot.Of(loaded.Grid, loaded.Wallet));
+        }
+
+        [Test]
         public void LoadingValidatesTheGridWithTheSameRuleAndRepairs()
         {
             var data = Capture();

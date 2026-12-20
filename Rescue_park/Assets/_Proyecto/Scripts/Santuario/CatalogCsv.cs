@@ -33,7 +33,8 @@ namespace RescueRanch.Sanctuary
                 rule.Contains("Una por parque") ? 1 : 0,
                 int.Parse(row["nivel"], CultureInfo.InvariantCulture),
                 EnclosureSizeOf(name),
-                CapacityOf(rule));
+                CapacityOf(rule),
+                ParseCategory(row["categoria"]));
         }
 
         // "Recinto pequeño" → Small; "Aviario mediano" → Aviary.

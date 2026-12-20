@@ -56,14 +56,6 @@ namespace RescueRanch.Tests
         }
 
         [Test]
-        public void FindPath_PathInsideAnEnclosure_VisitorsDoNotEnter()
-        {
-            Assert.AreEqual(EditError.None, _editor.Place(ParkGridTests.SmallEnclosure, 1, 0));
-            for (var x = 1; x <= 3; x++) Assert.AreEqual(EditError.None, _editor.Place(ParkGridTests.Path, x, 1));
-            Assert.IsNull(ParkPaths.FindPath(_grid, _grid.Entrance, (x, y) => x == 3 && y == 1));
-        }
-
-        [Test]
         public void PathTo_Shop_EndsNextToIt()
         {
             PathRow(6);

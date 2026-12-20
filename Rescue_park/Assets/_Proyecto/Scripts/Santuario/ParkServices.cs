@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace RescueRanch.Sanctuary
 {
@@ -14,6 +15,7 @@ namespace RescueRanch.Sanctuary
         public const string FoodStallItem = "PuestoDeComida";
         public const string ShopItem = "TiendaDeSouvenirs";
         public const string ViewpointItem = "Mirador";
+        public const string ClinicItem = "ClinicaVeterinaria";
 
         /// Servicios con sus cantidades.
         public ParkServices(int bins, int seats, int toilets, int foodStalls, int shops, bool hasViewpoint)
@@ -52,14 +54,43 @@ namespace RescueRanch.Sanctuary
             }
         }
 
-        /// Cuenta los servicios colocados en la grilla.
+        /// Cuenta los servicios colocados que atienden (ver Serves).
         public static ParkServices Count(ParkGrid grid, EconomySettings s)
         {
             if (grid == null) throw new ArgumentNullException(nameof(grid));
             if (s == null) throw new ArgumentNullException(nameof(s));
-            var seats = grid.CountOf(BenchItem) * s.benchSeats + grid.CountOf(PicnicTableItem) * s.picnicTableSeats + grid.CountOf(GazeboItem) * s.gazeboSeats;
-            return new ParkServices(grid.CountOf(BinItem), seats, grid.CountOf(ToiletItem), grid.CountOf(FoodStallItem), grid.CountOf(ShopItem),
-                grid.CountOf(ViewpointItem) > 0);
+            var reachable = ParkPaths.Reachable(grid);
+            var serving = grid.Placements.Where(p => (p.Item.Id == BinItem || IsService(p.Item)) && Serves(grid, p.Item, p.X, p.Y, reachable, s))
+                .GroupBy(p => p.Item.Id).ToDictionary(g => g.Key, g => g.Count());
+            int Of(string id) => serving.TryGetValue(id, out var count) ? count : 0;
+            var seats = Of(BenchItem) * s.benchSeats + Of(PicnicTableItem) * s.picnicTableSeats + Of(GazeboItem) * s.gazeboSeats;
+            return new ParkServices(Of(BinItem), seats, Of(ToiletItem), Of(FoodStallItem), Of(ShopItem), Of(ViewpointItem) > 0);
+        }
+
+        /// Si el objeto, colocado en (x, y), atendería a los visitantes (decisiones.md, 10): el basurero, con un camino desde la
+        /// entrada a binReach casillas o menos; los servicios y negocios, con un camino que llegue a uno de sus lados. Lo demás, sí.
+        public static bool Serves(ParkGrid grid, ItemDefinition item, int x, int y, bool[,] reachable, EconomySettings s)
+        {
+            if (grid == null) throw new ArgumentNullException(nameof(grid));
+            if (item == null) throw new ArgumentNullException(nameof(item));
+            if (reachable == null) throw new ArgumentNullException(nameof(reachable));
+            if (s == null) throw new ArgumentNullException(nameof(s));
+            if (item.Id == BinItem) return NearAPath(item, x, y, reachable, s.binReach);
+            return !IsService(item) || ParkPaths.WouldHaveAccess(grid, item, x, y, reachable);
+        }
+
+        // Alguna casilla con camino desde la entrada a reach casillas o menos de alguna casilla del objeto, contadas por la grilla
+        // sin diagonales (distancia Manhattan, sin mirar cercas, agua ni objetos en medio).
+        private static bool NearAPath(ItemDefinition item, int x, int y, bool[,] reachable, int reach)
+        {
+            int right = x + item.Width - 1, top = y + item.Height - 1;
+            for (var cx = Math.Max(0, x - reach); cx <= Math.Min(reachable.GetLength(0) - 1, right + reach); cx++)
+                for (var cy = Math.Max(0, y - reach); cy <= Math.Min(reachable.GetLength(1) - 1, top + reach); cy++)
+                {
+                    var distance = Math.Max(0, Math.Max(x - cx, cx - right)) + Math.Max(0, Math.Max(y - cy, cy - top));
+                    if (reachable[cx, cy] && distance <= reach) return true;
+                }
+            return false;
         }
     }
 }

@@ -19,6 +19,14 @@ namespace RescueRanch.Tests
         public void SetUp() => _settings = new EconomySettings();
 
         [Test]
+        public void DefaultsAndAsset_BinReach_MatchesTheCatalog()
+        {
+            // catalogo.csv: "si hay uno a 4 casillas o menos" (decisiones.md, 10).
+            var rule = CsvParser.ParseWithHeader(TestData.Read("catalogo.csv")).Single(r => r["objeto"] == "Basurero")["uso_o_regla"];
+            foreach (var s in DefaultsAndAsset()) Assert.AreEqual((int)CsvNumbers(rule)[0], s.binReach);
+        }
+
+        [Test]
         public void DefaultsAndAsset_LitterAndDirtyEnclosures_KeepTheDecidedNumbers()
         {
             // decisiones.md, 7: se quedan estos números, a balancear jugando.

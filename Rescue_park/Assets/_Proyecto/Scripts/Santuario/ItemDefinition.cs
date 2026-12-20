@@ -6,9 +6,10 @@ namespace RescueRanch.Sanctuary
     /// Datos de un objeto del catálogo que necesita la grilla.
     public class ItemDefinition
     {
-        /// Definición con sus datos; falla si el id falta o el tamaño o el costo no tienen sentido.
+        /// Definición con sus datos; falla si el id falta o el tamaño o el costo no tienen sentido. Sin categoría cuenta como
+        /// decoración (solo en las pruebas: el catálogo siempre la trae).
         public ItemDefinition(string id, int cost, float attractiveness, int width, int height, ItemKind kind, bool countsAsPath = false, int maxPerPark = 0, int level = 1,
-            EnclosureSize enclosureSize = EnclosureSize.Small, int capacity = 0)
+            EnclosureSize enclosureSize = EnclosureSize.Small, int capacity = 0, ItemCategory category = ItemCategory.Decoration)
         {
             if (string.IsNullOrEmpty(id)) throw new ArgumentException("El objeto necesita un id", nameof(id));
             if (width < 1 || height < 1) throw new ArgumentOutOfRangeException(nameof(width), "El tamaño mínimo es 1x1");
@@ -27,6 +28,7 @@ namespace RescueRanch.Sanctuary
             if (capacity < 0) throw new ArgumentOutOfRangeException(nameof(capacity));
             EnclosureSize = enclosureSize;
             Capacity = kind == ItemKind.Enclosure ? capacity : 0;
+            Category = category;
         }
 
         public string Id { get; }
@@ -48,5 +50,13 @@ namespace RescueRanch.Sanctuary
         public EnclosureSize EnclosureSize { get; }
         /// Cuántos animales de una especie caben; 0 si no es un recinto.
         public int Capacity { get; }
+        /// Pestaña del catálogo.
+        public ItemCategory Category { get; }
+
+        /// Si puede ir dentro de un recinto: el agua y los objetos de cuidado, juguetes, naturaleza y decoración, menos lo que
+        /// cuenta como camino, como el arco de flores (decisiones.md, 4).
+        public bool GoesInsideEnclosures => Kind == ItemKind.Water || (Kind == ItemKind.Object && !CountsAsPath
+            && (Category == ItemCategory.EnclosuresAndCare || Category == ItemCategory.Toys || Category == ItemCategory.Nature
+                || Category == ItemCategory.Decoration));
     }
 }

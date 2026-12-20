@@ -48,6 +48,14 @@ namespace RescueRanch.Sanctuary
             return EditError.None;
         }
 
+        /// Aviso de la vista previa, sin impedir colocar: un servicio o negocio sin un camino que llegue a uno de sus lados no
+        /// atiende a nadie (decisiones.md, 10).
+        public bool PreviewLacksPath(ItemDefinition item, int x, int y)
+        {
+            if (item == null) throw new ArgumentNullException(nameof(item));
+            return ParkServices.IsService(item) && !ParkPaths.WouldHaveAccess(_grid, item, x, y);
+        }
+
         /// Lo mismo que decide Remove, sin quitar nada.
         public EditError PreviewRemove(int placementId) => CanRemove(placementId);
 

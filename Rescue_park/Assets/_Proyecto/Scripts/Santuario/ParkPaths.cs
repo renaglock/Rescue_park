@@ -5,7 +5,7 @@ using UnityEngine;
 namespace RescueRanch.Sanctuary
 {
     /// Rutas de los visitantes: solo caminan por caminos y puentes (nunca dentro de un recinto), desde la entrada del parque,
-    /// que tiene que ser camino para que entren. Un destino (recinto, tienda o puesto) tiene acceso si un camino alcanzable toca alguno de sus lados: la puerta del
+    /// que tiene que ser camino para que entren. Un destino (recinto, servicio o negocio) tiene acceso si un camino alcanzable toca alguno de sus lados: la puerta del
     /// recinto va en cualquier lado (catálogo).
     public static class ParkPaths
     {
@@ -14,10 +14,18 @@ namespace RescueRanch.Sanctuary
         /// Si los visitantes pueden pisar la casilla.
         public static bool IsVisitorWalkable(ParkGrid grid, int x, int y) => IsVisitorWalkable(grid, x, y, 0);
 
-        /// Si el objeto necesita que los visitantes lleguen a él: recintos, tienda y puesto de comida (GDD, "nunca se bloquea el parque").
-        // shortcut: los negocios se reconocen por su id, como en ParkServices; si se agregan negocios, pasa a la categoría del catálogo.
-        public static bool NeedsVisitorAccess(ItemDefinition item) =>
-            item.Kind == ItemKind.Enclosure || item.Id == ParkServices.ShopItem || item.Id == ParkServices.FoodStallItem;
+        /// Si el objeto necesita que los visitantes lleguen a él: los recintos, los servicios y los negocios, menos el basurero y la
+        /// clínica (GDD, "nunca se bloquea el parque", y decisiones.md, 10).
+        // shortcut: los servicios se reconocen por su id (ParkServices.IsService); si se agrega un servicio o negocio, pasa a ItemDefinition.Category.
+        public static bool NeedsVisitorAccess(ItemDefinition item) => item.Kind == ItemKind.Enclosure || ParkServices.IsService(item);
+
+        /// Si el objeto, colocado en (x, y), tendría un camino desde la entrada que llega a uno de sus lados.
+        public static bool WouldHaveAccess(ParkGrid grid, ItemDefinition item, int x, int y, bool[,] reachable = null)
+        {
+            if (grid == null) throw new ArgumentNullException(nameof(grid));
+            if (item == null) throw new ArgumentNullException(nameof(item));
+            return HasAccess(grid, new PlacedItem(0, item, x, y, 0), reachable ?? Reachable(grid));
+        }
 
         /// Las casillas a las que se llega a pie desde la entrada. ignoreId: como si ese objeto ya no estuviera (para revisar
         /// si quitarlo corta el paso sin tocar la grilla).
@@ -84,6 +92,7 @@ namespace RescueRanch.Sanctuary
         {
             if (!grid.IsWalkable(x, y)) return false;
             var cell = grid.GetCell(x, y);
+            // Defensa: desde decisiones.md, 4 ningún camino, puente ni arco va dentro de un recinto.
             return cell.EnclosureId == 0 && (ignoreId == 0 || (cell.PlacementId != ignoreId && cell.BridgeId != ignoreId));
         }
 

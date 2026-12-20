@@ -66,6 +66,7 @@ namespace RescueRanch.Tests
                 Assert.AreEqual(expected.Cost, d.Cost, expected.Id);
                 Assert.AreEqual(expected.Width, d.Width, expected.Id);
                 Assert.AreEqual(expected.Height, d.Height, expected.Id);
+                Assert.AreEqual(expected.Category, d.Category, expected.Id);
                 Assert.AreEqual(expected.Kind, d.Kind, expected.Id);
                 Assert.AreEqual(expected.CountsAsPath, d.CountsAsPath, expected.Id);
                 Assert.AreEqual(expected.MaxPerPark, d.MaxPerPark, expected.Id);
@@ -88,19 +89,21 @@ namespace RescueRanch.Tests
             Assert.AreEqual("Banca", grid.GetPlacementAt(1, 0).Item.Id);
         }
 
-        private static (ParkGrid grid, ParkEditor editor, ItemDefinition clinic) GridWithClinic()
+        // Una grilla con un objeto "una por parque" en (0, 0): la clínica, que viene colocada, o la entrada decorada.
+        private static (ParkGrid grid, ParkEditor editor, ItemDefinition item, Wallet wallet) GridWithOnePerPark(string row = "Clínica veterinaria")
         {
-            var clinic = FromRow("Clínica veterinaria").Definition;
+            var item = FromRow(row).Definition;
             var grid = new ParkGrid(12, 8);
-            var editor = new ParkEditor(grid, new Wallet(0));
-            editor.Place(clinic, 0, 0);
-            return (grid, editor, clinic);
+            var wallet = new Wallet(2 * item.Cost);
+            var editor = new ParkEditor(grid, wallet);
+            editor.Place(item, 0, 0);
+            return (grid, editor, item, wallet);
         }
 
         [Test]
         public void Validate_SecondClinic_ReturnsOnePerPark()
         {
-            var (_, editor, clinic) = GridWithClinic();
+            var (_, editor, clinic, _) = GridWithOnePerPark();
             Assert.AreEqual(EditError.OnePerPark, editor.Preview(clinic, 5, 0));
             Assert.AreEqual(EditError.OnePerPark, editor.Place(clinic, 5, 0));
         }
@@ -108,30 +111,30 @@ namespace RescueRanch.Tests
         [Test]
         public void Move_OnePerParkItem_Succeeds()
         {
-            var (grid, editor, _) = GridWithClinic();
+            var (grid, editor, _, _) = GridWithOnePerPark();
             Assert.AreEqual(EditError.None, editor.Move(grid.GetPlacementAt(0, 0).Id, 5, 0));
         }
 
         [Test]
-        public void Place_AfterRemovingClinic_Succeeds()
+        public void Place_AfterRemovingTheDecoratedEntrance_Succeeds()
         {
-            var (_, editor, clinic) = GridWithClinic();
+            // La clínica no se quita (decisiones.md, 1); la otra "una por parque" es la entrada decorada.
+            var (_, editor, entrance, _) = GridWithOnePerPark("Entrada decorada");
             editor.RemoveAt(0, 0);
-            Assert.AreEqual(EditError.None, editor.Place(clinic, 0, 4));
+            Assert.AreEqual(EditError.None, editor.Place(entrance, 0, 4));
         }
 
         [Test]
-        public void Undo_RemoveClinicThenPlaceAnother_RestoresExactly()
+        public void Undo_RemoveDecoratedEntranceThenPlaceAnother_RestoresExactly()
         {
-            var (grid, editor, clinic) = GridWithClinic();
-            var wallet = new Wallet(0);
+            var (grid, editor, entrance, wallet) = GridWithOnePerPark("Entrada decorada");
             var before = GridSnapshot.Of(grid, wallet);
             editor.RemoveAt(0, 0);
-            editor.Place(clinic, 5, 4);
+            editor.Place(entrance, 5, 4);
             Assert.IsTrue(editor.Undo());
             Assert.IsTrue(editor.Undo());
             Assert.AreEqual(before, GridSnapshot.Of(grid, wallet));
-            Assert.AreEqual(1, grid.CountOf(clinic.Id));
+            Assert.AreEqual(1, grid.CountOf(entrance.Id));
         }
 
         [Test]

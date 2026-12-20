@@ -36,6 +36,7 @@ MonoBehaviour:
     toiletNeedFromLevel: 2
     foodNeedFromLevel: 3
     visitorsPerBin: 25
+    binReach: 4
     visitorsPerSeat: 8
     benchSeats: 2
     picnicTableSeats: 4

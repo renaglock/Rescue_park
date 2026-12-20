@@ -277,6 +277,96 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void ThousandsOfActionsAroundEnclosuresAndTheClinic_KeepTheDecisions()
+        {
+            // decisiones.md, 1, 4 y 10, con su propio sorteo (la prueba de siempre casi no llega a estos casos): colocar al azar
+            // dentro de los recintos, intentar quitar la clínica, mover, quitar y deshacer. La clínica sigue ahí, nada prohibido
+            // queda adentro (AssertConsistent) y los servicios conectados no pierden su camino.
+            var catalog = CatalogCsv.Parse(TestData.Read("catalogo.csv"));
+            var byId = catalog.ToDictionary(i => i.Id);
+            var random = new System.Random(21122026);
+            var grid = new ParkGrid(20, 16);
+            var wallet = new Wallet(1000000);
+            var editor = new ParkEditor(grid, wallet);
+            for (var x = 0; x < grid.Width; x++) grid.Place(byId["CaminoDeTierra"], x, 0, 0);
+            grid.Place(byId[ParkServices.FoodStallItem], 0, 1, 0);
+            grid.Place(byId[ParkServices.BenchItem], 12, 1, 0);
+            grid.Place(byId["RecintoGrande"], 2, 2, 0);
+            grid.Place(byId["RecintoGrande"], 11, 2, 0);
+            grid.Place(byId["RecintoPequeno"], 2, 10, 0);
+            var clinicId = grid.Place(byId[ParkServices.ClinicItem], 16, 10, 0).Id;
+            editor.EnclosureHasAnimals = _ => true; // los recintos no se quitan: siempre hay dónde probar
+            var history = new Stack<string>();
+            int refusedInside = 0, placedInside = 0, clinicKept = 0, undone = 0;
+
+            for (var step = 0; step < 2000; step++)
+            {
+                var roll = random.NextDouble();
+                var before = GridSnapshot.Of(grid, wallet);
+                var accessBefore = ParkPaths.AccessibleTargets(grid);
+                var all = grid.Placements.ToList();
+                EditError result;
+                if (roll < 0.5)
+                {
+                    var enclosures = all.Where(p => p.Item.Kind == ItemKind.Enclosure).ToList();
+                    var e = enclosures[random.Next(enclosures.Count)];
+                    var item = catalog[random.Next(catalog.Count)];
+                    var (x, y) = (e.X + random.Next(e.Item.Width), e.Y + random.Next(e.Item.Height));
+                    var expected = grid.Validate(item, x, y, wallet.Coins);
+                    result = editor.Place(item, x, y);
+                    Assert.AreEqual(expected, result, $"Paso {step}: Place no respetó a Validate");
+                    if (result == EditError.None) { history.Push(before); placedInside++; }
+                    else Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: un Place fallido cambió algo");
+                }
+                else if (roll < 0.6)
+                {
+                    var clinic = grid.GetPlacement(clinicId);
+                    result = editor.RemoveAt(clinic.X + random.Next(clinic.Item.Width), clinic.Y + random.Next(clinic.Item.Height));
+                    Assert.AreEqual(EditError.ClinicCannotBeRemoved, result, $"Paso {step}");
+                    Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: quitar la clínica cambió algo");
+                    clinicKept++;
+                }
+                else if (roll < 0.75)
+                {
+                    var target = all[random.Next(all.Count)];
+                    var (x, y) = (random.Next(grid.Width), random.Next(grid.Height));
+                    var expected = editor.PreviewMove(target.Id, x, y);
+                    result = editor.Move(target.Id, x, y);
+                    Assert.AreEqual(expected, result, $"Paso {step}: Move no respetó a PreviewMove");
+                    if (result == EditError.None && (x != target.X || y != target.Y)) history.Push(before);
+                    else Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: un Move fallido cambió algo");
+                }
+                else if (roll < 0.85)
+                {
+                    result = editor.RemoveAt(random.Next(grid.Width), random.Next(grid.Height));
+                    if (result == EditError.None) history.Push(before);
+                    else Assert.AreEqual(before, GridSnapshot.Of(grid, wallet), $"Paso {step}: un Remove fallido cambió algo");
+                }
+                else
+                {
+                    result = EditError.None;
+                    accessBefore = null; // deshacer vuelve a un parque que ya existió: no revisa el acceso
+                    Assert.AreEqual(history.Count > 0, editor.Undo(), $"Paso {step}: Undo");
+                    if (history.Count > 0)
+                    {
+                        Assert.AreEqual(history.Pop(), GridSnapshot.Of(grid, wallet), $"Paso {step}: deshacer no dejó todo igual");
+                        undone++;
+                    }
+                }
+
+                if (result == EditError.OutsideEnclosuresOnly) refusedInside++;
+                GridSnapshot.AssertConsistent(grid, wallet, 1000000, $"Paso {step}");
+                AssertKeepsAccess(grid, accessBefore, $"Paso {step}");
+                Assert.AreEqual(1, grid.CountOf(ParkServices.ClinicItem), $"Paso {step}: la clínica desapareció");
+            }
+
+            Assert.Greater(refusedInside, 20, "Casi nada se rechazó por ir dentro de un recinto");
+            Assert.Greater(placedInside, 50);
+            Assert.Greater(clinicKept, 20);
+            Assert.Greater(undone, 50);
+        }
+
+        [Test]
         public void ThousandsOfPathActionsNeverBlockThePark()
         {
             // Lo mismo, pero con una red de caminos desde la entrada y destinos pegados a ella: aquí sí hay mucho que bloquear.
@@ -432,6 +522,10 @@ namespace RescueRanch.Tests
                 for (var x = p.X; x < p.X + p.Item.Width; x++)
                     for (var y = p.Y; y < p.Y + p.Item.Height; y++)
                         Assert.AreEqual(enclosureOwner[p.X, p.Y], enclosureOwner[x, y], $"{where}: {p.Item.Id} cruza una cerca");
+
+            // Dentro de un recinto solo va lo permitido (decisiones.md, 4).
+            foreach (var p in grid.Placements.Where(p => p.Item.Kind != ItemKind.Enclosure && enclosureOwner[p.X, p.Y] != 0))
+                Assert.IsTrue(p.Item.GoesInsideEnclosures, $"{where}: {p.Item.Id} quedó dentro de un recinto");
         }
     }
 }

@@ -12,7 +12,8 @@ namespace RescueRanch.Tests
     /// Un jugador típico para la simulación de la economía (GDD, "Ritmo del dinero del jugador típico"): cuida a todos cada día,
     /// rescata lo que aparece, aloja, compra los servicios que piden los visitantes y decora con una parte de lo que gana
     /// (nada en los niveles 1 y 2, un tercio en el 3 y 70 % desde el 4). Cada recinto nuevo lleva comedero, bebedero y lo que
-    /// exige su especie. No se simulan: caminos, sueldos (tarea 12), astas, heces, enfermos ni basura (la recoge a diario).
+    /// exige su especie. Los caminos van por los bordes, desde la entrada, y por ahora salen gratis. No se simulan: sueldos
+    /// (tarea 12), astas, heces, enfermos ni basura (la recoge a diario).
     public class TypicalPlayer
     {
         // Misiones de historia: nivel o animales de la selva para abrirse, premio, especies que desbloquea y su animal.
@@ -73,7 +74,8 @@ namespace RescueRanch.Tests
             _cycle = new DayCycle(Grid, Wallet, new RescueRanch.Inventory.Backpack(), _neighbors, Level, new CleaningSystem(new AnimalSettings()), _animals, id => _species[id], new AnimalSettings(),
                 _economy, seed);
 
-            TryPlace("ClinicaVeterinaria", free: true);
+            PaveStreets();
+            TryPlace(ParkServices.ClinicItem, free: true);
             var enclosure = TryPlace("RecintoPequeno", free: true);
             Grid.Place(_items["Comedero"], enclosure.X, enclosure.Y, 0);
             Grid.Place(_items["Bebedero"], enclosure.X + 1, enclosure.Y, 0);
@@ -126,6 +128,7 @@ namespace RescueRanch.Tests
             }
 
             BeFriendly(day);
+            PaveStreets();
             BuyServices();
             Decorate();
             foreach (var a in _animals) a.food = a.water = a.fun = NeedsRules.Max; // el jugador típico cuida a todos
@@ -240,18 +243,33 @@ namespace RescueRanch.Tests
             }
         }
 
-        // Coloca en la primera casilla libre del terreno abierto y cobra; null si no alcanza o no cabe.
+        // Un camino por el borde de abajo y otro por el de la izquierda, desde la entrada y hasta donde llegue el terreno: los
+        // servicios y basureros van junto a ellos, porque lejos de un camino no atienden (decisiones.md, 10).
+        // shortcut: los caminos salen gratis; la tarea 2 de la noche del 20 los cobra en la simulación.
+        private void PaveStreets()
+        {
+            var path = _items["CaminoDeTierra"];
+            for (var x = 0; x < Grid.OpenWidth; x++)
+                if (Grid.Validate(path, x, 0, int.MaxValue) == EditError.None) Grid.Place(path, x, 0, 0);
+            for (var y = 1; y < Grid.OpenHeight; y++)
+                if (Grid.Validate(path, 0, y, int.MaxValue) == EditError.None) Grid.Place(path, 0, y, 0);
+        }
+
+        // Coloca y cobra; null si no alcanza o no cabe. Los servicios y basureros van en la primera casilla libre donde atiendan;
+        // lo demás, desde la esquina opuesta a la entrada, para dejarles a ellos el lugar junto a los caminos.
         private PlacedItem TryPlace(string itemId, bool free = false)
         {
             var item = _items[itemId];
             if (item.Level > Level.Level && !free) return null;
             var coins = free ? int.MaxValue : Wallet.Coins;
-            for (var y = 0; y + item.Height <= Grid.OpenHeight; y++)
-                for (var x = 0; x + item.Width <= Grid.OpenWidth; x++)
+            var reachable = ParkServices.IsService(item) || itemId == ParkServices.BinItem ? ParkPaths.Reachable(Grid) : null;
+            for (var row = 0; row + item.Height <= Grid.OpenHeight; row++)
+                for (var col = 0; col + item.Width <= Grid.OpenWidth; col++)
                 {
+                    var (x, y) = reachable != null ? (col, row) : (Grid.OpenWidth - item.Width - col, Grid.OpenHeight - item.Height - row);
                     var error = Grid.Validate(item, x, y, coins);
                     if (error == EditError.NotEnoughCoins) return null;
-                    if (error != EditError.None) continue;
+                    if (error != EditError.None || reachable != null && !ParkServices.Serves(Grid, item, x, y, reachable, _economy)) continue;
                     if (!free && !Wallet.TrySpend(item.Cost)) return null;
                     return Grid.Place(item, x, y, free ? 0 : item.Cost);
                 }

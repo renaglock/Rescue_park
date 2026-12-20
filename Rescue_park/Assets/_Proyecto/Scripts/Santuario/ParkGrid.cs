@@ -143,6 +143,7 @@ namespace RescueRanch.Sanctuary
             if (item.Kind == ItemKind.Bridge && !water) return EditError.NeedsWater;
             if (item.Kind != ItemKind.Bridge && water) return EditError.Water;
             if (crossesFence) return EditError.CrossesFence;
+            if (enclosure != 0 && item.Kind != ItemKind.Enclosure && !item.GoesInsideEnclosures) return EditError.OutsideEnclosuresOnly;
             if (coins < item.Cost) return EditError.NotEnoughCoins;
             return EditError.None;
         }
@@ -163,12 +164,14 @@ namespace RescueRanch.Sanctuary
             return placed;
         }
 
-        /// Si se puede quitar, sin contar los animales (eso lo revisa ParkEditor). keepAccess: GDD, nunca se bloquea el parque;
-        /// solo deshacer lo apaga, porque vuelve a un estado que ya existió.
+        /// Si se puede quitar, sin contar los animales (eso lo revisa ParkEditor). keepAccess: GDD, nunca se bloquea el parque, y
+        /// la clínica no se quita (decisiones.md, 1); solo deshacer lo apaga, porque vuelve a un estado que ya existió.
         public EditError CanRemove(int id, bool keepAccess = true)
         {
             var placed = GetPlacement(id);
             if (placed == null) return EditError.NothingToRemove;
+            // La clínica solo se mueve (decisiones.md, 1); deshacer sí la quita, porque vuelve a un parque que ya existió.
+            if (keepAccess && placed.Item.Id == ParkServices.ClinicItem) return EditError.ClinicCannotBeRemoved;
             if (placed.Item.Kind == ItemKind.Enclosure && ItemsInEnclosure(id).Any()) return EditError.EnclosureNotEmpty;
             if (placed.Item.Kind == ItemKind.Water && HasBridgeOver(placed)) return EditError.HoldsBridge;
             // Solo quitar algo que se camina puede cortar el paso; quitar un destino no le quita acceso a los demás.
@@ -177,7 +180,7 @@ namespace RescueRanch.Sanctuary
             return EditError.None;
         }
 
-        /// Quita el objeto; falla si CanRemove no lo permite.
+        /// Quita el objeto; falla si CanRemove no lo permite (keepAccess en false salta también la regla de la clínica).
         public PlacedItem Remove(int id, bool keepAccess = true)
         {
             var error = CanRemove(id, keepAccess);

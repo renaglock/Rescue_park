@@ -16,6 +16,10 @@ namespace RescueRanch.Sanctuary
         HoldsBridge,
         OnePerPark,
         OutsideTerrain,
-        BlocksPath
+        BlocksPath,
+        // La clínica no se quita, solo se mueve (decisiones.md, 1).
+        ClinicCannotBeRemoved,
+        // Caminos, puente, arco de flores, servicios y negocios van solo afuera de los recintos (decisiones.md, 4).
+        OutsideEnclosuresOnly
     }
 }
