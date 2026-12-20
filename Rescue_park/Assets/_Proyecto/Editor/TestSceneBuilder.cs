@@ -118,6 +118,18 @@ namespace RescueRanch.EditorTools
             Set(hud, "_editMode", editMode);
             Set(player.gameObject.AddComponent<PlayerMover>(), "_scene", controller);
 
+            // La UI del juego: el HUD y el recuento del día.
+            var ui = new GameObject("UI");
+            var panel = UiBuilder.Panel();
+            var hudDocument = UiBuilder.Document(ui.transform, panel, "Hud.uxml", 0);
+            var gameHud = hudDocument.gameObject.AddComponent<RescueRanch.UI.HudView>();
+            Set(gameHud, "_art", art);
+            var summaryDocument = UiBuilder.Document(ui.transform, panel, "Recuento.uxml", 10);
+            var summary = summaryDocument.gameObject.AddComponent<RescueRanch.UI.SummaryView>();
+            UiBuilder.Layout(ui, panel, hudDocument, summaryDocument);
+            Set(controller, "_hud", gameHud);
+            Set(controller, "_summary", summary);
+
             EditorSceneManager.SaveScene(scene, ScenePath);
             Debug.Log($"[TestSceneBuilder] Escena guardada en {ScenePath}");
         }

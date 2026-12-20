@@ -1,0 +1,115 @@
+# Textos de la UI en español: clave<TAB>texto. Rescue Ranch > Armar Localization los pasa a la tabla UI.
+# {0}, {1}… son los datos que pone el juego. El tono sale de docs/guion.md.
+hud_dia	Día {0}
+estacion_Spring	Primavera
+estacion_Summer	Verano
+estacion_Autumn	Otoño
+estacion_Winter	Invierno
+hud_nivel	Nivel {0} · {1}
+hud_nivel_corto	Nivel {0}
+nivel_1	Refugio
+nivel_2	Santuario
+nivel_3	Parque
+nivel_4	Parque popular
+nivel_5	Reserva
+hud_para_nivel	Para el nivel {0}
+hud_tope	El nivel más alto
+meta_Animals	Animales
+meta_SatisfiedVisitors	Visitantes felices
+meta_DaysWithoutSick	Días sin enfermos
+meta_RequiredSpecies	Especies pedidas
+meta_JungleAnimals	Animales de la selva
+hud_atractivo	Atractivo
+aviso_dormir	Ya puedes dormir. La cama te espera.
+cama_temprano_1	Todavía hay sol. Copito te mira como diciendo: ¿y la pega?
+cama_temprano_2	Es muy temprano para dormir. Hasta Bandida sigue despierta.
+cama_temprano_3	La almohada dice que no. Vuelve cuando salga la luna.
+recuento_titulo	Recuento del día {0}
+recuento_subtitulo	{0} animales en el santuario
+recuento_subtitulo_uno	1 animal en el santuario
+recuento_caja	La caja del día
+recuento_entro	Lo que entró
+recuento_salio	Lo que salió
+ingreso_entradas	Entradas ({0} × {1})
+ingreso_tienda	Tienda de souvenirs
+ingreso_snacks	Puesto de comida
+ingreso_astas	Astas del ciervo
+ingreso_nada	Hoy no entró nada.
+gasto_raciones	Comida de los animales
+gasto_basica	Comida básica: no alcanzó para las raciones
+gasto_nada	Nada. Las bayas alcanzaron.
+recuento_total	Total del día
+recuento_saldo	Saldo
+recuento_monedas	{0} monedas
+recuento_visitantes	Visitantes
+recuento_llegaron	llegaron hoy
+recuento_felices	{0} se fueron felices ({1} %)
+recuento_gusto	Lo que más gustó:
+recuento_falto	Lo que faltó:
+gusto_nadie	todavía no vino nadie a mirar.
+gusto_ninguno	nadie en especial: los animales esperan que los cuiden para lucirse.
+falta_None	Nada. Según Tito, es el mejor parque del hemisferio.
+falta_Litter	basureros. Rosa está mirando la basura con cara seria.
+falta_Rest	un lugar donde sentarse.
+falta_Toilet	un baño. Urgente.
+falta_Food	algo para comer.
+recuento_animales	Animales
+animo_feliz	Felices
+animo_normal	Normales
+animo_triste	Tristes
+animo_enfermo	Enfermos
+evento_crias	Nacieron {0} crías.
+evento_preneces	Hay {0} preñeces nuevas.
+evento_enfermos	{0} animales necesitan la clínica.
+evento_subio	¡Subiste al nivel {0}!
+evento_tranquilo	Un día tranquilo en el santuario.
+recuento_dato	Dato del día
+dato_bandida	Almuerzos de Rosa robados por Bandida:
+recuento_manana	Mañana
+manana_rosa	Rosa pasará temprano a ver cómo amaneció Copito.
+manana_nivel	El parque amanece más grande: hay terreno nuevo.
+recuento_guardado	Partida guardada. Bandida no puede robársela.
+recuento_empezar	Empezar el día {0}
+menu_titulo_1	Rescue
+menu_titulo_2	Ranch
+menu_subtitulo	Un santuario al pie del Dormilón
+menu_continuar	Continuar
+menu_continuar_detalle	Día {0} · {1} · {2} animales
+menu_nueva	Nueva partida
+menu_nueva_primera	Rosa dejó un aviso en el almacén de Tito
+menu_opciones	Opciones
+menu_salir	Salir
+menu_version	Versión 0.1 · MVP
+opciones_titulo	Opciones
+opciones_sonido	Sonido
+opciones_pantalla	Pantalla
+opciones_volver	Volver
+opciones_privacidad	El juego no recoge datos: ni nombre, ni correo, ni nada.
+vol_general	Volumen general
+vol_general_detalle	Todo el sonido del juego
+vol_musica	Música
+vol_musica_detalle	Las pistas de cada lugar y estación
+vol_efectos	Efectos
+vol_efectos_detalle	Pasos, monedas, animales y botones
+vol_ambiente	Ambiente
+vol_ambiente_detalle	Pájaros, viento, lluvia y el río
+pantalla_completa	Pantalla completa
+pantalla_completa_detalle	En el móvil, el juego siempre ocupa toda la pantalla.
+si	Sí
+no	No
+especie_Conejo	Conejo
+especie_Erizo	Erizo
+especie_Ardilla	Ardilla
+especie_Tortuga	Tortuga
+especie_Mapache	Mapache
+especie_Zorro rojo	Zorro rojo
+especie_Ciervo	Ciervo
+especie_Panda rojo	Panda rojo
+especie_Tucán	Tucán
+especie_Capibara	Capibara
+especie_Coatí	Coatí
+especie_Perezoso	Perezoso
+especie_Guacamayo	Guacamayo
+especie_Mono capuchino	Mono capuchino
+especie_Tapir	Tapir
+especie_Okapi	Okapi

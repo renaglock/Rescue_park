@@ -1,0 +1,83 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- Recuento del día (RF-14, maquetas Recuento y RecuentoMovil). Las filas variables se arman en SummaryView. -->
+    <ui:VisualElement name="raiz" class="pantalla noche">
+        <ui:VisualElement class="papel recuento">
+            <ui:VisualElement class="fila entre">
+                <ui:VisualElement>
+                    <ui:Label name="titulo" class="titulo" />
+                    <ui:Label name="subtitulo" class="t-sec" style="margin-top: 4px;" />
+                </ui:VisualElement>
+                <ui:VisualElement class="tarjeta fila" style="border-color: #7A4E2E;">
+                    <ui:Label name="nivel" class="negrita" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:ScrollView name="cuerpo" mode="Vertical" horizontal-scroller-visibility="Hidden" style="flex-grow: 1;">
+                <ui:VisualElement class="columnas">
+                    <ui:VisualElement class="col">
+                        <ui:VisualElement class="tarjeta" style="flex-grow: 1;">
+                            <ui:Label text="@recuento_caja" class="h2" />
+                            <ui:Label text="@recuento_entro" class="t-sec chica" />
+                            <ui:VisualElement name="ingresos" />
+                            <ui:Label text="@recuento_salio" class="t-sec chica" style="margin-top: 8px;" />
+                            <ui:VisualElement name="gastos" />
+                            <ui:VisualElement class="separador" style="margin-top: 10px;" />
+                            <ui:VisualElement class="fila entre">
+                                <ui:Label text="@recuento_total" class="negrita grande" />
+                                <ui:Label name="total" class="negrita grande ingreso" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="fila entre" style="margin-top: 4px;">
+                                <ui:Label text="@recuento_saldo" style="font-size: 16px;" />
+                                <ui:Label name="saldo" class="negrita" style="font-size: 16px;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="col">
+                        <ui:VisualElement class="tarjeta">
+                            <ui:Label text="@recuento_visitantes" class="h2" />
+                            <ui:VisualElement class="fila">
+                                <ui:Label name="visitantes" class="numero-grande" />
+                                <ui:Label text="@recuento_llegaron" class="t-sec" style="margin-left: 8px;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="barra" style="height: 12px; flex-grow: 0; margin: 4px 0;">
+                                <ui:VisualElement name="relleno-felices" class="barra-relleno" />
+                            </ui:VisualElement>
+                            <ui:Label name="felices" />
+                            <ui:Label name="gusto" style="margin-top: 4px;" />
+                            <ui:Label name="falto" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="tarjeta" style="flex-grow: 1;">
+                            <ui:Label text="@recuento_animales" class="h2" />
+                            <ui:VisualElement name="animos" class="fila" style="margin-bottom: 6px;" />
+                            <ui:VisualElement name="eventos" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="col">
+                        <ui:VisualElement name="tarjeta-metas" class="tarjeta">
+                            <ui:VisualElement class="fila entre">
+                                <ui:Label name="para-nivel" class="h2" />
+                                <ui:Label name="nombre-nivel" class="t-sec chica" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="metas" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="tarjeta dato fila">
+                            <ui:VisualElement class="dato-imagen" style="background-image: url(&quot;Imagenes/retrato_ardilla.png&quot;);" />
+                            <ui:VisualElement style="flex-shrink: 1;">
+                                <ui:Label text="@recuento_dato" class="chica negrita" style="color: #8A5E1A;" />
+                                <ui:Label text="@dato_bandida" style="font-size: 16px;" />
+                                <ui:Label name="dato" class="negrita" style="font-size: 22px;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="tarjeta" style="flex-grow: 1;">
+                            <ui:Label text="@recuento_manana" class="h2" style="font-size: 17px;" />
+                            <ui:VisualElement name="manana" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:ScrollView>
+            <ui:VisualElement class="fila">
+                <ui:Label text="@recuento_guardado" class="chip-guardado" />
+                <ui:Button name="empezar" class="boton boton-verde" style="margin-left: auto; height: 48px; font-size: 18px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

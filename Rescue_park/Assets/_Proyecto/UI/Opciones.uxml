@@ -1,0 +1,42 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- Opciones (maquetas Opciones y OpcionesMovil): sonido y pantalla. Juego y Controles llegan después. -->
+    <ui:VisualElement name="raiz" class="pantalla velo">
+        <ui:VisualElement class="papel opciones">
+            <ui:Label text="@opciones_titulo" class="titulo" />
+            <ui:VisualElement class="opciones-cuerpo">
+                <ui:VisualElement class="pestanas">
+                    <ui:Button name="pestana-sonido" text="@opciones_sonido" class="boton" />
+                    <ui:Button name="pestana-pantalla" text="@opciones_pantalla" class="boton" />
+                    <ui:Button name="volver" text="@opciones_volver" class="boton" style="margin-top: auto;" />
+                    <ui:Label text="@opciones_privacidad" class="t-sec chica" style="margin-top: 8px;" />
+                </ui:VisualElement>
+                <ui:VisualElement class="tarjeta opciones-panel">
+                    <ui:VisualElement name="panel-sonido">
+                        <ui:VisualElement class="opcion">
+                            <ui:VisualElement class="opcion-texto"><ui:Label text="@vol_general" class="opcion-nombre" /><ui:Label text="@vol_general_detalle" class="t-sec chica" /></ui:VisualElement>
+                            <ui:Slider name="vol-general" low-value="0" high-value="100" class="deslizador" /><ui:Label name="vol-general-valor" class="valor" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="opcion">
+                            <ui:VisualElement class="opcion-texto"><ui:Label text="@vol_musica" class="opcion-nombre" /><ui:Label text="@vol_musica_detalle" class="t-sec chica" /></ui:VisualElement>
+                            <ui:Slider name="vol-musica" low-value="0" high-value="100" class="deslizador" /><ui:Label name="vol-musica-valor" class="valor" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="opcion">
+                            <ui:VisualElement class="opcion-texto"><ui:Label text="@vol_efectos" class="opcion-nombre" /><ui:Label text="@vol_efectos_detalle" class="t-sec chica" /></ui:VisualElement>
+                            <ui:Slider name="vol-efectos" low-value="0" high-value="100" class="deslizador" /><ui:Label name="vol-efectos-valor" class="valor" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="opcion">
+                            <ui:VisualElement class="opcion-texto"><ui:Label text="@vol_ambiente" class="opcion-nombre" /><ui:Label text="@vol_ambiente_detalle" class="t-sec chica" /></ui:VisualElement>
+                            <ui:Slider name="vol-ambiente" low-value="0" high-value="100" class="deslizador" /><ui:Label name="vol-ambiente-valor" class="valor" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="panel-pantalla" class="oculto">
+                        <ui:VisualElement class="opcion">
+                            <ui:VisualElement class="opcion-texto"><ui:Label text="@pantalla_completa" class="opcion-nombre" /><ui:Label text="@pantalla_completa_detalle" class="t-sec chica" /></ui:VisualElement>
+                            <ui:Button name="pantalla-completa" class="boton" style="width: 96px; -unity-text-align: middle-center;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

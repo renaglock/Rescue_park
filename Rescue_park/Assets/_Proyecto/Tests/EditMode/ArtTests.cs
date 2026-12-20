@@ -19,7 +19,8 @@ namespace RescueRanch.Tests
             ["animales"] = new[] { (16, 16) },
             ["tiles"] = new[] { (16, 16) },
             ["objetos"] = new[] { (16, 16), (32, 32), (32, 16), (16, 32) },
-            ["efectos"] = new[] { (16, 16), (8, 8), (16, 8), (32, 8) }
+            ["efectos"] = new[] { (16, 16), (8, 8), (16, 8), (32, 8) },
+            ["iconos"] = new[] { (16, 16) }
         };
 
         // Los colores del contorno: oscuros, sin ser negro (GDD, "Estilo y tono").

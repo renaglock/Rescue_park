@@ -1,0 +1,480 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: ef414d230685e1748a3167512ca626ab
+  m_Entries:
+  - m_Id: 1312432128
+    m_Key: hud_dia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1362763776
+    m_Key: estacion_Spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1362763777
+    m_Key: estacion_Summer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1362763778
+    m_Key: estacion_Autumn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152384
+    m_Key: estacion_Winter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152385
+    m_Key: hud_nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152386
+    m_Key: hud_nivel_corto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152387
+    m_Key: nivel_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152388
+    m_Key: nivel_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152389
+    m_Key: nivel_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152390
+    m_Key: nivel_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152391
+    m_Key: nivel_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152392
+    m_Key: hud_para_nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152393
+    m_Key: hud_tope
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152394
+    m_Key: meta_Animals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152395
+    m_Key: meta_SatisfiedVisitors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152396
+    m_Key: meta_DaysWithoutSick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152397
+    m_Key: meta_RequiredSpecies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152398
+    m_Key: meta_JungleAnimals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152399
+    m_Key: hud_atractivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152400
+    m_Key: aviso_dormir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152401
+    m_Key: cama_temprano_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152402
+    m_Key: cama_temprano_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152403
+    m_Key: cama_temprano_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152404
+    m_Key: recuento_titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152405
+    m_Key: recuento_subtitulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152406
+    m_Key: recuento_subtitulo_uno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152407
+    m_Key: recuento_caja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152408
+    m_Key: recuento_entro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152409
+    m_Key: recuento_salio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152410
+    m_Key: ingreso_entradas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152411
+    m_Key: ingreso_tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152412
+    m_Key: ingreso_snacks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152413
+    m_Key: ingreso_astas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152414
+    m_Key: ingreso_nada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152415
+    m_Key: gasto_raciones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152416
+    m_Key: gasto_basica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152417
+    m_Key: gasto_nada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152418
+    m_Key: recuento_total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152419
+    m_Key: recuento_saldo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152420
+    m_Key: recuento_monedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152421
+    m_Key: recuento_visitantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152422
+    m_Key: recuento_llegaron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152423
+    m_Key: recuento_felices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152424
+    m_Key: recuento_gusto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152425
+    m_Key: recuento_falto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152426
+    m_Key: gusto_nadie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152427
+    m_Key: falta_None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152428
+    m_Key: falta_Litter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152429
+    m_Key: falta_Rest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152430
+    m_Key: falta_Toilet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152431
+    m_Key: falta_Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152432
+    m_Key: recuento_animales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152433
+    m_Key: animo_feliz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152434
+    m_Key: animo_normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152435
+    m_Key: animo_triste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152436
+    m_Key: animo_enfermo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152437
+    m_Key: evento_crias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152438
+    m_Key: evento_preneces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152439
+    m_Key: evento_enfermos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152440
+    m_Key: evento_subio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152441
+    m_Key: evento_tranquilo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152442
+    m_Key: recuento_dato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152443
+    m_Key: dato_bandida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152444
+    m_Key: recuento_manana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152445
+    m_Key: manana_rosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152446
+    m_Key: manana_nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152447
+    m_Key: recuento_guardado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152448
+    m_Key: recuento_empezar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152449
+    m_Key: menu_titulo_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152450
+    m_Key: menu_titulo_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152451
+    m_Key: menu_subtitulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152452
+    m_Key: menu_continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152453
+    m_Key: menu_continuar_detalle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152454
+    m_Key: menu_nueva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152455
+    m_Key: menu_nueva_primera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152456
+    m_Key: menu_opciones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152457
+    m_Key: menu_salir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152458
+    m_Key: menu_version
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152459
+    m_Key: opciones_titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152460
+    m_Key: opciones_sonido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152461
+    m_Key: opciones_pantalla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152462
+    m_Key: opciones_volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152463
+    m_Key: opciones_privacidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152464
+    m_Key: vol_general
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152465
+    m_Key: vol_general_detalle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152466
+    m_Key: vol_musica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152467
+    m_Key: vol_musica_detalle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152468
+    m_Key: vol_efectos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152469
+    m_Key: vol_efectos_detalle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152470
+    m_Key: vol_ambiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152471
+    m_Key: vol_ambiente_detalle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152472
+    m_Key: pantalla_completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152473
+    m_Key: pantalla_completa_detalle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152474
+    m_Key: si
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152475
+    m_Key: no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2112997695488
+    m_Key: especie_Conejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941696
+    m_Key: especie_Erizo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941697
+    m_Key: especie_Ardilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941698
+    m_Key: especie_Tortuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941699
+    m_Key: especie_Mapache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941700
+    m_Key: especie_Zorro rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941701
+    m_Key: especie_Ciervo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941702
+    m_Key: especie_Panda rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941703
+    m_Key: "especie_Tuc\xE1n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941704
+    m_Key: especie_Capibara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941705
+    m_Key: "especie_Coat\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941706
+    m_Key: especie_Perezoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941707
+    m_Key: especie_Guacamayo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941708
+    m_Key: especie_Mono capuchino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941709
+    m_Key: especie_Tapir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941710
+    m_Key: especie_Okapi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2966706331648
+    m_Key: gusto_ninguno
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1302544621141229592
+  references:
+    version: 2
+    RefIds:
+    - rid: 1302544621141229592
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797807697824

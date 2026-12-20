@@ -1,0 +1,39 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- HUD del parque a pie (maquetas Main y Movil). Los textos con @ salen de la tabla UI de Localization. -->
+    <ui:VisualElement name="raiz" class="pantalla" picking-mode="Ignore">
+        <ui:VisualElement name="tarjeta-dia" class="papel hud-dia" picking-mode="Ignore">
+            <ui:VisualElement class="fila" picking-mode="Ignore">
+                <ui:VisualElement name="icono-hora" class="icono" picking-mode="Ignore" />
+                <ui:Label name="dia" class="negrita grande" />
+                <ui:Label name="estacion" class="t-sec solo-pc" style="margin-left: 8px;" />
+                <ui:Label name="hora" class="grande" style="margin-left: auto;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="separador solo-pc" picking-mode="Ignore" />
+            <ui:VisualElement class="fila entre solo-pc" picking-mode="Ignore">
+                <ui:Label name="nivel" class="negrita" style="font-size: 16px;" />
+                <ui:Label name="para-nivel" class="t-sec chica" />
+            </ui:VisualElement>
+            <ui:VisualElement name="metas" class="solo-pc" picking-mode="Ignore" />
+            <ui:VisualElement class="fila solo-movil" style="margin-top: 6px;" picking-mode="Ignore">
+                <ui:Label name="nivel-corto" class="negrita chica" style="margin-right: 8px;" />
+                <ui:VisualElement class="barra" picking-mode="Ignore">
+                    <ui:VisualElement name="relleno-nivel" class="barra-relleno" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="hud-derecha fila" picking-mode="Ignore">
+            <ui:VisualElement class="papel chip solo-pc" picking-mode="Ignore">
+                <ui:Label text="@hud_atractivo" style="font-size: 16px; margin-right: 8px;" />
+                <ui:Label name="atractivo" class="negrita grande" />
+            </ui:VisualElement>
+            <ui:VisualElement class="papel chip" picking-mode="Ignore">
+                <ui:VisualElement name="icono-moneda" class="icono" picking-mode="Ignore" />
+                <ui:Label name="monedas" class="negrita grande" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="aviso" class="aviso fila oculto" picking-mode="Ignore">
+            <ui:VisualElement name="icono-aviso" class="icono" picking-mode="Ignore" />
+            <ui:Label name="aviso-texto" style="flex-shrink: 1;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -94,6 +94,17 @@ MonoBehaviour:
     - sombra_grande
     sprites:
     - {fileID: -948244539, guid: 86570b09427f72f4c9288c08d2b04f83, type: 3}
+  - name: iconos/hud
+    frames:
+    - sol
+    - luna
+    - moneda
+    - campana
+    sprites:
+    - {fileID: 1418965675, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
+    - {fileID: -213652256, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
+    - {fileID: -1462441956, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
+    - {fileID: 309845759, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
   - name: objetos/arbol
     frames:
     - arbol

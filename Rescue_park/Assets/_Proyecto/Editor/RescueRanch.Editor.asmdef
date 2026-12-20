@@ -2,6 +2,8 @@
     "name": "RescueRanch.Editor",
     "rootNamespace": "RescueRanch.EditorTools",
     "references": [
+        "Unity.Localization",
+        "Unity.Localization.Editor",
         "RescueRanch",
         "Unity.InputSystem",
         "Unity.RenderPipelines.Universal.Runtime",

@@ -1,0 +1,475 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: ef414d230685e1748a3167512ca626ab, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1312432128
+    m_Localized: "D\xEDa {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1362763776
+    m_Localized: Primavera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1362763777
+    m_Localized: Verano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1362763778
+    m_Localized: "Oto\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152384
+    m_Localized: Invierno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152385
+    m_Localized: "Nivel {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152386
+    m_Localized: Nivel {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152387
+    m_Localized: Refugio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152388
+    m_Localized: Santuario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152389
+    m_Localized: Parque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152390
+    m_Localized: Parque popular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152391
+    m_Localized: Reserva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152392
+    m_Localized: Para el nivel {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152393
+    m_Localized: "El nivel m\xE1s alto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152394
+    m_Localized: Animales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152395
+    m_Localized: Visitantes felices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152396
+    m_Localized: "D\xEDas sin enfermos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152397
+    m_Localized: Especies pedidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152398
+    m_Localized: Animales de la selva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152399
+    m_Localized: Atractivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152400
+    m_Localized: Ya puedes dormir. La cama te espera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152401
+    m_Localized: "Todav\xEDa hay sol. Copito te mira como diciendo: \xBFy la pega?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152402
+    m_Localized: Es muy temprano para dormir. Hasta Bandida sigue despierta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152403
+    m_Localized: La almohada dice que no. Vuelve cuando salga la luna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152404
+    m_Localized: "Recuento del d\xEDa {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152405
+    m_Localized: '{0} animales en el santuario'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152406
+    m_Localized: 1 animal en el santuario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152407
+    m_Localized: "La caja del d\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152408
+    m_Localized: "Lo que entr\xF3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152409
+    m_Localized: "Lo que sali\xF3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152410
+    m_Localized: "Entradas ({0} \xD7 {1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152411
+    m_Localized: Tienda de souvenirs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152412
+    m_Localized: Puesto de comida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152413
+    m_Localized: Astas del ciervo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152414
+    m_Localized: "Hoy no entr\xF3 nada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152415
+    m_Localized: Comida de los animales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152416
+    m_Localized: "Comida b\xE1sica: no alcanz\xF3 para las raciones"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152417
+    m_Localized: Nada. Las bayas alcanzaron.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152418
+    m_Localized: "Total del d\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152419
+    m_Localized: Saldo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152420
+    m_Localized: '{0} monedas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152421
+    m_Localized: Visitantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152422
+    m_Localized: llegaron hoy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152423
+    m_Localized: '{0} se fueron felices ({1} %)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152424
+    m_Localized: "Lo que m\xE1s gust\xF3:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152425
+    m_Localized: "Lo que falt\xF3:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152426
+    m_Localized: "todav\xEDa no vino nadie a mirar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152427
+    m_Localized: "Nada. Seg\xFAn Tito, es el mejor parque del hemisferio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152428
+    m_Localized: "basureros. Rosa est\xE1 mirando la basura con cara seria."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152429
+    m_Localized: un lugar donde sentarse.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152430
+    m_Localized: "un ba\xF1o. Urgente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152431
+    m_Localized: algo para comer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152432
+    m_Localized: Animales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152433
+    m_Localized: Felices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152434
+    m_Localized: Normales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152435
+    m_Localized: Tristes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152436
+    m_Localized: Enfermos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152437
+    m_Localized: "Nacieron {0} cr\xEDas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152438
+    m_Localized: "Hay {0} pre\xF1eces nuevas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152439
+    m_Localized: "{0} animales necesitan la cl\xEDnica."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152440
+    m_Localized: "\xA1Subiste al nivel {0}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152441
+    m_Localized: "Un d\xEDa tranquilo en el santuario."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152442
+    m_Localized: "Dato del d\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152443
+    m_Localized: 'Almuerzos de Rosa robados por Bandida:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152444
+    m_Localized: "Ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152445
+    m_Localized: "Rosa pasar\xE1 temprano a ver c\xF3mo amaneci\xF3 Copito."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152446
+    m_Localized: "El parque amanece m\xE1s grande: hay terreno nuevo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152447
+    m_Localized: "Partida guardada. Bandida no puede rob\xE1rsela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152448
+    m_Localized: "Empezar el d\xEDa {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152449
+    m_Localized: Rescue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152450
+    m_Localized: Ranch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152451
+    m_Localized: "Un santuario al pie del Dormil\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152452
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152453
+    m_Localized: "D\xEDa {0} \xB7 {1} \xB7 {2} animales"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152454
+    m_Localized: Nueva partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152455
+    m_Localized: "Rosa dej\xF3 un aviso en el almac\xE9n de Tito"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152456
+    m_Localized: Opciones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152457
+    m_Localized: Salir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152458
+    m_Localized: "Versi\xF3n 0.1 \xB7 MVP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152459
+    m_Localized: Opciones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152460
+    m_Localized: Sonido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152461
+    m_Localized: Pantalla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152462
+    m_Localized: Volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152463
+    m_Localized: 'El juego no recoge datos: ni nombre, ni correo, ni nada.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152464
+    m_Localized: Volumen general
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152465
+    m_Localized: Todo el sonido del juego
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152466
+    m_Localized: "M\xFAsica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152467
+    m_Localized: "Las pistas de cada lugar y estaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152468
+    m_Localized: Efectos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152469
+    m_Localized: Pasos, monedas, animales y botones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152470
+    m_Localized: Ambiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152471
+    m_Localized: "P\xE1jaros, viento, lluvia y el r\xEDo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152472
+    m_Localized: Pantalla completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152473
+    m_Localized: "En el m\xF3vil, el juego siempre ocupa toda la pantalla."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152474
+    m_Localized: "S\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371152475
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2112997695488
+    m_Localized: Conejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941696
+    m_Localized: Erizo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941697
+    m_Localized: Ardilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941698
+    m_Localized: Tortuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941699
+    m_Localized: Mapache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941700
+    m_Localized: Zorro rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941701
+    m_Localized: Ciervo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941702
+    m_Localized: Panda rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941703
+    m_Localized: "Tuc\xE1n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941704
+    m_Localized: Capibara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941705
+    m_Localized: "Coat\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941706
+    m_Localized: Perezoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941707
+    m_Localized: Guacamayo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941708
+    m_Localized: Mono capuchino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941709
+    m_Localized: Tapir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2113110941710
+    m_Localized: Okapi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2966706331648
+    m_Localized: 'nadie en especial: los animales esperan que los cuiden para lucirse.'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

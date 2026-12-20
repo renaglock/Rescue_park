@@ -28,7 +28,6 @@ namespace RescueRanch.Playtest
         private void OnGUI()
         {
             if (_scene.Rabbit == null) return;
-            if (_scene.SummaryOpen) SummaryPanel(_scene.LastDay);
             if (!_visible) return;
             _style ??= new GUIStyle(GUI.skin.label) { fontSize = Mathf.Max(12, Screen.height / 45) };
             var clock = _scene.Clock;
@@ -72,27 +71,6 @@ namespace RescueRanch.Playtest
             // Saltar a las 20:00 solo antes de esa hora: después saltaría al día siguiente y cerraría uno de paso.
             if (!_scene.Session.CanSleepNow && GUI.Button(new Rect(x, y, size.x, size.y), "20:00") && !_scene.Clock.IsPaused)
                 _scene.Session.Tick(_scene.Clock.SecondsUntil(_scene.EconomySettings.sleepFromHour));
-        }
-
-        // Panel de depuración con los datos del recuento al despertar (RF-14). El texto final saldrá del guion y de Localization.
-        // shortcut: faltan el dato curioso y "lo que viene mañana" de RF-14; llegan con los textos del guion y la UI final.
-        private void SummaryPanel(DaySummary day)
-        {
-            var text =
-                $"RECUENTO DEL DÍA {day.Day}\n\n" +
-                $"Caja: entradas {day.TicketIncome} + tienda {day.ShopIncome} + snacks {day.SnackIncome} + astas {day.AntlerIncome} = {day.Income}\n" +
-                $"Bayas y frutas que reemplazaron raciones: {day.FreeRations}\n" +
-                $"Raciones: {(day.RationsPaid ? $"−{day.RationCost}" : "comida básica (no alcanzó)")}   Monedas: {day.CoinsAtEnd}\n" +
-                $"Visitantes: {day.Visitors}, satisfacción {day.Satisfaction:P0}, satisfechos {day.SatisfiedVisitors}\n" +
-                $"Lo que más gustó: {(string.IsNullOrEmpty(day.FavoriteSpeciesId) ? "—" : day.FavoriteSpeciesId)}   Lo que faltó: {day.MissingNeed}\n" +
-                $"Animales: {day.Animals}, enfermos {day.SickAnimals}, preñeces {day.Conceptions}, crías {day.Births.Count}\n" +
-                $"Nivel {day.Level}{(day.LeveledUp ? " (¡subió!)" : "")}   Metas que faltan: {day.MissingGoals}\n" +
-                $"Basura que cayó: {day.LitterDropped}   Atractivo: {day.Attractiveness:0.#}\n\n" +
-                "E cierra el panel";
-            var width = Screen.width * 0.6f;
-            var height = Screen.height * 0.6f;
-            GUI.Box(new Rect((Screen.width - width) / 2f, (Screen.height - height) / 2f, width, height), GUIContent.none);
-            GUI.Label(new Rect((Screen.width - width) / 2f + 16, (Screen.height - height) / 2f + 16, width - 32, height - 32), text, _style);
         }
 
         // Las misiones abiertas con su paso; las claves de texto se ven tal cual hasta que llegue Localization.

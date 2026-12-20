@@ -7,6 +7,7 @@ using RescueRanch.Inventory;
 using RescueRanch.Missions;
 using RescueRanch.Neighbors;
 using RescueRanch.Sanctuary;
+using RescueRanch.UI;
 using RescueRanch.View;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -34,6 +35,8 @@ namespace RescueRanch.Playtest
         [SerializeField] private ParkGroundView _ground;
         [SerializeField] private ParkObjectsView _objects;
         [SerializeField] private VisitorCrowdView _visitors;
+        [SerializeField] private HudView _hud;
+        [SerializeField] private SummaryView _summary;
         [SerializeField] private int _width = 20;
         [SerializeField] private int _height = 12;
         [SerializeField] private int _startCoins = 600;
@@ -91,7 +94,8 @@ namespace RescueRanch.Playtest
         {
             if (_controls == null || _catalog == null || _rabbitSpecies == null || _animalSettings == null || _economySettings == null || _levels == null
                 || _player == null || _rabbit == null || _bed == null || _berryBush == null || _missions == null || _missions.Length == 0
-                || _neighbors == null || _neighbors.Length == 0 || _ground == null || _objects == null || _visitors == null)
+                || _neighbors == null || _neighbors.Length == 0 || _ground == null || _objects == null || _visitors == null
+                || _hud == null || _summary == null)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escena de prueba");
             Catalog = _catalog.Items.Select(i => i.Definition).ToList();
             // En la escena de prueba solo hay conejos: las crías de Copito también lo son.
@@ -113,6 +117,13 @@ namespace RescueRanch.Playtest
             _interact = _controls.FindAction("Jugador/Interactuar", true);
         }
 
+        // La UI se conecta en Start: los UIDocument arman su árbol en su OnEnable, después del Awake de este controlador.
+        private void Start()
+        {
+            _hud.Bind(Session);
+            _summary.Closed += Session.CloseSummary;
+        }
+
         private void OnEnable()
         {
             _controls.FindActionMap("Jugador", true).Enable();
@@ -129,6 +140,13 @@ namespace RescueRanch.Playtest
         {
             Session.Tick(Time.deltaTime * TimeScale);
             if (_interact.WasPressedThisFrame()) Interact();
+            // El recuento se abre al despertar y se cierra con su botón o con E.
+            if (_hud.IsBound && Session.SummaryOpen != _summary.IsOpen)
+            {
+                if (Session.SummaryOpen) _summary.Show(SummaryModel.From(Session.LastDay, Session));
+                else _summary.Hide();
+                _hud.SetVisible(!Session.SummaryOpen);
+            }
         }
 
         /// El objeto del catálogo con ese id; falla si no existe.
@@ -159,8 +177,8 @@ namespace RescueRanch.Playtest
         public SleepResult Sleep()
         {
             var result = Session.TrySleep();
-            // shortcut: la frase va aquí como texto de depuración; pasa a Localization con el HUD (tarea 5).
-            if (result == SleepResult.TooEarly) LastCare = "Todavía hay sol. Copito te mira como diciendo: ¿y la pega?";
+            if (result == SleepResult.TooEarly) _hud.ShowTooEarly();
+            LastCare = $"Cama: {result}";
             return result;
         }
 

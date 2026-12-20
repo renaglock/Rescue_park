@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- Menú principal (maquetas Menu y MenuMovil). -->
+    <ui:VisualElement name="raiz" class="pantalla fondo-titulo">
+        <ui:VisualElement class="menu-titulo">
+            <ui:VisualElement class="fila">
+                <ui:Label text="@menu_titulo_1" class="logo" />
+                <ui:Label text="@menu_titulo_2" class="logo logo-verde" />
+            </ui:VisualElement>
+            <ui:Label text="@menu_subtitulo" class="lema" />
+        </ui:VisualElement>
+        <ui:VisualElement class="menu-botones">
+            <ui:Button name="continuar" class="boton boton-verde boton-doble">
+                <ui:Label text="@menu_continuar" style="font-size: 22px;" />
+                <ui:Label name="continuar-detalle" class="detalle" />
+            </ui:Button>
+            <ui:Button name="nueva" class="boton">
+                <ui:Label text="@menu_nueva" />
+                <ui:Label name="nueva-detalle" text="@menu_nueva_primera" class="detalle" />
+            </ui:Button>
+            <ui:Button name="opciones" text="@menu_opciones" class="boton" />
+            <ui:Button name="salir" text="@menu_salir" class="boton" />
+        </ui:VisualElement>
+        <ui:VisualElement class="bandida" />
+        <ui:Label text="@menu_version" class="version" />
+    </ui:VisualElement>
+</ui:UXML>

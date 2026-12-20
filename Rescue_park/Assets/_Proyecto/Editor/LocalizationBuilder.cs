@@ -1,0 +1,71 @@
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Localization;
+using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+
+namespace RescueRanch.EditorTools
+{
+    /// Arma Localization: los ajustes del proyecto, el idioma español y la tabla UI con los textos de
+    /// Settings/Localization/textos_ui.tsv (la tabla se precarga, así los textos están listos sin esperas, también en la Web).
+    /// En modo batch: -executeMethod RescueRanch.EditorTools.LocalizationBuilder.Build
+    public static class LocalizationBuilder
+    {
+        public const string Folder = "Assets/_Proyecto/Settings/Localization";
+        public const string SourcePath = Folder + "/textos_ui.tsv";
+        public const string TableName = "UI";
+        public const string LocaleCode = "es";
+
+        [MenuItem("Rescue Ranch/Armar Localization")]
+        public static void Build()
+        {
+            var settings = LocalizationEditorSettings.ActiveLocalizationSettings;
+            if (settings == null)
+            {
+                settings = AssetDatabase.LoadAssetAtPath<LocalizationSettings>($"{Folder}/Localization Settings.asset");
+                if (settings == null)
+                {
+                    settings = ScriptableObject.CreateInstance<LocalizationSettings>();
+                    AssetDatabase.CreateAsset(settings, $"{Folder}/Localization Settings.asset");
+                }
+
+                LocalizationEditorSettings.ActiveLocalizationSettings = settings;
+            }
+
+            // El juego empieza en español aunque el sistema esté en otro idioma: es el único idioma por ahora.
+            foreach (var selector in settings.GetStartupLocaleSelectors().OfType<SpecificLocaleSelector>()) selector.LocaleId = new LocaleIdentifier(LocaleCode);
+            EditorUtility.SetDirty(settings);
+
+            var locale = LocalizationEditorSettings.GetLocales().FirstOrDefault(l => l.Identifier.Code == LocaleCode);
+            if (locale == null)
+            {
+                locale = Locale.CreateLocale(LocaleCode);
+                AssetDatabase.CreateAsset(locale, $"{Folder}/Español ({LocaleCode}).asset");
+                LocalizationEditorSettings.AddLocale(locale);
+            }
+
+            var collection = LocalizationEditorSettings.GetStringTableCollection(TableName)
+                             ?? LocalizationEditorSettings.CreateStringTableCollection(TableName, Folder);
+            var table = collection.GetTable(locale.Identifier) as UnityEngine.Localization.Tables.StringTable
+                        ?? collection.AddNewTable(locale.Identifier) as UnityEngine.Localization.Tables.StringTable;
+            var count = 0;
+            foreach (var line in File.ReadAllLines(SourcePath).Where(l => l.Length > 0 && !l.StartsWith("#")))
+            {
+                var parts = line.Split('\t');
+                if (parts.Length != 2) throw new InvalidDataException($"{SourcePath}: la línea \"{line}\" no es clave<TAB>texto");
+                var entry = table.GetEntry(parts[0]) ?? table.AddEntry(parts[0], parts[1]);
+                entry.Value = parts[1];
+                count++;
+            }
+
+            collection.SetPreloadTableFlag(true);
+            EditorUtility.SetDirty(table);
+            EditorUtility.SetDirty(table.SharedData);
+            EditorUtility.SetDirty(collection);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[LocalizationBuilder] Tabla {TableName} ({LocaleCode}) con {count} textos");
+        }
+    }
+}
