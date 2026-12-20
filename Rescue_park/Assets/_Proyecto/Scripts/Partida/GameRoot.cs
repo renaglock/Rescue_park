@@ -1,0 +1,124 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using RescueRanch.Animals;
+using RescueRanch.Missions;
+using RescueRanch.Neighbors;
+using RescueRanch.Sanctuary;
+using RescueRanch.Saving;
+using UnityEngine;
+using UnityEngine.Localization.Settings;
+using UnityEngine.SceneManagement;
+
+namespace RescueRanch.Game
+{
+    /// Vive en la escena Boot y dura todo el juego (DontDestroyOnLoad): arma el contenido una vez, espera a Localization,
+    /// abre el menú y lleva la partida entre escenas, con fundidos. Dormir guarda (Save) y "Continuar" carga.
+    [DefaultExecutionOrder(-200)]
+    public sealed class GameRoot : MonoBehaviour
+    {
+        public const string MenuScene = "MenuPrincipal";
+        public const string SanctuaryScene = "Santuario";
+
+        [SerializeField] private ItemCatalog _catalog;
+        [SerializeField] private SpeciesData[] _species;
+        [SerializeField] private AnimalSettingsAsset _animalSettings;
+        [SerializeField] private EconomySettingsAsset _economySettings;
+        [SerializeField] private LevelTable _levels;
+        [SerializeField] private MissionData[] _missions;
+        [SerializeField] private NeighborData[] _neighbors;
+        [SerializeField] private SceneFader _fader;
+
+        /// El que está vivo; null si se abrió una escena directo en el Editor, sin pasar por Boot.
+        public static GameRoot Instance { get; private set; }
+
+        public GameContent Content { get; private set; }
+        /// La partida en juego; null en el menú.
+        public SanctuarySession Session { get; private set; }
+        /// Dónde se guarda. Las pruebas lo cambian para no tocar la partida del jugador.
+        public string SavePath { get; set; }
+        /// Si hay un cambio de escena en curso.
+        public bool IsLoading { get; private set; }
+
+        private void Awake()
+        {
+            if (Instance != null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+            SavePath = SaveGame.DefaultPath;
+            Content = new GameContent(_catalog.Items.Select(i => i.Definition), _species, _animalSettings.Settings, _economySettings.Settings, _levels,
+                _missions, _neighbors);
+        }
+
+        private IEnumerator Start()
+        {
+            // En la Web los textos no se pueden pedir sin esperar: se cargan aquí antes de mostrar nada.
+            yield return LocalizationSettings.InitializationOperation;
+            if (SceneManager.GetActiveScene().name != MenuScene) yield return Go(MenuScene);
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
+        /// La partida guardada, o null si no hay o no se puede leer (entonces el menú no ofrece "Continuar").
+        public SaveData ReadSave()
+        {
+            try
+            {
+                return SaveGame.ReadFile(SavePath);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidDataException)
+            {
+                Debug.LogWarning($"[GameRoot] No se pudo leer la partida en {SavePath}: {e.Message}");
+                return null;
+            }
+        }
+
+        public void NewGame()
+        {
+            if (IsLoading) return;
+            Session = SanctuarySession.NewGame(Content, new NewGameOptions());
+            Save();
+            StartCoroutine(Go(SanctuaryScene));
+        }
+
+        public void Continue()
+        {
+            if (IsLoading) return;
+            var data = ReadSave();
+            if (data == null) return;
+            Session = SanctuarySession.Load(Content, data);
+            foreach (var repair in Session.Repairs) Debug.LogWarning($"[GameRoot] Reparado al cargar: {repair}");
+            StartCoroutine(Go(SanctuaryScene));
+        }
+
+        public void Save() => SaveGame.WriteFile(Session.Capture(), SavePath);
+
+        /// Vuelve al menú sin guardar: la partida queda como estaba al dormir por última vez.
+        public void BackToMenu()
+        {
+            if (IsLoading) return;
+            Session = null;
+            StartCoroutine(Go(MenuScene));
+        }
+
+        public static void Quit() => Application.Quit();
+
+        private IEnumerator Go(string scene)
+        {
+            IsLoading = true;
+            yield return _fader.FadeOut();
+            yield return SceneManager.LoadSceneAsync(scene);
+            yield return _fader.FadeIn();
+            IsLoading = false;
+        }
+    }
+}

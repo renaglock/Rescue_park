@@ -467,6 +467,10 @@ MonoBehaviour:
     m_Key: gusto_ninguno
     m_Metadata:
       m_Items: []
+  - m_Id: 5349893087232
+    m_Key: hud_menu
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

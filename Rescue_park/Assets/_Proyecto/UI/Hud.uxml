@@ -30,6 +30,7 @@
                 <ui:VisualElement name="icono-moneda" class="icono" picking-mode="Ignore" />
                 <ui:Label name="monedas" class="negrita grande" />
             </ui:VisualElement>
+            <ui:Button name="menu" text="@hud_menu" class="boton boton-menu" />
         </ui:VisualElement>
         <ui:VisualElement name="aviso" class="aviso fila oculto" picking-mode="Ignore">
             <ui:VisualElement name="icono-aviso" class="icono" picking-mode="Ignore" />

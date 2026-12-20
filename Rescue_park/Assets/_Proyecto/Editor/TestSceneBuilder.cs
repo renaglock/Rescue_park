@@ -26,6 +26,12 @@ namespace RescueRanch.EditorTools
         public static void Build()
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            BuildScene(ScenePath, true);
+        }
+
+        /// Arma el parque en path. Con debug agrega el panel de depuración (F3); la escena Santuario del juego va sin él.
+        public static void BuildScene(string path, bool debug)
+        {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             var controls = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath);
@@ -83,21 +89,9 @@ namespace RescueRanch.EditorTools
             so.FindProperty("_rabbit").objectReferenceValue = rabbit;
             so.FindProperty("_bed").objectReferenceValue = bed;
             so.FindProperty("_berryBush").objectReferenceValue = bush;
-            MissionAssetCreator.Create();
-            var missions = so.FindProperty("_missions");
-            var missionAssets = AssetDatabase.FindAssets("t:MissionData", new[] { MissionAssetCreator.Folder })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<MissionData>(AssetDatabase.GUIDToAssetPath(guid))).OrderBy(m => m.Number).ToList();
-            missions.arraySize = missionAssets.Count;
-            for (var i = 0; i < missionAssets.Count; i++) missions.GetArrayElementAtIndex(i).objectReferenceValue = missionAssets[i];
-            NeighborAssetCreator.Create();
-            var neighbors = so.FindProperty("_neighbors");
-            var neighborAssets = AssetDatabase.FindAssets("t:NeighborData", new[] { NeighborAssetCreator.Folder })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<RescueRanch.Neighbors.NeighborData>(AssetDatabase.GUIDToAssetPath(guid))).ToList();
-            neighbors.arraySize = neighborAssets.Count;
-            for (var i = 0; i < neighborAssets.Count; i++) neighbors.GetArrayElementAtIndex(i).objectReferenceValue = neighborAssets[i];
-            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);
-            if (catalog == null) throw new FileNotFoundException("Falta el catálogo: corre antes Rescue Ranch > Importar catálogo", CatalogImporter.CatalogPath);
-            so.FindProperty("_catalog").objectReferenceValue = catalog;
+            SetArray(so.FindProperty("_missions"), Missions());
+            SetArray(so.FindProperty("_neighbors"), Neighbors());
+            so.FindProperty("_catalog").objectReferenceValue = Catalog();
             var ground = park.AddComponent<ParkGroundView>();
             var objects = park.AddComponent<ParkObjectsView>();
             var visitors = park.AddComponent<VisitorCrowdView>();
@@ -113,9 +107,13 @@ namespace RescueRanch.EditorTools
             var editMode = park.AddComponent<EditModeController>();
             Set(editMode, "_scene", controller);
             Set(editMode, "_camera", camera);
-            var hud = park.AddComponent<DebugHud>();
-            Set(hud, "_scene", controller);
-            Set(hud, "_editMode", editMode);
+            if (debug)
+            {
+                var hud = park.AddComponent<DebugHud>();
+                Set(hud, "_scene", controller);
+                Set(hud, "_editMode", editMode);
+            }
+
             Set(player.gameObject.AddComponent<PlayerMover>(), "_scene", controller);
 
             // La UI del juego: el HUD y el recuento del día.
@@ -130,8 +128,8 @@ namespace RescueRanch.EditorTools
             Set(controller, "_hud", gameHud);
             Set(controller, "_summary", summary);
 
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            Debug.Log($"[TestSceneBuilder] Escena guardada en {ScenePath}");
+            EditorSceneManager.SaveScene(scene, path);
+            Debug.Log($"[TestSceneBuilder] Escena guardada en {path}");
         }
 
         // Un objeto fijo de la escena (la cama, el arbusto de bayas) con su sombra, ordenado por su Y.
@@ -147,7 +145,36 @@ namespace RescueRanch.EditorTools
             return go.transform;
         }
 
-        private static void Set(Object target, string field, Object value)
+        /// Las misiones, en orden (las crea si faltan).
+        public static Object[] Missions()
+        {
+            MissionAssetCreator.Create();
+            return AssetDatabase.FindAssets("t:MissionData", new[] { MissionAssetCreator.Folder })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MissionData>(AssetDatabase.GUIDToAssetPath(guid))).OrderBy(m => m.Number).ToArray<Object>();
+        }
+
+        /// Los vecinos (los crea si faltan).
+        public static Object[] Neighbors()
+        {
+            NeighborAssetCreator.Create();
+            return AssetDatabase.FindAssets("t:NeighborData", new[] { NeighborAssetCreator.Folder })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<RescueRanch.Neighbors.NeighborData>(AssetDatabase.GUIDToAssetPath(guid))).ToArray<Object>();
+        }
+
+        public static ItemCatalog Catalog()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);
+            if (catalog == null) throw new FileNotFoundException("Falta el catálogo: corre antes Rescue Ranch > Importar catálogo", CatalogImporter.CatalogPath);
+            return catalog;
+        }
+
+        public static void SetArray(SerializedProperty property, Object[] values)
+        {
+            property.arraySize = values.Length;
+            for (var i = 0; i < values.Length; i++) property.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+        }
+
+        public static void Set(Object target, string field, Object value)
         {
             var so = new SerializedObject(target);
             so.FindProperty(field).objectReferenceValue = value;

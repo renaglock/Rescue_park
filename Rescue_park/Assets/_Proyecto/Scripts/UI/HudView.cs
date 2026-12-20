@@ -23,6 +23,9 @@ namespace RescueRanch.UI
         private int _tooEarlyTries;
         private bool _sleepNoticeShown;
 
+        /// El jugador tocó "Menú".
+        public event System.Action MenuRequested;
+
         public bool IsBound => _session != null;
         public bool NoticeVisible => _noticeLeft > 0f;
         public string NoticeText => _noticeText?.text;
@@ -47,6 +50,7 @@ namespace RescueRanch.UI
             _noticeText = _root.Q<Label>("aviso-texto");
             _root.Q("icono-moneda").style.backgroundImage = new StyleBackground(_art.Get(Icons, "moneda"));
             _root.Q("icono-aviso").style.backgroundImage = new StyleBackground(_art.Get(Icons, "campana"));
+            _root.Q<Button>("menu").clicked += () => MenuRequested?.Invoke();
             _sleepNoticeShown = session.CanSleepNow;
             Refresh();
         }

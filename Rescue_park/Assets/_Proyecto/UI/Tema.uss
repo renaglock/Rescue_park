@@ -180,6 +180,14 @@ Label {
     -unity-text-align: middle-right;
 }
 
+.boton-menu {
+    height: 48px;
+    margin-left: 10px;
+    padding: 0 14px;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+}
+
 .aviso {
     position: absolute;
     left: 400px;
@@ -217,7 +225,15 @@ Label {
     top: 10px;
 }
 
-.movil .aviso {
+.movil .boton-menu {
+    height: 48px;
+    margin-left: 10px;
+    padding: 0 14px;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+}
+
+.aviso {
     left: 230px;
     top: 10px;
     width: 380px;

@@ -14,8 +14,10 @@ using UnityEngine.InputSystem;
 
 namespace RescueRanch.Playtest
 {
-    /// Escena de prueba: arma una partida nueva (SanctuarySession), avanza el reloj y conecta el cuidado del conejo.
-    // No es el juego final: sirve para probar a mano lo que ya hay. Lo arma Rescue Ranch > Armar escena de prueba.
+    /// Conecta la partida (SanctuarySession) con la escena: avanza el reloj, el cuidado de Copito, la cama y la UI. En la
+    /// escena Santuario la partida viene de GameRoot; en la escena de prueba, o al abrir Santuario sin pasar por Boot, arma
+    /// una nueva. Lo arman Rescue Ranch > Armar escena de prueba y Armar escenas del juego.
+    // shortcut: solo el primer animal (Copito) tiene su vista en la escena; las vistas de los demás llegan con los rescates.
     [DefaultExecutionOrder(-100)]
     public class TestSceneController : MonoBehaviour
     {
@@ -101,7 +103,8 @@ namespace RescueRanch.Playtest
             // En la escena de prueba solo hay conejos: las crías de Copito también lo son.
             var content = new GameContent(Catalog, new[] { _rabbitSpecies }, _animalSettings.Settings, _economySettings.Settings, _levels, _missions,
                 _neighbors);
-            Session = SanctuarySession.NewGame(content, new NewGameOptions
+            var root = GameRoot.Instance;
+            Session = root != null && root.Session != null ? root.Session : SanctuarySession.NewGame(content, new NewGameOptions
             {
                 StartCoins = _startCoins,
                 GridWidth = _width,
@@ -121,6 +124,7 @@ namespace RescueRanch.Playtest
         private void Start()
         {
             _hud.Bind(Session);
+            _hud.MenuRequested += BackToMenu;
             _summary.Closed += Session.CloseSummary;
         }
 
@@ -140,6 +144,7 @@ namespace RescueRanch.Playtest
         {
             Session.Tick(Time.deltaTime * TimeScale);
             if (_interact.WasPressedThisFrame()) Interact();
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) BackToMenu();
             // El recuento se abre al despertar y se cierra con su botón o con E.
             if (_hud.IsBound && Session.SummaryOpen != _summary.IsOpen)
             {
@@ -178,8 +183,15 @@ namespace RescueRanch.Playtest
         {
             var result = Session.TrySleep();
             if (result == SleepResult.TooEarly) _hud.ShowTooEarly();
+            if (result == SleepResult.Slept && GameRoot.Instance != null) GameRoot.Instance.Save();
             LastCare = $"Cama: {result}";
             return result;
+        }
+
+        /// Al menú, sin guardar: "Continuar" vuelve a la mañana del último día dormido. Sin Boot (escena de prueba) no hace nada.
+        public void BackToMenu()
+        {
+            if (GameRoot.Instance != null && !Session.SummaryOpen) GameRoot.Instance.BackToMenu();
         }
 
         // Con el panel abierto, cierra el panel. Junto a la cama: duerme. Junto al conejo: llena la barra más baja (comida,
