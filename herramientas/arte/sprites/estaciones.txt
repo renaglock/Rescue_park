@@ -1,0 +1,10 @@
+# Cambio de paleta por estación: hoja, sufijo y pares "de>a" con los caracteres de paleta.txt. La primavera es la base.
+# Pasto: 0-3 (2f5f4c a a3c357). Hojas: 4-8 (22443e a b2d060). Madera: e-i. Piedra: o-r. Nieve: B y A.
+tiles/suelo verano 3>8
+tiles/suelo otono 3>h
+tiles/suelo invierno 0>p 1>q 2>r 3>A
+tiles/camino verano 3>8
+tiles/camino otono 3>h
+tiles/camino invierno 0>p 1>q 2>r 3>A
+objetos/arbol otono 4>e 5>f 6>g 7>h 8>i
+objetos/arbol invierno 4>o 5>p 6>q 7>B 8>A

@@ -4,6 +4,7 @@ using RescueRanch.Animals;
 using RescueRanch.Missions;
 using RescueRanch.Playtest;
 using RescueRanch.Sanctuary;
+using RescueRanch.View;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -32,11 +33,21 @@ namespace RescueRanch.EditorTools
 
             var light = new GameObject("Luz global").AddComponent<Light2D>();
             light.lightType = Light2D.LightType.Global;
-            var bush = Square("Arbusto de bayas", new Color32(70, 120, 60, 255), ParkView.ObjectOrder, new Vector3(9.5f, 5.5f), new Vector3(1f, 1f, 1f));
-            var bed = Square("Cama", new Color32(170, 60, 70, 255), ParkView.ObjectOrder, new Vector3(9.5f, 2.5f), new Vector3(1f, 1.5f, 1f));
+            var art = AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
+            if (art == null)
+            {
+                ArtGenerator.Generate();
+                art = AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
+            }
 
-            var player = Square("Jugador", new Color32(236, 120, 72, 255), ParkView.PlayerOrder, new Vector3(6f, 3f), new Vector3(0.75f, 1.25f, 1f));
-            var rabbit = Square("Conejo", new Color32(245, 240, 230, 255), ParkView.AnimalOrder, Vector3.zero, new Vector3(0.75f, 0.75f, 1f));
+            var bush = Prop("Arbusto de bayas", art, art.Get("objetos/objetos", "arbusto_bayas"), new Vector3(9.5f, 5.2f));
+            var bed = Prop("Cama", art, art.Get("objetos/cama", "cama"), new Vector3(9.5f, 2.2f));
+
+            var player = new GameObject("Jugador").transform;
+            player.position = new Vector3(6f, 3f);
+            Set(player.gameObject.AddComponent<CharacterView>(), "_art", art);
+            var rabbit = new GameObject("Conejo").transform;
+            Set(rabbit.gameObject.AddComponent<AnimalView>(), "_art", art);
 
             var cameraGo = new GameObject("Main Camera") { tag = "MainCamera" };
             cameraGo.transform.position = new Vector3(player.position.x, player.position.y, -10f);
@@ -87,10 +98,15 @@ namespace RescueRanch.EditorTools
             var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);
             if (catalog == null) throw new FileNotFoundException("Falta el catálogo: corre antes Rescue Ranch > Importar catálogo", CatalogImporter.CatalogPath);
             so.FindProperty("_catalog").objectReferenceValue = catalog;
+            var ground = park.AddComponent<ParkGroundView>();
+            var objects = park.AddComponent<ParkObjectsView>();
+            var visitors = park.AddComponent<VisitorCrowdView>();
+            foreach (var view in new Object[] { ground, objects, visitors }) Set(view, "_art", art);
+            so.FindProperty("_ground").objectReferenceValue = ground;
+            so.FindProperty("_objects").objectReferenceValue = objects;
+            so.FindProperty("_visitors").objectReferenceValue = visitors;
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            Set(park.AddComponent<ParkView>(), "_scene", controller);
-            Set(park.AddComponent<VisitorView>(), "_scene", controller);
             var dayLight = light.gameObject.AddComponent<DayLightView>();
             Set(dayLight, "_scene", controller);
             Set(dayLight, "_light", light);
@@ -106,16 +122,16 @@ namespace RescueRanch.EditorTools
             Debug.Log($"[TestSceneBuilder] Escena guardada en {ScenePath}");
         }
 
-        private static Transform Square(string name, Color color, int order, Vector3 position, Vector3 scale)
+        // Un objeto fijo de la escena (la cama, el arbusto de bayas) con su sombra, ordenado por su Y.
+        private static Transform Prop(string name, ArtLibrary art, Sprite sprite, Vector3 position)
         {
             var go = new GameObject(name);
             go.transform.position = position;
-            go.transform.localScale = scale;
-            // El sprite se genera al jugar (PixelSquare); aquí solo queda el renderer con su color.
-            go.AddComponent<SpriteRenderer>().sortingOrder = order;
-            var so = new SerializedObject(go.AddComponent<SquareSprite>());
-            so.FindProperty("_color").colorValue = color;
-            so.ApplyModifiedPropertiesWithoutUndo();
+            SpriteSort.AddShadow(go.transform, art, false);
+            var renderer = new GameObject("Sprite").AddComponent<SpriteRenderer>();
+            renderer.transform.SetParent(go.transform, false);
+            renderer.sprite = sprite;
+            renderer.sortingOrder = SpriteSort.ForY(position.y);
             return go.transform;
         }
 

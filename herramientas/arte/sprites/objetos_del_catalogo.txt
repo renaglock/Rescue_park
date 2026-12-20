@@ -1,0 +1,19 @@
+# El sprite de cada objeto del catálogo: id, hoja y cuadro. Los que no están aquí usan el cartel hasta que tengan arte.
+# Los caminos, el agua y los recintos no van aquí: se dibujan con tiles y cercas.
+Arbol objetos/arbol arbol
+ArbolGrande objetos/arbol arbol_frutal
+Arbusto objetos/objetos arbusto
+Banca objetos/banca banca
+BancaTallada objetos/banca banca
+Basurero objetos/objetos basurero
+Bebedero objetos/objetos bebedero_lleno
+BebederoGrande objetos/objetos bebedero_lleno
+CartelDeMadera objetos/objetos cartel
+Comedero objetos/objetos comedero_lleno
+ComederoGrande objetos/objetos comedero_lleno
+Farol objetos/farol apagado
+Flores objetos/objetos flores_amarillas
+JardinDeFlores objetos/objetos flores_rosadas
+RocaDecorativa objetos/objetos roca_para_asolearse
+RocaParaAsolearse objetos/objetos roca_para_asolearse
+TierraBlanda objetos/objetos tierra_blanda

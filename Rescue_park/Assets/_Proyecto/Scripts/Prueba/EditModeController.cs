@@ -69,7 +69,7 @@ namespace RescueRanch.Playtest
             _scene.Wallet.CoinsChanged += _ => _parkVersion++;
             var catalog = _scene.Catalog.ToDictionary(i => i.Id);
             _items = _palette.Where(catalog.ContainsKey).Select(id => catalog[id]).ToList();
-            _preview = PixelSquare.Create("Vista previa", transform, Color.clear, ParkView.PreviewOrder);
+            _preview = PixelSquare.Create("Vista previa", transform, Color.clear, RescueRanch.View.SpriteSort.Overlay);
             _preview.gameObject.SetActive(false);
         }
 
@@ -159,7 +159,9 @@ namespace RescueRanch.Playtest
             PreviewResult = carrying != null ? _scene.Editor.PreviewMove(carrying.Id, Cursor.x, Cursor.y) : _scene.Editor.Preview(item, Cursor.x, Cursor.y);
             PreviewLacksPath = PreviewResult == EditError.None && _scene.Editor.PreviewLacksPath(item, Cursor.x, Cursor.y, _scene.EconomySettings);
             _preview.color = PreviewResult != EditError.None ? PreviewBad : PreviewLacksPath ? PreviewWarning : PreviewOk;
-            ParkView.Fit(_preview.transform, item, Cursor.x, Cursor.y);
+            // El cuadro de la vista previa cubre las casillas del objeto.
+            _preview.transform.localPosition = new Vector3(Cursor.x + item.Width / 2f, Cursor.y + item.Height / 2f, 0f);
+            _preview.transform.localScale = new Vector3(item.Width, item.Height, 1f);
         }
 
         private static readonly Color PreviewOk = new Color(0.2f, 1f, 0.2f, 0.55f);

@@ -1,0 +1,1373 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cfe32299b61e3e42a62f0984a96bc8f, type: 3}
+  m_Name: Arte
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.ArtLibrary
+  _sheets:
+  - name: animales/copito
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_salta0
+    - lado_salta1
+    - lado_salta2
+    - lado_salta3
+    - '-'
+    - '-'
+    sprites:
+    - {fileID: 1620972986, guid: 24347c9832e3cc540bd213016be31357, type: 3}
+    - {fileID: -1541207119, guid: 24347c9832e3cc540bd213016be31357, type: 3}
+    - {fileID: -1759647095, guid: 24347c9832e3cc540bd213016be31357, type: 3}
+    - {fileID: 1195040607, guid: 24347c9832e3cc540bd213016be31357, type: 3}
+    - {fileID: -1538318249, guid: 24347c9832e3cc540bd213016be31357, type: 3}
+    - {fileID: -1351489744, guid: 24347c9832e3cc540bd213016be31357, type: 3}
+    - {fileID: 323813038, guid: 24347c9832e3cc540bd213016be31357, type: 3}
+    - {fileID: -1945082072, guid: 24347c9832e3cc540bd213016be31357, type: 3}
+    - {fileID: 921206068, guid: 24347c9832e3cc540bd213016be31357, type: 3}
+    - {fileID: -1492819109, guid: 24347c9832e3cc540bd213016be31357, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: animales/erizo_tortuga
+    frames:
+    - erizo
+    - tortuga
+    sprites:
+    - {fileID: 608594107, guid: 4278e5a06ab806141aa2fd3751cc9544, type: 3}
+    - {fileID: -263527339, guid: 4278e5a06ab806141aa2fd3751cc9544, type: 3}
+  - name: efectos/heces
+    frames:
+    - heces
+    sprites:
+    - {fileID: 1220221086, guid: c9ba7b7ce9e14f549bd7dcace588145d, type: 3}
+  - name: efectos/iconos
+    frames:
+    - corazon
+    - nota
+    - gota
+    - burbuja_corazon
+    - zzz
+    - moneda
+    - sol
+    - luna
+    sprites:
+    - {fileID: -1666580781, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: -115001800, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: -1194111963, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: 1324807772, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: -109933434, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: 1702894632, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: -752991829, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: 1217556898, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+  - name: efectos/polvo_brillo
+    frames:
+    - polvo0
+    - polvo1
+    - polvo2
+    - brillo0
+    - brillo1
+    sprites:
+    - {fileID: 976195886, guid: 038f6f24ecd568d46bef4a0dafe60160, type: 3}
+    - {fileID: 1026608399, guid: 038f6f24ecd568d46bef4a0dafe60160, type: 3}
+    - {fileID: -689027159, guid: 038f6f24ecd568d46bef4a0dafe60160, type: 3}
+    - {fileID: -44154288, guid: 038f6f24ecd568d46bef4a0dafe60160, type: 3}
+    - {fileID: -1587254505, guid: 038f6f24ecd568d46bef4a0dafe60160, type: 3}
+  - name: efectos/sombra_chica
+    frames:
+    - sombra_chica
+    sprites:
+    - {fileID: -296026231, guid: 0af294ebfa1f4b84ab6ad57f300c24ec, type: 3}
+  - name: efectos/sombra_grande
+    frames:
+    - sombra_grande
+    sprites:
+    - {fileID: -948244539, guid: 86570b09427f72f4c9288c08d2b04f83, type: 3}
+  - name: objetos/arbol
+    frames:
+    - arbol
+    - arbol_frutal
+    sprites:
+    - {fileID: -68416411, guid: 1e5fc67bf06b9b2418bee3b2f3834a4e, type: 3}
+    - {fileID: 1149989025, guid: 1e5fc67bf06b9b2418bee3b2f3834a4e, type: 3}
+  - name: objetos/banca
+    frames:
+    - banca
+    sprites:
+    - {fileID: 513078646, guid: 85407dc516be8e848be2da70107e85e7, type: 3}
+  - name: objetos/cama
+    frames:
+    - cama
+    sprites:
+    - {fileID: -626994188, guid: daaa68a714acb08459acbe0e8c367d0f, type: 3}
+  - name: objetos/farol
+    frames:
+    - apagado
+    - encendido
+    sprites:
+    - {fileID: 1317292904, guid: b066a01c07d003c419165547d51e1d63, type: 3}
+    - {fileID: 524500021, guid: b066a01c07d003c419165547d51e1d63, type: 3}
+  - name: objetos/objetos
+    frames:
+    - comedero_lleno
+    - comedero_vacio
+    - bebedero_lleno
+    - bebedero_vacio
+    - cama_de_paja
+    - arbusto_bayas
+    - arbusto
+    - tierra_blanda
+    - roca_para_asolearse
+    - basurero
+    - cartel
+    - flores_amarillas
+    - flores_rosadas
+    - flores_blancas
+    - flores_lilas
+    - puerta_horizontal_cerrada
+    - puerta_horizontal_abierta
+    - puerta_vertical_cerrada
+    - puerta_vertical_abierta
+    sprites:
+    - {fileID: -1366650509, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: -1486995058, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: 1483618300, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: -1216606053, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: -796104630, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: 1346710836, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: -1307083190, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: -384459051, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: 740631546, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: 1045006163, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: 1780858475, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: 177018453, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: -1320109493, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: 329095925, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: -1540022976, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: 2097864820, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: -766183015, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: 491687920, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+    - {fileID: 1843611075, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+  - name: personajes/jugador
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 721536685, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 70595420, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: -297713007, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 998609417, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 1803558943, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: -1435514157, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 1521174332, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 1437221914, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: -1843653739, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 2087184070, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 1998914071, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 1939480345, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: -1912437155, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 898979049, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 1036609208, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: -1809847641, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: 837244226, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+    - {fileID: -1571321832, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
+  - name: personajes/jugador_cuerpo
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -330450122, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: 128814861, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: -740097314, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: 406187146, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: 2059895123, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: -1158192322, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: 635750942, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: -2060128215, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: 1698147455, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: -13989238, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: 1663137641, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: 79431158, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: -430740387, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: 1240441301, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: -486148896, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: -127076482, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: -769451735, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+    - {fileID: 381780049, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
+  - name: personajes/jugador_pelo
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 1822607688, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: 1752256482, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -1207018485, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -60906497, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -1303610475, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: 1080185177, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -159859623, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -1260305348, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -448443243, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -534651041, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -1051769177, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -1195292533, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: 605996982, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -1907247214, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -388770624, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: 1690867036, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: 1265791237, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+    - {fileID: -1296522227, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
+  - name: personajes/jugador_ropa
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 344637707, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: -725708947, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: 983059970, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: -332068224, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: -1653937517, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: 148271222, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: -545723637, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: 46404019, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: 1126600525, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: 1243192396, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: -97506139, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: -2009647019, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: -494366857, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: 690140758, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: -1662716888, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: 260717943, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: 1915308211, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+    - {fileID: -1167634462, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+  - name: personajes/visitante_1
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 142678879, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: 119631608, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: -2014696559, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: 1334105412, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: 1737138353, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: 945266378, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: -339297800, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: -176011446, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: -96824835, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: -1621946896, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: 1952677096, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: -947300994, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: 1277245915, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: -1980036660, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: -1273153402, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: 49056317, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: 2136019174, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+    - {fileID: 1005286618, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
+  - name: personajes/visitante_2
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 1772876488, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: 417092463, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -398107448, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -717786096, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: 1600988738, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -1791022773, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: 434838341, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -1358868280, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -1621719562, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: 923867835, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: 1047775396, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: 121785578, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -892806757, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -137016500, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -1213102955, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -1302351443, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -585190336, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+    - {fileID: -461680620, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
+  - name: personajes/visitante_3
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -1400086993, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: -611766093, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: 2044960564, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: 1177731079, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: 969479488, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: 676231439, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: 204131585, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: 2107077664, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: -63905633, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: -623592333, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: -639659614, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: -110098486, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: 99166132, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: 252534044, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: -77206263, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: -261961409, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: 489540708, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+    - {fileID: 1482763780, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
+  - name: personajes/visitante_4
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -297717865, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: 961760895, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -1642990853, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: 1574693252, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -787591690, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: 933585670, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -840391018, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -153277980, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: 1957701456, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: 650297519, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -1816902461, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -1933412189, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -1645934969, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -612346117, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -538648398, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -1292105977, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -346512321, guid: e0d64445415d04242881b6161f477da5, type: 3}
+    - {fileID: -1662136623, guid: e0d64445415d04242881b6161f477da5, type: 3}
+  - name: tiles/agua_0
+    frames:
+    - mascara_0
+    - mascara_1
+    - mascara_4
+    - mascara_5
+    - mascara_7
+    - mascara_16
+    - mascara_17
+    - mascara_20
+    - mascara_21
+    - mascara_23
+    - mascara_28
+    - mascara_29
+    - mascara_31
+    - mascara_64
+    - mascara_65
+    - mascara_68
+    - mascara_69
+    - mascara_71
+    - mascara_80
+    - mascara_81
+    - mascara_84
+    - mascara_85
+    - mascara_87
+    - mascara_92
+    - mascara_93
+    - mascara_95
+    - mascara_112
+    - mascara_113
+    - mascara_116
+    - mascara_117
+    - mascara_119
+    - mascara_124
+    - mascara_125
+    - mascara_127
+    - mascara_193
+    - mascara_197
+    - mascara_199
+    - mascara_209
+    - mascara_213
+    - mascara_215
+    - mascara_221
+    - mascara_223
+    - mascara_241
+    - mascara_245
+    - mascara_247
+    - mascara_253
+    - mascara_255
+    sprites:
+    - {fileID: -985456936, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1134361799, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -1161494267, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -118184103, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 2024841207, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 719009870, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -847764116, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -1859318825, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1729545338, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 2022536718, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 184335860, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -301084110, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1894424071, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -1149880986, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1934158937, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 145726490, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 862392844, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 742308986, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -1692343877, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1153032686, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -1890283670, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 632447805, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1778428422, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1040453403, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1313910540, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -866927516, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 156124936, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -348821196, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 244648161, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 78600758, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -941713762, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -222779698, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -478930792, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 2142268100, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 2036343892, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -725647242, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 748933468, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1194116177, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1237540632, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -1026537261, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 1480557951, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 911204727, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 215601559, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -1539039436, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 926348350, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: -374061005, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+    - {fileID: 2078794138, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
+  - name: tiles/agua_1
+    frames:
+    - mascara_0
+    - mascara_1
+    - mascara_4
+    - mascara_5
+    - mascara_7
+    - mascara_16
+    - mascara_17
+    - mascara_20
+    - mascara_21
+    - mascara_23
+    - mascara_28
+    - mascara_29
+    - mascara_31
+    - mascara_64
+    - mascara_65
+    - mascara_68
+    - mascara_69
+    - mascara_71
+    - mascara_80
+    - mascara_81
+    - mascara_84
+    - mascara_85
+    - mascara_87
+    - mascara_92
+    - mascara_93
+    - mascara_95
+    - mascara_112
+    - mascara_113
+    - mascara_116
+    - mascara_117
+    - mascara_119
+    - mascara_124
+    - mascara_125
+    - mascara_127
+    - mascara_193
+    - mascara_197
+    - mascara_199
+    - mascara_209
+    - mascara_213
+    - mascara_215
+    - mascara_221
+    - mascara_223
+    - mascara_241
+    - mascara_245
+    - mascara_247
+    - mascara_253
+    - mascara_255
+    sprites:
+    - {fileID: -1074936394, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 1401237865, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 255324638, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -1690864414, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 815980825, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 690771853, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 586234836, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -1479994722, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 269140892, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -1749621086, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 1549012824, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -1168582286, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -673383498, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -2075878110, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -61974797, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 321600472, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -673255323, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 2024750206, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -204900461, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 432575933, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 2113837662, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -1236042395, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 148824427, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 585556503, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 2064556310, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -1473560886, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 403525819, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 501974446, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 860933557, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -598979738, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -1804863666, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -915809720, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -604187547, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 2050225144, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 1153870995, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -1970721853, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 948159939, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -2045522513, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -1451587992, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 1042109656, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 447572216, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 820102136, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 982530058, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -1245642369, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: -2132910389, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 1744411909, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+    - {fileID: 393375488, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
+  - name: tiles/agua_2
+    frames:
+    - mascara_0
+    - mascara_1
+    - mascara_4
+    - mascara_5
+    - mascara_7
+    - mascara_16
+    - mascara_17
+    - mascara_20
+    - mascara_21
+    - mascara_23
+    - mascara_28
+    - mascara_29
+    - mascara_31
+    - mascara_64
+    - mascara_65
+    - mascara_68
+    - mascara_69
+    - mascara_71
+    - mascara_80
+    - mascara_81
+    - mascara_84
+    - mascara_85
+    - mascara_87
+    - mascara_92
+    - mascara_93
+    - mascara_95
+    - mascara_112
+    - mascara_113
+    - mascara_116
+    - mascara_117
+    - mascara_119
+    - mascara_124
+    - mascara_125
+    - mascara_127
+    - mascara_193
+    - mascara_197
+    - mascara_199
+    - mascara_209
+    - mascara_213
+    - mascara_215
+    - mascara_221
+    - mascara_223
+    - mascara_241
+    - mascara_245
+    - mascara_247
+    - mascara_253
+    - mascara_255
+    sprites:
+    - {fileID: -1835305373, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 730445726, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 988837932, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 934590933, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -2128581598, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -758933067, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1862319601, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 786055623, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1756861149, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1484347191, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 966570031, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 2019534539, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 1539037581, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1782175925, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 522222181, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 995194286, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 2137539522, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1838081972, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -486167406, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 600708307, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 333559596, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 721034939, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 248504177, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -108262168, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1003202578, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1907901537, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 2022934028, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -785042523, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 1748992312, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -2142652193, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1432487577, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -975980560, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 137842180, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1490009758, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1646099239, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1743187692, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -693251857, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 208273506, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 371916899, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 1457044299, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: -1551708516, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 2026800680, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 631680530, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 1020642710, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 1416274561, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 2053245901, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+    - {fileID: 1710466649, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
+  - name: tiles/agua_centro_0
+    frames:
+    - variante1
+    - variante2
+    - variante3
+    - variante4
+    sprites:
+    - {fileID: -1797776248, guid: d8ff58644d179004ca46ac661025faa6, type: 3}
+    - {fileID: 120925507, guid: d8ff58644d179004ca46ac661025faa6, type: 3}
+    - {fileID: 751912183, guid: d8ff58644d179004ca46ac661025faa6, type: 3}
+    - {fileID: -343011602, guid: d8ff58644d179004ca46ac661025faa6, type: 3}
+  - name: tiles/agua_centro_1
+    frames:
+    - variante1
+    - variante2
+    - variante3
+    - variante4
+    sprites:
+    - {fileID: -2084526594, guid: 619956bfd77828348b53924c76e341f1, type: 3}
+    - {fileID: 2086770553, guid: 619956bfd77828348b53924c76e341f1, type: 3}
+    - {fileID: -440318283, guid: 619956bfd77828348b53924c76e341f1, type: 3}
+    - {fileID: 1756559910, guid: 619956bfd77828348b53924c76e341f1, type: 3}
+  - name: tiles/agua_centro_2
+    frames:
+    - variante1
+    - variante2
+    - variante3
+    - variante4
+    sprites:
+    - {fileID: -522336185, guid: 9f97d8c0a64655c418c669527d1aae6c, type: 3}
+    - {fileID: -1430389065, guid: 9f97d8c0a64655c418c669527d1aae6c, type: 3}
+    - {fileID: -790223889, guid: 9f97d8c0a64655c418c669527d1aae6c, type: 3}
+    - {fileID: -542893563, guid: 9f97d8c0a64655c418c669527d1aae6c, type: 3}
+  - name: tiles/camino
+    frames:
+    - mascara_0
+    - mascara_1
+    - mascara_4
+    - mascara_5
+    - mascara_7
+    - mascara_16
+    - mascara_17
+    - mascara_20
+    - mascara_21
+    - mascara_23
+    - mascara_28
+    - mascara_29
+    - mascara_31
+    - mascara_64
+    - mascara_65
+    - mascara_68
+    - mascara_69
+    - mascara_71
+    - mascara_80
+    - mascara_81
+    - mascara_84
+    - mascara_85
+    - mascara_87
+    - mascara_92
+    - mascara_93
+    - mascara_95
+    - mascara_112
+    - mascara_113
+    - mascara_116
+    - mascara_117
+    - mascara_119
+    - mascara_124
+    - mascara_125
+    - mascara_127
+    - mascara_193
+    - mascara_197
+    - mascara_199
+    - mascara_209
+    - mascara_213
+    - mascara_215
+    - mascara_221
+    - mascara_223
+    - mascara_241
+    - mascara_245
+    - mascara_247
+    - mascara_253
+    - mascara_255
+    sprites:
+    - {fileID: -905944011, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 463297661, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -856623126, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 1430824384, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 2129088525, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -931687530, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 338142426, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 299641110, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -1721056414, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -913554798, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -280348593, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -1355158927, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 1031399892, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 1691394184, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 240730178, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -516786220, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 295434804, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -758028668, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -955497834, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -1381447082, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -1985600363, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -648914500, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 512957686, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -48266350, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -62497487, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 90866214, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -1212422917, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 82120076, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 999194197, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 2094511574, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -628888821, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 968113077, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 197259217, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 1010525303, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -945032892, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -357741324, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 1463490856, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -1550792073, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -873750779, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 1412305923, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -1781797385, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 1995253598, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: -333961348, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 845035842, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 119236285, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 1032294664, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+    - {fileID: 1963734284, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
+  - name: tiles/camino_centro
+    frames:
+    - variante1
+    - variante2
+    - variante3
+    sprites:
+    - {fileID: 1000734509, guid: b0b5e8a8b9726b640b830beaf71e7309, type: 3}
+    - {fileID: -1863330043, guid: b0b5e8a8b9726b640b830beaf71e7309, type: 3}
+    - {fileID: -1723017595, guid: b0b5e8a8b9726b640b830beaf71e7309, type: 3}
+  - name: tiles/cerca
+    frames:
+    - conexiones_0
+    - conexiones_1
+    - conexiones_2
+    - conexiones_3
+    - conexiones_4
+    - conexiones_5
+    - conexiones_6
+    - conexiones_7
+    - conexiones_8
+    - conexiones_9
+    - conexiones_10
+    - conexiones_11
+    - conexiones_12
+    - conexiones_13
+    - conexiones_14
+    - conexiones_15
+    sprites:
+    - {fileID: -686616052, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: 1917834400, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: -1604337805, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: -1964775336, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: -883833829, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: -1572790727, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: -1067364974, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: 729252763, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: 378060527, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: 1757988458, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: 367937767, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: -1547795056, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: -1586370781, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: -117900034, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: 1797374146, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+    - {fileID: 1097182743, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
+  - name: tiles/suelo
+    frames:
+    - pasto0
+    - pasto1
+    - pasto2
+    - pasto3
+    - pasto_flores0
+    - pasto_flores1
+    - pasto_gastado
+    - tierra
+    sprites:
+    - {fileID: 1164022498, guid: c7aa860af0d0e7049bd9c42aaa5fddc1, type: 3}
+    - {fileID: -1528207488, guid: c7aa860af0d0e7049bd9c42aaa5fddc1, type: 3}
+    - {fileID: 587025844, guid: c7aa860af0d0e7049bd9c42aaa5fddc1, type: 3}
+    - {fileID: 1036495104, guid: c7aa860af0d0e7049bd9c42aaa5fddc1, type: 3}
+    - {fileID: 1722046443, guid: c7aa860af0d0e7049bd9c42aaa5fddc1, type: 3}
+    - {fileID: -1122909970, guid: c7aa860af0d0e7049bd9c42aaa5fddc1, type: 3}
+    - {fileID: -182413008, guid: c7aa860af0d0e7049bd9c42aaa5fddc1, type: 3}
+    - {fileID: 1033381157, guid: c7aa860af0d0e7049bd9c42aaa5fddc1, type: 3}
+  - name: tiles/suelo_verano
+    frames:
+    - pasto0
+    - pasto1
+    - pasto2
+    - pasto3
+    - pasto_flores0
+    - pasto_flores1
+    - pasto_gastado
+    - tierra
+    sprites:
+    - {fileID: 5324248, guid: 8414dee13f94cd744a1e1a52428dfedc, type: 3}
+    - {fileID: 1361711893, guid: 8414dee13f94cd744a1e1a52428dfedc, type: 3}
+    - {fileID: 1947631132, guid: 8414dee13f94cd744a1e1a52428dfedc, type: 3}
+    - {fileID: -1534094375, guid: 8414dee13f94cd744a1e1a52428dfedc, type: 3}
+    - {fileID: 788222370, guid: 8414dee13f94cd744a1e1a52428dfedc, type: 3}
+    - {fileID: 383755405, guid: 8414dee13f94cd744a1e1a52428dfedc, type: 3}
+    - {fileID: -400547754, guid: 8414dee13f94cd744a1e1a52428dfedc, type: 3}
+    - {fileID: -380113177, guid: 8414dee13f94cd744a1e1a52428dfedc, type: 3}
+  - name: tiles/suelo_otono
+    frames:
+    - pasto0
+    - pasto1
+    - pasto2
+    - pasto3
+    - pasto_flores0
+    - pasto_flores1
+    - pasto_gastado
+    - tierra
+    sprites:
+    - {fileID: -700753559, guid: b148858878d768543aea7aee1443d055, type: 3}
+    - {fileID: 836688313, guid: b148858878d768543aea7aee1443d055, type: 3}
+    - {fileID: 450952284, guid: b148858878d768543aea7aee1443d055, type: 3}
+    - {fileID: -546749405, guid: b148858878d768543aea7aee1443d055, type: 3}
+    - {fileID: -1411089865, guid: b148858878d768543aea7aee1443d055, type: 3}
+    - {fileID: 1938625334, guid: b148858878d768543aea7aee1443d055, type: 3}
+    - {fileID: -1147755919, guid: b148858878d768543aea7aee1443d055, type: 3}
+    - {fileID: -1206268381, guid: b148858878d768543aea7aee1443d055, type: 3}
+  - name: tiles/suelo_invierno
+    frames:
+    - pasto0
+    - pasto1
+    - pasto2
+    - pasto3
+    - pasto_flores0
+    - pasto_flores1
+    - pasto_gastado
+    - tierra
+    sprites:
+    - {fileID: -1882701816, guid: b2d21ee12638e29419e62ad7637b64f9, type: 3}
+    - {fileID: 589738069, guid: b2d21ee12638e29419e62ad7637b64f9, type: 3}
+    - {fileID: 1101949009, guid: b2d21ee12638e29419e62ad7637b64f9, type: 3}
+    - {fileID: -1568515824, guid: b2d21ee12638e29419e62ad7637b64f9, type: 3}
+    - {fileID: -475190239, guid: b2d21ee12638e29419e62ad7637b64f9, type: 3}
+    - {fileID: 1000301531, guid: b2d21ee12638e29419e62ad7637b64f9, type: 3}
+    - {fileID: -1848852868, guid: b2d21ee12638e29419e62ad7637b64f9, type: 3}
+    - {fileID: -1748858684, guid: b2d21ee12638e29419e62ad7637b64f9, type: 3}
+  - name: tiles/camino_verano
+    frames:
+    - mascara_0
+    - mascara_1
+    - mascara_4
+    - mascara_5
+    - mascara_7
+    - mascara_16
+    - mascara_17
+    - mascara_20
+    - mascara_21
+    - mascara_23
+    - mascara_28
+    - mascara_29
+    - mascara_31
+    - mascara_64
+    - mascara_65
+    - mascara_68
+    - mascara_69
+    - mascara_71
+    - mascara_80
+    - mascara_81
+    - mascara_84
+    - mascara_85
+    - mascara_87
+    - mascara_92
+    - mascara_93
+    - mascara_95
+    - mascara_112
+    - mascara_113
+    - mascara_116
+    - mascara_117
+    - mascara_119
+    - mascara_124
+    - mascara_125
+    - mascara_127
+    - mascara_193
+    - mascara_197
+    - mascara_199
+    - mascara_209
+    - mascara_213
+    - mascara_215
+    - mascara_221
+    - mascara_223
+    - mascara_241
+    - mascara_245
+    - mascara_247
+    - mascara_253
+    - mascara_255
+    sprites:
+    - {fileID: -1596896841, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -1858114313, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -466477554, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 98938820, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 1576696650, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -2052197200, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -1322566859, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 670225024, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 425894793, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -735076109, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 267899571, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -409471069, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -551313572, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 2105309341, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -1026492237, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -26224930, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -95081438, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 77489398, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -2017950353, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -87099350, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -1391580985, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -695958410, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 1117568100, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -1191109629, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 1606978232, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -833123409, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -2052907880, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 1067020944, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 1461995384, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -1047380651, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -162445346, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 2009609895, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 1504773014, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -1416341736, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -1832091854, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 2093107480, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -352863638, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 111879980, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 1100858009, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -291505684, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 1092909417, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -1822492229, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -315823460, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 519576394, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -1091216207, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: -17604059, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+    - {fileID: 1292397968, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
+  - name: tiles/camino_otono
+    frames:
+    - mascara_0
+    - mascara_1
+    - mascara_4
+    - mascara_5
+    - mascara_7
+    - mascara_16
+    - mascara_17
+    - mascara_20
+    - mascara_21
+    - mascara_23
+    - mascara_28
+    - mascara_29
+    - mascara_31
+    - mascara_64
+    - mascara_65
+    - mascara_68
+    - mascara_69
+    - mascara_71
+    - mascara_80
+    - mascara_81
+    - mascara_84
+    - mascara_85
+    - mascara_87
+    - mascara_92
+    - mascara_93
+    - mascara_95
+    - mascara_112
+    - mascara_113
+    - mascara_116
+    - mascara_117
+    - mascara_119
+    - mascara_124
+    - mascara_125
+    - mascara_127
+    - mascara_193
+    - mascara_197
+    - mascara_199
+    - mascara_209
+    - mascara_213
+    - mascara_215
+    - mascara_221
+    - mascara_223
+    - mascara_241
+    - mascara_245
+    - mascara_247
+    - mascara_253
+    - mascara_255
+    sprites:
+    - {fileID: 870479173, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -305194661, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -1751714016, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1733486188, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1429822767, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1895048638, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 657284896, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1526446302, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -4418676, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 464327742, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -1227212489, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1603815177, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1728980244, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 954591653, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -1659241205, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -1242123564, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -504478427, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 352583682, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1650130575, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -958453809, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1260022686, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1775393990, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 210848561, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -1572554153, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 162820231, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -140039966, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -737278421, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 355591904, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -502889920, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -1308276414, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -1780963186, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1094062387, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -2081169350, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 601639663, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -261174506, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 992873071, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 897856194, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 965468331, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 448664187, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1846291733, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1284123004, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -2065628567, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -1632476780, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 1633679403, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -2076146917, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: 746345850, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+    - {fileID: -366285525, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
+  - name: tiles/camino_invierno
+    frames:
+    - mascara_0
+    - mascara_1
+    - mascara_4
+    - mascara_5
+    - mascara_7
+    - mascara_16
+    - mascara_17
+    - mascara_20
+    - mascara_21
+    - mascara_23
+    - mascara_28
+    - mascara_29
+    - mascara_31
+    - mascara_64
+    - mascara_65
+    - mascara_68
+    - mascara_69
+    - mascara_71
+    - mascara_80
+    - mascara_81
+    - mascara_84
+    - mascara_85
+    - mascara_87
+    - mascara_92
+    - mascara_93
+    - mascara_95
+    - mascara_112
+    - mascara_113
+    - mascara_116
+    - mascara_117
+    - mascara_119
+    - mascara_124
+    - mascara_125
+    - mascara_127
+    - mascara_193
+    - mascara_197
+    - mascara_199
+    - mascara_209
+    - mascara_213
+    - mascara_215
+    - mascara_221
+    - mascara_223
+    - mascara_241
+    - mascara_245
+    - mascara_247
+    - mascara_253
+    - mascara_255
+    sprites:
+    - {fileID: -1001553108, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 260553095, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1417443881, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -512573780, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1628139243, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 347633527, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1252822399, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -78499163, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -993960671, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1496436396, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 853652329, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -809298484, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1539899883, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -1367642838, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -1730469048, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -2095325203, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1036391942, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1123015786, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1862315011, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1783768696, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 819091565, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -961547178, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -336666983, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 119020386, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -985937977, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1790389959, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1516330237, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1471744921, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1318715755, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 832687840, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1163248370, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 133873345, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -859460907, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 2000874314, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -1484192975, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1857835346, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 417061188, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 694926510, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 895131753, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1556930007, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -961855353, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 413761754, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1814058355, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: 1045490617, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -1512651388, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -2055750359, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+    - {fileID: -1023751132, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
+  - name: objetos/arbol_otono
+    frames:
+    - arbol
+    - arbol_frutal
+    sprites:
+    - {fileID: 1807893971, guid: d35d244e8ad773e4a81f1f34de361b4d, type: 3}
+    - {fileID: 1298955709, guid: d35d244e8ad773e4a81f1f34de361b4d, type: 3}
+  - name: objetos/arbol_invierno
+    frames:
+    - arbol
+    - arbol_frutal
+    sprites:
+    - {fileID: 1047376564, guid: ebfb8a00f6535a843a42b96529cca729, type: 3}
+    - {fileID: 1003374770, guid: ebfb8a00f6535a843a42b96529cca729, type: 3}
+  _items:
+  - itemId: Arbol
+    sheet: objetos/arbol
+    frame: arbol
+  - itemId: ArbolGrande
+    sheet: objetos/arbol
+    frame: arbol_frutal
+  - itemId: Arbusto
+    sheet: objetos/objetos
+    frame: arbusto
+  - itemId: Banca
+    sheet: objetos/banca
+    frame: banca
+  - itemId: BancaTallada
+    sheet: objetos/banca
+    frame: banca
+  - itemId: Basurero
+    sheet: objetos/objetos
+    frame: basurero
+  - itemId: Bebedero
+    sheet: objetos/objetos
+    frame: bebedero_lleno
+  - itemId: BebederoGrande
+    sheet: objetos/objetos
+    frame: bebedero_lleno
+  - itemId: CartelDeMadera
+    sheet: objetos/objetos
+    frame: cartel
+  - itemId: Comedero
+    sheet: objetos/objetos
+    frame: comedero_lleno
+  - itemId: ComederoGrande
+    sheet: objetos/objetos
+    frame: comedero_lleno
+  - itemId: Farol
+    sheet: objetos/farol
+    frame: apagado
+  - itemId: Flores
+    sheet: objetos/objetos
+    frame: flores_amarillas
+  - itemId: JardinDeFlores
+    sheet: objetos/objetos
+    frame: flores_rosadas
+  - itemId: RocaDecorativa
+    sheet: objetos/objetos
+    frame: roca_para_asolearse
+  - itemId: RocaParaAsolearse
+    sheet: objetos/objetos
+    frame: roca_para_asolearse
+  - itemId: TierraBlanda
+    sheet: objetos/objetos
+    frame: tierra_blanda
+  _fallbackSheet: objetos/objetos
+  _fallbackFrame: cartel

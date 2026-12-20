@@ -1,0 +1,14 @@
+# hoja: efectos/heces
+# cuadro: 8x8
+# columnas: 1
+# pivote: centro
+# cuadros: heces
+# nota: Dibujada en texto el 20 de diciembre (no estaba en la semilla).
+........
+........
+...ee...
+..efge..
+.effffe.
+.efgffe.
+..eeee..
+........

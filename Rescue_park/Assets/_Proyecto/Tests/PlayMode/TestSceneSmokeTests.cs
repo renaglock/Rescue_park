@@ -39,7 +39,7 @@ namespace RescueRanch.Tests
                 for (var i = 0; i < 10; i++) yield return null;
 
                 var scene = Object.FindFirstObjectByType<TestSceneController>();
-                var view = Object.FindFirstObjectByType<ParkView>();
+                var view = Object.FindFirstObjectByType<RescueRanch.View.ParkObjectsView>();
                 var editMode = Object.FindFirstObjectByType<EditModeController>();
                 Assert.IsNotNull(scene, "Falta TestSceneController");
                 Assert.IsNotNull(scene.Rabbit, "Falta el conejo");
@@ -81,7 +81,7 @@ namespace RescueRanch.Tests
                 // El día 1 vienen 3 visitantes: entran por el camino, miran a Copito y se van antes de que cierre el parque.
                 Assert.Greater(scene.Attractiveness, 0f, "Copito suma atractivo");
                 Assert.AreEqual(3, scene.Crowd.ExpectedToday);
-                var visitorView = Object.FindFirstObjectByType<VisitorView>();
+                var visitorView = Object.FindFirstObjectByType<RescueRanch.View.VisitorCrowdView>();
                 var sawVisitorOnPath = false;
                 var light = Object.FindFirstObjectByType<DayLightView>();
                 Color? noon = null;

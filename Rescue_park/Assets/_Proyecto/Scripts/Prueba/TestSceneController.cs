@@ -7,6 +7,7 @@ using RescueRanch.Inventory;
 using RescueRanch.Missions;
 using RescueRanch.Neighbors;
 using RescueRanch.Sanctuary;
+using RescueRanch.View;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -30,6 +31,9 @@ namespace RescueRanch.Playtest
         [SerializeField] private Transform _berryBush;
         [SerializeField] private MissionData[] _missions;
         [SerializeField] private NeighborData[] _neighbors;
+        [SerializeField] private ParkGroundView _ground;
+        [SerializeField] private ParkObjectsView _objects;
+        [SerializeField] private VisitorCrowdView _visitors;
         [SerializeField] private int _width = 20;
         [SerializeField] private int _height = 12;
         [SerializeField] private int _startCoins = 600;
@@ -87,7 +91,7 @@ namespace RescueRanch.Playtest
         {
             if (_controls == null || _catalog == null || _rabbitSpecies == null || _animalSettings == null || _economySettings == null || _levels == null
                 || _player == null || _rabbit == null || _bed == null || _berryBush == null || _missions == null || _missions.Length == 0
-                || _neighbors == null || _neighbors.Length == 0)
+                || _neighbors == null || _neighbors.Length == 0 || _ground == null || _objects == null || _visitors == null)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escena de prueba");
             Catalog = _catalog.Items.Select(i => i.Definition).ToList();
             // En la escena de prueba solo hay conejos: las crías de Copito también lo son.
@@ -102,6 +106,9 @@ namespace RescueRanch.Playtest
                 FirstAnimalSpecies = _rabbitSpecies.Id
             });
             Rabbit = Session.Animals[0];
+            _ground.Bind(Session);
+            _objects.Bind(Session);
+            _visitors.Bind(Session.Crowd);
             PlaceRabbitInEnclosure();
             _interact = _controls.FindAction("Jugador/Interactuar", true);
         }

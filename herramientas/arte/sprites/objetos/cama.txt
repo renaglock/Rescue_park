@@ -1,0 +1,22 @@
+# hoja: objetos/cama
+# cuadro: 16x16
+# columnas: 1
+# pivote: abajo
+# cuadros: cama
+# nota: La cama del cuidador. Dibujada en texto el 20 de diciembre (no estaba en la semilla).
+................
+..xxxxxxxxxxxx..
+..xffffffffffx..
+..xfAAAAAAAAfx..
+..xfABBBBBBAfx..
+..xfAAAAAAAAfx..
+..xfvvvvvvvvfx..
+..xfuuuuuuuufx..
+..xfuvuuuuvufx..
+..xfuuuuuuuufx..
+..xfuuuvuuuufx..
+..xfuuuuuuuufx..
+..xfttttttttfx..
+..xffffffffffx..
+..xgxxxxxxxxgx..
+..xxx......xxx..
