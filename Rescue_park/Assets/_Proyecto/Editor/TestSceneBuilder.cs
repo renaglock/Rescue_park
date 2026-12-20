@@ -54,6 +54,8 @@ namespace RescueRanch.EditorTools
             pixelPerfect.refResolutionY = 180;
             pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.Letterbox;
             pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
+            // Muestra más parque en las pantallas alargadas en vez de franjas (PixelFit).
+            cameraGo.AddComponent<RescueRanch.View.PixelPerfectFit>();
             Set(cameraGo.AddComponent<CameraFollow>(), "_target", player);
 
             var park = new GameObject("Parque");

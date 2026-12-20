@@ -46,6 +46,12 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 
 - (19 dic) Si una prueba reusa un animal de prueba con otra especie, cambia también su `speciesId`: las reglas de crías revisan que la especie sea la del animal y fallan con "La especie no es la del animal".
 
+## Lo que se ve
+
+- (20 dic) La Pixel Perfect Camera recorta `camera.pixelRect` con el tamaño anterior: para medir la pantalla, usa el `targetTexture` o `Screen`, nunca `camera.pixelWidth`, o el recorte se retroalimenta (la captura móvil salía a escala 1 con franjas).
+- (20 dic) La Pixel Perfect Camera dibuja mal con una resolución de referencia impar: `PixelFit` la redondea a par (lo encontró la revisión).
+- (20 dic) Sin un tema, la raíz de un `UIDocument` mide 0 de alto y no se dibuja nada; el tema del juego la estira. En las capturas, la UI se mezcla en lineal con alfa premultiplicado, y lo confirma una prueba con un panel blanco al 50 %.
+
 ## Herramientas
 
 - (19 dic) Un script de Python con muchas ediciones que se corta en la segunda deja el código a medias y no se puede volver a correr igual. Antes de escribir, comprueba que todos los textos a reemplazar existan; o haz un script por archivo.

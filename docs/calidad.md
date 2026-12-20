@@ -35,6 +35,11 @@ Estas reglas se cumplen siempre, también en una tanda sin nadie mirando. Si una
 - Cada prueba prepara, actúa y comprueba una sola idea.
 - Las pruebas son deterministas: semilla fija y reloj simulado, nunca la hora real.
 
+## Lo que se ve
+
+- La lógica se prueba con pruebas; lo que se ve, con capturas. Toda tarea que cambie lo que se ve toma sus capturas en PC (1280×720) y en móvil (844×390) con `Tests/PlayMode/Captures` (el comando está en `docs/tandas/reglas.md`), las mira y las compara con su maqueta antes del commit.
+- Se corrige antes del commit: bordes borrosos, píxeles de distinto tamaño, texto cortado o desalineado, colores fuera de la paleta, objetos sin sombra o mal ordenados, y franjas negras (la cámara muestra más parque, `Core/PixelFit`).
+
 ## Formato
 
 - El código sigue el `.editorconfig` de la raíz del repo.

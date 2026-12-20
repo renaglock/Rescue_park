@@ -44,7 +44,7 @@ E:\Rena\Rescue_park\              raíz del repo; abre Claude Code aquí
 
 - Unity 6000.3.30f1 (6.3 LTS), instalado en `E:\Unity\Editores\6000.3.30f1\Editor\Unity.exe`.
 - URP con 2D Renderer (`Assets/Settings/UniversalRP.asset` y `Renderer2D.asset`).
-- Pixel Perfect Camera en la Main Camera: 16 PPU, referencia de 320×180, Crop Frame en Letterbox y Grid Snapping en Upscale Render Texture. No cambies estos valores.
+- Pixel Perfect Camera en la Main Camera: 16 PPU, referencia de 320×180, Crop Frame en Letterbox y Grid Snapping en Upscale Render Texture. No cambies estos valores. La referencia es el mínimo: en el juego, `View/PixelPerfectFit` la agranda según la pantalla (`Core/PixelFit`, escala entera y resolución par), para mostrar más parque en vez de franjas negras, como pide el GDD.
 - Input System 1.20, con el Input Manager antiguo desactivado.
 - Ya instalados: 2D Aseprite Importer, Tilemap y Tilemap Extras, 2D Animation, uGUI 2.0 (trae TextMeshPro) y Test Framework 1.6.
 - Se agregan cuando toque: Cinemachine 3 (cámara), Localization (con el primer texto en pantalla) y PrimeTween o DOTween (animación de la UI). Pregunta antes de instalar cualquier otro paquete.
@@ -68,7 +68,7 @@ Assets/_Proyecto/
   Datos/      Especies, Items, Misiones, Recintos (ScriptableObjects)
   Prefabs/
   Escenas/    Boot, MenuPrincipal, Santuario, Bosque, Selva
-  Scripts/    Core, Animales, Santuario, Misiones, Inventario, Guardado, UI
+  Scripts/    Core, Animales, Santuario, Misiones, Inventario, Guardado, Partida, Vista, UI
   Editor/     scripts de editor
   Settings/   Input Actions y Localization
   Tests/EditMode/

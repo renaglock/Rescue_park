@@ -14,11 +14,12 @@ Estas reglas juntan las de las dos tandas del 19 de diciembre (`docs/tandas/2026
 1. Primero las pruebas, después el código.
 2. Compila en modo batch. El código de salida 1 significa que hay errores. Las advertencias cuentan como errores (`Assets/csc.rsp`).
 3. Corre las pruebas EditMode y, si hay escenas, también las PlayMode. Después de cada corrida, muestra en la conversación el total, las que pasaron y las que fallaron, leídos del XML (`Logs/tests.xml` y `Logs/tests-playmode.xml`).
-4. Pide la revisión del diff a un subagente, según `docs/calidad.md`, y aplica lo que corresponda.
-5. Haz un commit por tarea, con mensaje en español. Los `.meta` van en el mismo commit que sus archivos: después de crear archivos en `Assets`, corre el modo batch para que Unity los genere.
+4. Si la tarea cambia lo que se ve, toma las capturas (comando abajo), míralas con la herramienta de leer imágenes y compáralas con su maqueta de `docs/maquetas/`. Corrige lo que se vea mal antes del commit: bordes borrosos, píxeles de distinto tamaño, texto cortado o desalineado, colores fuera de la paleta, u objetos sin sombra o mal ordenados. Anota en el reporte qué corregiste gracias a las capturas, y copia las mejores a `docs/capturas/<fecha>/`.
+5. Pide la revisión del diff a un subagente, según `docs/calidad.md`, y aplica lo que corresponda.
+6. Haz un commit por tarea, con mensaje en español. Los `.meta` van en el mismo commit que sus archivos: después de crear archivos en `Assets`, corre el modo batch para que Unity los genere.
    - Después del commit, sube la rama a GitHub como respaldo con `GCM_INTERACTIVE=never GIT_TERMINAL_PROMPT=0 git push origin <rama>` (la primera vez, con `-u`). Nunca hagas push de `main` ni uses `--force`.
    - Si el push falla, pide credenciales o el modo auto lo bloquea, no lo reintentes: anótalo una vez en el reporte y sigue sin push.
-6. Anota cuánto tardó la tarea y cuántos intentos necesitó (para el reporte).
+7. Anota cuánto tardó la tarea y cuántos intentos necesitó (para el reporte).
 
 Comandos:
 
@@ -29,6 +30,11 @@ Comandos:
 #   -testPlatform PlayMode -testResults "E:/Rena/Rescue_park/Rescue_park/Logs/tests-playmode.xml"
 # Un script de editor (importadores, armar escenas):
 #   -batchmode -quit -projectPath ... -executeMethod RescueRanch.EditorTools.<Clase>.<Metodo> -logFile ...
+# Capturas (PlayMode, categoría Capturas): quedan en Rescue_park/Logs/capturas/<tarea>/<nombre>_pc.png (1280×720),
+# _movil.png (844×390) y _zoom.png y _zoom_movil.png (el centro, 160×90 a ×4). Sin -nographics: hace falta la GPU.
+# Para capturar una pantalla nueva: un [UnityTest] con [Category("Capturas")] que cargue la escena (CaptureTests.Load)
+# y llame a Captures.Take("<tarea>", "<nombre>"). La corrida de PlayMode sin filtro también las toma.
+"E:/Unity/Editores/6000.3.30f1/Editor/Unity.exe" -batchmode -projectPath "E:/Rena/Rescue_park/Rescue_park" -runTests -testPlatform PlayMode -testCategory Capturas -testResults "E:/Rena/Rescue_park/Rescue_park/Logs/tests-capturas.xml" -logFile "E:/Rena/Rescue_park/Rescue_park/Logs/tests-capturas.log"
 ```
 
 ## Qué se puede y qué no
