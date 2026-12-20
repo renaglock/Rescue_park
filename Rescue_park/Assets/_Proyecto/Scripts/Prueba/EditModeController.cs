@@ -41,7 +41,7 @@ namespace RescueRanch.Playtest
         public ItemDefinition Selected => _items[SelectedIndex];
         public int SelectedIndex { get; private set; }
         public EditError PreviewResult { get; private set; }
-        /// Se puede colocar, pero el servicio quedaría sin camino y no atendería a nadie.
+        /// Se puede colocar, pero ahí no atendería a nadie: un servicio sin camino o un basurero lejos de ellos.
         public bool PreviewLacksPath { get; private set; }
         public EditError LastResult { get; private set; }
         /// Lo que se está moviendo, o null.
@@ -157,7 +157,7 @@ namespace RescueRanch.Playtest
             var carrying = Carrying;
             var item = carrying?.Item ?? Selected;
             PreviewResult = carrying != null ? _scene.Editor.PreviewMove(carrying.Id, Cursor.x, Cursor.y) : _scene.Editor.Preview(item, Cursor.x, Cursor.y);
-            PreviewLacksPath = PreviewResult == EditError.None && _scene.Editor.PreviewLacksPath(item, Cursor.x, Cursor.y);
+            PreviewLacksPath = PreviewResult == EditError.None && _scene.Editor.PreviewLacksPath(item, Cursor.x, Cursor.y, _scene.EconomySettings);
             _preview.color = PreviewResult != EditError.None ? PreviewBad : PreviewLacksPath ? PreviewWarning : PreviewOk;
             ParkView.Fit(_preview.transform, item, Cursor.x, Cursor.y);
         }

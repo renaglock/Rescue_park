@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 0
   _capacity: 0
   _ruleNote: Los visitantes solo caminan por caminos.
+  _isGift: 0

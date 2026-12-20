@@ -56,8 +56,10 @@ namespace RescueRanch.Tests
             var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);
             Assert.IsNotNull(catalog, "Corre Rescue Ranch > Importar catálogo");
             var csv = CatalogCsv.Parse(TestData.Read("catalogo.csv"));
-            Assert.AreEqual(csv.Count, catalog.Items.Count);
-            Assert.AreEqual(63, catalog.Items.Count);
+            // Lo que se vende es el CSV; los regalos de amistad van aparte (GiftTests).
+            var forSale = catalog.ForSale.ToList();
+            Assert.AreEqual(csv.Count, forSale.Count);
+            Assert.AreEqual(63, forSale.Count);
             foreach (var expected in csv)
             {
                 var item = catalog.Find(expected.Id);
@@ -83,7 +85,7 @@ namespace RescueRanch.Tests
             Assert.IsNotNull(catalog, "Corre Rescue Ranch > Importar catálogo");
             var grid = new ParkGrid(10, 10);
             var wallet = new Wallet(1000);
-            var editor = new ParkEditor(grid, wallet);
+            var editor = new ParkEditor(grid, wallet, TestData.Gifts);
             Assert.AreEqual(EditError.None, editor.Place(catalog.FindDefinition("Banca"), 0, 0));
             Assert.AreEqual(880, wallet.Coins);
             Assert.AreEqual("Banca", grid.GetPlacementAt(1, 0).Item.Id);
@@ -95,7 +97,7 @@ namespace RescueRanch.Tests
             var item = FromRow(row).Definition;
             var grid = new ParkGrid(12, 8);
             var wallet = new Wallet(2 * item.Cost);
-            var editor = new ParkEditor(grid, wallet);
+            var editor = new ParkEditor(grid, wallet, TestData.Gifts);
             editor.Place(item, 0, 0);
             return (grid, editor, item, wallet);
         }
@@ -121,7 +123,7 @@ namespace RescueRanch.Tests
             // La clínica no se quita (decisiones.md, 1); la otra "una por parque" es la entrada decorada.
             var (_, editor, entrance, _) = GridWithOnePerPark("Entrada decorada");
             editor.RemoveAt(0, 0);
-            Assert.AreEqual(EditError.None, editor.Place(entrance, 0, 4));
+            Assert.AreEqual(EditError.None, editor.Place(entrance, 0, 0));
         }
 
         [Test]
@@ -130,7 +132,7 @@ namespace RescueRanch.Tests
             var (grid, editor, entrance, wallet) = GridWithOnePerPark("Entrada decorada");
             var before = GridSnapshot.Of(grid, wallet);
             editor.RemoveAt(0, 0);
-            editor.Place(entrance, 5, 4);
+            Assert.AreEqual(EditError.None, editor.Place(entrance, 0, 0)); // solo va en la esquina (decisiones.md, 16)
             Assert.IsTrue(editor.Undo());
             Assert.IsTrue(editor.Undo());
             Assert.AreEqual(before, GridSnapshot.Of(grid, wallet));

@@ -151,6 +151,27 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void NewDay_FourthReward_BringsTheExclusiveGiftOnce()
+        {
+            var gifts = new List<string>();
+            _system.GiftArrived += (n, item) => gifts.Add($"{n} {item} {_system.RewardsDelivered(n)}");
+            TalkDays(Neighbor.Ana, 45);
+            for (var i = 0; i < 6; i++) _system.NewDay(5);
+            CollectionAssert.AreEqual(new[] { "Ana FuenteParaAves 4" }, gifts);
+        }
+
+        [Test]
+        public void Constructor_NeighborWithoutExclusiveItem_Throws()
+        {
+            var data = NeighborData.CreateDefaults();
+            var serialized = new UnityEditor.SerializedObject(data[0]);
+            serialized.FindProperty("_exclusiveItem").stringValue = "";
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Assert.Throws<System.ArgumentException>(() => new NeighborSystem(data, new EconomySettings()));
+            foreach (var d in data) Object.DestroyImmediate(d);
+        }
+
+        [Test]
         public void FifthHeartReward_WaitsForItsParkLevel()
         {
             TalkDays(Neighbor.Tito, 45);
@@ -183,7 +204,7 @@ namespace RescueRanch.Tests
             TalkDays(Neighbor.Ana, 6);
             _system.Skip(Neighbor.Tito);
             var data = SaveGame.Capture(new Wallet(0), new GameClock(), new ParkGrid(4, 4), new CleaningSystem(new AnimalSettings()), new List<AnimalState>(),
-                TestData.Reserve(), new Backpack(), new ForageZone(Zone.Forest), new ForageZone(Zone.Jungle), TestData.Missions, _system, TestData.Employees);
+                TestData.Reserve(), new Backpack(), new ForageZone(Zone.Forest), new ForageZone(Zone.Jungle), TestData.Missions, _system, TestData.Employees, TestData.Gifts);
             var loaded = SaveGame.Restore(SaveGame.FromJson(SaveGame.ToJson(data)), _ => null, new AnimalSettings(), TestData.Levels);
             var other = new NeighborSystem(_data, _settings);
             Assert.AreEqual(0, other.Load(loaded.Neighbors));

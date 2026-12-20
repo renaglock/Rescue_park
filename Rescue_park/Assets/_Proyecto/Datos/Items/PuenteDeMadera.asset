@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 0
   _capacity: 0
   _ruleNote: Va sobre el agua y cuenta como camino.
+  _isGift: 0

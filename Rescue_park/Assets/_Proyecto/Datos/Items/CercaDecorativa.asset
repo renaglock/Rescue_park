@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 0
   _capacity: 0
   _ruleNote: Separa zonas; no forma un recinto.
+  _isGift: 0

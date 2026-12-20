@@ -235,7 +235,7 @@ namespace RescueRanch.Tests
             var grid = ReserveGrid();
             ExtraAreaRules.TryBuy(0, grid, _reserve, new Wallet(3000), _settings);
             var wallet = new Wallet(100);
-            var editor = new ParkEditor(grid, wallet);
+            var editor = new ParkEditor(grid, wallet, TestData.Gifts);
             var start = GridSnapshot.Of(grid, wallet);
 
             Assert.AreEqual(EditError.None, editor.Place(Rock, 2, 30));
@@ -261,7 +261,7 @@ namespace RescueRanch.Tests
             var settings = new AnimalSettings();
             var data = SaveGame.Capture(new Wallet(0), new GameClock(), grid, new CleaningSystem(settings), new List<AnimalState>(), _reserve,
                 new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(Zone.Forest), new RescueRanch.Inventory.ForageZone(Zone.Jungle),
-                TestData.Missions, TestData.Neighbors, _staff);
+                TestData.Missions, TestData.Neighbors, _staff, TestData.Gifts);
             var loaded = SaveGame.Restore(SaveGame.FromJson(SaveGame.ToJson(data)), id => id == Rock.Id ? Rock : null, settings, TestData.Levels);
             Assert.IsEmpty(loaded.Repairs);
             Assert.AreEqual(1, loaded.Grid.ExtraAreas.Count);

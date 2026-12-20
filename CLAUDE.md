@@ -12,7 +12,8 @@ Léelos antes de diseñar un sistema. Si algo no está en ellos o se contradicen
 
 | Archivo | Qué tiene |
 | --- | --- |
-| `docs/gdd.md` | Documento de diseño. Manda sobre todo lo demás: sistemas, reglas, requerimientos (RF y RNF), arquitectura y plan semanal |
+| `docs/decisiones.md` | Las respuestas del usuario a las preguntas de los reportes. Manda sobre el GDD y los CSV: si se contradicen, vale la decisión |
+| `docs/gdd.md` | Documento de diseño. Manda sobre todo lo demás, menos las decisiones: sistemas, reglas, requerimientos (RF y RNF), arquitectura y plan semanal |
 | `docs/datos/especies.csv` | Las 16 especies: zona, recinto, ración, celo, gestación, crías y rasgo |
 | `docs/datos/catalogo.csv` | Los 63 objetos del modo edición: categoría, nivel, costo, atractivo, tamaño, regla y texto |
 | `docs/datos/economia.csv` | Números de la economía: visitantes, ingresos, gastos, metas por nivel y protecciones |

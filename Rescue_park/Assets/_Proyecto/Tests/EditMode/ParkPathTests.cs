@@ -25,7 +25,7 @@ namespace RescueRanch.Tests
         {
             _grid = new ParkGrid(20, 12);
             _wallet = new Wallet(100000);
-            _editor = new ParkEditor(_grid, _wallet);
+            _editor = new ParkEditor(_grid, _wallet, TestData.Gifts);
         }
 
         // Camino recto desde la entrada (0, 0) hacia la derecha, de x = 0 a x = last.
@@ -222,7 +222,7 @@ namespace RescueRanch.Tests
             for (var x = 1; x < 50; x += 3)
                 for (var y = 1; y < 34; y += 3)
                     if (grid.Validate(Stall, x, y, int.MaxValue) == EditError.None) { grid.Place(Stall, x, y, 0); stalls++; }
-            var editor = new ParkEditor(grid, new Wallet(0));
+            var editor = new ParkEditor(grid, new Wallet(0), TestData.Gifts);
             watch.Restart();
             Assert.AreEqual(EditError.BlocksPath, editor.PreviewRemove(grid.GetPlacementAt(0, 0).Id), "Sin la entrada nadie llega");
             watch.Stop();

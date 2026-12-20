@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 1
   _capacity: 5
   _ruleNote: Cerca y puerta incluidas. Hasta 5 animales de una especie.
+  _isGift: 0

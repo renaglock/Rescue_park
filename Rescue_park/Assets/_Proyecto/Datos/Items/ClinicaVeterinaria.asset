@@ -27,3 +27,4 @@ MonoBehaviour:
   _capacity: 0
   _ruleNote: Viene colocada al empezar y se puede mover. Una por parque; la atiende
     Ana.
+  _isGift: 0

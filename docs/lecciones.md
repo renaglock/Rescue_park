@@ -23,6 +23,7 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (19 dic, tarde) Un método público que recibe una casilla revisa primero que esté dentro de la grilla: `ParkGrid.IsOpen(-1, -1)` daba true porque solo comparaba con el ancho y el alto.
 - (19 dic, tarde) Una zona de "6 recintos" se arma con los que necesitan algo (con animales o con heces), no con todos los ids: un recinto vacío ocupaba cupo.
 - (20 dic) Una regla nueva de `Validate` cambia también lo que se quita al cargar una partida vieja. Si algo no se puede quitar (la clínica), la carga lo cambia de lugar en vez de borrarlo (lo encontró la revisión).
+- (20 dic) Si una acción del editor hace varios cambios en la grilla (la entrada decorada quita caminos y se coloca), los eventos se publican al final, con la grilla ya completa: si no, quien escucha ve un parque que nunca existió, por ejemplo sin entrada (lo encontró la revisión).
 
 ## Pruebas
 
@@ -40,7 +41,8 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 
 - (19 dic) Los creadores de assets no sobrescriben los que existen: si agregas un campo a `CreateDefaults`, borra y vuelve a crear esos assets, o el campo queda en su valor por defecto.
 
-- (20 dic) Antes de exigir un contador en la prueba de estrés de siempre, mira si el caso de verdad ocurre: con la grilla llena, nada prohibido cayó en una casilla libre dentro de un recinto en 5.000 pasos. La regla fue a su propia prueba de estrés, con recintos que no se pueden quitar para que siempre haya dónde probar.
+- (20 dic) Al agregar un parámetro obligatorio, busca las llamadas por el nombre del método, no por el argumento que suelen repetir: una llamada a `SaveGame.Capture` pasaba sus propios empleados y no compiló.
+- (20 dic) Antes de exigir un contador en la prueba de estrés de siempre, mira si el caso de verdad ocurre: con la grilla llena, nada prohibido cayó en una casilla libre dentro de un recinto en 5.000 pasos. La regla fue a su propia prueba de estrés, con recintos que no se pueden quitar para que siempre haya dónde probar. Con los regalos pasó igual: uno colocado casi nunca vuelve al inventario quitando casillas al azar, así que la mitad de los "quitar" van a un regalo colocado.
 
 - (19 dic) Si una prueba reusa un animal de prueba con otra especie, cambia también su `speciesId`: las reglas de crías revisan que la especie sea la del animal y fallan con "La especie no es la del animal".
 

@@ -34,7 +34,7 @@ namespace RescueRanch.Playtest
                 DayLine(_scene.LastDay);
             text += _editMode.IsEditing
                 ? $"MODO EDICIÓN  {(_editMode.Carrying != null ? $"moviendo: {_editMode.Carrying.Item.Id}" : $"objeto: {_editMode.Selected.Id} ({_editMode.Selected.Cost})")}  casilla {_editMode.Cursor}  vista previa: {_editMode.PreviewResult}" +
-                  (_editMode.PreviewLacksPath ? " (sin camino: no atenderá a nadie)" : "") +
+                  (_editMode.PreviewLacksPath ? " (sin camino cerca: no atenderá a nadie)" : "") +
                   (_editMode.LastResult != EditError.None ? $"  último: {_editMode.LastResult}" : "") +
                   "\nClic coloca · clic derecho quita · M toma y suelta (mover) · Ctrl+Z deshace · Q/E cambia de objeto · B sale"
                 : "WASD camina · E junto al conejo lo cuida, dentro del recinto usa la pala, junto a la cama duerme · B modo edición";

@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 0
   _capacity: 0
   _ruleNote: Necesaria para el conejo, que excava.
+  _isGift: 0

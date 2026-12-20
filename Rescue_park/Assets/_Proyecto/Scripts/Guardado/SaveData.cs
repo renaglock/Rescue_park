@@ -9,7 +9,7 @@ namespace RescueRanch.Saving
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 8;
+        public const int CurrentVersion = 9;
 
         // Empieza en 0 para que un JSON sin versión se rechace; Capture pone CurrentVersion.
         public int version;
@@ -39,5 +39,7 @@ namespace RescueRanch.Saving
         public int[] extraAreas = new int[0];
         public int[] employees = new int[0];
         // Versión 8: AnimalState.ateBasicFood (decisiones.md, 8). Una partida vieja carga con false: nadie comió comida básica.
+        // Versión 9: los regalos de amistad sin colocar (GiftInventory.ToArray).
+        public string[] gifts = new string[0];
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RescueRanch.Core;
+using RescueRanch.Inventory;
 
 namespace RescueRanch.Sanctuary
 {
@@ -9,6 +10,7 @@ namespace RescueRanch.Sanctuary
     {
         private readonly ParkGrid _grid;
         private readonly Wallet _wallet;
+        private readonly GiftInventory _gifts;
         private readonly Stack<EditAction> _history = new Stack<EditAction>();
         private readonly List<(PlacedItem from, PlacedItem to)> _moved = new List<(PlacedItem from, PlacedItem to)>();
 
@@ -17,11 +19,13 @@ namespace RescueRanch.Sanctuary
         /// Cada pieza movida, con su lugar viejo y el nuevo (un recinto publica también lo de adentro).
         public event Action<PlacedItem, PlacedItem> ItemMoved;
 
-        /// Editor sobre esa grilla y esas monedas.
-        public ParkEditor(ParkGrid grid, Wallet wallet)
+        /// Editor sobre esa grilla, esas monedas y esos regalos de amistad. El inventario es el de la partida: con uno aparte, un
+        /// regalo quitado se perdería al guardar.
+        public ParkEditor(ParkGrid grid, Wallet wallet, GiftInventory gifts)
         {
             _grid = grid ?? throw new ArgumentNullException(nameof(grid));
             _wallet = wallet ?? throw new ArgumentNullException(nameof(wallet));
+            _gifts = gifts ?? throw new ArgumentNullException(nameof(gifts));
         }
 
         /// Responde si un recinto tiene animales; lo conecta quien sabe dónde vive cada animal.
@@ -30,8 +34,16 @@ namespace RescueRanch.Sanctuary
 
         public bool CanUndo => _history.Count > 0;
 
-        /// Lo mismo que decide Place: verde si devuelve None, rojo con el motivo si no.
-        public EditError Preview(ItemDefinition item, int x, int y) => _grid.Validate(item, x, y, _wallet.Coins);
+        /// Lo mismo que decide Place: verde si devuelve None, rojo con el motivo si no. Un regalo de amistad se coloca solo si está
+        /// en el inventario (decisiones.md, 12), y la entrada decorada no choca con los caminos que reemplaza (16).
+        public EditError Preview(ItemDefinition item, int x, int y)
+        {
+            if (item == null) throw new ArgumentNullException(nameof(item));
+            // Lo que devuelven los caminos reemplazados alcanza para pagar, igual que quitarlos antes a mano.
+            var refund = 0;
+            foreach (var path in EntranceRules.ReplacedBy(_grid, item, x, y)) refund += path.PaidCost;
+            return _grid.Validate(item, x, y, _wallet.Coins + refund, replacingPaths: true, giftsInHand: _gifts.Count(item.Id));
+        }
 
         /// Lo mismo que decide Move, sin mover nada.
         public EditError PreviewMove(int placementId, int x, int y) => _grid.Move(placementId, x, y, false);
@@ -41,19 +53,33 @@ namespace RescueRanch.Sanctuary
         {
             var error = Preview(item, x, y);
             if (error != EditError.None) return error;
+            // La entrada decorada reemplaza los caminos que tapa (decisiones.md, 16): se quitan con su devolución, como al quitarlos.
+            var replaced = EntranceRules.ReplacedBy(_grid, item, x, y);
+            foreach (var path in replaced)
+            {
+                _grid.Remove(path.Id, false); // la entrada también se camina: nadie pierde el acceso
+                _wallet.Add(path.PaidCost);
+            }
+
             var placed = _grid.Place(item, x, y, item.Cost);
-            _wallet.TrySpend(item.Cost); // Validate ya confirmó que alcanza.
-            _history.Push(new EditAction(EditActionKind.Place, placed));
+            if (item.IsGift) _gifts.TryTake(item.Id); // Validate ya confirmó que hay uno.
+            _wallet.TrySpend(item.Cost); // Validate ya confirmó que alcanza, contando lo devuelto.
+            _history.Push(new EditAction(EditActionKind.Place, placed, replaced: replaced));
+            // Los avisos van con la grilla ya completa, para que nadie vea el parque sin entrada.
+            foreach (var path in replaced) ItemRemoved?.Invoke(path);
             ItemPlaced?.Invoke(placed);
             return EditError.None;
         }
 
-        /// Aviso de la vista previa, sin impedir colocar: un servicio o negocio sin un camino que llegue a uno de sus lados no
-        /// atiende a nadie (decisiones.md, 10).
-        public bool PreviewLacksPath(ItemDefinition item, int x, int y)
+        /// Aviso de la vista previa, sin impedir colocar: ahí no atendería a nadie (ParkServices.Serves). Un servicio o negocio
+        /// sin un camino que llegue a uno de sus lados, o un basurero sin camino a binReach casillas o menos (decisiones.md, 10 y 15).
+        public bool PreviewLacksPath(ItemDefinition item, int x, int y, EconomySettings settings)
         {
             if (item == null) throw new ArgumentNullException(nameof(item));
-            return ParkServices.IsService(item) && !ParkPaths.WouldHaveAccess(_grid, item, x, y);
+            if (settings == null) throw new ArgumentNullException(nameof(settings));
+            // Corta antes de calcular el acceso (un arreglo nuevo): lo demás atiende siempre.
+            if (item.Id != ParkServices.BinItem && !ParkServices.IsService(item)) return false;
+            return !ParkServices.Serves(_grid, item, x, y, ParkPaths.Reachable(_grid), settings);
         }
 
         /// Lo mismo que decide Remove, sin quitar nada.
@@ -73,6 +99,7 @@ namespace RescueRanch.Sanctuary
             if (error != EditError.None) return error;
             var removed = _grid.Remove(placementId, false); // CanRemove ya revisó el acceso
             _wallet.Add(removed.PaidCost);
+            if (removed.Item.IsGift) _gifts.Add(removed.Item.Id);
             _history.Push(new EditAction(EditActionKind.Remove, removed));
             ItemRemoved?.Invoke(removed);
             return EditError.None;
@@ -103,8 +130,18 @@ namespace RescueRanch.Sanctuary
                     if (CanRemove(item.Id, false) != EditError.None) return false;
                     _grid.Remove(item.Id, false);
                     _wallet.Add(item.PaidCost);
+                    if (item.Item.IsGift) _gifts.Add(item.Item.Id);
                     _history.Pop();
+                    // Vuelven los caminos que reemplazó la entrada decorada, pagados como estaban: caben porque eran sus casillas.
+                    var back = new List<PlacedItem>();
+                    foreach (var path in action.Replaced)
+                    {
+                        back.Add(_grid.Place(path.Item, path.X, path.Y, path.PaidCost, path.Id));
+                        _wallet.TrySpend(path.PaidCost);
+                    }
+
                     ItemRemoved?.Invoke(item);
+                    foreach (var path in back) ItemPlaced?.Invoke(path);
                     return true;
                 case EditActionKind.Move:
                     if (MoveAndNotify(item.Id, action.FromX, action.FromY, false) != EditError.None) return false;
@@ -113,8 +150,10 @@ namespace RescueRanch.Sanctuary
             }
 
             // Con la pila en orden esto siempre se cumple; se revisa igual para no dejar monedas negativas.
-            if (_wallet.Coins < item.PaidCost || _grid.Validate(item.Item, item.X, item.Y, int.MaxValue) != EditError.None) return false;
+            var error = _grid.Validate(item.Item, item.X, item.Y, int.MaxValue, giftsInHand: _gifts.Count(item.Item.Id));
+            if (_wallet.Coins < item.PaidCost || error != EditError.None) return false;
             var restored = _grid.Place(item.Item, item.X, item.Y, item.PaidCost, item.Id);
+            if (item.Item.IsGift) _gifts.TryTake(item.Item.Id); // Validate ya confirmó que hay uno.
             _wallet.TrySpend(item.PaidCost);
             _history.Pop();
             ItemPlaced?.Invoke(restored);

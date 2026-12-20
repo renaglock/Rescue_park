@@ -17,7 +17,7 @@ namespace RescueRanch.Tests
         {
             _grid = new ParkGrid(10, 8);
             _wallet = new Wallet(600);
-            _editor = new ParkEditor(_grid, _wallet);
+            _editor = new ParkEditor(_grid, _wallet, TestData.Gifts);
         }
 
         [Test]
@@ -40,7 +40,7 @@ namespace RescueRanch.Tests
         public void WithoutEnoughCoinsNothingChanges()
         {
             var wallet = new Wallet(100);
-            var editor = new ParkEditor(_grid, wallet);
+            var editor = new ParkEditor(_grid, wallet, TestData.Gifts);
             Assert.AreEqual(EditError.NotEnoughCoins, editor.Place(ParkGridTests.Bench, 0, 0));
             Assert.AreEqual(100, wallet.Coins);
             Assert.IsEmpty(_grid.Placements);
@@ -51,7 +51,7 @@ namespace RescueRanch.Tests
         public void CoinsCanReachExactlyZeroButNeverBelow()
         {
             var wallet = new Wallet(120);
-            var editor = new ParkEditor(_grid, wallet);
+            var editor = new ParkEditor(_grid, wallet, TestData.Gifts);
             Assert.AreEqual(EditError.None, editor.Place(ParkGridTests.Bench, 0, 0));
             Assert.AreEqual(0, wallet.Coins);
             Assert.AreEqual(EditError.NotEnoughCoins, editor.Place(ParkGridTests.Path, 5, 5));
@@ -180,7 +180,7 @@ namespace RescueRanch.Tests
             var random = new System.Random(19122026);
             var grid = new ParkGrid(20, 16);
             var wallet = new Wallet(5000);
-            var editor = new ParkEditor(grid, wallet);
+            var editor = new ParkEditor(grid, wallet, TestData.Gifts);
             // Foto de antes de cada acción que tuvo éxito: deshacer debe volver exactamente a ella.
             var history = new Stack<string>();
             int placed = 0, removed = 0, undone = 0, moved = 0, saves = 0, movedEnclosuresWithContents = 0, bridgesPlaced = 0;
@@ -205,7 +205,7 @@ namespace RescueRanch.Tests
                         item = byId["PuenteDeMadera"];
                         (x, y) = (water.x, water.y - random.Next(2));
                     }
-                    var expected = grid.Validate(item, x, y, wallet.Coins);
+                    var expected = grid.Validate(item, x, y, wallet.Coins, replacingPaths: true);
                     result = editor.Place(item, x, y);
                     Assert.AreEqual(expected, result, $"Paso {step}: Place no respetó a Validate");
                     if (result == EditError.None) { history.Push(before); placed++; if (item.Kind == ItemKind.Bridge) bridgesPlaced++; }
@@ -257,7 +257,7 @@ namespace RescueRanch.Tests
                 // Cada 250 pasos: guardar y cargar deja todo igual, sin reparaciones.
                 if (step % 250 == 0)
                 {
-                    var data = RescueRanch.Saving.SaveGame.Capture(wallet, clock, grid, new RescueRanch.Animals.CleaningSystem(settings), new List<RescueRanch.Animals.AnimalState>(), TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees);
+                    var data = RescueRanch.Saving.SaveGame.Capture(wallet, clock, grid, new RescueRanch.Animals.CleaningSystem(settings), new List<RescueRanch.Animals.AnimalState>(), TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees, TestData.Gifts);
                     var json = RescueRanch.Saving.SaveGame.ToJson(data);
                     var loaded = RescueRanch.Saving.SaveGame.Restore(RescueRanch.Saving.SaveGame.FromJson(json), id => byId.TryGetValue(id, out var i) ? i : null, settings, TestData.Levels);
                     Assert.IsEmpty(loaded.Repairs, $"Paso {step}: {string.Join("; ", loaded.Repairs)}");
@@ -287,7 +287,7 @@ namespace RescueRanch.Tests
             var random = new System.Random(21122026);
             var grid = new ParkGrid(20, 16);
             var wallet = new Wallet(1000000);
-            var editor = new ParkEditor(grid, wallet);
+            var editor = new ParkEditor(grid, wallet, TestData.Gifts);
             for (var x = 0; x < grid.Width; x++) grid.Place(byId["CaminoDeTierra"], x, 0, 0);
             grid.Place(byId[ParkServices.FoodStallItem], 0, 1, 0);
             grid.Place(byId[ParkServices.BenchItem], 12, 1, 0);
@@ -312,7 +312,7 @@ namespace RescueRanch.Tests
                     var e = enclosures[random.Next(enclosures.Count)];
                     var item = catalog[random.Next(catalog.Count)];
                     var (x, y) = (e.X + random.Next(e.Item.Width), e.Y + random.Next(e.Item.Height));
-                    var expected = grid.Validate(item, x, y, wallet.Coins);
+                    var expected = grid.Validate(item, x, y, wallet.Coins, replacingPaths: true);
                     result = editor.Place(item, x, y);
                     Assert.AreEqual(expected, result, $"Paso {step}: Place no respetó a Validate");
                     if (result == EditError.None) { history.Push(before); placedInside++; }
@@ -375,7 +375,7 @@ namespace RescueRanch.Tests
             var random = new System.Random(20122026);
             var grid = new ParkGrid(16, 12);
             var wallet = new Wallet(1000000);
-            var editor = new ParkEditor(grid, wallet);
+            var editor = new ParkEditor(grid, wallet, TestData.Gifts);
             var history = new Stack<string>();
             int blocked = 0, removedPaths = 0, undone = 0;
 
@@ -436,6 +436,75 @@ namespace RescueRanch.Tests
             Assert.Greater(blocked, 30, "Pocas acciones se rechazaron por bloquear el camino");
             Assert.Greater(removedPaths, 50);
             Assert.Greater(undone, 50);
+        }
+
+        [Test]
+        public void HundredsOfParksAroundTheEntrance_KeepTheDecoratedEntranceRules()
+        {
+            // decisiones.md, 16, con su propio sorteo: un parque al azar alrededor de la entrada, la entrada decorada (casi siempre
+            // en la esquina) y deshacer todo. Solo queda en (0, 0), reemplaza solo los caminos que tapa enteros, nadie pierde el
+            // camino y deshacer devuelve cada paso exactamente.
+            var catalog = CatalogCsv.Parse(TestData.Read("catalogo.csv")).ToDictionary(i => i.Id);
+            var path = catalog["CaminoDeTierra"];
+            var entrance = catalog[EntranceRules.DecoratedEntranceItem];
+            var others = new[] { catalog["CaminoDePiedra"], catalog["ArcoDeFlores"], catalog[ParkServices.BenchItem], catalog["Arbol"], catalog["RecintoPequeno"] };
+            var random = new System.Random(16122026);
+            var grid = new ParkGrid(12, 10);
+            var wallet = new Wallet(1000000);
+            var editor = new ParkEditor(grid, wallet, TestData.Gifts);
+            var empty = GridSnapshot.Of(grid, wallet);
+            int overPaths = 0, refusedAway = 0, refusedOverOthers = 0;
+
+            for (var park = 0; park < 300; park++)
+            {
+                var history = new Stack<string>();
+                history.Push(empty);
+                Assert.AreEqual(EditError.None, editor.Place(path, 0, 0), $"Parque {park}");
+                for (var i = 0; i < 12; i++)
+                {
+                    var before = GridSnapshot.Of(grid, wallet);
+                    var item = random.NextDouble() < 0.6 ? path : others[random.Next(others.Length)];
+                    if (TryFindPathEdge(grid, random, out var spot)
+                        && editor.Place(item, spot.x - random.Next(item.Width), spot.y - random.Next(item.Height)) == EditError.None)
+                        history.Push(before);
+                }
+
+                var corner = random.NextDouble() < 0.75;
+                var (x, y) = corner ? (0, 0) : (1 + random.Next(grid.Width - 3), random.Next(grid.Height - 1));
+                var beforeEntrance = GridSnapshot.Of(grid, wallet);
+                var accessBefore = ParkPaths.AccessibleTargets(grid);
+                var replaced = EntranceRules.ReplacedBy(grid, entrance, x, y);
+                var expected = grid.Validate(entrance, x, y, wallet.Coins, replacingPaths: true);
+                var result = editor.Place(entrance, x, y);
+                Assert.AreEqual(expected, result, $"Parque {park}: Place no respetó a Validate");
+                if (result == EditError.None)
+                {
+                    history.Push(beforeEntrance);
+                    Assert.IsTrue(replaced.All(p => grid.GetPlacement(p.Id) == null), $"Parque {park}: quedó un camino tapado");
+                    AssertKeepsAccess(grid, accessBefore, $"Parque {park}");
+                    if (replaced.Count > 0) overPaths++;
+                }
+                else
+                {
+                    Assert.AreEqual(beforeEntrance, GridSnapshot.Of(grid, wallet), $"Parque {park}: un Place fallido cambió algo");
+                    if (result == EditError.EntranceOnly) refusedAway++;
+                    else if (corner) refusedOverOthers++;
+                }
+
+                GridSnapshot.AssertConsistent(grid, wallet, 1000000, $"Parque {park}");
+                while (history.Count > 0)
+                {
+                    Assert.IsTrue(editor.Undo(), $"Parque {park}: Undo");
+                    Assert.AreEqual(history.Pop(), GridSnapshot.Of(grid, wallet), $"Parque {park}: deshacer no dejó todo igual");
+                }
+
+                Assert.IsFalse(editor.CanUndo, $"Parque {park}: quedó algo por deshacer");
+            }
+
+            var counts = $"sobre caminos {overPaths}, lejos {refusedAway}, sobre otras cosas {refusedOverOthers}";
+            Assert.Greater(overPaths, 50, counts);
+            Assert.Greater(refusedAway, 30, counts);
+            Assert.Greater(refusedOverOthers, 10, counts);
         }
 
         private static PlacedItem RandomPlacement(ParkGrid grid, System.Random random)
@@ -526,6 +595,10 @@ namespace RescueRanch.Tests
             // Dentro de un recinto solo va lo permitido (decisiones.md, 4).
             foreach (var p in grid.Placements.Where(p => p.Item.Kind != ItemKind.Enclosure && enclosureOwner[p.X, p.Y] != 0))
                 Assert.IsTrue(p.Item.GoesInsideEnclosures, $"{where}: {p.Item.Id} quedó dentro de un recinto");
+
+            // La entrada decorada, solo en la entrada del parque (decisiones.md, 16).
+            foreach (var p in grid.Placements.Where(p => p.Item.Id == EntranceRules.DecoratedEntranceItem))
+                Assert.IsTrue(p.X == grid.Entrance.x && p.Y == grid.Entrance.y, $"{where}: la entrada decorada quedó en ({p.X},{p.Y})");
         }
     }
 }

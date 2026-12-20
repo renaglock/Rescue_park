@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 0
   _capacity: 0
   _ruleNote: "Desde arriba los visitantes ven el parque y quedan m\xE1s satisfechos."
+  _isGift: 0

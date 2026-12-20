@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using RescueRanch.Core;
 using RescueRanch.Sanctuary;
 using UnityEditor;
@@ -32,6 +33,15 @@ namespace RescueRanch.EditorTools
                 if (!ids.Add(id)) throw new InvalidDataException($"Id repetido en catalogo.csv: {id}");
             }
 
+            // Los regalos se crean recién aquí, para no dejar instancias sueltas si una fila viene mal.
+            var gifts = ItemData.CreateGifts();
+            var clash = gifts.FirstOrDefault(g => ids.Contains(g.Id))?.Id;
+            if (clash != null)
+            {
+                foreach (var gift in gifts) UnityEngine.Object.DestroyImmediate(gift);
+                throw new InvalidDataException($"El regalo {clash} choca con un objeto de catalogo.csv");
+            }
+
             var items = new List<ItemData>();
             int created = 0, updated = 0;
 
@@ -54,6 +64,23 @@ namespace RescueRanch.EditorTools
                 }
 
                 items.Add(item);
+            }
+
+            // Los regalos de amistad no están en el CSV: se crean una vez y después se ajustan en el Inspector (decisiones.md, 12).
+            foreach (var gift in gifts)
+            {
+                ids.Add(gift.Id);
+                var assetPath = $"{AssetFolder}/{gift.Id}.asset";
+                var existing = AssetDatabase.LoadAssetAtPath<ItemData>(assetPath);
+                if (existing == null)
+                {
+                    AssetDatabase.CreateAsset(gift, assetPath);
+                    created++;
+                    existing = gift;
+                }
+                else UnityEngine.Object.DestroyImmediate(gift);
+
+                items.Add(existing);
             }
 
             var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogPath);

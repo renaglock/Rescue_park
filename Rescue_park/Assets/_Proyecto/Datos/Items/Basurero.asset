@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 0
   _capacity: 0
   _ruleNote: "Los visitantes botan ah\xED la basura si hay uno a 4 casillas o menos."
+  _isGift: 0

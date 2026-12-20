@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 0
   _capacity: 0
   _ruleNote: "Agua para 1 d\xEDa; se rellena a pie."
+  _isGift: 0

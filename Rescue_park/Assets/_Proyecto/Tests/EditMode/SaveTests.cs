@@ -31,7 +31,7 @@ namespace RescueRanch.Tests
             _clock = new GameClock(12, 123.4);
             _grid = new ParkGrid(20, 16);
             _cleaning = new CleaningSystem(_settings);
-            var editor = new ParkEditor(_grid, _wallet);
+            var editor = new ParkEditor(_grid, _wallet, TestData.Gifts);
             editor.Place(_catalog["Arbol"], 0, 0);
             editor.Place(_catalog["RecintoPequeno"], 4, 4);
             editor.Place(_catalog["Comedero"], 5, 5);
@@ -66,7 +66,7 @@ namespace RescueRanch.Tests
             if (File.Exists(_tempPath)) File.Delete(_tempPath);
         }
 
-        private SaveData Capture() => SaveGame.Capture(_wallet, _clock, _grid, _cleaning, _animals, TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees);
+        private SaveData Capture() => SaveGame.Capture(_wallet, _clock, _grid, _cleaning, _animals, TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees, TestData.Gifts);
 
         private LoadedGame Restore(SaveData data) => SaveGame.Restore(data, id => _catalog.TryGetValue(id, out var item) ? item : null, _settings, TestData.Levels);
 
@@ -94,7 +94,7 @@ namespace RescueRanch.Tests
                 Assert.AreEqual(JsonUtility.ToJson(_animals[i]), JsonUtility.ToJson(loaded.Animals[i]));
 
             // Guardar lo cargado da exactamente el mismo JSON.
-            var again = SaveGame.ToJson(SaveGame.Capture(loaded.Wallet, loaded.Clock, loaded.Grid, loaded.Cleaning, loaded.Animals, loaded.Progress, loaded.Backpack, loaded.Forest, loaded.Jungle, TestData.Missions, TestData.Neighbors, TestData.Employees));
+            var again = SaveGame.ToJson(SaveGame.Capture(loaded.Wallet, loaded.Clock, loaded.Grid, loaded.Cleaning, loaded.Animals, loaded.Progress, loaded.Backpack, loaded.Forest, loaded.Jungle, TestData.Missions, TestData.Neighbors, TestData.Employees, loaded.Gifts));
             Assert.AreEqual(json, again);
         }
 
@@ -153,6 +153,18 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void Restore_DecoratedEntranceAwayFromTheCorner_IsRemovedAndRefunded()
+        {
+            // decisiones.md, 16: la carga usa la misma regla que el editor.
+            var data = Capture();
+            data.placements.Add(new PlacedItemSave { id = 90, itemId = EntranceRules.DecoratedEntranceItem, x = 10, y = 6, paidCost = 960 });
+            var loaded = Restore(data);
+            Assert.IsNull(loaded.Grid.GetPlacement(90));
+            Assert.AreEqual(data.coins + 960, loaded.Wallet.Coins);
+            Assert.IsTrue(loaded.Repairs.Any(r => r.Contains(nameof(EditError.EntranceOnly))), string.Join("; ", loaded.Repairs));
+        }
+
+        [Test]
         public void Restore_ClinicThatNoLongerFits_MovesInsteadOfDisappearing()
         {
             // La clínica no se quita (decisiones.md, 1); antes de la decisión 4 podía estar dentro de un recinto.
@@ -168,7 +180,7 @@ namespace RescueRanch.Tests
         [Test]
         public void RoundTrip_BridgeOverWater_IsKept()
         {
-            var editor = new ParkEditor(_grid, _wallet);
+            var editor = new ParkEditor(_grid, _wallet, TestData.Gifts);
             Assert.AreEqual(EditError.None, editor.Place(_catalog["Estanque"], 14, 6));
             Assert.AreEqual(EditError.None, editor.Place(_catalog["PuenteDeMadera"], 14, 5));
             var loaded = Restore(SaveGame.FromJson(SaveGame.ToJson(Capture())));
@@ -195,6 +207,18 @@ namespace RescueRanch.Tests
             // Las monedas de la partida más lo pagado por todo lo que se guardó: lo cargado debe cuadrar con eso.
             var paidInSave = data.placements.Where(p => _catalog.ContainsKey(p.itemId)).Sum(p => p.paidCost) + 999;
             GridSnapshot.AssertConsistent(loaded.Grid, loaded.Wallet, coinsBefore + paidInSave, "Carga");
+        }
+
+        [Test]
+        public void Restore_DuplicatedIdWhoseFirstCopyDoesNotFit_RefundsNothing()
+        {
+            // De un id cuenta la copia que quedó colocada: la otra nunca se pagó, aunque venga antes.
+            var data = Capture();
+            data.placements.Add(new PlacedItemSave { id = 90, itemId = "Banca", x = 19, y = 0, paidCost = 120 });
+            data.placements.Add(new PlacedItemSave { id = 90, itemId = "Banca", x = 14, y = 12, paidCost = 120 });
+            var loaded = Restore(data);
+            Assert.IsNotNull(loaded.Grid.GetPlacement(90));
+            Assert.AreEqual(data.coins, loaded.Wallet.Coins);
         }
 
         [Test]
@@ -243,13 +267,13 @@ namespace RescueRanch.Tests
         public void PoopsOfARemovedEnclosureAreNotSaved()
         {
             var grid = new ParkGrid(10, 10);
-            var editor = new ParkEditor(grid, _wallet);
+            var editor = new ParkEditor(grid, _wallet, TestData.Gifts);
             editor.Place(_catalog["RecintoPequeno"], 0, 0);
             var id = grid.GetCell(0, 0).EnclosureId;
             var cleaning = new CleaningSystem(_settings);
             cleaning.SetPoops(id, 4);
             editor.RemoveAt(0, 0);
-            var data = SaveGame.Capture(_wallet, _clock, grid, cleaning, new List<AnimalState>(), TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees);
+            var data = SaveGame.Capture(_wallet, _clock, grid, cleaning, new List<AnimalState>(), TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees, TestData.Gifts);
             Assert.IsEmpty(data.poops);
             Assert.IsEmpty(Restore(data).Repairs);
         }

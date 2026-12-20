@@ -9,13 +9,13 @@ namespace RescueRanch.Sanctuary
         /// Definición con sus datos; falla si el id falta o el tamaño o el costo no tienen sentido. Sin categoría cuenta como
         /// decoración (solo en las pruebas: el catálogo siempre la trae).
         public ItemDefinition(string id, int cost, float attractiveness, int width, int height, ItemKind kind, bool countsAsPath = false, int maxPerPark = 0, int level = 1,
-            EnclosureSize enclosureSize = EnclosureSize.Small, int capacity = 0, ItemCategory category = ItemCategory.Decoration)
+            EnclosureSize enclosureSize = EnclosureSize.Small, int capacity = 0, ItemCategory category = ItemCategory.Decoration, bool isGift = false)
         {
             if (string.IsNullOrEmpty(id)) throw new ArgumentException("El objeto necesita un id", nameof(id));
             if (width < 1 || height < 1) throw new ArgumentOutOfRangeException(nameof(width), "El tamaño mínimo es 1x1");
             if (cost < 0) throw new ArgumentOutOfRangeException(nameof(cost));
             Id = id;
-            Cost = cost;
+            Cost = isGift ? 0 : cost;
             Attractiveness = attractiveness;
             Width = width;
             Height = height;
@@ -29,6 +29,7 @@ namespace RescueRanch.Sanctuary
             EnclosureSize = enclosureSize;
             Capacity = kind == ItemKind.Enclosure ? capacity : 0;
             Category = category;
+            IsGift = isGift;
         }
 
         public string Id { get; }
@@ -52,6 +53,8 @@ namespace RescueRanch.Sanctuary
         public int Capacity { get; }
         /// Pestaña del catálogo.
         public ItemCategory Category { get; }
+        /// Regalo de amistad: no se vende, se coloca desde el inventario y nunca cuesta monedas (decisiones.md, 12).
+        public bool IsGift { get; }
 
         /// Si puede ir dentro de un recinto: el agua y los objetos de cuidado, juguetes, naturaleza y decoración, menos lo que
         /// cuenta como camino, como el arco de flores (decisiones.md, 4).

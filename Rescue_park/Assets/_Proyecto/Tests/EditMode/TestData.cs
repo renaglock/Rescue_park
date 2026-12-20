@@ -27,6 +27,9 @@ namespace RescueRanch.Tests
         /// Sin empleados; compartido y sin cambios (las pruebas que lo cambian crean el suyo).
         public static RescueRanch.Sanctuary.EmployeeSystem Employees { get; } = new RescueRanch.Sanctuary.EmployeeSystem(new RescueRanch.Sanctuary.EconomySettings());
 
+        /// Sin regalos de amistad; uno nuevo cada vez.
+        public static RescueRanch.Inventory.GiftInventory Gifts => new RescueRanch.Inventory.GiftInventory();
+
         public static RescueRanch.Sanctuary.LevelProgress Reserve() => new RescueRanch.Sanctuary.LevelProgress(Levels, Levels.MaxLevel);
 
         /// Las 16 especies de especies.csv por id. Quien las pide las destruye con DestroySpecies.

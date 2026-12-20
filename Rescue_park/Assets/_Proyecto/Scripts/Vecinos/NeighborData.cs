@@ -10,7 +10,7 @@ namespace RescueRanch.Neighbors
     {
         [SerializeField] private Neighbor _neighbor;
         [SerializeField] private Errand[] _errands = new Errand[0];
-        [Tooltip("Id del objeto exclusivo de los 4 corazones (todavía no está en el catálogo)")]
+        [Tooltip("Id del regalo exclusivo de los 4 corazones (un regalo del catálogo, ver ItemData.CreateGifts)")]
         [SerializeField] private string _exclusiveItem;
         [Tooltip("GDD: la escena de 5 corazones espera su momento en la historia (Tito, nivel 3; Rosa, la Reserva)")]
         [SerializeField] private int _fifthHeartLevel = 1;

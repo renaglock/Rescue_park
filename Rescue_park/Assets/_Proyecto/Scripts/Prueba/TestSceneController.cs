@@ -64,6 +64,8 @@ namespace RescueRanch.Playtest
         public MissionSystem Missions { get; private set; }
         /// Rosa, Ana y Tito; la amistad todavía no se juega en la escena.
         public NeighborSystem Neighbors { get; private set; }
+        /// Los regalos de amistad sin colocar; llegan con el cuarto corazón.
+        public GiftInventory Gifts { get; private set; }
         public DayCycle Days { get; private set; }
         /// El recuento del último día cerrado; null hasta la primera medianoche.
         public DaySummary LastDay { get; private set; }
@@ -92,7 +94,8 @@ namespace RescueRanch.Playtest
             Grid = new ParkGrid(_width, _height);
             Wallet = new Wallet(_startCoins);
             Clock = new GameClock(1, GameClock.SecondsPerHour * 8);
-            Editor = new ParkEditor(Grid, Wallet);
+            Gifts = new GiftInventory();
+            Editor = new ParkEditor(Grid, Wallet, Gifts);
             Cleaning = new CleaningSystem(Settings);
 
             // El recinto del tutorial y su camino desde la entrada son un regalo de Rosa: se colocan sin cobrar.
@@ -143,6 +146,7 @@ namespace RescueRanch.Playtest
             Clock.DayChanged += OnDayChanged;
             Level.LevelChanged += OnLevelChanged;
             Missions.MissionCompleted += OnMissionCompleted;
+            Neighbors.GiftArrived += OnGiftArrived;
             Editor.ItemPlaced += OnParkChanged;
             Editor.ItemRemoved += OnParkChanged;
             Editor.ItemMoved += OnItemMoved;
@@ -156,6 +160,7 @@ namespace RescueRanch.Playtest
             Clock.DayChanged -= OnDayChanged;
             Level.LevelChanged -= OnLevelChanged;
             Missions.MissionCompleted -= OnMissionCompleted;
+            Neighbors.GiftArrived -= OnGiftArrived;
             Editor.ItemPlaced -= OnParkChanged;
             Editor.ItemRemoved -= OnParkChanged;
             Editor.ItemMoved -= OnItemMoved;
@@ -201,6 +206,8 @@ namespace RescueRanch.Playtest
 
         // shortcut: en la escena no hay animales de la selva (0); se cuentan cuando lleguen sus rescates.
         private void OnLevelChanged(int level) => Missions.Refresh(level, 0);
+
+        private void OnGiftArrived(Neighbor neighbor, string itemId) => Gifts.Add(itemId);
 
         private void OnMissionCompleted(MissionData mission) => MissionRewards.Apply(mission, Wallet, Level);
 

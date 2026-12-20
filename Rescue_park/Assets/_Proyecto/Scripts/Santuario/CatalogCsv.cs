@@ -29,7 +29,8 @@ namespace RescueRanch.Sanctuary
                 width,
                 height,
                 KindOf(name, rule),
-                rule.Contains("cuenta como camino"),
+                // shortcut: la entrada decorada cuenta como camino por decisiones.md, 16 y no por el CSV; sale si el CSV lo agrega.
+                rule.Contains("cuenta como camino") || IdUtil.ToId(name) == EntranceRules.DecoratedEntranceItem,
                 rule.Contains("Una por parque") ? 1 : 0,
                 int.Parse(row["nivel"], CultureInfo.InvariantCulture),
                 EnclosureSizeOf(name),

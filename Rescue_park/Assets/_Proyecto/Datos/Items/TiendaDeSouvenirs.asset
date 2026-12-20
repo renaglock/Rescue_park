@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 0
   _capacity: 0
   _ruleNote: Vende productos de las especies del parque.
+  _isGift: 0

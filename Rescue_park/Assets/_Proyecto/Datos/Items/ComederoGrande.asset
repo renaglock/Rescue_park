@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 2
   _capacity: 0
   _ruleNote: "Comida para 3 d\xEDas."
+  _isGift: 0

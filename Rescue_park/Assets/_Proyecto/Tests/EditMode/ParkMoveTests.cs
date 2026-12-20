@@ -20,7 +20,7 @@ namespace RescueRanch.Tests
         {
             _grid = new ParkGrid(12, 10);
             _wallet = new Wallet(2000);
-            _editor = new ParkEditor(_grid, _wallet);
+            _editor = new ParkEditor(_grid, _wallet, TestData.Gifts);
         }
 
         private int IdAt(int x, int y) => _grid.GetPlacementAt(x, y).Id;
@@ -120,7 +120,7 @@ namespace RescueRanch.Tests
                 [ParkGridTests.Pond.Id] = ParkGridTests.Pond
             };
             var settings = new RescueRanch.Animals.AnimalSettings();
-            var data = RescueRanch.Saving.SaveGame.Capture(_wallet, new GameClock(), _grid, new RescueRanch.Animals.CleaningSystem(settings), new System.Collections.Generic.List<RescueRanch.Animals.AnimalState>(), TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees);
+            var data = RescueRanch.Saving.SaveGame.Capture(_wallet, new GameClock(), _grid, new RescueRanch.Animals.CleaningSystem(settings), new System.Collections.Generic.List<RescueRanch.Animals.AnimalState>(), TestData.Reserve(), new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees, TestData.Gifts);
             var loaded = RescueRanch.Saving.SaveGame.Restore(data, id => items[id], settings, TestData.Levels);
             Assert.IsEmpty(loaded.Repairs);
             Assert.AreEqual(GridSnapshot.Of(_grid, _wallet), GridSnapshot.Of(loaded.Grid, loaded.Wallet));

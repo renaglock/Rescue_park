@@ -26,6 +26,8 @@ namespace RescueRanch.Neighbors
             if (_data.Count != count || _data.Select(d => d.Neighbor).Distinct().Count() != count)
                 throw new ArgumentException("Hace falta un dato por vecino", nameof(data));
             if (_data.Any(d => d.Errands.Count == 0)) throw new ArgumentException("Cada vecino necesita encargos", nameof(data));
+            // Sin su regalo, la recompensa 4 fallaría a mitad de la mañana y el regalo se perdería (decisiones.md, 12).
+            if (_data.Any(d => string.IsNullOrEmpty(d.ExclusiveItem))) throw new ArgumentException("Cada vecino necesita su regalo exclusivo", nameof(data));
             _state = new State[count];
             for (var i = 0; i < count; i++) _state[i] = new State { HasErrand = true };
         }
@@ -36,6 +38,12 @@ namespace RescueRanch.Neighbors
         public event Action<Neighbor, Errand> ErrandArrived;
         /// Llegó la recompensa de ese corazón (1 a 5), por carta o con una visita.
         public event Action<Neighbor, int> RewardArrived;
+        /// Con la recompensa del cuarto corazón llega el regalo exclusivo del vecino: el vecino y el id del objeto
+        /// (decisiones.md, 12). Quien guarda los regalos lo suma a su inventario.
+        public event Action<Neighbor, string> GiftArrived;
+
+        /// La recompensa que trae el regalo exclusivo (GDD: 4 corazones).
+        public const int GiftReward = 4;
 
         public int Points(Neighbor n) => _state[(int)n].Points;
         public int Hearts(Neighbor n) => HeartsFor(Points(n));
@@ -117,6 +125,7 @@ namespace RescueRanch.Neighbors
                 {
                     state.Rewards++;
                     RewardArrived?.Invoke(n, state.Rewards);
+                    if (state.Rewards == GiftReward) GiftArrived?.Invoke(n, _data[(int)n].ExclusiveItem);
                 }
             }
         }

@@ -27,3 +27,4 @@ MonoBehaviour:
   _capacity: 5
   _ruleNote: "Para tuc\xE1n y guacamayo; hasta 5 aves. Llega con la 1.\xAA misi\xF3n
     de la selva."
+  _isGift: 0

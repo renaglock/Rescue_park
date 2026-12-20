@@ -30,6 +30,8 @@ namespace RescueRanch.Sanctuary
         [SerializeField] private int _capacity;
         [Tooltip("Nota de diseño; el texto que ve el jugador va en Localization")]
         [SerializeField] private string _ruleNote;
+        [Tooltip("Regalo de amistad (decisiones.md, 12): no se vende; se coloca desde el inventario, sin pagar")]
+        [SerializeField] private bool _isGift;
 
         private ItemDefinition _definition;
 
@@ -47,13 +49,39 @@ namespace RescueRanch.Sanctuary
         public bool PaintedPerCell => _paintedPerCell;
         /// Nota de diseño con la regla del CSV.
         public string RuleNote => _ruleNote;
+        /// Regalo de amistad: no se vende en el catálogo (ver ItemCatalog.ForSale).
+        public bool IsGift => _isGift;
 
         /// Lo que necesita la grilla. Se arma una vez; si se edita el asset en el Editor, OnValidate la rehace.
         public ItemDefinition Definition =>
             _definition ??= new ItemDefinition(_id, _cost, _attractiveness, _width, _height, _kind, _countsAsPath, _maxPerPark, _level, _enclosureSize, _capacity,
-                _category);
+                _category, _isGift);
 
         private void OnValidate() => _definition = null;
+
+        /// Los regalos de los 4 corazones, que no están en el CSV, con sus números "a balancear": decoración gratis y una por
+        /// parque, porque son exclusivos (decisiones.md, 12). Los usan el importador del catálogo y las pruebas.
+        public static List<ItemData> CreateGifts() => new List<ItemData>
+        {
+            Gift("BancaTallada", 8f, 2, 1),
+            Gift("FuenteParaAves", 6f, 1, 1),
+            Gift("CarritoDeHelados", 10f, 2, 1)
+        };
+
+        private static ItemData Gift(string id, float attractiveness, int width, int height)
+        {
+            var data = CreateInstance<ItemData>();
+            data.name = id;
+            data._id = id;
+            data._category = ItemCategory.Decoration;
+            data._kind = ItemKind.Object;
+            data._attractiveness = attractiveness;
+            data._width = width;
+            data._height = height;
+            data._maxPerPark = 1;
+            data._isGift = true;
+            return data;
+        }
 
         /// Copia una fila de catalogo.csv. Lanza FormatException si un valor no se reconoce, sin cambiar nada.
         public void ApplyCsvRow(IReadOnlyDictionary<string, string> row)
@@ -74,6 +102,7 @@ namespace RescueRanch.Sanctuary
             _capacity = parsed.Capacity;
             _paintedPerCell = paintedPerCell;
             _ruleNote = row["uso_o_regla"];
+            _isGift = false; // lo que viene del CSV se vende
             _definition = null;
         }
     }

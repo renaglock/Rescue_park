@@ -27,3 +27,4 @@ MonoBehaviour:
   _capacity: 3
   _ruleNote: Cerca y puerta incluidas; la puerta va en cualquier lado. Hasta 3 animales
     de una especie.
+  _isGift: 0

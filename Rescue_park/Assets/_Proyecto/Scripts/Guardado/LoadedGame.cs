@@ -25,6 +25,8 @@ namespace RescueRanch.Saving
         public int[] Neighbors;
         /// Los empleados tal como se guardaron; EmployeeSystem.Load los valida (necesita los ajustes de la economía).
         public int[] Employees;
+        /// Los regalos de amistad sin colocar, más los que ya no cabían en el parque.
+        public GiftInventory Gifts;
         // Lo que no cuadraba y se reparó al cargar (texto de depuración, no para el jugador).
         public List<string> Repairs = new List<string>();
     }

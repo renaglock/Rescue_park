@@ -26,3 +26,4 @@ MonoBehaviour:
   _enclosureSize: 0
   _capacity: 0
   _ruleNote: Atiende a 4 visitantes a la vez.
+  _isGift: 0

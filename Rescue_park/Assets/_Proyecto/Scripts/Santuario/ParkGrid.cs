@@ -114,14 +114,19 @@ namespace RescueRanch.Sanctuary
             return Placements.Where(p => p.Item.Kind != ItemKind.Enclosure && _cells[p.X, p.Y].EnclosureId == enclosureId);
         }
 
-        /// Si el objeto cabe en (x, y) con esas monedas; si no, el motivo.
-        public EditError Validate(ItemDefinition item, int x, int y, int coins)
+        /// Si el objeto cabe en (x, y) con esas monedas; si no, el motivo. replacingPaths: la entrada decorada no choca con los
+        /// caminos que reemplaza (EntranceRules.ReplacedBy), porque el editor los quita al colocarla; colocar sin el editor, mover y cargar no.
+        /// giftsInHand: cuántos quedan en el inventario de ese regalo de amistad, que se coloca solo si hay uno (decisiones.md, 12);
+        /// mover y cargar no lo cuentan, porque ya estaba colocado.
+        public EditError Validate(ItemDefinition item, int x, int y, int coins, bool replacingPaths = false, int giftsInHand = int.MaxValue)
         {
             if (item == null) throw new ArgumentNullException(nameof(item));
             if (x < 0 || y < 0 || x + item.Width > Width || y + item.Height > Height) return EditError.OutOfBounds;
             if (!IsOpenArea(x, y, item.Width, item.Height, OpenWidth, OpenHeight)) return EditError.OutsideTerrain;
+            if (item.Id == EntranceRules.DecoratedEntranceItem && (x != Entrance.x || y != Entrance.y)) return EditError.EntranceOnly;
             if (item.MaxPerPark > 0 && CountOf(item.Id) >= item.MaxPerPark) return EditError.OnePerPark;
 
+            var replaced = replacingPaths ? EntranceRules.ReplacedBy(this, item, x, y) : Array.Empty<PlacedItem>();
             var occupied = false;
             var water = false;
             var crossesFence = false;
@@ -130,7 +135,8 @@ namespace RescueRanch.Sanctuary
                 for (var cy = y; cy < y + item.Height; cy++)
                 {
                     var cell = _cells[cx, cy];
-                    if (cell.Content == CellContent.Object || cell.Content == CellContent.Path || cell.BridgeId != 0) occupied = true;
+                    var isReplaced = replaced.Count > 0 && replaced.Any(p => p.Id == cell.PlacementId);
+                    if (!isReplaced && (cell.Content == CellContent.Object || cell.Content == CellContent.Path || cell.BridgeId != 0)) occupied = true;
                     else if (cell.Content == CellContent.Water) water = true;
 
                     // Un recinto no pisa otro; un objeto queda todo adentro o todo afuera de un recinto.
@@ -145,6 +151,7 @@ namespace RescueRanch.Sanctuary
             if (crossesFence) return EditError.CrossesFence;
             if (enclosure != 0 && item.Kind != ItemKind.Enclosure && !item.GoesInsideEnclosures) return EditError.OutsideEnclosuresOnly;
             if (coins < item.Cost) return EditError.NotEnoughCoins;
+            if (item.IsGift && giftsInHand < 1) return EditError.NoGiftLeft;
             return EditError.None;
         }
 

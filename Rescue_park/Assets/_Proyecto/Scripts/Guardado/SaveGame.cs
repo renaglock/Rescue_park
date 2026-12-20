@@ -20,8 +20,9 @@ namespace RescueRanch.Saving
         // Los animales van por referencia: escribe el JSON enseguida.
         public static SaveData Capture(Wallet wallet, GameClock clock, ParkGrid grid, CleaningSystem cleaning, IEnumerable<AnimalState> animals,
             LevelProgress progress, Backpack backpack, ForageZone forest, ForageZone jungle, MissionSystem missions,
-            NeighborSystem neighbors, EmployeeSystem employees)
+            NeighborSystem neighbors, EmployeeSystem employees, GiftInventory gifts)
         {
+            if (gifts == null) throw new ArgumentNullException(nameof(gifts), "Sin el inventario, la partida perdería los regalos de amistad");
             if (employees == null) throw new ArgumentNullException(nameof(employees), "Sin los empleados, la partida perdería los contratos");
             if (neighbors == null) throw new ArgumentNullException(nameof(neighbors), "Sin los vecinos, la partida perdería la amistad");
             if (missions == null) throw new ArgumentNullException(nameof(missions), "Sin las misiones, la partida perdería la historia");
@@ -55,7 +56,8 @@ namespace RescueRanch.Saving
                 missions = missions.ToArray(),
                 neighbors = neighbors.ToArray(),
                 extraAreas = grid.ExtraAreas.SelectMany(a => new[] { a.x, a.y, a.width, a.height }).ToArray(),
-                employees = employees.ToArray()
+                employees = employees.ToArray(),
+                gifts = gifts.ToArray()
             };
         }
 
@@ -122,59 +124,8 @@ namespace RescueRanch.Saving
             // El terreno sale del nivel y va antes que los objetos, para que Validate quite y devuelva lo que quedó afuera.
             LevelTerrain.Apply(result.Grid, result.Progress.Current);
             RestoreExtraAreas(data, result);
-            long refund = 0;
-            (PlacedItemSave save, ItemDefinition item, string problem) lostClinic = default;
-
-            // Los recintos primero, para que lo de adentro encuentre su recinto, y el agua antes que los puentes.
-            var placements = (data.placements ?? new List<PlacedItemSave>())
-                .Select(p => (save: p, item: findItem(p.itemId)))
-                .OrderBy(p => ParkGrid.PlacementOrder(p.item))
-                .ThenBy(p => p.save.id);
-            foreach (var (save, item) in placements)
-            {
-                string problem = null;
-                if (item == null) problem = "no existe en el catálogo";
-                else if (save.id <= 0 || result.Grid.GetPlacement(save.id) != null) problem = "id repetido o inválido";
-                else
-                {
-                    var error = result.Grid.Validate(item, save.x, save.y, int.MaxValue); // ya está pagado
-                    if (error != EditError.None) problem = error.ToString();
-                }
-
-                if (problem == null)
-                {
-                    result.Grid.Place(item, save.x, save.y, Math.Max(0, save.paidCost), save.id);
-                    continue;
-                }
-
-                // La clínica no se quita (decisiones.md, 1): si ya no cabe donde estaba, al final se busca otro lugar.
-                if (item?.Id == ParkServices.ClinicItem && lostClinic.item == null && save.id > 0 && result.Grid.GetPlacement(save.id) == null)
-                {
-                    lostClinic = (save, item, problem);
-                    continue;
-                }
-
-                // Una copia con id repetido nunca se pagó: devolverla regalaría monedas.
-                if (item == null || save.id > 0 && result.Grid.GetPlacement(save.id) == null) refund += Math.Max(0, save.paidCost);
-                result.Repairs.Add($"Se quitó {save.itemId} #{save.id} en ({save.x},{save.y}): {problem}");
-            }
-
-            if (lostClinic.item != null)
-            {
-                var (save, item, problem) = lostClinic;
-                var spot = result.Grid.CountOf(item.Id) == 0 ? FirstFreeSpot(result.Grid, item) : null;
-                if (spot != null)
-                {
-                    result.Grid.Place(item, spot.Value.x, spot.Value.y, Math.Max(0, save.paidCost), save.id);
-                    result.Repairs.Add($"La clínica no cabía en ({save.x},{save.y}) ({problem}): pasó a ({spot.Value.x},{spot.Value.y})");
-                }
-                else
-                {
-                    refund += Math.Max(0, save.paidCost);
-                    result.Repairs.Add($"Se quitó {save.itemId} #{save.id} en ({save.x},{save.y}): {problem}");
-                }
-            }
-
+            var returnedGifts = new List<string>();
+            var refund = RestorePlacements(data, findItem, result, returnedGifts);
             var coins = Math.Max(0, data.coins) + refund;
             if (coins > int.MaxValue) result.Repairs.Add($"Monedas fuera de rango: {coins}");
             result.Wallet = new Wallet((int)Math.Min(int.MaxValue, coins));
@@ -213,7 +164,76 @@ namespace RescueRanch.Saving
             result.Missions = data.missions ?? new int[0];
             result.Neighbors = data.neighbors ?? new int[0];
             result.Employees = data.employees ?? new int[0];
+            result.Gifts = RestoreGifts(data.gifts, returnedGifts, findItem, result);
             return result;
+        }
+
+        // Arma la grilla con ParkGrid.Validate: lo que no cabe se quita, se devuelve lo pagado y un regalo vuelve al inventario.
+        // La clínica no se quita (decisiones.md, 1): pasa al primer lugar libre. Una copia con id repetido nunca se pagó: de cada
+        // id cuenta su primera aparición, y solo si al final ninguna copia quedó colocada. Devuelve las monedas a devolver.
+        private static long RestorePlacements(SaveData data, Func<string, ItemDefinition> findItem, LoadedGame result, List<string> returnedGifts)
+        {
+            var grid = result.Grid;
+            var failed = new Dictionary<int, (PlacedItemSave save, ItemDefinition item, string problem)>();
+            // Los recintos primero, para que lo de adentro encuentre su recinto, y el agua antes que los puentes.
+            var placements = (data.placements ?? new List<PlacedItemSave>())
+                .Select(p => (save: p, item: findItem(p.itemId)))
+                .OrderBy(p => ParkGrid.PlacementOrder(p.item))
+                .ThenBy(p => p.save.id);
+            foreach (var (save, item) in placements)
+            {
+                var problem = item == null ? "no existe en el catálogo"
+                    : save.id <= 0 || grid.GetPlacement(save.id) != null ? "id repetido o inválido"
+                    : ProblemOf(grid.Validate(item, save.x, save.y, int.MaxValue)); // ya está pagado
+                if (problem == null) grid.Place(item, save.x, save.y, PaidFor(save, item), save.id);
+                else if (save.id > 0 && !failed.ContainsKey(save.id)) failed.Add(save.id, (save, item, problem));
+                else result.Repairs.Add(Removed(save, problem));
+            }
+
+            long refund = 0;
+            foreach (var (save, item, problem) in failed.Values.OrderBy(f => f.save.id))
+            {
+                if (grid.GetPlacement(save.id) != null)
+                {
+                    result.Repairs.Add(Removed(save, problem)); // quedó colocada otra copia con ese id
+                    continue;
+                }
+
+                var spot = item?.Id == ParkServices.ClinicItem && grid.CountOf(item.Id) == 0 ? FirstFreeSpot(grid, item) : null;
+                if (spot != null)
+                {
+                    grid.Place(item, spot.Value.x, spot.Value.y, PaidFor(save, item), save.id);
+                    result.Repairs.Add($"La clínica no cabía en ({save.x},{save.y}) ({problem}): pasó a ({spot.Value.x},{spot.Value.y})");
+                    continue;
+                }
+
+                refund += PaidFor(save, item);
+                if (item?.IsGift == true) returnedGifts.Add(item.Id); // vuelve al inventario, como al quitarlo
+                result.Repairs.Add(Removed(save, problem));
+            }
+
+            return refund;
+        }
+
+        private static string ProblemOf(EditError error) => error == EditError.None ? null : error.ToString();
+
+        // Un regalo de amistad nunca se pagó: quitarlo no puede dar monedas.
+        private static int PaidFor(PlacedItemSave save, ItemDefinition item) => item?.IsGift == true ? 0 : Math.Max(0, save.paidCost);
+
+        private static string Removed(PlacedItemSave save, string problem) => $"Se quitó {save.itemId} #{save.id} en ({save.x},{save.y}): {problem}";
+
+        // El inventario de regalos (decisiones.md, 12): solo regalos de amistad, y cada uno una sola vez entre el parque y el
+        // inventario, porque cada vecino lo da una vez.
+        private static GiftInventory RestoreGifts(string[] saved, IEnumerable<string> returned, Func<string, ItemDefinition> findItem, LoadedGame result)
+        {
+            var all = (saved ?? new string[0]).Concat(returned).ToList();
+            var kept = new List<string>();
+            foreach (var id in all)
+                if (!string.IsNullOrEmpty(id) && findItem(id)?.IsGift == true && result.Grid.CountOf(id) == 0 && !kept.Contains(id)) kept.Add(id);
+            var gifts = new GiftInventory();
+            gifts.Load(kept, _ => true);
+            if (all.Count > kept.Count) result.Repairs.Add($"Se descartaron {all.Count - kept.Count} regalos del inventario: no son regalos de amistad o ya estaban");
+            return gifts;
         }
 
         // La primera esquina, recorriendo desde la entrada, donde el objeto pasa la validación de siempre; null si no cabe.

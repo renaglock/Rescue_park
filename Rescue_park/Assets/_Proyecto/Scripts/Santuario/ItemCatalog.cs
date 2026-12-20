@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace RescueRanch.Sanctuary
@@ -12,8 +13,11 @@ namespace RescueRanch.Sanctuary
 
         private Dictionary<string, ItemData> _byId;
 
-        /// Los objetos en el orden del CSV.
+        /// Los objetos en el orden del CSV y, al final, los regalos de amistad.
         public IReadOnlyList<ItemData> Items => _items;
+
+        /// Lo que se vende en el modo edición: todo menos los regalos de amistad (decisiones.md, 12).
+        public IEnumerable<ItemData> ForSale => _items.Where(i => i != null && !i.IsGift);
 
         /// El objeto con ese id, o null. Sirve para cargar la partida.
         public ItemData Find(string id)

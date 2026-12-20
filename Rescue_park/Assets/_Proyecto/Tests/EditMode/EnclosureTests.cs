@@ -21,7 +21,7 @@ namespace RescueRanch.Tests
         {
             _catalog = CatalogCsv.Parse(TestData.Read("catalogo.csv")).ToDictionary(i => i.Id);
             _grid = new ParkGrid(30, 20);
-            _editor = new ParkEditor(_grid, new Wallet(100000));
+            _editor = new ParkEditor(_grid, new Wallet(100000), TestData.Gifts);
         }
 
         [TearDown]

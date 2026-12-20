@@ -21,8 +21,9 @@ MonoBehaviour:
   _height: 2
   _paintedPerCell: 0
   _kind: 0
-  _countsAsPath: 0
+  _countsAsPath: 1
   _maxPerPark: 1
   _enclosureSize: 0
   _capacity: 0
   _ruleNote: Una por parque; reemplaza la entrada simple.
+  _isGift: 0
