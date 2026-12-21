@@ -12,8 +12,11 @@ Estas reglas juntan las de las dos tandas del 19 de diciembre (`docs/tandas/2026
 ## Cada tarea, en este orden
 
 1. Primero las pruebas, después el código.
-2. Compila en modo batch. El código de salida 1 significa que hay errores. Las advertencias cuentan como errores (`Assets/csc.rsp`).
-3. Corre las pruebas EditMode y, si hay escenas, también las PlayMode. Después de cada corrida, muestra en la conversación el total, las que pasaron y las que fallaron, leídos del XML (`Logs/tests.xml` y `Logs/tests-playmode.xml`).
+2. Compila en modo batch. El código de salida 1 significa que hay errores. Las advertencias cuentan como errores (`Assets/csc.rsp`), también las de los analizadores (`Assets/Default.ruleset`). Un hallazgo se corrige; si la regla no tiene sentido en ese lugar, se suprime ahí con `[SuppressMessage(..., Justification = "...")]` y el motivo, nunca se apaga para todo el proyecto sin anotarlo en el reporte.
+3. Corre las pruebas EditMode y, si hay escenas, también las PlayMode. Después de cada corrida, muestra en la conversación el total, las que pasaron y las que fallaron, leídos del XML (`Logs/tests.xml` y `Logs/tests-playmode.xml`). Las EditMode incluyen las de arquitectura (`ArchitectureTests`): si una falla por un método o una clase larga, divídelos en vez de subir el límite.
+   - Una vez por tanda, y en toda tarea que agregue lógica, corre la cobertura (comando abajo). No puede bajar del 85 % ni de lo que anotó el último reporte.
+   - Cuenta los atajos (`grep -rn "shortcut:" Rescue_park/Assets/_Proyecto`). El número va al reporte y no sube sin un motivo escrito.
+   - Si la tarea toca arte, `ArtTests` revisa la paleta, los tamaños, la transparencia y el contorno.
 4. Si la tarea cambia lo que se ve, toma las capturas (comando abajo), míralas con la herramienta de leer imágenes y compáralas con su maqueta de `docs/maquetas/`. Corrige lo que se vea mal antes del commit: bordes borrosos, píxeles de distinto tamaño, texto cortado o desalineado, colores fuera de la paleta, u objetos sin sombra o mal ordenados. Anota en el reporte qué corregiste gracias a las capturas, y copia las mejores a `docs/capturas/<fecha>/`.
 5. Pide la revisión del diff a un subagente, según `docs/calidad.md`, y aplica lo que corresponda.
 6. Haz un commit por tarea, con mensaje en español. Los `.meta` van en el mismo commit que sus archivos: después de crear archivos en `Assets`, corre el modo batch para que Unity los genere.
@@ -35,6 +38,10 @@ Comandos:
 # Para capturar una pantalla nueva: un [UnityTest] con [Category("Capturas")] que cargue la escena (CaptureTests.Load)
 # y llame a Captures.Take("<tarea>", "<nombre>"). La corrida de PlayMode sin filtro también las toma.
 "E:/Unity/Editores/6000.3.30f1/Editor/Unity.exe" -batchmode -projectPath "E:/Rena/Rescue_park/Rescue_park" -runTests -testPlatform PlayMode -testCategory Capturas -testResults "E:/Rena/Rescue_park/Rescue_park/Logs/tests-capturas.xml" -logFile "E:/Rena/Rescue_park/Rescue_park/Logs/tests-capturas.log"
+# Cobertura: las pruebas EditMode con el paquete Code Coverage, y el porcentaje como lo cuenta calidad.md
+# (sin Scripts/Prueba ni los MonoBehaviour). El informe HTML queda en Logs/cobertura/Report/index.html.
+"E:/Unity/Editores/6000.3.30f1/Editor/Unity.exe" -batchmode -projectPath "E:/Rena/Rescue_park/Rescue_park" -runTests -testPlatform EditMode -testResults "E:/Rena/Rescue_park/Rescue_park/Logs/tests-cov.xml" -logFile "E:/Rena/Rescue_park/Rescue_park/Logs/tests-cov.log" -enableCodeCoverage -coverageResultsPath "E:/Rena/Rescue_park/Rescue_park/Logs/cobertura" -coverageOptions "generateHtmlReport;assemblyFilters:+RescueRanch;pathFilters:-**/Scripts/Prueba/**"
+python herramientas/cobertura.py Rescue_park/Logs/cobertura
 ```
 
 ## Qué se puede y qué no
@@ -62,7 +69,7 @@ Comandos:
 
 - Agrega una sección al reporte del día (`docs/reportes/AAAA-MM-DD.md`, una sección por tanda), con la misma estructura de siempre:
   - lo que quedó hecho;
-  - la última corrida de pruebas;
+  - la última corrida de pruebas, la cobertura de `RescueRanch` y cuántos atajos `shortcut:` quedan;
   - los números "a balancear";
   - las decisiones y preguntas;
   - lo que se trabó;

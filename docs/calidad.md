@@ -4,8 +4,8 @@ Estas reglas se cumplen siempre, también en una tanda sin nadie mirando. Si una
 
 ## Antes de cada commit
 
-1. Compila en modo batch sin errores y sin advertencias nuevas en nuestro código.
-2. Todas las pruebas pasan: EditMode, y PlayMode si las hay.
+1. Compila en modo batch sin errores y sin advertencias nuevas en nuestro código, contando las de los analizadores de Unity y .NET (`Assets/Default.ruleset`).
+2. Todas las pruebas pasan: EditMode, y PlayMode si las hay. Entre las EditMode están las de arquitectura (`ArchitectureTests`) y las del arte (`ArtTests`).
 3. Un subagente que no escribió el código revisa el diff contra esta lista y contra `docs/gdd.md`. Lo que encuentre se corrige antes del commit. Lo que se decida no corregir va al reporte, con el motivo.
 4. El diff trae solo lo de la tarea: nada de código comentado, archivos sueltos ni cambios de formato en archivos que la tarea no tocó.
 
@@ -27,8 +27,12 @@ Estas reglas se cumplen siempre, también en una tanda sin nadie mirando. Si una
 - Los eventos se suscriben en `OnEnable` y se desuscriben en `OnDisable`.
 - En `Update` no se usa LINQ ni `GetComponent`, ni se crean objetos en cada cuadro: las referencias se guardan.
 - Nada de `TODO` sueltos: lo pendiente va al reporte.
+- Un atajo a sabiendas se marca `// shortcut: <el límite>, <cuándo se mejora>`. Cada reporte anota cuántos hay, y el número no sube sin un motivo escrito.
+- Los límites de 300 líneas por clase y 40 por método valen para `Scripts` y `Editor`, y los revisa `ArchitectureTests`. Las pruebas quedan fuera: una prueba de estrés es una sola idea aunque sea larga.
 
 ## Pruebas
+
+- La cobertura de líneas del assembly `RescueRanch`, sin `Scripts/Prueba/` ni los MonoBehaviour que solo conectan la escena, no baja del 85 %, y ninguna tarea la baja. Se mide con `herramientas/cobertura.py` (comando en `docs/tandas/reglas.md`) y cada reporte anota el porcentaje.
 
 - Cada regla del GDD tiene su prueba, y cada error corregido deja una prueba que lo habría detectado.
 - El nombre dice el comportamiento: `Metodo_Situacion_Resultado`.
