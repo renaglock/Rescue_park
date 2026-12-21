@@ -18,9 +18,10 @@ namespace RescueRanch.Tests
         {
             ["personajes"] = new[] { (16, 24) },
             ["animales"] = new[] { (16, 16) },
-            ["tiles"] = new[] { (16, 16) },
-            ["objetos"] = new[] { (16, 16), (32, 32), (32, 16), (16, 32) },
-            ["efectos"] = new[] { (16, 16), (8, 8), (16, 8), (32, 8) },
+            ["tiles"] = new[] { (16, 16), (16, 32) },
+            // Los edificios miden su huella (48×48 y 64×64) y lo que es más alto que ella crece hacia arriba.
+            ["objetos"] = new[] { (16, 16), (16, 24), (16, 32), (32, 16), (32, 24), (32, 32), (32, 48), (48, 48), (64, 48), (64, 64) },
+            ["efectos"] = new[] { (16, 16), (8, 8), (16, 8), (32, 8), (48, 8), (80, 8), (48, 17), (64, 17), (48, 35), (64, 51), (80, 67) },
             ["iconos"] = new[] { (16, 16) }
         };
 

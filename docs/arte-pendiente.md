@@ -8,7 +8,7 @@ Cada sprite y animación que el juego necesita según el GDD, con su tamaño, su
 - Pivote abajo al centro en personajes y animales. "Lado" mira a la derecha: la izquierda es el espejo.
 - Una sola paleta, `herramientas/arte/sprites/paleta.txt`, con contorno oscuro (no negro) en personajes y animales. `ArtTests` revisa la paleta, los tamaños, la transparencia y el contorno.
 - Animaciones a 8–12 cuadros por segundo.
-- Dos caminos para que entre un sprite: dibujarlo en texto en `herramientas/arte/sprites/` y correr **Rescue Ranch > Generar arte**, o dejar el PNG o el `.aseprite` en `Assets/_Proyecto/Arte/`.
+- Dos caminos para que entre un sprite: dibujarlo en texto en `herramientas/arte/sprites/` (a mano o con los scripts de `herramientas/arte/dibujar/`) y correr **Rescue Ranch > Generar arte**, o dejar el PNG o el `.aseprite` en `Assets/_Proyecto/Arte/`.
 - Un objeto puede ser más alto que su huella en la grilla (el farol ocupa 1×1 casillas y mide 16×32 px).
 
 ## Lo que ya existe
@@ -20,14 +20,27 @@ Cada sprite y animación que el juego necesita según el GDD, con su tamaño, su
 | `efectos/heces` | 8x8 | heces |
 | `efectos/iconos` | 16x16 | corazon, nota, gota, burbuja_corazon, zzz, moneda, sol, luna |
 | `efectos/polvo_brillo` | 8x8 | polvo0, polvo1, polvo2, brillo0, brillo1 |
+| `efectos/edicion` | 16x16 | 18: relleno, rejilla, rayas, borde_1 a borde_15 |
 | `efectos/sombra_chica` | 16x8 | sombra_chica |
 | `efectos/sombra_grande` | 32x8 | sombra_grande |
+| `efectos/sombra_*` | varios | De edificios (32, 48 y 64), franja, postes, redonda, glorieta y entrada |
 | `iconos/hud` | 16x16 | sol, luna, moneda, campana |
 | `objetos/arbol` | 32x32 | arbol, arbol_frutal |
 | `objetos/banca` | 32x16 | banca |
 | `objetos/cama` | 16x16 | cama |
 | `objetos/farol` | 16x32 | apagado, encendido |
 | `objetos/objetos` | 16x16 | 19: arbusto, arbusto_bayas, basurero, bebedero_lleno, bebedero_vacio, cama_de_paja, cartel, comedero_lleno, comedero_vacio, flores_amarillas, flores_blancas, flores_lilas, flores_rosadas, puerta_horizontal_abierta, puerta_horizontal_cerrada, puerta_vertical_abierta, puerta_vertical_cerrada, roca_para_asolearse, tierra_blanda |
+| `objetos/altos` | 16x24 | 6: pajarera, plataforma_alta, caja_sorpresa, poste_rascador, fuente_para_aves, vegetacion_densa |
+| `objetos/banca_tallada` | 32x24 | banca_tallada |
+| `objetos/chicos` | 16x16 | 22: hongos, reloj_de_sol, charco_de_barro, tunel, pelota_pequena, pelota, pelota_grande, laberinto_de_ramas, tronco_para_trepar, hamaca, columpio, cuerdas_para_colgarse, campanas, ramas_colgantes, pelota_flotante, tronco_hueco, rompecabezas_de_comida, roca_decorativa, comedero_grande, comedero_grande_vacio, bebedero_grande, bebedero_grande_vacio |
+| `objetos/clinica` | 48x48 | clinica |
+| `objetos/entrada_decorada` | 64x48 | entrada_decorada, entrada_con_sol |
+| `objetos/glorieta` | 48x48 | glorieta |
+| `objetos/grandes_32` | 32x32 | 8: puesto_de_comida, bano, mesa_de_picnic, fuente, estatua, arco_de_flores, banderines, carrito_de_helados |
+| `objetos/jardin_de_flores` | 32x32 | jardin_de_flores |
+| `objetos/mirador` | 32x48 | mirador |
+| `objetos/tienda` | 64x64 | tienda |
+| `objetos/tronco_caido` | 32x16 | tronco_caido |
 | `personajes/jugador` | 16x24 | 18: abajo_camina, abajo_quieto, arriba_camina, arriba_quieto, lado_camina, lado_quieto |
 | `personajes/jugador_cuerpo` | 16x24 | 18: abajo_camina, abajo_quieto, arriba_camina, arriba_quieto, lado_camina, lado_quieto |
 | `personajes/jugador_pelo` | 16x24 | 18: abajo_camina, abajo_quieto, arriba_camina, arriba_quieto, lado_camina, lado_quieto |
@@ -45,6 +58,9 @@ Cada sprite y animación que el juego necesita según el GDD, con su tamaño, su
 | `tiles/camino` | 16x16 | 47 bordes |
 | `tiles/camino_centro` | 16x16 | variante1, variante2, variante3 |
 | `tiles/cerca` | 16x16 | 16: conexiones_ |
+| `tiles/camino_de_piedra` y `_centro` | 16x16 | 47 bordes y 3 variantes |
+| `tiles/cerca_de_piedra` y `tiles/seto` | 16x16 | 16 cada una: conexiones_ |
+| `tiles/puente` | 16x32 | puente |
 | `tiles/suelo` | 16x16 | pasto0, pasto1, pasto2, pasto3, pasto_flores0, pasto_flores1, pasto_gastado, tierra |
 
 Las estaciones del suelo, el camino y el árbol son cambios de paleta (`herramientas/arte/sprites/estaciones.txt`): no hace falta dibujarlas aparte.
@@ -94,75 +110,75 @@ La semana es la del sistema que los usa: la de su especie para juguetes y objeto
 | Camino de tierra | Caminos y agua | 1 | 1x1 | 16×16 | — | 3 | Hecho: tiles/camino (47 bordes) |
 | Arroyo | Caminos y agua | 2 | 1x1 | 16×16 | Agua: 3 cuadros | 3 | Hecho: tiles/agua (47 bordes × 3 cuadros) |
 | Estanque | Caminos y agua | 2 | 1x1 | 16×16 | Agua: 3 cuadros | 3 | Hecho: tiles/agua (47 bordes × 3 cuadros) |
-| Puente de madera | Caminos y agua | 2 | 1x2 | 16×32 | — | 3 | Falta (se ve el cartel) |
-| Camino de piedra | Caminos y agua | 3 | 1x1 | 16×16 | — | 3 | Falta (se ve el cartel) |
+| Puente de madera | Caminos y agua | 2 | 1x2 | 16×32 | — | 3 | Hecho: tiles/puente (puente, cuadro de 16×32) |
+| Camino de piedra | Caminos y agua | 3 | 1x1 | 16×16 | — | 3 | Hecho: tiles/camino_de_piedra (47 bordes y centros, cuadro de 16×16) |
 | Flores | Naturaleza | 1 | 1x1 | 16×16 | — | 3 | Hecho: objetos/objetos/flores_amarillas |
 | Arbusto | Naturaleza | 1 | 1x1 | 16×16 | — | 3 | Hecho: objetos/objetos/arbusto |
 | Árbol | Naturaleza | 1 | 1x1 | 16×16 | — | 3 | Hecho: objetos/arbol/arbol |
-| Roca decorativa | Naturaleza | 1 | 1x1 | 16×16 | — | 3 | Provisional: usa el de `RocaParaAsolearse` |
-| Seto | Naturaleza | 2 | 1x1 | 16×16 | — | 3 | Falta (se ve el cartel) |
-| Tronco caído | Naturaleza | 2 | 2x1 | 32×16 | — | 3 | Falta (se ve el cartel) |
-| Hongos | Naturaleza | 3 | 1x1 | 16×16 | — | 3 | Falta (se ve el cartel) |
+| Roca decorativa | Naturaleza | 1 | 1x1 | 16×16 | — | 3 | Hecho: objetos/chicos (roca_decorativa, cuadro de 16×16) |
+| Seto | Naturaleza | 2 | 1x1 | 16×16 | — | 3 | Hecho: tiles/seto (16 piezas que se unen, cuadro de 16×16) |
+| Tronco caído | Naturaleza | 2 | 2x1 | 32×16 | — | 3 | Hecho: objetos/tronco_caido (tronco_caido, cuadro de 32×16) |
+| Hongos | Naturaleza | 3 | 1x1 | 16×16 | — | 3 | Hecho: objetos/chicos (hongos, cuadro de 16×16) |
 | Árbol grande | Naturaleza | 4 | 2x2 | 32×32 | — | 3 | Hecho: objetos/arbol/arbol_frutal |
-| Jardín de flores | Naturaleza | 5 | 2x2 | 32×32 | — | 11 | Provisional: objetos/objetos/flores_rosadas mide 16×16 y la huella 32×32 |
+| Jardín de flores | Naturaleza | 5 | 2x2 | 32×32 | — | 11 | Hecho: objetos/jardin_de_flores (jardin_de_flores, cuadro de 32×32; con sus estaciones) |
 | Recinto pequeño | Recintos y cuidado | 1 | 3x3 | 48×48 | Cerca con puerta (abierta y cerrada) | 1 | Hecho: tiles/cerca |
 | Comedero | Recintos y cuidado | 1 | 1x1 | 16×16 | Lleno y vacío | 1 | Hecho: objetos/objetos/comedero_lleno |
 | Bebedero | Recintos y cuidado | 1 | 1x1 | 16×16 | Lleno y vacío | 1 | Hecho: objetos/objetos/bebedero_lleno |
 | Tierra blanda | Recintos y cuidado | 1 | 1x1 | 16×16 | — | 2 | Hecho: objetos/objetos/tierra_blanda |
 | Roca para asolearse | Recintos y cuidado | 2 | 1x1 | 16×16 | — | 2 | Hecho: objetos/objetos/roca_para_asolearse |
 | Recinto mediano | Recintos y cuidado | 3 | 6x4 | 96×64 | Cerca con puerta (abierta y cerrada) | 2 | Hecho: tiles/cerca |
-| Comedero grande | Recintos y cuidado | 3 | 1x1 | 16×16 | Lleno y vacío | 3 | Provisional: usa el de `Comedero` |
-| Bebedero grande | Recintos y cuidado | 3 | 1x1 | 16×16 | Lleno y vacío | 3 | Provisional: usa el de `Bebedero` |
+| Comedero grande | Recintos y cuidado | 3 | 1x1 | 16×16 | Lleno y vacío | 3 | Hecho: objetos/chicos (comedero_grande, cuadro de 16×16) |
+| Bebedero grande | Recintos y cuidado | 3 | 1x1 | 16×16 | Lleno y vacío | 3 | Hecho: objetos/chicos (bebedero_grande, cuadro de 16×16) |
 | Recinto grande | Recintos y cuidado | 4 | 8x6 | 128×96 | Cerca con puerta (abierta y cerrada) | 6 | Hecho: tiles/cerca |
 | Aviario mediano | Recintos y cuidado | 4 | 5x4 | 80×64 | Cerca con puerta (abierta y cerrada) | 9 | Hecho: tiles/cerca |
-| Plataforma alta | Recintos y cuidado | 4 | 1x1 | 16×16 | — | 6 | Falta (se ve el cartel) |
-| Charco de barro | Recintos y cuidado | 4 | 1x1 | 16×16 | — | 10 | Falta (se ve el cartel) |
-| Vegetación densa | Recintos y cuidado | 4 | 1x1 | 16×16 | — | 10 | Falta (se ve el cartel) |
-| Túnel | Juguetes | 1 | 1x1 | 16×16 | — | 2 | Falta (se ve el cartel) |
-| Pelota pequeña | Juguetes | 1 | 1x1 | 16×16 | — | 2 | Falta (se ve el cartel) |
-| Laberinto de ramas | Juguetes | 2 | 1x1 | 16×16 | — | 6 | Falta (se ve el cartel) |
-| Tronco para trepar | Juguetes | 2 | 1x1 | 16×16 | — | 2 | Falta (se ve el cartel) |
-| Caja sorpresa | Juguetes | 3 | 1x1 | 16×16 | — | 6 | Falta (se ve el cartel) |
-| Pelota | Juguetes | 3 | 1x1 | 16×16 | — | 2 | Falta (se ve el cartel) |
-| Poste rascador | Juguetes | 4 | 1x1 | 16×16 | — | 6 | Falta (se ve el cartel) |
-| Hamaca | Juguetes | 4 | 1x1 | 16×16 | — | 6 | Falta (se ve el cartel) |
-| Columpio | Juguetes | 4 | 1x1 | 16×16 | — | 9 | Falta (se ve el cartel) |
-| Pelota flotante | Juguetes | 4 | 1x1 | 16×16 | — | 9 | Falta (se ve el cartel) |
-| Tronco hueco | Juguetes | 4 | 1x1 | 16×16 | — | 9 | Falta (se ve el cartel) |
-| Cuerdas para colgarse | Juguetes | 4 | 1x1 | 16×16 | — | 9 | Falta (se ve el cartel) |
-| Campanas | Juguetes | 4 | 1x1 | 16×16 | — | 10 | Falta (se ve el cartel) |
-| Rompecabezas de comida | Juguetes | 4 | 1x1 | 16×16 | — | 10 | Falta (se ve el cartel) |
-| Pelota grande | Juguetes | 4 | 1x1 | 16×16 | — | 10 | Falta (se ve el cartel) |
-| Ramas colgantes | Juguetes | 4 | 1x1 | 16×16 | — | 10 | Falta (se ve el cartel) |
+| Plataforma alta | Recintos y cuidado | 4 | 1x1 | 16×16 | — | 6 | Hecho: objetos/altos (plataforma_alta, cuadro de 16×24) |
+| Charco de barro | Recintos y cuidado | 4 | 1x1 | 16×16 | — | 10 | Hecho: objetos/chicos (charco_de_barro, cuadro de 16×16) |
+| Vegetación densa | Recintos y cuidado | 4 | 1x1 | 16×16 | — | 10 | Hecho: objetos/altos (vegetacion_densa, cuadro de 16×24) |
+| Túnel | Juguetes | 1 | 1x1 | 16×16 | — | 2 | Hecho: objetos/chicos (tunel, cuadro de 16×16) |
+| Pelota pequeña | Juguetes | 1 | 1x1 | 16×16 | — | 2 | Hecho: objetos/chicos (pelota_pequena, cuadro de 16×16) |
+| Laberinto de ramas | Juguetes | 2 | 1x1 | 16×16 | — | 6 | Hecho: objetos/chicos (laberinto_de_ramas, cuadro de 16×16) |
+| Tronco para trepar | Juguetes | 2 | 1x1 | 16×16 | — | 2 | Hecho: objetos/chicos (tronco_para_trepar, cuadro de 16×16) |
+| Caja sorpresa | Juguetes | 3 | 1x1 | 16×16 | — | 6 | Hecho: objetos/altos (caja_sorpresa, cuadro de 16×24) |
+| Pelota | Juguetes | 3 | 1x1 | 16×16 | — | 2 | Hecho: objetos/chicos (pelota, cuadro de 16×16) |
+| Poste rascador | Juguetes | 4 | 1x1 | 16×16 | — | 6 | Hecho: objetos/altos (poste_rascador, cuadro de 16×24) |
+| Hamaca | Juguetes | 4 | 1x1 | 16×16 | — | 6 | Hecho: objetos/chicos (hamaca, cuadro de 16×16) |
+| Columpio | Juguetes | 4 | 1x1 | 16×16 | — | 9 | Hecho: objetos/chicos (columpio, cuadro de 16×16) |
+| Pelota flotante | Juguetes | 4 | 1x1 | 16×16 | — | 9 | Hecho: objetos/chicos (pelota_flotante, cuadro de 16×16) |
+| Tronco hueco | Juguetes | 4 | 1x1 | 16×16 | — | 9 | Hecho: objetos/chicos (tronco_hueco, cuadro de 16×16) |
+| Cuerdas para colgarse | Juguetes | 4 | 1x1 | 16×16 | — | 9 | Hecho: objetos/chicos (cuerdas_para_colgarse, cuadro de 16×16) |
+| Campanas | Juguetes | 4 | 1x1 | 16×16 | — | 10 | Hecho: objetos/chicos (campanas, cuadro de 16×16) |
+| Rompecabezas de comida | Juguetes | 4 | 1x1 | 16×16 | — | 10 | Hecho: objetos/chicos (rompecabezas_de_comida, cuadro de 16×16) |
+| Pelota grande | Juguetes | 4 | 1x1 | 16×16 | — | 10 | Hecho: objetos/chicos (pelota_grande, cuadro de 16×16) |
+| Ramas colgantes | Juguetes | 4 | 1x1 | 16×16 | — | 10 | Hecho: objetos/chicos (ramas_colgantes, cuadro de 16×16) |
 | Basurero | Servicios | 1 | 1x1 | 16×16 | — | 4 | Hecho: objetos/objetos/basurero |
 | Banca | Servicios | 2 | 2x1 | 32×16 | — | 4 | Hecho: objetos/banca/banca |
-| Baño | Servicios | 2 | 2x2 | 32×32 | — | 4 | Falta (se ve el cartel) |
-| Mesa de pícnic | Servicios | 3 | 2x2 | 32×32 | — | 4 | Falta (se ve el cartel) |
-| Mirador | Servicios | 4 | 2x2 | 32×32 | — | 4 | Falta (se ve el cartel) |
-| Glorieta | Servicios | 5 | 3x3 | 48×48 | — | 11 | Falta (se ve el cartel) |
-| Clínica veterinaria | Negocios | 1 | 3x3 | 48×48 | — | 2 | Falta (se ve el cartel) |
-| Tienda de souvenirs | Negocios | 2 | 4x4 | 64×64 | — | 4 | Falta (se ve el cartel) |
-| Puesto de comida | Negocios | 3 | 2x2 | 32×32 | — | 4 | Falta (se ve el cartel) |
-| Cerca decorativa | Decoración | 1 | 1x1 | 16×16 | — | 3 | Falta (se ve el cartel) |
+| Baño | Servicios | 2 | 2x2 | 32×32 | — | 4 | Hecho: objetos/grandes_32 (bano, cuadro de 32×32) |
+| Mesa de pícnic | Servicios | 3 | 2x2 | 32×32 | — | 4 | Hecho: objetos/grandes_32 (mesa_de_picnic, cuadro de 32×32) |
+| Mirador | Servicios | 4 | 2x2 | 32×32 | — | 4 | Hecho: objetos/mirador (mirador, cuadro de 32×48) |
+| Glorieta | Servicios | 5 | 3x3 | 48×48 | — | 11 | Hecho: objetos/glorieta (glorieta, cuadro de 48×48) |
+| Clínica veterinaria | Negocios | 1 | 3x3 | 48×48 | — | 2 | Hecho: objetos/clinica (clinica, cuadro de 48×48) |
+| Tienda de souvenirs | Negocios | 2 | 4x4 | 64×64 | — | 4 | Hecho: objetos/tienda (tienda, cuadro de 64×64) |
+| Puesto de comida | Negocios | 3 | 2x2 | 32×32 | — | 4 | Hecho: objetos/grandes_32 (puesto_de_comida, cuadro de 32×32) |
+| Cerca decorativa | Decoración | 1 | 1x1 | 16×16 | — | 3 | Hecho: tiles/cerca (16 piezas que se unen, cuadro de 16×16) |
 | Cartel de madera | Decoración | 1 | 1x1 | 16×16 | — | 3 | Hecho: objetos/objetos/cartel |
-| Pajarera | Decoración | 2 | 1x1 | 16×16 | — | 3 | Falta (se ve el cartel) |
+| Pajarera | Decoración | 2 | 1x1 | 16×16 | — | 3 | Hecho: objetos/altos (pajarera, cuadro de 16×24) |
 | Farol | Decoración | 3 | 1x1 | 16×16 | Apagado y encendido | 3 | Hecho: objetos/farol/apagado |
-| Banderines | Decoración | 3 | 2x1 | 32×16 | — | 3 | Falta (se ve el cartel) |
-| Arco de flores | Decoración | 3 | 2x1 | 32×16 | — | 3 | Falta (se ve el cartel) |
-| Fuente | Decoración | 4 | 2x2 | 32×32 | — | 3 | Falta (se ve el cartel) |
-| Reloj de sol | Decoración | 4 | 1x1 | 16×16 | — | 3 | Falta (se ve el cartel) |
-| Cerca de piedra | Decoración | 4 | 1x1 | 16×16 | — | 3 | Falta (se ve el cartel) |
-| Estatua | Decoración | 5 | 2x2 | 32×32 | — | 11 | Falta (se ve el cartel) |
-| Entrada decorada | Decoración | 5 | 3x2 | 48×32 | — | 11 | Falta (se ve el cartel) |
+| Banderines | Decoración | 3 | 2x1 | 32×16 | — | 3 | Hecho: objetos/grandes_32 (banderines, cuadro de 32×32) |
+| Arco de flores | Decoración | 3 | 2x1 | 32×16 | — | 3 | Hecho: objetos/grandes_32 (arco_de_flores, cuadro de 32×32) |
+| Fuente | Decoración | 4 | 2x2 | 32×32 | — | 3 | Hecho: objetos/grandes_32 (fuente, cuadro de 32×32) |
+| Reloj de sol | Decoración | 4 | 1x1 | 16×16 | — | 3 | Hecho: objetos/chicos (reloj_de_sol, cuadro de 16×16) |
+| Cerca de piedra | Decoración | 4 | 1x1 | 16×16 | — | 3 | Hecho: tiles/cerca_de_piedra (16 piezas que se unen, cuadro de 16×16) |
+| Estatua | Decoración | 5 | 2x2 | 32×32 | — | 11 | Hecho: objetos/grandes_32 (estatua, cuadro de 32×32) |
+| Entrada decorada | Decoración | 5 | 3x2 | 48×32 | — | 11 | Hecho: objetos/entrada_decorada (entrada_decorada, cuadro de 64×48) |
 
-Faltan 40 de 63 objetos.
+Los 63 objetos tienen su dibujo, y también los 3 regalos de amistad (banca tallada, carrito de helados y fuente para aves). `ItemSpritesTests` avisa si uno nuevo queda sin arte. La entrada decorada tiene dos cuadros: el juego usa `entrada_decorada`, y `entrada_con_sol` es para después del final (guion, "Reserva Aurora"): falta conectarlo cuando exista el final.
 
 ## Tiles y mapas
 
 | Qué | Tamaño | Cuadros | Semana | Estado |
 | --- | --- | --- | --- | --- |
 | Suelo del santuario (pasto, flores, gastado y tierra) | 16×16 | 8 variantes | 1 | Hecho, con las 4 estaciones por paleta |
-| Camino de piedra (nivel 3) | 16×16 | 47 bordes y variantes del centro, como el de tierra | 3 | Falta |
+| Camino de piedra (nivel 3) | 16×16 | 47 bordes y variantes del centro, como el de tierra | 3 | Hecho (`tiles/camino_de_piedra`): sale del de tierra con `dibujar/suelo.py` |
 | Agua congelada en invierno (decisión 20) | 16×16 | 47 bordes, sin animar | 8 | Falta |
 | Mapa del bosque: suelo, sendero, árboles del borde, rocas, troncos y los puntos de recolección | 16×16 | Pasto y agua: 2–4 | 5 | Falta; se define con el mapa |
 | Mapa de la selva: suelo, vegetación, río, lianas y los puntos de recolección | 16×16 | Agua: 2–4 | 9 | Falta; se define con el mapa |

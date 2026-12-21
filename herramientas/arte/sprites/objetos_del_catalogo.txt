@@ -1,19 +1,64 @@
-# El sprite de cada objeto del catálogo: id, hoja y cuadro. Los que no están aquí usan el cartel hasta que tengan arte.
-# Los caminos, el agua y los recintos no van aquí: se dibujan con tiles y cercas.
+# El dibujo de cada objeto del catálogo: id, hoja, cuadro y, si hace falta, la hoja de su sombra ("-" = sin sombra; sin nada,
+# la ovalada de siempre). Un cuadro terminado en * se une con sus vecinos iguales (setos y cercas). En los caminos el tercer
+# dato es la hoja de sus centros. El agua y los recintos no van aquí: se dibujan con sus tiles y cercas.
+# Lo que no esté en la lista se ve como el cartel, y una prueba lo avisa (ItemSpritesTests).
+ArcoDeFlores objetos/grandes_32 arco_de_flores efectos/sombra_postes
 Arbol objetos/arbol arbol
 ArbolGrande objetos/arbol arbol_frutal
 Arbusto objetos/objetos arbusto
 Banca objetos/banca banca
-BancaTallada objetos/banca banca
+BancaTallada objetos/banca_tallada banca_tallada efectos/sombra_franja
+Banderines objetos/grandes_32 banderines efectos/sombra_postes
+Bano objetos/grandes_32 bano efectos/sombra_32
 Basurero objetos/objetos basurero
 Bebedero objetos/objetos bebedero_lleno
-BebederoGrande objetos/objetos bebedero_lleno
+BebederoGrande objetos/chicos bebedero_grande
+CajaSorpresa objetos/altos caja_sorpresa
+CaminoDePiedra tiles/camino_de_piedra tiles/camino_de_piedra_centro
+CaminoDeTierra tiles/camino tiles/camino_centro
+Campanas objetos/chicos campanas
+CarritoDeHelados objetos/grandes_32 carrito_de_helados efectos/sombra_franja
 CartelDeMadera objetos/objetos cartel
+CercaDecorativa tiles/cerca conexiones_*
+CercaDePiedra tiles/cerca_de_piedra conexiones_*
+CharcoDeBarro objetos/chicos charco_de_barro -
+ClinicaVeterinaria objetos/clinica clinica efectos/sombra_48
+Columpio objetos/chicos columpio
 Comedero objetos/objetos comedero_lleno
-ComederoGrande objetos/objetos comedero_lleno
+ComederoGrande objetos/chicos comedero_grande
+CuerdasParaColgarse objetos/chicos cuerdas_para_colgarse
+EntradaDecorada objetos/entrada_decorada entrada_decorada efectos/sombra_entrada
+Estatua objetos/grandes_32 estatua efectos/sombra_franja
 Farol objetos/farol apagado
 Flores objetos/objetos flores_amarillas
-JardinDeFlores objetos/objetos flores_rosadas
-RocaDecorativa objetos/objetos roca_para_asolearse
+Fuente objetos/grandes_32 fuente efectos/sombra_redonda
+FuenteParaAves objetos/altos fuente_para_aves
+Glorieta objetos/glorieta glorieta efectos/sombra_glorieta
+Hamaca objetos/chicos hamaca
+Hongos objetos/chicos hongos
+JardinDeFlores objetos/jardin_de_flores jardin_de_flores -
+LaberintoDeRamas objetos/chicos laberinto_de_ramas
+MesaDePicnic objetos/grandes_32 mesa_de_picnic efectos/sombra_franja
+Mirador objetos/mirador mirador efectos/sombra_franja
+Pajarera objetos/altos pajarera
+Pelota objetos/chicos pelota
+PelotaFlotante objetos/chicos pelota_flotante
+PelotaGrande objetos/chicos pelota_grande
+PelotaPequena objetos/chicos pelota_pequena
+PlataformaAlta objetos/altos plataforma_alta
+PosteRascador objetos/altos poste_rascador
+PuenteDeMadera tiles/puente puente
+PuestoDeComida objetos/grandes_32 puesto_de_comida efectos/sombra_32
+RamasColgantes objetos/chicos ramas_colgantes
+RelojDeSol objetos/chicos reloj_de_sol
+RocaDecorativa objetos/chicos roca_decorativa
 RocaParaAsolearse objetos/objetos roca_para_asolearse
+RompecabezasDeComida objetos/chicos rompecabezas_de_comida
+Seto tiles/seto conexiones_*
+TiendaDeSouvenirs objetos/tienda tienda efectos/sombra_64
 TierraBlanda objetos/objetos tierra_blanda
+TroncoCaido objetos/tronco_caido tronco_caido efectos/sombra_franja
+TroncoHueco objetos/chicos tronco_hueco
+TroncoParaTrepar objetos/chicos tronco_para_trepar
+Tunel objetos/chicos tunel
+VegetacionDensa objetos/altos vegetacion_densa

@@ -1,0 +1,37 @@
+# hoja: tiles/puente
+# cuadro: 16x32
+# columnas: 1
+# pivote: centro
+# cuadros: puente
+dddiiiiiiiiidddy
+hhfhghhhhhghhhfy
+hhfhhhhhhhhhhhfy
+eeefffffffffeeey
+ihfiiiiiiiiiihfy
+ihfhghhhhhghihfy
+ihfhhhhhhhhhihfy
+ihffffffffffihfy
+ihfiiiiiiiiiihfy
+ihfhghhhhhghihfy
+ihfhhhhhhhhhihfy
+ihffffffffffihfy
+ihfiiiiiiiiiihfy
+ihfhghhhhhghihfy
+dddhhhhhhhhhdddy
+hhffffffffffhhfy
+hhfiiiiiiiiihhfy
+eeehghhhhhgheeey
+ihfhhhhhhhhhihfy
+ihffffffffffihfy
+ihfiiiiiiiiiihfy
+ihfhghhhhhghihfy
+ihfhhhhhhhhhihfy
+ihffffffffffihfy
+ihfiiiiiiiiiihfy
+ihfhghhhhhghihfy
+ihfhhhhhhhhhihfy
+ihffffffffffihfy
+dddiiiiiiiiidddy
+hhfhghhhhhghhhfy
+hhfhhhhhhhhhhhfy
+eeefffffffffeeey

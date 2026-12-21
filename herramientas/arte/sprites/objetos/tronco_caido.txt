@@ -1,0 +1,21 @@
+# hoja: objetos/tronco_caido
+# cuadro: 32x16
+# columnas: 1
+# pivote: abajo
+# cuadros: tronco_caido
+................................
+................................
+......................ee........
+.....................ehge.77....
+...eeeeeeeeeeeeeeeeeeehge676e...
+..ehhiiihhhhiiiihhhhhhhhhe66hge.
+.eciihhhhhhhhhhhhhhhiiihhheehgge
+ecddchhhhggggghhhhhhhhhhhhhhhgfe
+ecdadchhhhhhhhhhhhgggghhhhhhggfe
+edaeadhhhhhhhhhhhhhhhhhhhhhhggfe
+edacadhhggghhhhhgggghhhhggghggfe
+ecdadcghhhhhhhhhhhhhhhhhhhhhggfe
+ecddcggggghhhggggghhhggggggggffe
+.eeccgggggggggggggggggggggggffe.
+..5eeeeeeeeeeeeeeeeeeeeeeeeeee..
+.565..5....565......5....65.56..

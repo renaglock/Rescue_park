@@ -21,8 +21,16 @@ namespace RescueRanch.View
         {
             public string itemId;
             public string sheet;
+            [Tooltip("El cuadro; conexiones_* se une con sus vecinos, y en un camino es la hoja de sus centros")]
             public string frame;
+            [Tooltip("La hoja de su sombra; vacío = ovalada según el ancho, - = sin sombra")]
+            public string shadow;
         }
+
+        /// ItemArt.shadow de lo que no lleva sombra.
+        public const string NoShadow = "-";
+        private const string PathPrefix = "tiles/camino";
+        private const string AnyConnection = "*";
 
         [SerializeField] private Sheet[] _sheets = Array.Empty<Sheet>();
         [SerializeField] private ItemArt[] _items = Array.Empty<ItemArt>();
@@ -99,9 +107,29 @@ namespace RescueRanch.View
             return _sequences[(sheet, prefix)] = frames.ToArray();
         }
 
-        /// El sprite de un objeto del catálogo, o el de reemplazo si todavía no tiene arte.
-        public Sprite ForItem(string itemId) =>
-            itemId != null && Lookup().items.TryGetValue(itemId, out var art) ? Get(art.sheet, art.frame) : Get(_fallbackSheet, _fallbackFrame);
+        /// El sprite de un objeto del catálogo en esa estación, o el de reemplazo si todavía no tiene arte. connections elige la
+        /// pieza de los que se unen con sus vecinos (ItemDrawing.Connections).
+        public Sprite ForItem(string itemId, RescueRanch.Core.Season season, int connections = 0)
+        {
+            var art = ItemOf(itemId);
+            if (art == null) return Get(_fallbackSheet, _fallbackFrame);
+            return Get(ForSeason(art.sheet, season), Connects(itemId) ? art.frame.Replace(AnyConnection, connections.ToString()) : art.frame);
+        }
+
+        /// Si el objeto se une con sus vecinos iguales, como un seto o una cerca.
+        public bool Connects(string itemId) => ItemOf(itemId)?.frame.EndsWith(AnyConnection, StringComparison.Ordinal) == true;
+
+        /// La hoja de la sombra del objeto; null = la ovalada de siempre, NoShadow = sin sombra.
+        public string ShadowOf(string itemId) => string.IsNullOrEmpty(ItemOf(itemId)?.shadow) ? null : ItemOf(itemId).shadow;
+
+        /// Si el objeto se pinta como camino, con sus dos hojas de tiles.
+        public bool IsPathSheet(string itemId) => ItemOf(itemId)?.sheet.StartsWith(PathPrefix, StringComparison.Ordinal) == true;
+
+        /// Las hojas de un camino: sus 47 bordes y sus centros. Lo que se camina sin ser un camino (el arco) va sobre tierra.
+        public (string edges, string centers) PathSheets(string itemId) =>
+            IsPathSheet(itemId) ? (ItemOf(itemId).sheet, ItemOf(itemId).frame) : (PathPrefix, PathPrefix + "_centro");
+
+        private ItemArt ItemOf(string itemId) => itemId != null && Lookup().items.TryGetValue(itemId, out var art) ? art : null;
 
         private Sheet SheetOf(string sheet) =>
             sheet != null && Lookup().sheets.TryGetValue(sheet, out var s) ? s : throw new KeyNotFoundException($"No existe la hoja de arte {sheet}: corre Rescue Ranch > Generar arte");

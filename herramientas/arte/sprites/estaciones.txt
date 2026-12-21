@@ -6,5 +6,13 @@ tiles/suelo invierno 0>p 1>q 2>r 3>A
 tiles/camino verano 3>8
 tiles/camino otono 3>h
 tiles/camino invierno 0>p 1>q 2>r 3>A
+tiles/camino_de_piedra verano 3>8
+tiles/camino_de_piedra otono 3>h
+tiles/camino_de_piedra invierno 0>p 1>q 2>r 3>A
+tiles/seto otono 4>e 5>f 6>g 7>h 8>i
+tiles/seto invierno 7>B 8>A
 objetos/arbol otono 4>e 5>f 6>g 7>h 8>i
 objetos/arbol invierno 4>o 5>p 6>q 7>B 8>A
+objetos/jardin_de_flores verano E>w K>t F>C L>D A>v B>u
+objetos/jardin_de_flores otono 5>f 6>g 4>e E>v K>u F>C L>D A>d B>c
+objetos/jardin_de_flores invierno 6>B w>A t>B E>F K>L C>m D>l

@@ -1,0 +1,37 @@
+# hoja: tiles/cerca_de_piedra
+# cuadro: 16x16
+# columnas: 8
+# pivote: centro
+# cuadros: conexiones_0 conexiones_1 conexiones_2 conexiones_3 conexiones_4 conexiones_5 conexiones_6 conexiones_7 conexiones_8 conexiones_9 conexiones_10 conexiones_11 conexiones_12 conexiones_13 conexiones_14 conexiones_15
+....................orrqoqpo........................orrqoqpo........................orrqoqpo........................orrqoqpo....
+...oooooooooo......oooooooooo......oooooooooo......oooooooooo......oooooooooo.......orrqoqpo.......oooooooooo......oooooooooo...
+...orrrrrrrro......orrrrrrrro......orrrrrrrro......orrrrrrrro......orrrrrrrro.......orrqoqpo.......orrrrrrrro......orrrrrrrro...
+...oppppppppo......oppppppppo......oppppppppo......oppppppppo......oppppppppo.......oooooooo.......oppppppppo......oppppppppo...
+...orrrqoqppo......orrrqoqppo......orrrqoqppoooo...orrrqoqppoooo...orrrqoqppo.......orrqqqpo.......orrrqoqppoooo...orrrqoqppoooo
+...orrrqoqppo......orrrqoqppo......orrrqoqpporrr...orrrqoqpporrr...orrrqoqppo.......orrqqqpo.......orrrqoqpporrr...orrrqoqpporrr
+...orrrqoqppo......orrrqoqppo......orrrqoqppoqqp...orrrqoqppoqqp...orrrqoqppo.......orrqqqpo.......orrrqoqppoqqp...orrrqoqppoqqp
+...oooooooooo......oooooooooo......ooooooooooooo...ooooooooooooo...oooooooooo.......oooooooo.......ooooooooooooo...ooooooooooooo
+...orroqqqppo......orroqqqppo......orroqqqppoorr...orroqqqppoorr...orroqqqppo.......orrqoqpo.......orroqqqppoorr...orroqqqppoorr
+...orroqqqppo......orroqqqppo......orroqqqppooqq...orroqqqppooqq...orroqqqppo.......orrqoqpo.......orroqqqppooqq...orroqqqppooqq
+...orroqqqppo......orroqqqppo......orroqqqppoopp...orroqqqppoopp...orroqqqppo.......orrqoqpo.......orroqqqppoopp...orroqqqppoopp
+...oooooooooo......oooooooooo......ooooooooooooo...ooooooooooooo...oooooooooo.......oooooooo.......ooooooooooooo...ooooooooooooo
+...orrrqqoppo......orrrqqoppo......orrrqqopporrr...orrrqqopporrr...orrrqqoppo.......orrqqqpo.......orrrqqopporrr...orrrqqopporrr
+...orrrqqoppo......orrrqqoppo......orrrqqoppoqqp...orrrqqoppoqqp...orrrqqoppo.......orrqqqpo.......orrrqqoppoqqp...orrrqqoppoqqp
+...orrrqqoppo......orrrqqoppo......orrrqqoppoooo...orrrqqoppoooo...orrrqqoppo.......orrqqqpo.......orrrqqoppoooo...orrrqqoppoooo
+...oooooooooo......oooooooooo......oooooooooo......oooooooooo......oooooooooo.......oooooooo.......oooooooooo......oooooooooo...
+....................orrqoqpo........................orrqoqpo........................orrqoqpo........................orrqoqpo....
+...oooooooooo......oooooooooo......................oooooooooo......oooooooooo......oooooooooo......oooooooooo......oooooooooo...
+...orrrrrrrro......orrrrrrrro......................orrrrrrrro......orrrrrrrro......orrrrrrrro......orrrrrrrro......orrrrrrrro...
+...oppppppppo......oppppppppo......................oppppppppo......oppppppppo......oppppppppo......oppppppppo......oppppppppo...
+oooorrrqoqppo...oooorrrqoqppo...oooooooooooooooooooorrrqoqppoooooooorrrqoqppo...oooorrrqoqppo...oooorrrqoqppoooooooorrrqoqppoooo
+rrrorrrqoqppo...rrrorrrqoqppo...rrrrorrrrrorrrrrrrrorrrqoqpporrrrrrorrrqoqppo...rrrorrrqoqppo...rrrorrrqoqpporrrrrrorrrqoqpporrr
+qqqorrrqoqppo...qqqorrrqoqppo...qqqqoqqqqqoqqqqpqqqorrrqoqppoqqpqqqorrrqoqppo...qqqorrrqoqppo...qqqorrrqoqppoqqpqqqorrrqoqppoqqp
+ooooooooooooo...ooooooooooooo...ooooooooooooooooooooooooooooooooooooooooooooo...ooooooooooooo...oooooooooooooooooooooooooooooooo
+rroorroqqqppo...rroorroqqqppo...rrorrrrorrrrrorrrroorroqqqppoorrrroorroqqqppo...rroorroqqqppo...rroorroqqqppoorrrroorroqqqppoorr
+qqoorroqqqppo...qqoorroqqqppo...qqoqqqqoqqqqqoqqqqoorroqqqppooqqqqoorroqqqppo...qqoorroqqqppo...qqoorroqqqppooqqqqoorroqqqppooqq
+ppoorroqqqppo...ppoorroqqqppo...ppoppppopppppoppppoorroqqqppooppppoorroqqqppo...ppoorroqqqppo...ppoorroqqqppooppppoorroqqqppoopp
+ooooooooooooo...ooooooooooooo...ooooooooooooooooooooooooooooooooooooooooooooo...ooooooooooooo...oooooooooooooooooooooooooooooooo
+rrrorrrqqoppo...rrrorrrqqoppo...rrrrorrrrrorrrrrrrrorrrqqopporrrrrrorrrqqoppo...rrrorrrqqoppo...rrrorrrqqopporrrrrrorrrqqopporrr
+qqqorrrqqoppo...qqqorrrqqoppo...qqqpoqqqqpoqqqqpqqqorrrqqoppoqqpqqqorrrqqoppo...qqqorrrqqoppo...qqqorrrqqoppoqqpqqqorrrqqoppoqqp
+oooorrrqqoppo...oooorrrqqoppo...oooooooooooooooooooorrrqqoppoooooooorrrqqoppo...oooorrrqqoppo...oooorrrqqoppoooooooorrrqqoppoooo
+...oooooooooo......oooooooooo......................oooooooooo......oooooooooo......oooooooooo......oooooooooo......oooooooooo...

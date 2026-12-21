@@ -1,0 +1,29 @@
+# hoja: objetos/altos
+# cuadro: 16x24
+# columnas: 6
+# pivote: abajo
+# cuadros: pajarera plataforma_alta caja_sorpresa poste_rascador fuente_para_aves vegetacion_densa
+.......ee..............................................................................5........
+......evue.............................................................................644......
+.....evuuue...........................................................................46664.....
+....evuuuute.........................................................................4886664....
+...evuuuuuute.......................................eeeeeeee..........eee............4866664....
+..evuuuuuuutte..............44.......eeeeee........eihhhhhhge........evvvve..........4666654....
+.eeeeeeeeeeeeee...........44764.....eCCddCCe.......ehhhhhhgfe.....ee.euuvyuC.......44666777644..
+...eiihhhhhge............4776654....eCyddyCe.......eeeeeeeeee.....eueuuuuu........4666665788664.
+...eihheehhge.............466554....eCCddCDe.........edccse........eutuuudd......48866655686664.
+...eiheyyehge...eeeeeeeeeeeeeee4....eCwwwwDe.........edccse.........etttde.......486666466666554
+...eiheyyehge...eiddsddsddsddie......eeeeee..........eabbae.....ooooffffoooooooo.46666577666774.
+...eihheehhge...ehsssbssbsssbge.......orro...........edccse.....orrmmnnmmmmmmmqo.46677766666654.
+...eihhiihhge...eeeeeeeeeeeeeee........oqqo..........edccse.....oqrmmmmmmnnmmqpo.4665768866664..
+...eihhhhhgge...efggfggfggfggfe.......orro...........eabbae......oqrrrrrrrrrqpo...455668666654..
+...eeeeeeeeee...eeeeeeeeeeeeeee..eeeeeeeeeeeeee......edccse..w....ooqqqqqqqpoo.....46666666554..
+......ehge.......ehge.....ehge...eiiiiiwwiiiiie......edccse.ewt.....oorqqpoo......4666666777664.
+......ehge.......ehgee...eehge...eeeeeewweeeeee......eabbae.et........rqpo.......488665766688664
+......ehge.......ehgege.egehge....ehhhhwthhhge.......edccse.e........orqpo.......486677666666664
+......ehge.......ehge.egge.hge....ehCChwthCCge.......edccse.e........orqpo.......466668866664654
+......ehge.......ehge.egge.hge....ehCChwthCCge.......eabbaeee........orqpo.......466668666655474
+......ehge.......ehgege.egehge....ehhhhwthhhge....eeeeeeeeeeee......orrqqpo......466666666555454
+......ehge.......ehgee...eehge....ehhhhwthhhge...eihhhhhhhhhgge....orrrqqqpo.....466556667755544
+.....5ehge5......ehge.....ehge....eggggttggfge...ehggggggggggfe...orrrrqqqqpo....445566655555544
+....56ehge65....eehge....eehge....eeeeeeeeeeee...eeeeeeeeeeeeee...ooooooooooo.....4444444444444.

@@ -38,11 +38,10 @@ namespace RescueRanch.Tests
             { "Editor", "RescueRanch.EditorTools" }, { "Tests/EditMode", "RescueRanch.Tests" }, { "Tests/PlayMode", "RescueRanch.Tests" }
         };
 
-        // Estado estático que cambia, aceptado como decisión en el reporte (calidad.md): el singleton de la partida y la caché
-        // del cuadrado de depuración, que se crea una vez (y otra solo si Unity la destruyó).
+        // Estado estático que cambia, aceptado como decisión en el reporte (calidad.md): el singleton de la partida.
         private static readonly string[] AllowedStaticState =
         {
-            "RescueRanch.Game.GameRoot.<Instance>k__BackingField", "RescueRanch.Playtest.PixelSquare._sprite"
+            "RescueRanch.Game.GameRoot.<Instance>k__BackingField"
         };
 
         private static readonly Regex Control = new Regex(@"^(if|else|for|foreach|while|switch|catch|try|finally|using|lock|do|case|default)\b");

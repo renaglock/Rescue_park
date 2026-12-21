@@ -56,7 +56,7 @@ namespace RescueRanch.EditorTools
             var dayLight = light.gameObject.AddComponent<DayLightView>();
             Set(dayLight, "_scene", controller);
             Set(dayLight, "_light", light);
-            AddEditMode(park, controller, camera, debug);
+            AddEditMode(park, controller, camera, art, debug);
             var mover = player.gameObject.AddComponent<PlayerMover>();
             Set(mover, "_scene", controller);
             Set(mover, "_feel", feel);
@@ -66,11 +66,15 @@ namespace RescueRanch.EditorTools
         }
 
         // El modo edición; con debug, también el panel de depuración (F3).
-        private static void AddEditMode(GameObject park, TestSceneController controller, Camera camera, bool debug)
+        private static void AddEditMode(GameObject park, TestSceneController controller, Camera camera, ArtLibrary art, bool debug)
         {
             var editMode = park.AddComponent<EditModeController>();
             Set(editMode, "_scene", controller);
             Set(editMode, "_camera", camera);
+            var preview = new GameObject("Vista previa").AddComponent<PlacementPreview>();
+            preview.transform.SetParent(park.transform, false);
+            Set(preview, "_art", art);
+            Set(editMode, "_preview", preview);
             if (!debug) return;
             var hud = park.AddComponent<DebugHud>();
             Set(hud, "_scene", controller);

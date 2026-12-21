@@ -74,6 +74,10 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (20 dic) Unity no tiene una API pública para crear un `AudioMixer`: se arma por reflexión con `AudioMixerController` (ver `SoundGenerator`). `AddGroupToCurrentView` falla en un mezclador recién creado; no hace falta.
 - (20 dic) Construir la build reescribe `ProjectSettings.asset` y la configuración de URP con valores por defecto. No se suben: se descartan con `git checkout` después de cada build.
 - (19 dic) La revisión de formato marcó en `DayCycleTests` un inicializador viejo de un commit que no revisó ese archivo. Revisa todos los `.cs` del commit (`git diff --ignore-cr-at-eol --name-only`) y arregla con el mismo comando sin `--verify-no-changes`, solo en ese archivo.
+- (21 dic) Un borde de 1 px hecho estirando un cuadrado queda corrido un píxel y se come las esquinas. Las líneas del modo edición son tiles con su línea dibujada (`borde_1` a `borde_15`) en un Tilemap: siempre calzan con la grilla.
+- (21 dic) Dibujar en un script que solo acepta caracteres de la paleta evita los colores de afuera, pero no los defectos de lectura: 29 de 44 sprites que se veían "bien" en la lámina no llegaban a 9. Lo que más falla a 16×16: marcos gruesos, tramas en superficies chicas y contornos más claros que el relleno. La lámina se mira a tamaño real y sobre pasto antes de pedir la revisión.
+- (21 dic) Lo más delicado del catálogo (el puente, el camino de piedra y la entrada) no salía en ninguna captura, y ahí estaba el error más visible. La lista de capturas se arma mirando qué es nuevo, no qué es fácil de colocar.
+- (21 dic) Una vista que redibuja un objeto con `Hide` y `Show` pierde lo que otro evento le agregó (las heces del recinto). Redibujar tiene que reponer todo.
 
 ## Lo que funcionó (repetirlo)
 

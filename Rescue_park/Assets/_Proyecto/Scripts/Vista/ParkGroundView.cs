@@ -111,7 +111,8 @@ namespace RescueRanch.View
 
         private void OnPlacement(PlacedItem placed)
         {
-            if (placed.Item.Kind != ItemKind.Object) Redraw();
+            // El arco y la entrada decorada son objetos, pero su suelo es camino.
+            if (placed.Item.Kind != ItemKind.Object || placed.Item.CountsAsPath) Redraw();
         }
 
         private void OnMoved(PlacedItem from, PlacedItem to) => OnPlacement(to);
@@ -130,7 +131,6 @@ namespace RescueRanch.View
             _season = _session.Clock.Season;
             _water.Clear();
             var ground = _art.ForSeason("tiles/suelo", _season);
-            var path = _art.ForSeason("tiles/camino", _season);
             var cells = new Vector3Int[(grid.Width + 2 * _margin) * (grid.Height + 2 * _margin)];
             var tiles = new TileBase[cells.Length];
             var i = 0;
@@ -143,10 +143,11 @@ namespace RescueRanch.View
                     var cell = inside ? grid.GetCell(x, y) : default;
                     if (IsPath(grid, x, y))
                     {
-                        var mask = BlobTiles.Mask((nx, ny) => IsPath(grid, nx, ny), x, y);
+                        var mask = BlobTiles.Mask((nx, ny) => IsPath(grid, nx, ny) || IsBridge(grid, nx, ny), x, y);
+                        var (edges, centers) = _art.PathSheets(inside ? grid.GetPlacement(cell.PlacementId)?.Item.Id : null);
                         tiles[i] = mask == BlobTiles.Full && hash % 3 == 0
-                            ? TileFor(_art.At("tiles/camino_centro", hash / 3 % _art.Count("tiles/camino_centro")))
-                            : TileFor(_art.At(path, BlobTiles.Index(mask)));
+                            ? TileFor(_art.At(centers, hash / 3 % _art.Count(centers)))
+                            : TileFor(_art.At(_art.ForSeason(edges, _season), BlobTiles.Index(mask)));
                     }
                     else if (inside && cell.Content == CellContent.Water)
                     {
@@ -167,11 +168,12 @@ namespace RescueRanch.View
         /// Un número estable por casilla, para variar el pasto sin que cambie al volver a pintar.
         public static int Hash(int x, int y) => ((x * 73856093) ^ (y * 19349663)) & 0x7fffffff;
 
-        /// Si la casilla se dibuja como camino: los de la grilla, los puentes y el camino que llega a la entrada desde afuera.
+        /// Si la casilla se dibuja como camino: los de la grilla y el que llega a la entrada desde afuera. El puente no: lo dibuja
+        /// ParkObjectsView, con el agua debajo.
         public static bool IsPath(ParkGrid grid, int x, int y) =>
-            grid.IsInside(x, y)
-                ? grid.GetCell(x, y).Content == CellContent.Path || grid.GetCell(x, y).BridgeId != 0
-                : x == grid.Entrance.x && y < grid.Entrance.y;
+            grid.IsInside(x, y) ? grid.GetCell(x, y).Content == CellContent.Path : x == grid.Entrance.x && y < grid.Entrance.y;
+
+        private static bool IsBridge(ParkGrid grid, int x, int y) => grid.IsInside(x, y) && grid.GetCell(x, y).BridgeId != 0;
 
         private Tile WaterTile(int index, int variant) =>
             TileFor(variant >= 0 ? _art.At(WaterCenterSheets[_waterFrame], variant) : _art.At(WaterSheets[_waterFrame], index));

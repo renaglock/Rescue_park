@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RescueRanch.Sanctuary;
+using RescueRanch.View;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,6 +13,7 @@ namespace RescueRanch.Playtest
     {
         [SerializeField] private TestSceneController _scene;
         [SerializeField] private Camera _camera;
+        [SerializeField] private PlacementPreview _preview;
         [Tooltip("Objetos que se pueden elegir con Q y E (LB y RB en el mando)")]
         [SerializeField]
         private string[] _palette =
@@ -26,7 +28,6 @@ namespace RescueRanch.Playtest
         private InputActionMap _editMap;
         private InputAction _build, _point, _cursor, _place, _remove, _undo, _previous, _next, _exit, _move;
         private List<ItemDefinition> _items;
-        private SpriteRenderer _preview;
         private Vector2 _lastPointer;
         private float _cursorTimer;
         private int _enteredFrame = -1;
@@ -99,8 +100,7 @@ namespace RescueRanch.Playtest
             Subscribe();
             var catalog = _scene.Catalog.ToDictionary(i => i.Id);
             _items = _palette.Where(catalog.ContainsKey).Select(id => catalog[id]).ToList();
-            _preview = PixelSquare.Create("Vista previa", transform, Color.clear, RescueRanch.View.SpriteSort.Overlay);
-            _preview.gameObject.SetActive(false);
+            _preview.Hide();
         }
 
         private void Update()
@@ -131,8 +131,10 @@ namespace RescueRanch.Playtest
             if (IsEditing == editing) return;
             IsEditing = editing;
             _scene.Clock.IsPaused = editing || _scene.SummaryOpen; // el panel del recuento también detiene el reloj
-            _preview.gameObject.SetActive(editing);
-            _previewKey = default;
+            if (editing) _preview.Show(_scene.Grid);
+            else _preview.Hide();
+            // Ninguna versión del parque es −1: la vista previa se calcula siempre al entrar.
+            _previewKey = (default, 0, 0, -1);
             LastResult = EditError.None;
             _carryingId = 0;
             if (editing)
@@ -150,6 +152,15 @@ namespace RescueRanch.Playtest
                 _editMap.Disable();
                 _playerMap.Enable();
             }
+        }
+
+        /// Elige un objeto de la paleta y lleva el cursor a esa casilla, como el mouse (lo usan las capturas).
+        public void PointAt(string itemId, Vector2Int cell)
+        {
+            var index = _items.FindIndex(i => i.Id == itemId);
+            if (index < 0) throw new System.ArgumentException($"{itemId} no está en la paleta del modo edición", nameof(itemId));
+            SelectedIndex = index;
+            Cursor = cell;
         }
 
         private void MoveCursor()
@@ -188,14 +199,9 @@ namespace RescueRanch.Playtest
             var item = carrying?.Item ?? Selected;
             PreviewResult = carrying != null ? _scene.Editor.PreviewMove(carrying.Id, Cursor.x, Cursor.y) : _scene.Editor.Preview(item, Cursor.x, Cursor.y);
             PreviewLacksPath = PreviewResult == EditError.None && _scene.Editor.PreviewLacksPath(item, Cursor.x, Cursor.y, _scene.EconomySettings);
-            _preview.color = PreviewResult != EditError.None ? PreviewBad : PreviewLacksPath ? PreviewWarning : PreviewOk;
-            // El cuadro de la vista previa cubre las casillas del objeto.
-            _preview.transform.localPosition = new Vector3(Cursor.x + item.Width / 2f, Cursor.y + item.Height / 2f, 0f);
-            _preview.transform.localScale = new Vector3(item.Width, item.Height, 1f);
+            var tone = PreviewResult != EditError.None ? PlacementPreview.Tone.Blocked
+                : PreviewLacksPath ? PlacementPreview.Tone.Warning : PlacementPreview.Tone.Fits;
+            _preview.Preview(_scene.Grid, new PlacedItem(_carryingId, item, Cursor.x, Cursor.y, 0), _scene.Clock.Season, tone);
         }
-
-        private static readonly Color PreviewOk = new Color(0.2f, 1f, 0.2f, 0.55f);
-        private static readonly Color PreviewBad = new Color(1f, 0.2f, 0.2f, 0.55f);
-        private static readonly Color PreviewWarning = new Color(1f, 0.85f, 0.2f, 0.55f);
     }
 }

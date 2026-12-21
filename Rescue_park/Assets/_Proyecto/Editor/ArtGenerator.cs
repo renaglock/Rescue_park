@@ -193,7 +193,7 @@ namespace RescueRanch.EditorTools
 
         private static ArtLibrary.ItemArt[] ItemArt() =>
             DataLines("objetos_del_catalogo.txt").Select(l => l.Split(' '))
-                .Select(p => new ArtLibrary.ItemArt { itemId = p[0], sheet = p[1], frame = p[2] }).ToArray();
+                .Select(p => new ArtLibrary.ItemArt { itemId = p[0], sheet = p[1], frame = p[2], shadow = p.Length > 3 ? p[3] : "" }).ToArray();
 
         private static IEnumerable<string> DataLines(string file) =>
             File.ReadAllLines(Path.Combine(SpritesFolder, file)).Select(l => l.Trim()).Where(l => l.Length > 0 && !l.StartsWith('#'));

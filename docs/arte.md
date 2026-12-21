@@ -33,7 +33,7 @@ Las estaciones no son colores nuevos: cambian unos caracteres por otros (`herram
 - **Las sombras se corren hacia el morado o el azul, y las luces hacia lo cálido.** Una sombra profunda usa `x`, `y`, `z` u `o`, nunca un gris neutro ni el negro. Un brillo usa `d`, `i`, `c` o `C`.
 - **Nada de sombreado de almohada:** la sombra no rodea el contorno por todos lados. Sale del volumen y de la luz de arriba a la izquierda.
 - **La trama (dithering) solo va en superficies grandes,** como el pasto o el agua, y nunca en personajes ni animales.
-- **La sombra en el suelo** es un sprite aparte (`efectos/sombra_chica` y `sombra_grande`), con píxeles opacos; el SpriteRenderer la deja semitransparente. Cuando el cuerpo salta, la sombra se queda en el suelo.
+- **La sombra en el suelo** cae hacia abajo a la derecha: la ovalada se corre 1 px (chica) o 2 px (grande), y la de una base recta o de un edificio tiene su propia hoja, que asoma 3 px bajo la base (cuarta columna de `objetos_del_catalogo.txt`). Es un sprite aparte (`efectos/sombra_chica` y `sombra_grande`), con píxeles opacos; el SpriteRenderer la deja semitransparente. Cuando el cuerpo salta, la sombra se queda en el suelo.
 
 ## Contornos
 
@@ -63,6 +63,8 @@ Una casilla mide 16×16 px. La persona es la medida: 16 px de alto. Los animales
 | Árbol | 32×32 | 29×30 | Medido en `objetos/arbol` |
 | Farol | 16×32 | 8×26 | Medido en `objetos/farol` |
 | Banca | 32×16 | 28×11 | Medido en `objetos/banca` |
+| Clínica y tienda | 48×48 y 64×64 | Todo el ancho de su huella; una puerta mide 8 a 10 de ancho y 14 a 16 de alto | Medido en `objetos/clinica` y `objetos/tienda` |
+| Baño y puesto de comida | 32×32 | Todo el ancho de su huella | Medido en `objetos/grandes_32` |
 | Comedero | 16×16 | 14×9 | Medido en `objetos/objetos` |
 | Íconos de reacción | 16×16 | 5 a 7 de lado | Medido en `efectos/iconos` |
 
