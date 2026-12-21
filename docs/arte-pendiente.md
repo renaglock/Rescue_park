@@ -70,20 +70,20 @@ GDD: quieto, caminar, comer y feliz. Propuesta, igual que Copito: quieto 2, come
 | --- | --- | --- | --- | --- | --- | --- |
 | Conejo | Bosque | 16×16 | Excavar en la tierra blanda (2–4) | 2 | 7 | Hecho: animales/copito (quieto, come, feliz y salta) |
 | Erizo | Bosque | 16×16 | Dormir de día (2) e hibernar (1) | 2 | 7 | 1 cuadro: animales/erizo_tortuga |
-| Ardilla | Bosque | 16×16 (propuesta) | Esconder una nuez (2–4) | 6 | 7 | Falta |
+| Ardilla | Bosque | 16×16 (decisión 19) | Esconder una nuez (2–4) | 6 | 7 | Falta |
 | Tortuga | Bosque | 16×16 | Asolearse en la roca (1–2) e hibernar (1); pone huevos | 2 | 7 | 1 cuadro: animales/erizo_tortuga |
-| Mapache | Bosque | 16×16 (propuesta) | Lavar la comida junto al bebedero (4), decisión 3 | 6 | 7 | Falta |
+| Mapache | Bosque | 16×16 (decisión 19) | Lavar la comida junto al bebedero (4), decisión 3 | 6 | 7 | Falta |
 | Zorro rojo | Bosque | 32×32 | Cavar bajo la cerca (2–4) | 2 | 7 | Falta |
 | Ciervo | Bosque | 32×32 | Todos los cuadros con astas y sin astas | 6 | 7 | Falta |
-| Panda rojo | Bosque | 32×32 (propuesta) | Dormir en la plataforma alta (2) | 6 | 7 | Falta |
-| Tucán | Selva | 16×16 (propuesta) | Pone huevos | 9 | 10 | Falta |
-| Capibara | Selva | 32×32 (propuesta) | Triste cuando está sola (2) | 9 | 10 | Falta |
-| Coatí | Selva | 32×32 (propuesta) | Hurgar en el basurero (2–4) | 9 | 10 | Falta |
-| Perezoso | Selva | 32×32 (propuesta) | Colgado durmiendo (2) y estresado (1) | 9 | 10 | Falta |
-| Guacamayo | Selva | 16×16 (propuesta) | Conversar con los visitantes (2–3); pone huevos | 10 | 10 | Falta |
-| Mono capuchino | Selva | 32×32 (propuesta) | Quitar un gorro (3–4) | 10 | 10 | Falta |
-| Tapir | Selva | 32×32 (propuesta) | Revolcarse en el barro (2–4) | 10 | 10 | Falta |
-| Okapi | Selva | 32×32 (propuesta) | Esconderse en la vegetación densa (2) | 10 | 10 | Falta |
+| Panda rojo | Bosque | 32×32 (decisión 19) | Dormir en la plataforma alta (2) | 6 | 7 | Falta |
+| Tucán | Selva | 16×16 (decisión 19) | Pone huevos | 9 | 10 | Falta |
+| Capibara | Selva | 32×32 (decisión 19) | Triste cuando está sola (2) | 9 | 10 | Falta |
+| Coatí | Selva | 32×32 (decisión 19) | Hurgar en el basurero (2–4) | 9 | 10 | Falta |
+| Perezoso | Selva | 32×32 (decisión 19) | Colgado durmiendo (2) y estresado (1) | 9 | 10 | Falta |
+| Guacamayo | Selva | 16×16 (decisión 19) | Conversar con los visitantes (2–3); pone huevos | 10 | 10 | Falta |
+| Mono capuchino | Selva | 32×32 (decisión 19) | Quitar un gorro (3–4) | 10 | 10 | Falta |
+| Tapir | Selva | 32×32 (decisión 19) | Revolcarse en el barro (2–4) | 10 | 10 | Falta |
+| Okapi | Selva | 32×32 (decisión 19) | Esconderse en la vegetación densa (2) | 10 | 10 | Falta |
 
 ## Objetos del catálogo
 
@@ -163,7 +163,7 @@ Faltan 40 de 63 objetos.
 | --- | --- | --- | --- | --- |
 | Suelo del santuario (pasto, flores, gastado y tierra) | 16×16 | 8 variantes | 1 | Hecho, con las 4 estaciones por paleta |
 | Camino de piedra (nivel 3) | 16×16 | 47 bordes y variantes del centro, como el de tierra | 3 | Falta |
-| Agua en invierno | 16×16 | — | 8 | Pregunta: el GDD no dice si se congela |
+| Agua congelada en invierno (decisión 20) | 16×16 | 47 bordes, sin animar | 8 | Falta |
 | Mapa del bosque: suelo, sendero, árboles del borde, rocas, troncos y los puntos de recolección | 16×16 | Pasto y agua: 2–4 | 5 | Falta; se define con el mapa |
 | Mapa de la selva: suelo, vegetación, río, lianas y los puntos de recolección | 16×16 | Agua: 2–4 | 9 | Falta; se define con el mapa |
 

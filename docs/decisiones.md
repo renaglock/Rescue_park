@@ -40,3 +40,5 @@ Son las respuestas a las preguntas que dejaron los reportes. Cuando no calzan co
 ## 21 de diciembre
 
 18. **Herramientas de arte y música.** El arte se retoca en Pixelorama y la música se produce en FL Studio, los dos instalados en el PC del proyecto. Esto reemplaza a BeepBox y jsfxr en `docs/musica.md`; la dirección musical no cambia. Lo que se genera por código sigue funcionando sin ellos, y lo hecho en ellos gana siempre.
+19. **Tamaño de las especies.** Las de recinto pequeño y las aves van en 16×16, y las de recinto mediano o grande, en 32×32, como propuso el reporte del 21: el coatí y el mono capuchino quedan en 32×32, y el mapache, la ardilla y las aves, en 16×16. El conejo, el erizo y la tortuga siguen en 16×16, y el ciervo y el zorro en 32×32, como dice el GDD.
+20. **El agua se congela en invierno.** Lo que eso cambie en el juego, si el GDD no lo dice, va como pregunta al reporte.
