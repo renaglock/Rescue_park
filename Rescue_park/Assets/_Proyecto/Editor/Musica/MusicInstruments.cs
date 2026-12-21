@@ -4,7 +4,7 @@ using System.IO;
 namespace RescueRanch.EditorTools
 {
     /// Los instrumentos de docs/musica.md: su registro (para los controles), dónde pone el bajo y los acordes, y su programa
-    /// General MIDI (para el MIDI y el SoundFont).
+    /// General MIDI (para el MIDI y el SoundFont, que elige aparte el kit de la percusión).
     public static class MusicInstruments
     {
         private static readonly Dictionary<string, MusicInstrument> All = new Dictionary<string, MusicInstrument>

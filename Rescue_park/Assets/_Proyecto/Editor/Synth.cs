@@ -19,10 +19,10 @@ namespace RescueRanch.EditorTools
             Shape(0.28f, t => (t < 0.07f ? Square(t, 988f) : Square(t, 1319f)) * 0.35f * Decay(t, 0.28f, 1.5f));
 
         /// Comer: tres mordiscos cortos de ruido.
-        public static float[] Eat() => Shape(0.36f, t => Noise(t) * 0.5f * Bite(t % 0.12f), lowPass: 0.4f);
+        public static float[] Eat() => Shape(0.36f, t => Noise(t) * Bite(t % 0.12f), lowPass: 0.4f);
 
         /// El clic de un botón: un golpecito agudo.
-        public static float[] Click() => Shape(0.03f, t => Square(t, 1800f) * 0.4f * Decay(t, 0.03f, 4f));
+        public static float[] Click() => Shape(0.03f, t => Square(t, 1800f) * 0.65f * Decay(t, 0.03f, 4f));
 
         private static float[] Shape(float seconds, Func<float, float> wave, float lowPass = 1f)
         {

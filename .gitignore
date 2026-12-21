@@ -7,3 +7,12 @@ __pycache__/
 
 # Borradores para retocar en Pixelorama; lo terminado se guarda en herramientas/arte/pixelorama, que sí va en git
 herramientas/arte/retoques/
+
+# SoundFont de la música: se baja con herramientas/musica/bajar_soundfont.ps1
+herramientas/musica/soundfonts/
+
+# Música: lo que toca el sintetizador se regenera (Rescue Ranch > Generar música)
+Rescue_park/Assets/_Proyecto/Audio/Musica/Generado/
+Rescue_park/Assets/_Proyecto/Audio/Musica/Generado.meta
+herramientas/musica/crudo/
+herramientas/musica/lmms/retoques/

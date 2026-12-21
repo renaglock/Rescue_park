@@ -83,6 +83,9 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (21 dic) Godot corta los decimales al pasar un color a 8 bits: en la paleta para Pixelorama cada valor va un cuarto de paso más arriba, o 47 se pinta como 46.
 - (21 dic) Un archivo que se escribe a mano (partituras, patrones) necesita un lector que rechace todo lo que no entiende: un nombre de capa mal escrito o una coma decimal pasaban callados y la música salía incompleta.
 - (21 dic) Los controles de una partitura no oyen que una melodía ya existe. Una revisión con oído de músico, aparte de las pruebas, encontró dos temas que sonaban a canciones conocidas.
+- (21 dic) Un control que no pudo medir tiene que decir «sin medir», nunca «100 %». El de las notas daba perfecto en 22 pistas que no miraba, y nadie lo habría notado: se descubrió callando capas a propósito. Cada control nuevo se prueba con el defecto puesto.
+- (21 dic) Un umbral comparado con toda la pista esconde lo local: un corte en la unión del loop era más chico que un ataque de guitarra. Se compara con los 50 ms de alrededor, que es lo que el oído compara.
+- (21 dic) Varios archivos que valen juntos (las capas de una pista) se escriben en una carpeta temporal y se copian al final. Y se usan solo si están todos.
 
 ## Lo que funcionó (repetirlo)
 
