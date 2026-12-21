@@ -17,6 +17,8 @@ Léelos antes de diseñar un sistema. Si algo no está en ellos o se contradicen
 | `docs/datos/especies.csv` | Las 16 especies: zona, recinto, ración, celo, gestación, crías y rasgo |
 | `docs/datos/catalogo.csv` | Los 63 objetos del modo edición: categoría, nivel, costo, atractivo, tamaño, regla y texto |
 | `docs/datos/economia.csv` | Números de la economía: visitantes, ingresos, gastos, metas por nivel y protecciones |
+| `docs/arte.md` | Biblia del arte: paleta por materiales, luz, contornos, escala, animación y especies. Léelo antes de dibujar |
+| `docs/arte-pendiente.md` | Cada sprite que falta, con su tamaño, sus cuadros y su semana |
 | `docs/guion.md` | Historia, misiones, diálogos y chistes. Los textos del juego salen de aquí |
 | `docs/musica.md` | Dirección musical, pistas, capas y cómo funciona el MusicManager |
 | `docs/privacidad.md` | Política de privacidad: el juego no recoge datos, y nada que agregues puede recogerlos |

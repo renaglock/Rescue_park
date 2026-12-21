@@ -1,0 +1,113 @@
+# Biblia del arte
+
+Cómo se dibuja todo en Rescue Ranch. Junta la "Guía de pixel art" del GDD, las maquetas (`docs/maquetas/arte/parque3.png`) y la semilla de sprites (`herramientas/arte/semilla/`). Las medidas salen de los sprites que ya existen. Lo que falta dibujar está en `docs/arte-pendiente.md`, y la rúbrica con que se revisa cada sprite, en `docs/tandas/2026-12-21.md` (pasa a `docs/calidad.md` al cerrar esa tanda).
+
+## Paleta
+
+48 colores en `herramientas/arte/sprites/paleta.txt`: un carácter por color, y `.` es transparente. La misma paleta está en `herramientas/arte/semilla/paleta_semilla.gpl`, que Pixelorama importa. No se agregan colores: si hace falta uno, se cambia uno que no se use.
+
+Cada material tiene su rampa, de oscuro a claro. Un material usa 3 o 4 tonos de su rampa, y el más oscuro es también su contorno.
+
+| Rampa | Caracteres (oscuro → claro) | Para qué |
+| --- | --- | --- |
+| Pasto | `0` `1` `2` `3` | Suelo, pasto gastado de los recintos y animales verdes |
+| Hojas | `4` `5` `6` `7` `8` | Copas de árboles, arbustos, setos, tortuga y loros verdes |
+| Tierra | `9` `a` `b` `c` `d` | Caminos, tierra blanda, pelajes marrones claros y la cara clara de muchos animales |
+| Madera | `e` `f` `g` `h` `i` | Troncos, cercas, bancas, carteles, ardilla, ciervo, capibara y coatí |
+| Agua | `j` `k` `l` `m` `n` | Estanques, arroyos, bebederos y el azul de las aves |
+| Piedra | `o` `p` `q` `r` | Rocas, faroles, basureros, mapache, tapir y perezoso |
+| Rojo | `t` `u` `v` `w` | Techos, frutas, zorro, panda rojo y guacamayo |
+| Paja y arena | `s` | Camas de paja y arena seca |
+| Contorno y sombra | `y` `x` `z` | `y` es el más oscuro (sombras proyectadas y pelaje negro), `x` el contorno de las personas y `z` el contorno de los animales blancos |
+| Blancos | `B` `A` | Nieve, pelaje blanco y el brillo más alto. `A` casi blanco, nunca blanco puro |
+| Amarillo | `D` `C` | Flores, monedas, luz de los faroles y picos |
+| Rosados y lilas | `L` `K` `E` `F` | Flores, corazones, orejas por dentro y narices |
+| Piel | `J` `I` `H` `G` | Los tonos de piel de las personas, de oscuro a claro |
+
+Las estaciones no son colores nuevos: cambian unos caracteres por otros (`herramientas/arte/sprites/estaciones.txt`). El verano aclara el pasto, el otoño lo lleva a la madera y el invierno a la piedra y la nieve.
+
+## Luz y sombra
+
+- **La luz viene de arriba a la izquierda,** igual en todos los sprites. El lado de arriba y el izquierdo llevan los tonos claros; el de abajo y el derecho, los oscuros.
+- **De 3 a 4 tonos por material:** base, sombra, luz y, si hace falta, un brillo de 1 o 2 píxeles.
+- **Las sombras se corren hacia el morado o el azul, y las luces hacia lo cálido.** Una sombra profunda usa `x`, `y`, `z` u `o`, nunca un gris neutro ni el negro. Un brillo usa `d`, `i`, `c` o `C`.
+- **Nada de sombreado de almohada:** la sombra no rodea el contorno por todos lados. Sale del volumen y de la luz de arriba a la izquierda.
+- **La trama (dithering) solo va en superficies grandes,** como el pasto o el agua, y nunca en personajes ni animales.
+- **La sombra en el suelo** es un sprite aparte (`efectos/sombra_chica` y `sombra_grande`), con píxeles opacos; el SpriteRenderer la deja semitransparente. Cuando el cuerpo salta, la sombra se queda en el suelo.
+
+## Contornos
+
+- **Personas:** `x` (ciruela), en todo el borde.
+- **Animales:** el tono más oscuro de su pelaje, nunca negro. Copito, que es blanco, usa `z`; el erizo, `e`; la tortuga, `4`.
+- **Objetos:** el tono más oscuro de su rampa. La madera usa `e`, la piedra `o` y las hojas `4`.
+- El contorno es de 1 píxel y va cerrado: no queda ningún hueco por donde se vea el fondo entre dos partes del mismo cuerpo.
+- Sin píxeles sueltos ni dientes. Una diagonal avanza en escalones parejos (1-1, 2-2), no 1-3-1.
+
+## Escala
+
+Una casilla mide 16×16 px. La persona es la medida: 16 px de alto. Los animales chicos se agrandan para que se lean, y los grandes no pasan del doble de una persona.
+
+| Qué | Cuadro | Cuerpo dentro del cuadro | De dónde sale |
+| --- | --- | --- | --- |
+| Jugador y visitantes | 16×24 | 10×16 | Medido en `personajes/jugador` |
+| Conejo (Copito) | 16×16 | 11×11 | Medido en `animales/copito` |
+| Erizo | 16×16 | 14×6 | Medido en `animales/erizo_tortuga` |
+| Tortuga | 16×16 | 11×6 | Medido en `animales/erizo_tortuga` |
+| Ardilla y mapache | 16×16 | 11 a 13 de alto con la cola | Propuesta, a la escala del conejo |
+| Tucán y guacamayo | 16×16 | 10 a 13 de alto, con la cola del guacamayo | Propuesta, a la escala del conejo |
+| Zorro, coatí y panda rojo | 32×32 | 20 a 24 de largo y 12 a 15 de alto | Propuesta: un poco más bajos que una persona |
+| Capibara | 32×32 | 22 de largo y 13 de alto | Propuesta: bajo y largo |
+| Mono capuchino y perezoso | 32×32 | 16 a 20 de alto | Propuesta: como una persona |
+| Ciervo, tapir y okapi | 32×32 | 24 a 28 de largo; el ciervo, hasta 28 de alto con las astas | Propuesta: lo más grande del parque |
+| Crías | 16×16 | La mitad del alto del adulto, con la cabeza más grande | Propuesta |
+| Árbol | 32×32 | 29×30 | Medido en `objetos/arbol` |
+| Farol | 16×32 | 8×26 | Medido en `objetos/farol` |
+| Banca | 32×16 | 28×11 | Medido en `objetos/banca` |
+| Comedero | 16×16 | 14×9 | Medido en `objetos/objetos` |
+| Íconos de reacción | 16×16 | 5 a 7 de lado | Medido en `efectos/iconos` |
+
+## Animación
+
+| Acción | Cuadros | Velocidad | Ya en el juego |
+| --- | --- | --- | --- |
+| Persona quieta (respira) | 2 | 2 por segundo | `CharacterView`: el cuadro 1 baja 1 px |
+| Persona caminando | 4 por dirección (abajo, arriba y lado) | 10 por segundo | `CharacterView` |
+| Animal quieto | 2 | 2 por segundo | `AnimalView` |
+| Animal comiendo | 2 | 4 por segundo | `AnimalView` |
+| Animal feliz | 2 | 4 por segundo | `AnimalView` |
+| Animal caminando o saltando | 4 de lado | 8 por segundo | `AnimalView` |
+| Agua | 3 | 1 cada 0,35 s | `ParkGroundView` |
+
+Reglas:
+
+- **Pies en la misma fila en todos los cuadros.** Hoy todos los personajes y animales apoyan en la última fila del cuadro. Si el cuerpo salta, sube el cuerpo y la sombra se queda.
+- **Estirar y aplastar de 1 px:** al aterrizar, el cuerpo se ensancha 1 px y baja 1 px durante un cuadro.
+- **Anticipación:** antes de un salto, un cuadro agachado (1 px más bajo).
+- **Movimiento secundario:** orejas y colas siguen al cuerpo con un cuadro de retraso.
+- **Nada de temblor:** entre dos cuadros seguidos solo cambia lo que se mueve. Un píxel que aparece y desaparece en una parte quieta es un error.
+- **"Lado" mira a la derecha.** La izquierda es el espejo, así que el dibujo no lleva nada que cambie de lado al espejarse, como una letra o un reloj en una sola muñeca.
+
+## Especies
+
+Proporciones y colores de cada animal real, llevados a la paleta. Lo que hace reconocible a la especie se dibuja aunque sea de 1 píxel; el resto se simplifica.
+
+| Especie | Lo que la hace reconocible | Colores |
+| --- | --- | --- |
+| Conejo | Orejas largas (un tercio del alto), cuerpo de pera y cola de pompón | Blanco `A` `B`, contorno `z` y orejas por dentro `E` |
+| Erizo | Bajo y ancho, púas en abanico hacia atrás y hocico en punta | Púas `e` `f` `g` con puntas `i`, cara `c` `d` y nariz `x` |
+| Ardilla | Cola tupida tan alta como el cuerpo, curvada hacia arriba, y orejas con penacho | Rojizo `g` `h`, vientre `d` y contorno `e` |
+| Tortuga | Caparazón en domo con placas, cabeza y patas cortas | Caparazón `4` `5` `6`, piel `1` `2` |
+| Mapache | Antifaz oscuro, cola con 4 o 5 anillos y patas oscuras | Gris `p` `q`, antifaz y anillos `o` `y`, borde de las orejas `A` |
+| Zorro rojo | Orejas grandes en triángulo, patas negras como medias, punta de la cola blanca y pecho blanco | Naranja `u` `v` `h`, patas `y`, punta y pecho `A` |
+| Ciervo | Patas largas y finas (la mitad del alto), cuello largo y cola corta con blanco debajo; astas que bota al final del invierno | Café `f` `g`, vientre `c`, astas `h` `i`; la cría con manchas `A` |
+| Panda rojo | Cara blanca con "lágrimas" rojizas, orejas con borde blanco, patas y vientre negros, cola anillada | Rojo ladrillo `t` `u`, cara `A`, patas `y`, anillos `u` `h` |
+| Tucán | Pico enorme (un tercio del largo) y anillo de color alrededor del ojo | Cuerpo `y` `x`, pico `C` `v` con punta `t`, garganta `A` o `C`, anillo `l` |
+| Capibara | Barril sin cola, cabeza grande y cuadrada, orejas chicas, y ojos y nariz altos | Café `f` `g` `a` |
+| Coatí | Hocico largo y móvil, cola anillada larga y levantada | Café rojizo `g` `f`, hocico `c` `d`, anillos `h` `f` |
+| Perezoso | Brazos largos con garras curvas, antifaz en los ojos y sonrisa; cuelga de las ramas | Gris café `p` `a` `b`, cara `c` `d`, antifaz `f` |
+| Guacamayo | Cola tan larga como el cuerpo, cara blanca sin plumas y pico curvo | Rojo `w` `t`, alas `C` y `k` `l`, cara `A` |
+| Mono capuchino | Gorro oscuro en la coronilla, cara y hombros claros, cola larga enroscada en la punta | Cuerpo `y` `x`, cara y hombros `d` `G` |
+| Tapir | Cuerpo pesado, trompa corta y orejas con borde blanco; la cría con rayas y manchas blancas | Gris oscuro `o` `p`, borde `A`, cría con rayas `A` sobre `f` |
+| Okapi | Patas traseras con rayas blancas de cebra, cuello largo, cabeza clara y orejas grandes | Café chocolate `e` `f`, rayas `A`, cabeza `c` `d` |
+
+Las proporciones y los colores salen de cómo es cada animal de verdad. Antes de dibujar una especie se miran fotos de referencia en la web: se miran, no se copian.
