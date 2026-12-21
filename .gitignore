@@ -1,0 +1,3 @@
+# El .gitignore de Unity vive en Rescue_park/. Aquí solo lo propio de cada PC en herramientas/.
+herramientas/rutas.local.json
+herramientas/musica/.venv/

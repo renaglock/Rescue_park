@@ -24,23 +24,23 @@ Estas reglas juntan las de las dos tandas del 19 de diciembre (`docs/tandas/2026
    - Si el push falla, pide credenciales o el modo auto lo bloquea, no lo reintentes: anótalo una vez en el reporte y sigue sin push.
 7. Anota cuánto tardó la tarea y cuántos intentos necesitó (para el reporte).
 
-Comandos:
+Comandos (`<unity>` es la ruta `unity` de `herramientas/rutas.local.json` y `<repo>`, la carpeta del repo):
 
 ```bash
 # Compilar
-"E:/Unity/Editores/6000.3.30f1/Editor/Unity.exe" -batchmode -quit -projectPath "E:/Rena/Rescue_park/Rescue_park" -logFile "E:/Rena/Rescue_park/Rescue_park/Logs/compile.log"
+"<unity>" -batchmode -quit -projectPath "<repo>/Rescue_park" -logFile "<repo>/Rescue_park/Logs/compile.log"
 # Pruebas EditMode (el comando de CLAUDE.md); para PlayMode:
-#   -testPlatform PlayMode -testResults "E:/Rena/Rescue_park/Rescue_park/Logs/tests-playmode.xml"
+#   -testPlatform PlayMode -testResults "<repo>/Rescue_park/Logs/tests-playmode.xml"
 # Un script de editor (importadores, armar escenas):
 #   -batchmode -quit -projectPath ... -executeMethod RescueRanch.EditorTools.<Clase>.<Metodo> -logFile ...
 # Capturas (PlayMode, categoría Capturas): quedan en Rescue_park/Logs/capturas/<tarea>/<nombre>_pc.png (1280×720),
 # _movil.png (844×390) y _zoom.png y _zoom_movil.png (el centro, 160×90 a ×4). Sin -nographics: hace falta la GPU.
 # Para capturar una pantalla nueva: un [UnityTest] con [Category("Capturas")] que cargue la escena (CaptureTests.Load)
 # y llame a Captures.Take("<tarea>", "<nombre>"). La corrida de PlayMode sin filtro también las toma.
-"E:/Unity/Editores/6000.3.30f1/Editor/Unity.exe" -batchmode -projectPath "E:/Rena/Rescue_park/Rescue_park" -runTests -testPlatform PlayMode -testCategory Capturas -testResults "E:/Rena/Rescue_park/Rescue_park/Logs/tests-capturas.xml" -logFile "E:/Rena/Rescue_park/Rescue_park/Logs/tests-capturas.log"
+"<unity>" -batchmode -projectPath "<repo>/Rescue_park" -runTests -testPlatform PlayMode -testCategory Capturas -testResults "<repo>/Rescue_park/Logs/tests-capturas.xml" -logFile "<repo>/Rescue_park/Logs/tests-capturas.log"
 # Cobertura: las pruebas EditMode con el paquete Code Coverage, y el porcentaje como lo cuenta calidad.md
 # (sin Scripts/Prueba ni los MonoBehaviour). El informe HTML queda en Logs/cobertura/Report/index.html.
-"E:/Unity/Editores/6000.3.30f1/Editor/Unity.exe" -batchmode -projectPath "E:/Rena/Rescue_park/Rescue_park" -runTests -testPlatform EditMode -testResults "E:/Rena/Rescue_park/Rescue_park/Logs/tests-cov.xml" -logFile "E:/Rena/Rescue_park/Rescue_park/Logs/tests-cov.log" -enableCodeCoverage -coverageResultsPath "E:/Rena/Rescue_park/Rescue_park/Logs/cobertura" -coverageOptions "generateHtmlReport;assemblyFilters:+RescueRanch;pathFilters:-**/Scripts/Prueba/**"
+"<unity>" -batchmode -projectPath "<repo>/Rescue_park" -runTests -testPlatform EditMode -testResults "<repo>/Rescue_park/Logs/tests-cov.xml" -logFile "<repo>/Rescue_park/Logs/tests-cov.log" -enableCodeCoverage -coverageResultsPath "<repo>/Rescue_park/Logs/cobertura" -coverageOptions "generateHtmlReport;assemblyFilters:+RescueRanch;pathFilters:-**/Scripts/Prueba/**"
 python herramientas/cobertura.py Rescue_park/Logs/cobertura
 ```
 

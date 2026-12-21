@@ -141,4 +141,4 @@ Lo que hace fallar la compilación o las pruebas sin que nadie mire (detalle en 
 - **Arte:** `herramientas/arte/sprites/*.txt` → `Rescue Ranch/Generar arte` → `Arte/Generado/` y `Arte/Arte.asset`. Un PNG en `Arte/Final/` gana sobre el generado.
 - **Sonido:** `Rescue Ranch/Generar sonidos` → `Audio/Efectos/*.wav` y `Audio/Mezclador.mixer`.
 - **Sensaciones:** `Datos/Sensaciones.asset` (`FeelSettings`).
-- **Builds:** `Rescue Ranch/Builds` → `E:/Rena/Builds/`.
+- **Builds:** `Rescue Ranch/Builds` → la carpeta `Builds` junto al repo.

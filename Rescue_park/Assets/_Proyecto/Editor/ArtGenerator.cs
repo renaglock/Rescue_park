@@ -19,7 +19,6 @@ namespace RescueRanch.EditorTools
         public const string GeneratedFolder = "Assets/_Proyecto/Arte/Generado";
         public const string FinalFolder = "Assets/_Proyecto/Arte/Final";
         public const string LibraryPath = "Assets/_Proyecto/Arte/Arte.asset";
-        public const string PixeloramaExe = "E:/Herramientas/Pixelorama/Pixelorama-Windows-64bit/Pixelorama.exe";
         public const int PixelsPerUnit = 16;
         private const int PreviewScale = 8;
 
@@ -82,18 +81,21 @@ namespace RescueRanch.EditorTools
         {
             var folder = Path.Combine(ArtFolder, "pixelorama");
             if (!Directory.Exists(folder)) return;
+            string exe = null;
             foreach (var pxo in Directory.GetFiles(folder, "*.pxo", SearchOption.AllDirectories))
             {
+                // La ruta se lee solo si hay algo que exportar: sin .pxo, Generar arte no necesita rutas.local.json.
+                exe ??= ToolPaths.Load().pixelorama;
                 var relative = Path.ChangeExtension(Path.GetRelativePath(folder, pxo), ".png");
                 var output = Path.GetFullPath(Path.Combine(FinalFolder, relative));
                 Directory.CreateDirectory(Path.GetDirectoryName(output));
-                if (!File.Exists(PixeloramaExe))
+                if (!File.Exists(exe))
                 {
-                    Debug.LogWarning($"[ArtGenerator] No está Pixelorama en {PixeloramaExe}: exporta {relative} a mano a {FinalFolder}");
+                    Debug.LogWarning($"[ArtGenerator] No está Pixelorama en \"{exe}\" (herramientas/rutas.local.json): exporta {relative} a mano a {FinalFolder}");
                     return;
                 }
 
-                var info = new ProcessStartInfo(PixeloramaExe, $"--headless --quit -- \"{pxo}\" --export --spritesheet --output \"{output}\"")
+                var info = new ProcessStartInfo(exe, $"--headless --quit -- \"{pxo}\" --export --spritesheet --output \"{output}\"")
                 {
                     UseShellExecute = false,
                     CreateNoWindow = true,

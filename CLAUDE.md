@@ -30,7 +30,7 @@ Tono de los textos: cálido y con humor, pero sin chistes en los momentos emotiv
 ## Estructura del repo
 
 ```text
-E:\Rena\Rescue_park\              raíz del repo; abre Claude Code aquí
+Rescue_park\                      raíz del repo; abre Claude Code aquí
   CLAUDE.md  README.md  .gitattributes
   .vscode\                        configuración de VS Code para la raíz
   docs\                           documentos de diseño y datos en CSV
@@ -42,7 +42,7 @@ E:\Rena\Rescue_park\              raíz del repo; abre Claude Code aquí
 
 ## Motor y paquetes
 
-- Unity 6000.3.30f1 (6.3 LTS), instalado en `E:\Unity\Editores\6000.3.30f1\Editor\Unity.exe`.
+- Unity 6000.3.30f1 (6.3 LTS). Las rutas de los programas en cada PC (Unity, Pixelorama, FL Studio y ffmpeg) van en `herramientas/rutas.local.json`, fuera de git: se crea copiando `herramientas/rutas.ejemplo.json` con las rutas propias. El código las lee con `Editor/ToolPaths`.
 - URP con 2D Renderer (`Assets/Settings/UniversalRP.asset` y `Renderer2D.asset`).
 - Pixel Perfect Camera en la Main Camera: 16 PPU, referencia de 320×180, Crop Frame en Letterbox y Grid Snapping en Upscale Render Texture. No cambies estos valores. La referencia es el mínimo: en el juego, `View/PixelPerfectFit` la agranda según la pantalla (`Core/PixelFit`, escala entera y resolución par), para mostrar más parque en vez de franjas negras, como pide el GDD.
 - Input System 1.20, con el Input Manager antiguo desactivado.
@@ -98,10 +98,10 @@ Assemblies: `RescueRanch` (Scripts), `RescueRanch.Editor` (Editor) y `RescueRanc
 - No edites a mano `.unity`, `.prefab` ni `.asset`, salvo cambios mínimos. Si una escena o un prefab necesita muchos pasos, crea un menú de editor (`Rescue Ranch/...`) que lo arme, o da pasos numerados y cortos.
 - Nunca edites `.csproj` ni `.slnx`: Unity los regenera.
 - Todo archivo y carpeta dentro de `Assets` tiene su `.meta`. Muévelos y súbelos juntos, y nunca borres un `.meta` solo.
-- Pruebas con Unity Test Framework en modo Edit. Con Unity cerrado puedes correrlas así:
+- Pruebas con Unity Test Framework en modo Edit. Con Unity cerrado puedes correrlas así (`<unity>` es la ruta `unity` de `herramientas/rutas.local.json` y `<repo>`, la carpeta del repo):
 
 ```bash
-"E:/Unity/Editores/6000.3.30f1/Editor/Unity.exe" -batchmode -projectPath "E:/Rena/Rescue_park/Rescue_park" -runTests -testPlatform EditMode -testResults "E:/Rena/Rescue_park/Rescue_park/Logs/tests.xml" -logFile -
+"<unity>" -batchmode -projectPath "<repo>/Rescue_park" -runTests -testPlatform EditMode -testResults "<repo>/Rescue_park/Logs/tests.xml" -logFile -
 ```
 
   Con Unity abierto ese comando falla porque el proyecto está tomado: pide que las corran en Window > General > Test Runner.
@@ -156,5 +156,5 @@ Actualiza esta lista al cerrar cada tarea grande.
   - Arte en texto (`herramientas/arte/sprites/`) que `Rescue Ranch/Generar arte` pasa a PNG y a `Arte/Arte.asset`; el parque, el jugador, Copito y los visitantes ya son pixel art.
   - UI Toolkit (`UI/*.uxml`, `UI/Tema.uss`, versión de PC y de móvil) con HUD, recuento del día, menú y opciones. Los textos salen de Localization: se escriben en `Settings/Localization/textos_ui.tsv` y `Rescue Ranch/Armar Localization` arma la tabla UI. Localization trajo Addressables (`Assets/AddressableAssetsData`).
   - Sensaciones en `Datos/Sensaciones.asset`; sonidos generados (`Rescue Ranch/Generar sonidos`) y mezclador `Audio/Mezclador.mixer` con Música, Efectos y Ambiente.
-  - Capturas para revisar lo que se ve (`-testCategory Capturas`, en `Logs/capturas/`) y builds en `E:/Rena/Builds/` con `Rescue Ranch/Builds`. 547 pruebas EditMode y 8 PlayMode. Detalle en la tanda 3 de `docs/reportes/2026-12-20.md`.
+  - Capturas para revisar lo que se ve (`-testCategory Capturas`, en `Logs/capturas/`) y builds en la carpeta `Builds` junto al repo con `Rescue Ranch/Builds`. 547 pruebas EditMode y 8 PlayMode. Detalle en la tanda 3 de `docs/reportes/2026-12-20.md`.
 - 21 dic (rama `desarrollo`): calidad (analizadores, cobertura, pruebas de arquitectura), visitantes del día en el guardado (versión 10), simulación con caminos y sueldos (sueldos en la Reserva: 1.200 al día; el juego todavía no los cobra), el personaje sin parpadeo en diagonal y la prueba de rendimiento (`Tests/PlayMode/PerformanceTests`, 100 animales y 56 visitantes a 0,57 ms por cuadro). 566 pruebas EditMode y 9 PlayMode. De `docs/tandas/2026-12-20.md` faltan la 5 (bosque), la 6 (selva), la 7 (lista de arte) y la 8 (música). Detalle en `docs/reportes/2026-12-20.md`.

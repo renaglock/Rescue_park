@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace RescueRanch.EditorTools
 {
-    /// Arma las versiones de prueba fuera del repo, en E:/Rena/Builds/ (la carpeta Builds junto a la del repo). Primero
+    /// Arma las versiones de prueba fuera del repo, en la carpeta Builds junto a la del repo. Primero
     /// construye el contenido de Addressables, que Localization usa para las tablas. En modo batch:
     /// -executeMethod RescueRanch.EditorTools.GameBuilder.BuildWindows (o BuildWeb)
     public static class GameBuilder
