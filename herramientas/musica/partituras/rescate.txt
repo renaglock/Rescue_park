@@ -1,0 +1,34 @@
+# El rescate: tensión suave, con un motivo que sube. Nunca se puede fallar, así que nunca suena a peligro de verdad.
+titulo: Rescate
+tempo: 108
+compas: 4/4
+tono: La menor
+loop: sí
+forma: A B C
+capa guitarra: guitarra volumen 0.8
+capa melodia: flauta
+capa bajo: onda_triangular volumen 0.7
+capa percusion: percusion volumen 0.5
+
+[A]
+acordes: Am | F | G | Am | Am | F | Dm | E7
+melodia: A4:4 B4:4 C5:4 E5:4 | F5:6 E5:2 C5:8 | D5:4 C5:4 B4:4 D5:4 | C5:4 B4:4 A4:8
+  | A4:4 B4:4 C5:4 E5:4 | F5:6 G5:2 A5:8 | F5:4 E5:4 D5:4 F5:4 | E5:12 -:4
+guitarra: @arpegio4_tenso
+bajo: @bajo4_largo
+percusion: @pulso4
+
+[B]
+acordes: F | G | Em | Am | F | G | Am | E7
+melodia: C5:4 D5:4 F5:6 E5:2 | D5:4 E5:4 G5:8 | G5:4 E5:4 B4:8 | C5:12 -:4
+  | C5:4 D5:4 F5:4 A5:4 | G5:6 F5:2 D5:8 | E5:4 D5:4 C5:4 A4:4 | B4:12 -:4
+guitarra: @arpegio4_tenso
+bajo: @bajo4_largo
+percusion: @pulso4
+
+[C]
+acordes: Dm | Am | F | E7
+melodia: D5:4 E5:4 F5:8 | E5:4 C5:4 A4:8 | A4:4 C5:4 F5:4 E5:4 | E5:4 D5:4 B4:8
+guitarra: @arpegio4
+bajo: @bajo4_largo
+percusion: @cascabel4

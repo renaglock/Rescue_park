@@ -81,6 +81,8 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (21 dic) Exportar directo sobre el archivo bueno y revisarlo después es tarde: si sale mal, ya se perdió. Se exporta a una carpeta temporal, se revisa y recién ahí se copia.
 - (21 dic) Un programa externo que se corre desde las pruebas usa la configuración del usuario (recientes, carpeta por defecto). Se le da una carpeta de datos propia, con la variable `APPDATA` del proceso.
 - (21 dic) Godot corta los decimales al pasar un color a 8 bits: en la paleta para Pixelorama cada valor va un cuarto de paso más arriba, o 47 se pinta como 46.
+- (21 dic) Un archivo que se escribe a mano (partituras, patrones) necesita un lector que rechace todo lo que no entiende: un nombre de capa mal escrito o una coma decimal pasaban callados y la música salía incompleta.
+- (21 dic) Los controles de una partitura no oyen que una melodía ya existe. Una revisión con oído de músico, aparte de las pruebas, encontró dos temas que sonaban a canciones conocidas.
 
 ## Lo que funcionó (repetirlo)
 

@@ -1,0 +1,18 @@
+# Subir de nivel: el sol que nace, y el parque entero lo celebra.
+titulo: Subir de nivel
+tempo: 104
+compas: 3/4
+tono: Re mayor
+loop: no
+forma: J
+capa melodia: flauta
+capa marimba: marimba volumen 0.7
+capa guitarra: guitarra volumen 0.8
+capa percusion: percusion volumen 0.6
+
+[J]
+acordes: D | G A7 | D
+melodia: F#5:2 G5:2 A5:4' D6:4 | B5:6 C#6:2 E6:4 | D6:12'
+marimba: F#4:2 G4:2 A4:2 D5:2 F#5:2 A5:2 | G5:2 D5:2 B4:2 A4:2 C#5:2 E5:2 | D5+F#5:4 A5:2 D6:6
+guitarra: D3:4 F#3+A3+D4+F#4:4 F#3+A3+D4+F#4:4 | G2:4 G3+B3+D4:2 A2:2 G3+C#4+E4:4 | D3+A3+D4+F#4:12
+percusion: cascabel:2 semilla:2 cascabel:4 cascabel:4 | cascabel:4 cascabel:4 semilla:2 semilla:2 | bombo+triangulo:12

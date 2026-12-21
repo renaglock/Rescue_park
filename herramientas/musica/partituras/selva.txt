@@ -1,0 +1,43 @@
+# La selva: la marimba manda, con percusión de madera y la flauta encima.
+titulo: Selva
+tempo: 100
+compas: 4/4
+tono: Re mayor
+loop: sí
+forma: A A2 B A2 C
+capa marimba: marimba volumen 0.8
+capa melodia: flauta volumen 0.9
+capa bajo: onda_triangular volumen 0.75
+capa percusion: percusion volumen 0.7
+
+[A]
+acordes: D | Bm | G | D | Bm | G | Em7 | A7
+melodia: D5:3 E5:3 F#5:2 A5:4 F#5:4 | E5:6 D5:2 B4:8 | D5:3 E5:3 D5:2 B4:4 D5:4 | A4:12 -:4
+  | F#5:3 E5:3 D5:2 B4:8 | D5:3 E5:3 G5:2 D5:8 | G4:4 A4:4 B4:4 D5:4 | E5:12 -:4
+marimba: @marimba4_selva
+percusion: @madera4
+bajo: @bajo4
+
+[A2]
+acordes: D | Bm | G | D | Bm | Em7 | A7 | D
+melodia: D5:3 E5:3 F#5:2 A5:4 F#5:4 | E5:6 D5:2 B4:8 | D5:3 E5:3 D5:2 B4:4 D5:4 | A4:12 -:4
+  | F#5:3 E5:3 D5:2 B4:8 | E5:3 F#5:3 G5:2 F#5:4 E5:4 | E5:4 D5:4 C#5:4 E5:4 | D5:12 -:4
+marimba: @marimba4_selva
+percusion: @madera4
+bajo: @bajo4
+
+[B]
+acordes: G | A | D | Bm | G | A | Em7 | A7
+melodia: G5:6 D5:6 B4:4 | C#5:12 -:4 | F#5:6 D5:6 A4:4 | B4:12 -:4
+  | G5:6 D5:6 B4:4 | C#5:6 D5:2 E5:8 | G5:4 F#5:4 E5:4 D5:4 | E5:12 -:4
+marimba: @marimba4_selva
+percusion: @madera4
+bajo: @bajo4
+
+[C]
+acordes: Em7 | F#m | G | A7 | Em7 | F#m | G | A7
+melodia: G4:6 A4:2 B4:8 | A4:6 B4:2 C#5:8 | B4:6 C#5:2 D5:8 | C#5:12 -:4
+  | G4:6 A4:2 B4:8 | C#5:6 B4:2 A4:8 | B4:4 C#5:4 D5:4 E5:4 | E5:12 -:4
+marimba: @marimba4
+percusion: @cascabel4
+bajo: @bajo4_largo

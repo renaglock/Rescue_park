@@ -1,0 +1,14 @@
+# Dormir: una canción de cuna corta, antes del resumen del día.
+titulo: Dormir
+tempo: 90
+compas: 3/4
+tono: Re mayor
+loop: no
+forma: J
+capa melodia: caja_de_musica
+capa colchon: colchon volumen 0.5
+
+[J]
+acordes: G | Em7 A7 | D
+melodia: B5:4 A5:4 F#5:4 | G5:4 F#5:2 E5:2 C#5:4 | D5:12
+colchon: @colchon3

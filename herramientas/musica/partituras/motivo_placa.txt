@@ -1,0 +1,12 @@
+# {Placa}: una nota grave que baja despacio, como un bostezo.
+titulo: Bostezo
+tempo: 60
+compas: 2/4
+tono: Re mayor
+loop: no
+forma: M
+capa bostezo: onda_triangular
+
+[M]
+acordes: D
+bostezo: A3:2 G#3!:0.5 G3:0.5 F#3:1 F3!:0.5 E3:0.5 D#3!:0.5 D3:2.5

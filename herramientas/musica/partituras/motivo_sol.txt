@@ -1,0 +1,12 @@
+# Las tres notas del sol que nace. Suenan con cada pista de la Reserva Aurora, y nadie explica por qué.
+titulo: El sol que nace
+tempo: 72
+compas: 3/4
+tono: Re mayor
+loop: no
+forma: M
+capa melodia: caja_de_musica
+
+[M]
+acordes: D
+melodia: F#5:4 G5:4 A5:4

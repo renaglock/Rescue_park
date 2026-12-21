@@ -1,0 +1,12 @@
+# El destello al revés: campanitas que suben y después las mismas, al revés.
+titulo: Destello al revés
+tempo: 120
+compas: 4/4
+tono: Re mayor
+loop: no
+forma: J
+capa melodia: campanitas
+
+[J]
+acordes: D
+melodia: D5:1 F#5:1 A5:1 D6:1 F#6:1 A6:2' -:1 A6:2' F#6:1 D6:1 A5:1 F#5:1 D5:2

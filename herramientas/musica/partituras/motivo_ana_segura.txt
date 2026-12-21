@@ -1,0 +1,14 @@
+# Ana cuando cura a la okapi: la misma flauta, por fin segura. Termina en casa.
+titulo: Ana segura
+tempo: 84
+compas: 4/4
+tono: Re mayor
+loop: no
+forma: M
+capa melodia: flauta
+capa guitarra: guitarra volumen 0.6
+
+[M]
+acordes: Em7 A7 | D
+melodia: E5:4 F#5:2 G5:2 F#5:4 E5:4 | D5:16
+guitarra: E2:2 G3:2 B3:2 E4:2 A2:2 G3:2 C#4:2 E4:2 | D3:2 A3:2 D4:2 F#4:10

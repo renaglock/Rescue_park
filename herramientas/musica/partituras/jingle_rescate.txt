@@ -1,0 +1,18 @@
+# Rescate logrado: el motivo que subía en La menor por fin llega, y llega a Re mayor.
+titulo: Rescate logrado
+tempo: 120
+compas: 4/4
+tono: Re mayor
+loop: no
+forma: J
+capa melodia: flauta
+capa marimba: marimba volumen 0.6
+capa guitarra: guitarra volumen 0.8
+capa percusion: percusion volumen 0.5
+
+[J]
+acordes: G A7 | D | D
+melodia: G4:2 A4:2 B4:2 D5:2 C#5:4 E5:4 | F#5:4 E5:2 D5:2 A5:8' | D5:16
+marimba: -:8 C#5:2 E5:2 A5:4 | F#5:2 A5:2 D6:4 A5:2 F#5:2 D5:4 | D5+F#5:16
+guitarra: G2:4 G3+B3+D4+G4:4 A2:4 G3+C#4+E4:4 | D3:4 F#3+A3+D4+F#4:4 A2:4 F#3+A3+D4+F#4:4 | D3+A3+D4+F#4:16
+percusion: cascabel:8 cascabel:8 | bombo:4 cascabel:4 semilla:4 cascabel:4 | triangulo:16

@@ -1,0 +1,71 @@
+# El tema de Aurora completo, para el final y los créditos. Cada vuelta suma instrumentos, y recién aquí cierra en Re.
+titulo: Reserva Aurora (final)
+tempo: 92
+compas: 3/4
+tono: Re mayor
+loop: sí
+forma: T1 T2 V T3
+capa guitarra: guitarra volumen 0.75
+capa melodia: flauta
+capa acordeon: acordeon volumen 0.85
+capa caja: caja_de_musica volumen 0.7
+capa bajo: onda_triangular volumen 0.8
+capa marimba: marimba volumen 0.55
+capa percusion: percusion volumen 0.55
+capa contracanto: acordeon volumen 0.6
+
+# La primera vuelta es la caja de música del prólogo, con la guitarra que ahora la acompaña.
+[T1]
+acordes: D | G | D | A | D | G | D | A | D | A | G | A | D | G | A7 | D
+caja: F#5:4 G5:4 A5:4 | B5:8 A5:4 | F#5:4 E5:4 D5:4 | E5:12
+  | F#5:4 G5:4 A5:4 | D6:8 B5:4 | A5:4 G5:4 F#5:4 | E5:12
+  | F#6:4 E6:4 D6:4 | C#6:8 B5:4 | B5:4 C#6:4 D6:4 | E6:12
+  | F#5:4 G5:4 A5:4 | B5:8 A5:4 | G5:4 E5:4 C#5:4 | D5:12
+guitarra: @arpegio3
+
+[T2]
+acordes: D | G | D | A | D | G | D | A | D | A | G | A | D | G | A7 | D
+melodia: F#5:4 G5:4 A5:4 | B5:8 A5:4 | F#5:4 E5:4 D5:4 | E5:10 -:2
+  | F#5:4 G5:4 A5:4 | D6:8 B5:4 | A5:4 G5:4 F#5:4 | E5:10 -:2
+  | F#6:4 E6:4 D6:4 | C#6:8 B5:4 | B5:4 C#6:4 D6:4 | E6:10 -:2
+  | F#5:4 G5:4 A5:4 | B5:8 A5:4 | G5:4 E5:4 C#5:4 | D5:10 -:2
+guitarra: @vals_tonada
+bajo: @bajo3
+marimba: @marimba3
+percusion: @percusion3
+
+# Un recuerdo en menor, antes de volver a casa.
+[V]
+acordes: Bm | F#m | G | D | Em7 | Bm | G | A7 | Bm | A | G | D | G | D/F# | Em7 | A7
+melodia: -
+caja: @cristales3
+guitarra: @arpegio3
+bajo: @bajo3_largo
+percusion: @percusion3
+contracanto: F#4:12 | A4:12 | D4:12 | F#4:12
+  | E4:12 | F#4:12 | G4:12 | E4:12
+  | F#4:12 | A4:12 | G4:12 | F#4:12
+  | G4:12 | A4:12 | G4:12 | C#4:12
+acordeon: D5:6 C#5:2 B4:4 | C#5:8 A4:4 | B4:6 A4:2 G4:4 | A4:10 -:2
+  | G4:4 A4:4 B4:4 | D5:8 B4:4 | B4:4 C#5:4 D5:4 | C#5:10 -:2
+  | D5:6 E5:2 F#5:4 | E5:8 C#5:4 | D5:6 C#5:2 B4:4 | A4:10 -:2
+  | B4:4 C#5:4 D5:4 | F#5:8 D5:4 | E5:4 D5:4 B4:4 | A4:10 -:2
+
+[T3]
+acordes: D | G | D | A | D | G | D | A | D | A | G | A | D | G | A7 | D
+melodia: F#5:4 G5:4 A5:4 | B5:8 A5:4 | F#5:4 E5:4 D5:4 | E5:10 -:2
+  | F#5:4 G5:4 A5:4 | D6:8 B5:4 | A5:4 G5:4 F#5:4 | E5:10 -:2
+  | F#6:4' E6:4 D6:4 | C#6:8 B5:4 | B5:4 C#6:4 D6:4 | E6:10 -:2
+  | F#5:4 G5:4 A5:4 | B5:8 A5:4 | G5:4 E5:4 C#5:4 | D5:12
+caja: F#5:4 G5:4 A5:4 | B5:8 A5:4 | F#5:4 E5:4 D5:4 | E5:12
+  | F#5:4 G5:4 A5:4 | D6:8 B5:4 | A5:4 G5:4 F#5:4 | E5:12
+  | F#6:4 E6:4 D6:4 | C#6:8 B5:4 | B5:4 C#6:4 D6:4 | E6:12
+  | F#5:4 G5:4 A5:4 | B5:8 A5:4 | G5:4 E5:4 C#5:4 | D5:12
+guitarra: @vals_tonada
+bajo: @bajo3
+marimba: @marimba3
+percusion: @percusion3_llena
+contracanto: D5:12 | D5:12 | A4:12 | C#5:12
+  | A4:12 | G4:12 | D5:12 | C#5:12
+  | A4:12 | E5:12 | G4:12 | C#5:12
+  | A4:12 | D5:12 | C#5:12 | F#4:12

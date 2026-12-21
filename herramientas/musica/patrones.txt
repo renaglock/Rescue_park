@@ -1,0 +1,42 @@
+# Patrones de acompañamiento, un compás cada uno: nombre, semicorcheas del compás y sus golpes separados con |.
+# Cada golpe dice qué suena, desde qué semicorchea, cuánto dura y con qué fuerza (0 a 1).
+#   b  bajo del acorde      q  la quinta en el bajo      o  el bajo una octava arriba
+#   r  rasgueo hacia abajo  s  rasgueo hacia arriba      c  acorde de tres notas juntas
+#   1 a 9  la nota n del acorde, de grave a aguda
+#   bombo, cascabel, semilla, madera, madera2, pandero, triangulo: percusión
+
+# Vals y tonada, en 3/4 (12 semicorcheas)
+vals 12: b 0 4 0.8 | r 4 3 0.5 | r 8 3 0.45
+vals_tonada 12: b 0 4 0.8 | r 4 2 0.5 | s 6 2 0.3 | r 8 2 0.45 | s 10 2 0.3
+arpegio3 12: b 0 11 0.75 | 1 2 9 0.45 | 3 4 4 0.5 | 2 6 4 0.42 | 4 8 4 0.5 | 2 10 2 0.36
+arpegio3_lento 12: b 0 11 0.7 | 2 4 7 0.45 | 3 8 4 0.45
+bajo3 12: b 0 7 0.8 | q 8 3 0.55
+bajo3_largo 12: b 0 11 0.75
+marimba3 12: 2 4 2 0.45 | 4 6 2 0.35 | 3 8 2 0.45 | 4 10 2 0.35
+acordeon3 12: b 0 3 0.55 | c 4 3 0.4 | c 8 3 0.35
+colchon3 12: b 0 12 0.4 | c 0 12 0.4
+percusion3 12: bombo 0 3 0.5 | cascabel 4 2 0.3 | cascabel 8 2 0.3
+percusion3_llena 12: bombo 0 3 0.55 | semilla 2 1 0.2 | cascabel 4 2 0.35 | semilla 6 1 0.2 | cascabel 8 2 0.35 | semilla 10 1 0.25
+cristales3 12: 5 0 6 0.35 | 3 6 5 0.3
+
+# Tonada en 6/8 (12 semicorcheas, dos pulsos: 0 y 6)
+tonada 12: b 0 2 0.8 | r 2 2 0.4 | s 4 2 0.35 | q 6 2 0.65 | r 8 2 0.4 | s 10 2 0.35
+tonada_suave 12: b 0 5 0.7 | 1 2 4 0.4 | 3 4 2 0.42 | q 6 5 0.55 | 4 8 2 0.42 | 2 10 2 0.36
+bajo68 12: b 0 5 0.8 | q 6 4 0.6 | b 10 2 0.45
+
+# En 4/4 (16 semicorcheas)
+rasgueo 16: b 0 4 0.8 | r 4 2 0.45 | s 6 2 0.3 | q 8 4 0.65 | r 12 2 0.45 | s 14 2 0.3
+arpegio4 16: b 0 7 0.75 | 1 2 5 0.45 | 2 4 4 0.5 | 3 6 2 0.45 | q 8 7 0.6 | 4 10 4 0.5 | 2 12 2 0.4 | 3 14 2 0.42
+arpegio4_tenso 16: b 0 3 0.8 | 3 2 2 0.45 | 2 4 2 0.42 | 1 6 2 0.42 | b 8 2 0.7 | 1 10 2 0.42 | 2 12 2 0.45 | 3 14 2 0.5
+bajo4 16: b 0 5 0.85 | b 6 2 0.5 | q 8 5 0.7 | b 14 2 0.45
+bajo4_largo 16: b 0 7 0.8 | q 8 7 0.6
+marimba4 16: 1 0 3 0.5 | 3 4 2 0.42 | 4 6 2 0.35 | 2 8 3 0.45 | 4 12 2 0.4 | 3 14 2 0.35
+marimba4_selva 16: 1 0 2 0.6 | 3 3 2 0.45 | 4 6 2 0.55 | 2 8 2 0.45 | 4 11 2 0.5 | 3 14 2 0.4
+percusion4 16: bombo 0 4 0.55 | semilla 2 1 0.22 | cascabel 4 2 0.3 | semilla 6 1 0.22 | bombo 8 3 0.4 | semilla 10 1 0.22 | cascabel 12 2 0.3 | semilla 14 1 0.25
+cascabel4 16: cascabel 4 2 0.32 | semilla 8 1 0.2 | cascabel 12 2 0.3
+madera4 16: madera 0 1 0.45 | madera2 3 1 0.35 | madera 6 1 0.4 | bombo 8 3 0.4 | madera2 10 1 0.35 | madera 12 1 0.4 | semilla 14 1 0.25
+pulso4 16: bombo 0 3 0.5 | semilla 4 1 0.25 | bombo 6 2 0.3 | semilla 8 1 0.25 | semilla 12 1 0.3 | madera 14 1 0.3
+
+# Polca, en 2/4 (8 semicorcheas)
+polca 8: b 0 2 0.8 | c 2 1.5 0.4 | q 4 2 0.65 | c 6 1.5 0.4
+polca_bajo 8: b 0 2 0.85 | q 4 2 0.7

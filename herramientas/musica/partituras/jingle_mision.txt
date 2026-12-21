@@ -1,0 +1,16 @@
+# Misión cumplida: tres notas que suben y una que se queda, contenta.
+titulo: Misión cumplida
+tempo: 108
+compas: 4/4
+tono: Re mayor
+loop: no
+forma: J
+capa melodia: onda_cuadrada volumen 0.8
+capa marimba: marimba volumen 0.7
+capa guitarra: guitarra volumen 0.8
+
+[J]
+acordes: G A7 | D
+melodia: B4:2 D5:2 G5:4 A5:2 B5:2 C#6:4 | D6:16'
+marimba: G4+B4:4 D5:4 A4+C#5:4 E5:4 | D5+F#5:4 A5:2 D6:10
+guitarra: G2:4 G3+B3+D4+G4:4 A2:4 G3+C#4+E4:4 | D3+A3+D4+F#4:16

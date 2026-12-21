@@ -1,0 +1,16 @@
+# El prólogo: la primera mitad del tema en caja de música, cortada en Mi sin resolver, igual que la reja.
+titulo: Veinte años antes
+tempo: 72
+compas: 3/4
+tono: Re mayor
+loop: no
+forma: P
+capa melodia: caja_de_musica
+capa acompanamiento: caja_de_musica volumen 0.45
+
+[P]
+acordes: D | G | D | A | D | G | D | A
+melodia: F#5:4 G5:4 A5:4 | B5:8 A5:4 | F#5:4 E5:4 D5:4 | E5:12
+  | F#5:4 G5:4 A5:4 | D6:8 B5:4 | A5:4 G5:4 F#5:4 | E5:12
+acompanamiento: D4:4 A4:8 | G4:4 B4:8 | D4:4 A4:8 | C#4:4 A4:8
+  | D4:4 A4:8 | G4:4 B4:8 | D4:4 A4:8 | C#4:4 A4:8

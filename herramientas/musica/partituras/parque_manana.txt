@@ -1,0 +1,39 @@
+# La mañana dorada: una tonada tranquila.
+titulo: Parque, mañana
+tempo: 96
+compas: 6/8
+tono: Sol mayor
+loop: sí
+capas: separadas
+forma: A A2 B A C A2
+capa guitarra: guitarra volumen 0.8
+capa melodia: flauta estaciones
+capa bajo: onda_triangular nivel 2 volumen 0.8
+
+[A]
+acordes: G | C | G | D | G | C | D7 | G
+melodia: B4:2 C5:2 D5:2 G5:4 D5:2 | E5:4 D5:2 C5:6 | B4:2 C5:2 D5:2 B4:4 G4:2 | A4:10 -:2
+  | B4:2 C5:2 D5:2 G5:4 D5:2 | C5:4 D5:2 E5:4 G5:2 | F#5:4 D5:4 C5:4 | B4:4 A4:2 G4:4 -:2
+guitarra: @tonada
+bajo: @bajo68
+
+[A2]
+acordes: G | Em | C | D | G | C | D7 | G
+melodia: G5:6 F#5:4 E5:2 | E5:4 D5:2 B4:6 | C5:4 D5:2 E5:4 G5:2 | F#5:4 E5:2 D5:4 -:2
+  | G5:6 F#5:4 E5:2 | E5:4 F#5:2 G5:6 | D5:4 C5:4 A4:4 | G4:10 -:2
+guitarra: @tonada
+bajo: @bajo68
+
+[B]
+acordes: C | G/B | Am | G | C | G/B | A7! | D7
+melodia: E5:6 E5:4 F#5:2 | G5:6 D5:6 | C5:4 D5:2 E5:4 C5:2 | D5:10 -:2
+  | E5:6 E5:4 F#5:2 | G5:6 B5:4 A5:2 | G5:4 E5:4 C#5!:4 | D5:10 -:2
+guitarra: @vals_tonada
+bajo: @bajo68
+
+[C]
+acordes: Em | Bm | C | G | Am | Em | C | D7
+melodia: B4:8 C5:2 B4:2 | D5:6 B4:6 | C5:4 B4:2 C5:4 E5:2 | D5:10 -:2
+  | C5:4 B4:2 A4:4 C5:2 | B4:6 G4:4 A4:2 | E5:4 D5:2 C5:4 B4:2 | A4:10 -:2
+guitarra: @tonada_suave
+bajo: @bajo68

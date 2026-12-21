@@ -1,0 +1,12 @@
+# Rosa: el comienzo del tema de su mamá, pero al revés.
+titulo: Rosa
+tempo: 84
+compas: 3/4
+tono: Re mayor
+loop: no
+forma: M
+capa melodia: guitarra
+
+[M]
+acordes: D
+melodia: A4:4 G4:4 D4+F#4:4

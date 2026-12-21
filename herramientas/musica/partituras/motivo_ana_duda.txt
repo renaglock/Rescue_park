@@ -1,0 +1,14 @@
+# Ana cuando duda: un toc-toc nervioso y una flauta que no se decide.
+titulo: Ana duda
+tempo: 100
+compas: 4/4
+tono: Re mayor
+loop: no
+forma: M
+capa toctoc: percusion volumen 0.3
+capa melodia: flauta volumen 0.8
+
+[M]
+acordes: Em7 A7
+toctoc: madera:1 madera:1 -:1 madera:1 -:12
+melodia: -:5 E5:1 -:1 E5:1 F#5:2 E5:1, -:1 C#5:4,
