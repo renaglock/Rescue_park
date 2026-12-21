@@ -16,6 +16,22 @@ namespace RescueRanch.View
             return new Vector2(1f / y, y);
         }
 
+        // En diagonal, un eje tiene que ganar por este factor para cambiar la dirección.
+        private const float DiagonalBand = 1.5f;
+
+        /// Hacia dónde mira quien se movió delta: 0 abajo, 1 de lado (flip: a la izquierda), 2 arriba. En diagonal sigue
+        /// mirando a donde miraba si esa dirección es parte del movimiento, y si no, de lado: comparar dx con dy lo haría
+        /// saltar entre lado y arriba en cada cuadro, porque el redondeo cambia cuál es mayor.
+        public static (int direction, bool flip) Facing(Vector2 delta, int direction, bool flip)
+        {
+            var ax = Mathf.Abs(delta.x);
+            var ay = Mathf.Abs(delta.y);
+            if (ax > ay * DiagonalBand) return (1, delta.x < 0f);
+            if (ay > ax * DiagonalBand) return (delta.y > 0f ? 2 : 0, false);
+            var keeps = direction == 1 ? flip == delta.x < 0f : direction == 2 ? delta.y > 0f : delta.y < 0f;
+            return keeps ? (direction, flip) : (1, delta.x < 0f);
+        }
+
         /// El rebote al caminar: siempre hacia arriba, de 0 a height, redondeado a píxeles enteros.
         public static float Bob(float time, float speed, float height) => SnapToPixel(Mathf.Abs(Mathf.Sin(time * speed * Mathf.PI)) * height);
 

@@ -18,6 +18,32 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void Facing_StraightMoves_LookWhereTheyGo()
+        {
+            Assert.AreEqual((1, false), Feel.Facing(new Vector2(1f, 0f), 0, false));
+            Assert.AreEqual((1, true), Feel.Facing(new Vector2(-1f, 0.1f), 0, false));
+            Assert.AreEqual((2, false), Feel.Facing(new Vector2(0.1f, 1f), 1, true));
+            Assert.AreEqual((0, false), Feel.Facing(new Vector2(0f, -1f), 2, false));
+        }
+
+        [Test]
+        public void Facing_Diagonal_DoesNotFlickerWithRounding()
+        {
+            // Arriba + derecha con teclado: dx y dy son casi iguales y el redondeo cambia cuál gana en cada cuadro.
+            var facing = Feel.Facing(new Vector2(0.70711f, 0.70710f), 0, false);
+            Assert.AreEqual((1, false), facing, "Desde quieto mira de lado");
+            for (var i = 0; i < 20; i++)
+            {
+                var jitter = i % 2 == 0 ? 1e-5f : -1e-5f;
+                facing = Feel.Facing(new Vector2(0.70710f + jitter, 0.70710f - jitter), facing.direction, facing.flip);
+                Assert.AreEqual((1, false), facing);
+            }
+
+            Assert.AreEqual((2, false), Feel.Facing(new Vector2(0.7f, 0.7f), 2, false), "Si ya iba hacia arriba, sigue mirando arriba");
+            Assert.AreEqual((1, false), Feel.Facing(new Vector2(0.7f, 0.7f), 1, true), "Mirando a la izquierda y yendo a la derecha, se da vuelta");
+        }
+
+        [Test]
         public void Bob_StaysOnWholePixelsAndNeverGoesBelowTheGround()
         {
             for (var t = 0f; t < 2f; t += 0.013f)

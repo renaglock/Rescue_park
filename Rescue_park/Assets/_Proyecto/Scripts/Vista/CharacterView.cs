@@ -68,16 +68,9 @@ namespace RescueRanch.View
             IsWalking = delta.sqrMagnitude > 1e-8f;
             if (IsWalking)
             {
-                if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
-                {
-                    _direction = 1;
-                    _body.flipX = delta.x < 0f;
-                }
-                else
-                {
-                    _direction = delta.y > 0f ? 2 : 0;
-                    _body.flipX = false;
-                }
+                var (direction, flip) = Feel.Facing(delta, _direction, _body.flipX);
+                _direction = direction;
+                _body.flipX = flip;
             }
 
             _time += deltaTime;
