@@ -38,21 +38,14 @@ namespace RescueRanch.Game
             Level = loaded.Progress;
             Gifts = loaded.Gifts;
             _animals = loaded.Animals;
-            // Una especie que ya no existe (datos cambiados o partida editada a mano) no se puede simular: el animal se descarta.
-            foreach (var lost in _animals.Where(a => !content.HasSpecies(a.speciesId)).ToList())
-            {
-                _animals.Remove(lost);
-                loaded.Repairs.Add($"{lost.name} (#{lost.id}): la especie {lost.speciesId} no existe, se descarta");
-            }
+            DropLostSpecies(content, _animals, loaded.Repairs);
 
             Editor = new ParkEditor(Grid, Wallet, Gifts) { EnclosureHasAnimals = id => _animals.Any(a => a.enclosureId == id) };
             Forage = new ForageSystem(Clock, content.Economy, loaded.Backpack, loaded.Forest, loaded.Jungle);
             Missions = new MissionSystem(content.Missions);
             Neighbors = new NeighborSystem(content.Neighbors, content.Economy);
             Employees = new EmployeeSystem(content.Economy);
-            if (Missions.Load(loaded.Missions) > 0) loaded.Repairs.Add("Misiones: se descartaron datos inválidos");
-            if (Neighbors.Load(loaded.Neighbors) > 0) loaded.Repairs.Add("Vecinos: se descartaron datos inválidos");
-            if (Employees.Load(loaded.Employees) > 0) loaded.Repairs.Add("Empleados: se descartaron datos inválidos");
+            LoadProgress(loaded);
             Days = new DayCycle(Grid, Wallet, Forage.Backpack, Neighbors, Level, Cleaning, _animals, content.Species, content.Animals, content.Economy, DaySeed);
             Crowd = new VisitorCrowd(Grid, content.Economy);
             Missions.Refresh(Level.Level, 0);
@@ -63,6 +56,32 @@ namespace RescueRanch.Game
                 while (Missions.IsOpen(1)) Missions.Advance(1);
             }
 
+            ConnectSystems();
+            OnParkChanged(null);
+            if (IsOpenHour(Clock.Hour)) OpenToday();
+        }
+
+        // Una especie que ya no existe (datos cambiados o partida editada a mano) no se puede simular: el animal se descarta.
+        private static void DropLostSpecies(GameContent content, List<AnimalState> animals, List<string> repairs)
+        {
+            foreach (var lost in animals.Where(a => !content.HasSpecies(a.speciesId)).ToList())
+            {
+                animals.Remove(lost);
+                repairs.Add($"{lost.name} (#{lost.id}): la especie {lost.speciesId} no existe, se descarta");
+            }
+        }
+
+        private void LoadProgress(LoadedGame loaded)
+        {
+            if (Missions.Load(loaded.Missions) > 0) loaded.Repairs.Add("Misiones: se descartaron datos inválidos");
+            if (Neighbors.Load(loaded.Neighbors) > 0) loaded.Repairs.Add("Vecinos: se descartaron datos inválidos");
+            if (Employees.Load(loaded.Employees) > 0) loaded.Repairs.Add("Empleados: se descartaron datos inválidos");
+        }
+
+        // Los sistemas no se llaman entre sí: la partida escucha sus eventos y los conecta. Vive lo mismo que ellos, así que
+        // nunca se desuscribe.
+        private void ConnectSystems()
+        {
             Clock.Advanced += OnAdvanced;
             Clock.HourChanged += OnHourChanged;
             Clock.DayChanged += OnDayChanged;
@@ -72,8 +91,6 @@ namespace RescueRanch.Game
             Editor.ItemPlaced += OnParkChanged;
             Editor.ItemRemoved += OnParkChanged;
             Editor.ItemMoved += OnItemMoved;
-            OnParkChanged(null);
-            if (IsOpenHour(Clock.Hour)) OpenToday();
         }
 
         /// Se cerró un día (a medianoche, durmiendo o despierto): el recuento.

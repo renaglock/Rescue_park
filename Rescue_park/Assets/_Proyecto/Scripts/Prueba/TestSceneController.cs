@@ -116,7 +116,6 @@ namespace RescueRanch.Playtest
                 EnclosureCell = _enclosureCell,
                 FirstAnimalSpecies = _rabbitSpecies.Id
             });
-            // shortcut: la escena solo dibuja al primer animal; los rescatados necesitan su vista (tanda de rescates).
             Rabbit = Session.Animals.Count > 0 ? Session.Animals[0] : null;
             _rabbitView = _rabbit.GetComponent<AnimalView>();
             _ground.Bind(Session);

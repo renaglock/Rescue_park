@@ -122,16 +122,7 @@ namespace RescueRanch.EditorTools
         {
             var final = Path.Combine(FinalFolder, sheet.Name + ".png").Replace('\\', '/');
             var path = File.Exists(final) ? final : Path.Combine(GeneratedFolder, sheet.Name + ".png").Replace('\\', '/');
-            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-            importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Multiple;
-            importer.spritePixelsPerUnit = PixelsPerUnit;
-            importer.filterMode = FilterMode.Point;
-            importer.textureCompression = TextureImporterCompression.Uncompressed;
-            importer.mipmapEnabled = false;
-            importer.alphaIsTransparency = true;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            importer.SaveAndReimport();
+            var importer = ConfigureImporter(path);
 
             var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             var columns = Mathf.Max(1, texture.width / sheet.FrameWidth);
@@ -142,22 +133,7 @@ namespace RescueRanch.EditorTools
             provider.InitSpriteEditorDataProvider();
             // Se conservan los ids de los cuadros que ya existían: las escenas y los assets que los usan no se rompen.
             var oldIds = provider.GetSpriteRects().GroupBy(r => r.name).ToDictionary(g => g.Key, g => g.First().spriteID);
-            var rects = new List<SpriteRect>();
-            for (var i = 0; i < sheet.Frames.Count; i++)
-            {
-                if (sheet.Frames[i] == "-") continue;
-                var row = i / columns;
-                var name = $"{prefix}_{sheet.Frames[i]}";
-                rects.Add(new SpriteRect
-                {
-                    name = name,
-                    spriteID = oldIds.TryGetValue(name, out var id) ? id : GUID.Generate(),
-                    rect = new Rect(i % columns * sheet.FrameWidth, texture.height - (row + 1) * sheet.FrameHeight, sheet.FrameWidth, sheet.FrameHeight),
-                    alignment = sheet.PivotBottom ? SpriteAlignment.BottomCenter : SpriteAlignment.Center,
-                    pivot = sheet.PivotBottom ? new Vector2(0.5f, 0f) : new Vector2(0.5f, 0.5f)
-                });
-            }
-
+            var rects = FrameRects(sheet, texture.height, columns, prefix, oldIds);
             provider.SetSpriteRects(rects.ToArray());
             provider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(rects.Select(r => new SpriteNameFileIdPair(r.name, r.spriteID)));
             provider.Apply();
@@ -170,6 +146,44 @@ namespace RescueRanch.EditorTools
                 frames = sheet.Frames.ToArray(),
                 sprites = sheet.Frames.Select(f => sprites.TryGetValue($"{prefix}_{f}", out var s) ? s : null).ToArray()
             };
+        }
+
+        // GDD: 16 PPU, Point, sin compresión ni mipmaps, recortado en cuadros.
+        private static TextureImporter ConfigureImporter(string path)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.spritePixelsPerUnit = PixelsPerUnit;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.SaveAndReimport();
+            return importer;
+        }
+
+        // Un rectángulo por cuadro con nombre ("-" es un hueco), de arriba a la izquierda, con el pivote de la hoja.
+        private static List<SpriteRect> FrameRects(PixelSheet sheet, int textureHeight, int columns, string prefix, Dictionary<string, GUID> oldIds)
+        {
+            var rects = new List<SpriteRect>();
+            for (var i = 0; i < sheet.Frames.Count; i++)
+            {
+                if (sheet.Frames[i] == "-") continue;
+                var row = i / columns;
+                var name = $"{prefix}_{sheet.Frames[i]}";
+                rects.Add(new SpriteRect
+                {
+                    name = name,
+                    spriteID = oldIds.TryGetValue(name, out var id) ? id : GUID.Generate(),
+                    rect = new Rect(i % columns * sheet.FrameWidth, textureHeight - (row + 1) * sheet.FrameHeight, sheet.FrameWidth, sheet.FrameHeight),
+                    alignment = sheet.PivotBottom ? SpriteAlignment.BottomCenter : SpriteAlignment.Center,
+                    pivot = sheet.PivotBottom ? new Vector2(0.5f, 0f) : new Vector2(0.5f, 0.5f)
+                });
+            }
+
+            return rects;
         }
 
         private static ArtLibrary.ItemArt[] ItemArt() =>

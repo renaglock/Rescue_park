@@ -94,30 +94,41 @@ namespace RescueRanch.Sanctuary
                 hours = 0f; // el resto de este paso lo pasa eligiendo a dónde ir
             }
 
-            if (visitor.Path == null)
-            {
-                // La visita incluye la vuelta: va a otro destino solo si le alcanza para ir, mirarlo y volver a la entrada.
-                // Si el sorteado queda lejos, prueba con el más cercano; si ninguno alcanza, se va.
-                var hoursLeft = visitor.LeaveAtHour - hour - _settings.lookHours;
-                var target = _targets.Count == 0 ? null : PickTarget(visitor);
-                if (target != null && Trip(visitor, target) >= hoursLeft)
-                {
-                    target = null;
-                    var shortest = float.MaxValue;
-                    foreach (var other in _targets)
-                    {
-                        var trip = Trip(visitor, other);
-                        if (other.Id != visitor.TargetId && trip < shortest && trip < hoursLeft) (target, shortest) = (other, trip);
-                    }
-                }
+            if (visitor.Path == null && !ChooseNext(visitor, hour)) return true; // sin ruta posible: se va
+            if (!Walk(visitor, hours * _settings.visitorWalkCellsPerHour)) return false;
+            if (visitor.IsLeaving) return true;
+            visitor.Path = null;
+            visitor.LookingHours = _settings.lookHours;
+            return false;
+        }
 
-                Route(visitor, target);
-                // Con la ruta real (los caminos pueden dar vueltas): si no le alcanza para ir, mirar y volver, se va.
-                if (target != null && visitor.Path != null && !FitsInTheVisit(visitor.Path, hoursLeft)) Route(visitor, null);
-                if (visitor.Path == null) return true; // sin ruta posible: se va
+        // Elige el próximo destino y su ruta; false si no hay ninguna posible.
+        private bool ChooseNext(Visitor visitor, float hour)
+        {
+            // La visita incluye la vuelta: va a otro destino solo si le alcanza para ir, mirarlo y volver a la entrada.
+            // Si el sorteado queda lejos, prueba con el más cercano; si ninguno alcanza, se va.
+            var hoursLeft = visitor.LeaveAtHour - hour - _settings.lookHours;
+            var target = _targets.Count == 0 ? null : PickTarget(visitor);
+            if (target != null && Trip(visitor, target) >= hoursLeft)
+            {
+                target = null;
+                var shortest = float.MaxValue;
+                foreach (var other in _targets)
+                {
+                    var trip = Trip(visitor, other);
+                    if (other.Id != visitor.TargetId && trip < shortest && trip < hoursLeft) (target, shortest) = (other, trip);
+                }
             }
 
-            var move = hours * _settings.visitorWalkCellsPerHour;
+            Route(visitor, target);
+            // Con la ruta real (los caminos pueden dar vueltas): si no le alcanza para ir, mirar y volver, se va.
+            if (target != null && visitor.Path != null && !FitsInTheVisit(visitor.Path, hoursLeft)) Route(visitor, null);
+            return visitor.Path != null;
+        }
+
+        // Avanza move casillas por su ruta; true si llegó al final.
+        private static bool Walk(Visitor visitor, float move)
+        {
             while (visitor.PathIndex < visitor.Path.Count)
             {
                 var next = (Vector2)visitor.Path[visitor.PathIndex];
@@ -133,10 +144,7 @@ namespace RescueRanch.Sanctuary
                 visitor.PathIndex++;
             }
 
-            if (visitor.IsLeaving) return true;
-            visitor.Path = null;
-            visitor.LookingHours = _settings.lookHours;
-            return false;
+            return true;
         }
 
         private bool FitsInTheVisit(List<Vector2Int> path, float hoursLeft)

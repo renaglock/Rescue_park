@@ -21,35 +21,55 @@ namespace RescueRanch.EditorTools
         [MenuItem("Rescue Ranch/Armar Localization")]
         public static void Build()
         {
-            var settings = LocalizationEditorSettings.ActiveLocalizationSettings;
-            if (settings == null)
-            {
-                settings = AssetDatabase.LoadAssetAtPath<LocalizationSettings>($"{Folder}/Localization Settings.asset");
-                if (settings == null)
-                {
-                    settings = ScriptableObject.CreateInstance<LocalizationSettings>();
-                    AssetDatabase.CreateAsset(settings, $"{Folder}/Localization Settings.asset");
-                }
-
-                LocalizationEditorSettings.ActiveLocalizationSettings = settings;
-            }
-
+            var settings = Settings();
             // El juego empieza en español aunque el sistema esté en otro idioma: es el único idioma por ahora.
             foreach (var selector in settings.GetStartupLocaleSelectors().OfType<SpecificLocaleSelector>()) selector.LocaleId = new LocaleIdentifier(LocaleCode);
             EditorUtility.SetDirty(settings);
 
-            var locale = LocalizationEditorSettings.GetLocales().FirstOrDefault(l => l.Identifier.Code == LocaleCode);
-            if (locale == null)
-            {
-                locale = Locale.CreateLocale(LocaleCode);
-                AssetDatabase.CreateAsset(locale, $"{Folder}/Español ({LocaleCode}).asset");
-                LocalizationEditorSettings.AddLocale(locale);
-            }
-
+            var locale = Spanish();
             var collection = LocalizationEditorSettings.GetStringTableCollection(TableName);
             if (collection == null) collection = LocalizationEditorSettings.CreateStringTableCollection(TableName, Folder);
             var table = collection.GetTable(locale.Identifier) as UnityEngine.Localization.Tables.StringTable;
             if (table == null) table = collection.AddNewTable(locale.Identifier) as UnityEngine.Localization.Tables.StringTable;
+            var count = Fill(table);
+
+            collection.SetPreloadTableFlag(true);
+            EditorUtility.SetDirty(table);
+            EditorUtility.SetDirty(table.SharedData);
+            EditorUtility.SetDirty(collection);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[LocalizationBuilder] Tabla {TableName} ({LocaleCode}) con {count} textos");
+        }
+
+        // Los ajustes de Localization del proyecto; si no hay, los crea en la carpeta de Settings.
+        private static LocalizationSettings Settings()
+        {
+            var settings = LocalizationEditorSettings.ActiveLocalizationSettings;
+            if (settings != null) return settings;
+            settings = AssetDatabase.LoadAssetAtPath<LocalizationSettings>($"{Folder}/Localization Settings.asset");
+            if (settings == null)
+            {
+                settings = ScriptableObject.CreateInstance<LocalizationSettings>();
+                AssetDatabase.CreateAsset(settings, $"{Folder}/Localization Settings.asset");
+            }
+
+            LocalizationEditorSettings.ActiveLocalizationSettings = settings;
+            return settings;
+        }
+
+        private static Locale Spanish()
+        {
+            var locale = LocalizationEditorSettings.GetLocales().FirstOrDefault(l => l.Identifier.Code == LocaleCode);
+            if (locale != null) return locale;
+            locale = Locale.CreateLocale(LocaleCode);
+            AssetDatabase.CreateAsset(locale, $"{Folder}/Español ({LocaleCode}).asset");
+            LocalizationEditorSettings.AddLocale(locale);
+            return locale;
+        }
+
+        // Copia textos_ui.tsv a la tabla (clave<TAB>texto; # comenta). Devuelve cuántos textos tiene.
+        private static int Fill(UnityEngine.Localization.Tables.StringTable table)
+        {
             var count = 0;
             foreach (var line in File.ReadAllLines(SourcePath).Where(l => l.Length > 0 && !l.StartsWith('#')))
             {
@@ -60,12 +80,7 @@ namespace RescueRanch.EditorTools
                 count++;
             }
 
-            collection.SetPreloadTableFlag(true);
-            EditorUtility.SetDirty(table);
-            EditorUtility.SetDirty(table.SharedData);
-            EditorUtility.SetDirty(collection);
-            AssetDatabase.SaveAssets();
-            Debug.Log($"[LocalizationBuilder] Tabla {TableName} ({LocaleCode}) con {count} textos");
+            return count;
         }
     }
 }

@@ -43,37 +43,45 @@ namespace RescueRanch.View
             _frame++;
             VisibleIcons = 0;
             for (var i = 0; i < visitors.Count; i++)
-            {
-                var visitor = visitors[i];
-                // Los pies van un poco bajo el centro de la casilla del camino.
-                var position = new Vector3(visitor.Position.x + 0.5f, visitor.Position.y + 0.3f, 0f);
-                if (!_slots.TryGetValue(visitor, out var slot))
-                {
-                    slot = _free.Count > 0 ? _free.Pop() : NewSlot();
-                    slot.View.gameObject.SetActive(true);
-                    slot.View.transform.localPosition = position;
-                    slot.View.Teleport();
-                    slot.IconAge = float.MaxValue;
-                    _slots[visitor] = slot;
-                }
+                if (Draw(visitors[i])) VisibleIcons++;
+            ReleaseGone();
+            ActiveCount = visitors.Count;
+        }
 
-                slot.Frame = _frame;
+        // Ubica al visitante, lo hace rebotar al caminar y anima su corazón. Devuelve si el corazón se ve.
+        private bool Draw(Visitor visitor)
+        {
+            // Los pies van un poco bajo el centro de la casilla del camino.
+            var position = new Vector3(visitor.Position.x + 0.5f, visitor.Position.y + 0.3f, 0f);
+            if (!_slots.TryGetValue(visitor, out var slot))
+            {
+                slot = _free.Count > 0 ? _free.Pop() : NewSlot();
+                slot.View.gameObject.SetActive(true);
                 slot.View.transform.localPosition = position;
-                var bob = slot.View.IsWalking ? Feel.Bob(Time.time + slot.Number * 0.17f, _feel.bobSpeed, _feel.bobHeight) : 0f;
-                slot.View.Body.transform.localPosition = new Vector3(0f, bob, 0f);
-                // El corazón sale al empezar a mirar y se apaga solo.
-                if (!visitor.IsLooking) slot.IconAge = float.MaxValue;
-                else if (slot.IconAge == float.MaxValue) slot.IconAge = 0f;
-                if (slot.IconAge < float.MaxValue) slot.IconAge += Time.deltaTime;
-                var (rise, alpha) = Feel.Reaction(slot.IconAge, _feel.likeSeconds, 0.5f);
-                slot.Icon.enabled = slot.IconAge < _feel.likeSeconds;
-                if (!slot.Icon.enabled) continue;
-                VisibleIcons++;
-                slot.Icon.transform.localPosition = new Vector3(0f, 1.6f + rise, 0f);
-                slot.Icon.color = new Color(1f, 1f, 1f, alpha);
+                slot.View.Teleport();
+                slot.IconAge = float.MaxValue;
+                _slots[visitor] = slot;
             }
 
-            // Los que no aparecieron en este cuadro ya se fueron: su vista vuelve al pozo.
+            slot.Frame = _frame;
+            slot.View.transform.localPosition = position;
+            var bob = slot.View.IsWalking ? Feel.Bob(Time.time + slot.Number * 0.17f, _feel.bobSpeed, _feel.bobHeight) : 0f;
+            slot.View.Body.transform.localPosition = new Vector3(0f, bob, 0f);
+            // El corazón sale al empezar a mirar y se apaga solo.
+            if (!visitor.IsLooking) slot.IconAge = float.MaxValue;
+            else if (slot.IconAge == float.MaxValue) slot.IconAge = 0f;
+            if (slot.IconAge < float.MaxValue) slot.IconAge += Time.deltaTime;
+            var (rise, alpha) = Feel.Reaction(slot.IconAge, _feel.likeSeconds, 0.5f);
+            slot.Icon.enabled = slot.IconAge < _feel.likeSeconds;
+            if (!slot.Icon.enabled) return false;
+            slot.Icon.transform.localPosition = new Vector3(0f, 1.6f + rise, 0f);
+            slot.Icon.color = new Color(1f, 1f, 1f, alpha);
+            return true;
+        }
+
+        // Los que no aparecieron en este cuadro ya se fueron: su vista vuelve al pozo.
+        private void ReleaseGone()
+        {
             _gone.Clear();
             foreach (var pair in _slots)
                 if (pair.Value.Frame != _frame) _gone.Add(pair.Key);
@@ -83,8 +91,6 @@ namespace RescueRanch.View
                 _free.Push(_slots[visitor]);
                 _slots.Remove(visitor);
             }
-
-            ActiveCount = visitors.Count;
         }
 
         private Slot NewSlot()

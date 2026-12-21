@@ -6,6 +6,8 @@ namespace RescueRanch.Playtest
     // Se tiñe con SpriteRenderer.color.
     public static class PixelSquare
     {
+        // Caché perezosa del cuadrado de depuración: se crea la primera vez, y otra vez solo si Unity la destruyó (permitida en
+        // ArchitectureTests).
         private static Sprite _sprite;
 
         public static Sprite Sprite

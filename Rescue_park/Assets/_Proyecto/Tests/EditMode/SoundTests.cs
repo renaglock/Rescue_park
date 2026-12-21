@@ -48,7 +48,7 @@ namespace RescueRanch.Tests
             foreach (var group in SoundGenerator.Groups) Assert.IsNotNull(SoundGenerator.Group(group), group);
             foreach (var slider in RescueRanch.UI.OptionsView.Volumes)
                 Assert.IsTrue(mixer.GetFloat(AudioVolumes.Parameter(slider), out _), slider);
-            Assert.AreEqual(SoundGenerator.Files.Length, Enum.GetValues(typeof(Sfx)).Length);
+            Assert.AreEqual(SoundGenerator.Files.Count, Enum.GetValues(typeof(Sfx)).Length);
             Assert.IsTrue(SoundGenerator.Clips().All(c => c != null));
         }
     }

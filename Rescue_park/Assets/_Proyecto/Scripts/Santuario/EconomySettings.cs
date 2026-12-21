@@ -167,6 +167,17 @@ namespace RescueRanch.Sanctuary
         /// Lo llama EconomySettingsAsset.OnValidate al editar en el Inspector.
         public void Sanitize()
         {
+            SanitizeVisitorFormula();
+            SanitizeServices();
+            SanitizeForageAndStaff();
+            SanitizeReserveAndNeighbors();
+            SanitizeHours();
+            SanitizeShopAndRescues();
+        }
+
+        // La fórmula de visitantes y lo que resta atractivo o satisfacción.
+        private void SanitizeVisitorFormula()
+        {
             visitorBase = Math.Max(0f, visitorBase);
             visitorFactor = Math.Max(0f, visitorFactor);
             visitorExponent = Math.Max(0f, visitorExponent);
@@ -179,6 +190,11 @@ namespace RescueRanch.Sanctuary
             satisfactionCap = Math.Max(0f, Math.Min(1f, satisfactionCap));
             maxSickAnimalsCounted = Math.Max(0, maxSickAnimalsCounted);
             unmetNeedMaxPenalty = Math.Max(0f, Math.Min(1f, unmetNeedMaxPenalty));
+        }
+
+        // Los servicios: basureros, asientos, baños, comida y tienda.
+        private void SanitizeServices()
+        {
             visitorsPerBin = Math.Max(1, visitorsPerBin);
             binReach = Math.Max(0, binReach);
             visitorsPerSeat = Math.Max(1, visitorsPerSeat);
@@ -191,6 +207,11 @@ namespace RescueRanch.Sanctuary
             reserveShopSpendCap = Math.Max(0f, reserveShopSpendCap);
             winterRationMultiplier = Math.Max(0f, winterRationMultiplier);
             litterPerUnservedVisitor = Math.Max(0f, litterPerUnservedVisitor);
+        }
+
+        // La recolección y los empleados.
+        private void SanitizeForageAndStaff()
+        {
             forestBranches = Math.Max(0, forestBranches);
             forestStones = Math.Max(0, forestStones);
             forestHerbs = Math.Max(0, forestHerbs);
@@ -206,6 +227,11 @@ namespace RescueRanch.Sanctuary
             enclosuresPerCleaner = Math.Max(1, enclosuresPerCleaner);
             visitorsPerJanitor = Math.Max(1, visitorsPerJanitor);
             maxEmployeesPerKind = Math.Max(0, maxEmployeesPerKind);
+        }
+
+        // Las áreas extra, las astas y los vecinos.
+        private void SanitizeReserveAndNeighbors()
+        {
             extraAreaPrices ??= System.Array.Empty<int>();
             for (var i = 0; i < extraAreaPrices.Length; i++) extraAreaPrices[i] = Math.Max(0, extraAreaPrices[i]);
             extraAreaSize = Math.Max(1, extraAreaSize);
@@ -218,6 +244,11 @@ namespace RescueRanch.Sanctuary
             titoRationDiscount = Math.Max(0f, Math.Min(1f, titoRationDiscount));
             anaClinicSpeedup = Math.Max(0f, Math.Min(0.9f, anaClinicSpeedup));
             errandRepeatExtra = Math.Max(0, errandRepeatExtra);
+        }
+
+        // Los horarios: abrir, cerrar, despertar y dormir, en ese orden.
+        private void SanitizeHours()
+        {
             openHour = Math.Max(0f, Math.Min(23f, openHour));
             closeHour = Math.Max(openHour + 1f, Math.Min(24f, closeHour));
             visitHours = Math.Max(0.1f, Math.Min(closeHour - openHour, visitHours));
@@ -226,6 +257,11 @@ namespace RescueRanch.Sanctuary
             sleepFromHour = (float)Math.Round(Math.Max(wakeHour + 1f, Math.Min(23f, sleepFromHour)), MidpointRounding.AwayFromZero);
             visitorWalkCellsPerHour = Math.Max(1f, visitorWalkCellsPerHour);
             lookHours = Math.Max(0f, lookHours);
+        }
+
+        // La satisfacción, la tienda y los rescates.
+        private void SanitizeShopAndRescues()
+        {
             satisfactionBase = Math.Max(0f, satisfactionBase);
             satisfactionFromHappiness = Math.Max(0f, satisfactionFromHappiness);
             sickAnimalPenalty = Math.Max(0f, sickAnimalPenalty);

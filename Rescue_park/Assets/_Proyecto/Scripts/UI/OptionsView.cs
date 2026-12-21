@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -10,7 +11,7 @@ namespace RescueRanch.UI
     public sealed class OptionsView : MonoBehaviour
     {
         /// Los grupos de volumen: el nombre del deslizador en el UXML y la clave en PlayerPrefs.
-        public static readonly string[] Volumes = { "vol-general", "vol-musica", "vol-efectos", "vol-ambiente" };
+        public static readonly IReadOnlyList<string> Volumes = new[] { "vol-general", "vol-musica", "vol-efectos", "vol-ambiente" };
 
         private const float DefaultVolume = 80f;
 

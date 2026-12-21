@@ -125,27 +125,49 @@ namespace RescueRanch.Saving
             LevelTerrain.Apply(result.Grid, result.Progress.Current);
             RestoreExtraAreas(data, result);
             var returnedGifts = new List<string>();
-            var refund = RestorePlacements(data, findItem, result, returnedGifts);
+            var refund = PlacementRestore.Restore(data, findItem, result, returnedGifts);
             var coins = Math.Max(0, data.coins) + refund;
             if (coins > int.MaxValue) result.Repairs.Add($"Monedas fuera de rango: {coins}");
             result.Wallet = new Wallet((int)Math.Min(int.MaxValue, coins));
 
+            result.Clock = RestoreClock(data, result.Repairs);
+            result.Cleaning = RestoreCleaning(data, settings, result);
+            result.Animals = RestoreAnimals(data, result);
+            RestoreForage(data, result);
+            result.Missions = data.missions ?? System.Array.Empty<int>();
+            result.Neighbors = data.neighbors ?? System.Array.Empty<int>();
+            result.Employees = data.employees ?? System.Array.Empty<int>();
+            result.Gifts = RestoreGifts(data.gifts, returnedGifts, findItem, result);
+            return result;
+        }
+
+        private static GameClock RestoreClock(SaveData data, List<string> repairs)
+        {
             var day = Math.Max(1, data.day);
             var seconds = data.secondsIntoDay >= 0 && data.secondsIntoDay < GameClock.SecondsPerDay ? data.secondsIntoDay : 0;
-            if (day != data.day || seconds != data.secondsIntoDay) result.Repairs.Add($"Reloj inválido: día {data.day}, {data.secondsIntoDay} s");
-            result.Clock = new GameClock(day, seconds);
+            if (day != data.day || seconds != data.secondsIntoDay) repairs.Add($"Reloj inválido: día {data.day}, {data.secondsIntoDay} s");
+            return new GameClock(day, seconds);
+        }
 
-            result.Cleaning = new CleaningSystem(settings);
+        private static CleaningSystem RestoreCleaning(SaveData data, AnimalSettings settings, LoadedGame result)
+        {
+            var cleaning = new CleaningSystem(settings);
             foreach (var poop in data.poops ?? new List<PoopSave>())
             {
-                if (IsEnclosure(result.Grid, poop.enclosureId)) result.Cleaning.SetPoops(poop.enclosureId, poop.count);
+                if (IsEnclosure(result.Grid, poop.enclosureId)) cleaning.SetPoops(poop.enclosureId, poop.count);
                 else result.Repairs.Add($"Heces en el recinto {poop.enclosureId}, que ya no existe");
             }
 
-            result.Animals = (data.animals ?? new List<AnimalState>()).Where(a => a != null).ToList();
+            return cleaning;
+        }
+
+        // Ids únicos, barras reparadas, y a la caja de transporte si su recinto ya no existe.
+        private static List<AnimalState> RestoreAnimals(SaveData data, LoadedGame result)
+        {
+            var animals = (data.animals ?? new List<AnimalState>()).Where(a => a != null).ToList();
             var usedIds = new HashSet<int>();
-            var nextId = result.Animals.Select(a => a.id).DefaultIfEmpty(0).Max() + 1;
-            foreach (var animal in result.Animals)
+            var nextId = animals.Select(a => a.id).DefaultIfEmpty(0).Max() + 1;
+            foreach (var animal in animals)
             {
                 if (animal.id <= 0 || !usedIds.Add(animal.id))
                 {
@@ -160,67 +182,8 @@ namespace RescueRanch.Saving
                 animal.enclosureId = 0;
             }
 
-            RestoreForage(data, result);
-            result.Missions = data.missions ?? System.Array.Empty<int>();
-            result.Neighbors = data.neighbors ?? System.Array.Empty<int>();
-            result.Employees = data.employees ?? System.Array.Empty<int>();
-            result.Gifts = RestoreGifts(data.gifts, returnedGifts, findItem, result);
-            return result;
+            return animals;
         }
-
-        // Arma la grilla con ParkGrid.Validate: lo que no cabe se quita, se devuelve lo pagado y un regalo vuelve al inventario.
-        // La clínica no se quita (decisiones.md, 1): pasa al primer lugar libre. Una copia con id repetido nunca se pagó: de cada
-        // id cuenta su primera aparición, y solo si al final ninguna copia quedó colocada. Devuelve las monedas a devolver.
-        private static long RestorePlacements(SaveData data, Func<string, ItemDefinition> findItem, LoadedGame result, List<string> returnedGifts)
-        {
-            var grid = result.Grid;
-            var failed = new Dictionary<int, (PlacedItemSave save, ItemDefinition item, string problem)>();
-            // Los recintos primero, para que lo de adentro encuentre su recinto, y el agua antes que los puentes.
-            var placements = (data.placements ?? new List<PlacedItemSave>())
-                .Select(p => (save: p, item: findItem(p.itemId)))
-                .OrderBy(p => ParkGrid.PlacementOrder(p.item))
-                .ThenBy(p => p.save.id);
-            foreach (var (save, item) in placements)
-            {
-                var problem = item == null ? "no existe en el catálogo"
-                    : save.id <= 0 || grid.GetPlacement(save.id) != null ? "id repetido o inválido"
-                    : ProblemOf(grid.Validate(item, save.x, save.y, int.MaxValue)); // ya está pagado
-                if (problem == null) grid.Place(item, save.x, save.y, PaidFor(save, item), save.id);
-                else if (save.id > 0 && !failed.ContainsKey(save.id)) failed.Add(save.id, (save, item, problem));
-                else result.Repairs.Add(Removed(save, problem));
-            }
-
-            long refund = 0;
-            foreach (var (save, item, problem) in failed.Values.OrderBy(f => f.save.id))
-            {
-                if (grid.GetPlacement(save.id) != null)
-                {
-                    result.Repairs.Add(Removed(save, problem)); // quedó colocada otra copia con ese id
-                    continue;
-                }
-
-                var spot = item?.Id == ParkServices.ClinicItem && grid.CountOf(item.Id) == 0 ? FirstFreeSpot(grid, item) : null;
-                if (spot != null)
-                {
-                    grid.Place(item, spot.Value.x, spot.Value.y, PaidFor(save, item), save.id);
-                    result.Repairs.Add($"La clínica no cabía en ({save.x},{save.y}) ({problem}): pasó a ({spot.Value.x},{spot.Value.y})");
-                    continue;
-                }
-
-                refund += PaidFor(save, item);
-                if (item?.IsGift == true) returnedGifts.Add(item.Id); // vuelve al inventario, como al quitarlo
-                result.Repairs.Add(Removed(save, problem));
-            }
-
-            return refund;
-        }
-
-        private static string ProblemOf(EditError error) => error == EditError.None ? null : error.ToString();
-
-        // Un regalo de amistad nunca se pagó: quitarlo no puede dar monedas.
-        private static int PaidFor(PlacedItemSave save, ItemDefinition item) => item?.IsGift == true ? 0 : Math.Max(0, save.paidCost);
-
-        private static string Removed(PlacedItemSave save, string problem) => $"Se quitó {save.itemId} #{save.id} en ({save.x},{save.y}): {problem}";
 
         // El inventario de regalos (decisiones.md, 12): solo regalos de amistad, y cada uno una sola vez entre el parque y el
         // inventario, porque cada vecino lo da una vez.
@@ -234,15 +197,6 @@ namespace RescueRanch.Saving
             gifts.Load(kept, _ => true);
             if (all.Count > kept.Count) result.Repairs.Add($"Se descartaron {all.Count - kept.Count} regalos del inventario: no son regalos de amistad o ya estaban");
             return gifts;
-        }
-
-        // La primera esquina, recorriendo desde la entrada, donde el objeto pasa la validación de siempre; null si no cabe.
-        private static (int x, int y)? FirstFreeSpot(ParkGrid grid, ItemDefinition item)
-        {
-            for (var y = 0; y + item.Height <= grid.Height; y++)
-                for (var x = 0; x + item.Width <= grid.Width; x++)
-                    if (grid.Validate(item, x, y, int.MaxValue) == EditError.None) return (x, y);
-            return null;
         }
 
         // Antes de la versión 4 no había mochila: queda vacía, y las zonas se reponen a la mañana siguiente (ForageSystem).

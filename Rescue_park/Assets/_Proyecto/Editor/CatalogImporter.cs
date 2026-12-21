@@ -23,7 +23,34 @@ namespace RescueRanch.EditorTools
         {
             var csvPath = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "docs", "datos", "catalogo.csv"));
             var rows = CsvParser.ParseWithHeader(File.ReadAllText(csvPath));
-            // Primero se valida todo, para no dejar el catálogo a medias si una fila viene mal.
+            var ids = ValidateRows(rows);
+            var gifts = CreateGifts(ids);
+            var items = new List<ItemData>();
+            var (created, updated) = ImportRows(rows, items);
+            created += ImportGifts(gifts, ids, items);
+
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogPath);
+            if (catalog == null)
+            {
+                catalog = ScriptableObject.CreateInstance<ItemCatalog>();
+                AssetDatabase.CreateAsset(catalog, CatalogPath);
+            }
+
+            catalog.SetItems(items);
+            EditorUtility.SetDirty(catalog);
+            AssetDatabase.SaveAssets();
+            foreach (var guid in AssetDatabase.FindAssets("t:ItemData", new[] { AssetFolder }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                if (!ids.Contains(Path.GetFileNameWithoutExtension(path))) Debug.LogWarning($"[CatalogImporter] {path} ya no está en catalogo.csv");
+            }
+
+            Debug.Log($"[CatalogImporter] {created} objetos creados y {updated} actualizados desde {csvPath}");
+        }
+
+        // Primero se valida todo, para no dejar el catálogo a medias si una fila viene mal. Devuelve los ids.
+        private static HashSet<string> ValidateRows(IEnumerable<Dictionary<string, string>> rows)
+        {
             var ids = new HashSet<string>();
             foreach (var row in rows)
             {
@@ -33,18 +60,22 @@ namespace RescueRanch.EditorTools
                 if (!ids.Add(id)) throw new InvalidDataException($"Id repetido en catalogo.csv: {id}");
             }
 
-            // Los regalos se crean recién aquí, para no dejar instancias sueltas si una fila viene mal.
+            return ids;
+        }
+
+        // Los regalos se crean recién aquí, para no dejar instancias sueltas si una fila viene mal.
+        private static List<ItemData> CreateGifts(HashSet<string> ids)
+        {
             var gifts = ItemData.CreateGifts();
             var clash = gifts.Where(g => ids.Contains(g.Id)).Select(g => g.Id).FirstOrDefault();
-            if (clash != null)
-            {
-                foreach (var gift in gifts) UnityEngine.Object.DestroyImmediate(gift);
-                throw new InvalidDataException($"El regalo {clash} choca con un objeto de catalogo.csv");
-            }
+            if (clash == null) return gifts;
+            foreach (var gift in gifts) UnityEngine.Object.DestroyImmediate(gift);
+            throw new InvalidDataException($"El regalo {clash} choca con un objeto de catalogo.csv");
+        }
 
-            var items = new List<ItemData>();
+        private static (int created, int updated) ImportRows(IEnumerable<Dictionary<string, string>> rows, List<ItemData> items)
+        {
             int created = 0, updated = 0;
-
             foreach (var row in rows)
             {
                 var assetPath = $"{AssetFolder}/{IdUtil.ToId(row["objeto"])}.asset";
@@ -66,7 +97,13 @@ namespace RescueRanch.EditorTools
                 items.Add(item);
             }
 
-            // Los regalos de amistad no están en el CSV: se crean una vez y después se ajustan en el Inspector (decisiones.md, 12).
+            return (created, updated);
+        }
+
+        // Los regalos de amistad no están en el CSV: se crean una vez y después se ajustan en el Inspector (decisiones.md, 12).
+        private static int ImportGifts(List<ItemData> gifts, HashSet<string> ids, List<ItemData> items)
+        {
+            var created = 0;
             foreach (var gift in gifts)
             {
                 ids.Add(gift.Id);
@@ -83,23 +120,7 @@ namespace RescueRanch.EditorTools
                 items.Add(existing);
             }
 
-            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogPath);
-            if (catalog == null)
-            {
-                catalog = ScriptableObject.CreateInstance<ItemCatalog>();
-                AssetDatabase.CreateAsset(catalog, CatalogPath);
-            }
-
-            catalog.SetItems(items);
-            EditorUtility.SetDirty(catalog);
-            AssetDatabase.SaveAssets();
-            foreach (var guid in AssetDatabase.FindAssets("t:ItemData", new[] { AssetFolder }))
-            {
-                var path = AssetDatabase.GUIDToAssetPath(guid);
-                if (!ids.Contains(Path.GetFileNameWithoutExtension(path))) Debug.LogWarning($"[CatalogImporter] {path} ya no está en catalogo.csv");
-            }
-
-            Debug.Log($"[CatalogImporter] {created} objetos creados y {updated} actualizados desde {csvPath}");
+            return created;
         }
     }
 }

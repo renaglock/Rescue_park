@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -17,20 +18,20 @@ namespace RescueRanch.EditorTools
         public const string Folder = "Assets/_Proyecto/Audio";
         public const string EffectsFolder = Folder + "/Efectos";
         public const string MixerPath = Folder + "/Mezclador.mixer";
-        public static readonly string[] Groups = { "Música", "Efectos", "Ambiente" };
+        public static readonly IReadOnlyList<string> Groups = new[] { "Música", "Efectos", "Ambiente" };
 
         /// El archivo de cada Sfx, en el orden del enum.
-        public static readonly string[] Files = { "pasos", "pop", "moneda", "comer", "clic" };
+        public static readonly IReadOnlyList<string> Files = new[] { "pasos", "pop", "moneda", "comer", "clic" };
 
         [MenuItem("Rescue Ranch/Generar sonidos")]
         public static void Generate()
         {
             Directory.CreateDirectory(EffectsFolder);
             var sounds = new Func<float[]>[] { Synth.Step, Synth.Pop, Synth.Coin, Synth.Eat, Synth.Click };
-            for (var i = 0; i < Files.Length; i++) File.WriteAllBytes($"{EffectsFolder}/{Files[i]}.wav", Wav.Encode(sounds[i](), Synth.Rate));
+            for (var i = 0; i < Files.Count; i++) File.WriteAllBytes($"{EffectsFolder}/{Files[i]}.wav", Wav.Encode(sounds[i](), Synth.Rate));
             AssetDatabase.Refresh();
             if (AssetDatabase.LoadAssetAtPath<AudioMixer>(MixerPath) == null) BuildMixer();
-            Debug.Log($"[SoundGenerator] {Files.Length} sonidos en {EffectsFolder} y el mezclador en {MixerPath}");
+            Debug.Log($"[SoundGenerator] {Files.Count} sonidos en {EffectsFolder} y el mezclador en {MixerPath}");
         }
 
         /// Los clips en el orden de Sfx.
@@ -54,7 +55,7 @@ namespace RescueRanch.EditorTools
             var master = controllerType.GetProperty("masterGroup", flags).GetValue(mixer);
             var expose = controllerType.GetMethod("AddExposedParameter", flags);
             var volumeGuid = groupType.GetMethod("GetGUIDForVolume", flags);
-            var names = new System.Collections.Generic.List<(object guid, string name)>();
+            var names = new List<(object guid, string name)>();
 
             void Expose(object group, string parameter)
             {
@@ -65,15 +66,21 @@ namespace RescueRanch.EditorTools
 
             Expose(master, AudioVolumes.Parameter("vol-general"));
             var sliders = new[] { "vol-musica", "vol-efectos", "vol-ambiente" };
-            for (var i = 0; i < Groups.Length; i++)
+            for (var i = 0; i < Groups.Count; i++)
             {
                 var group = controllerType.GetMethod("CreateNewGroup", flags).Invoke(mixer, new object[] { Groups[i], false });
                 controllerType.GetMethod("AddChildToParent", flags).Invoke(mixer, new[] { group, master });
                 Expose(group, AudioVolumes.Parameter(sliders[i]));
             }
 
-            // Los parámetros nacen con nombres de relleno: se les pone el de AudioVolumes.
-            var exposedProperty = controllerType.GetProperty("exposedParameters", flags);
+            RenameExposed(controllerType.GetProperty("exposedParameters", flags), mixer, names);
+            EditorUtility.SetDirty((UnityEngine.Object)mixer);
+            AssetDatabase.SaveAssets();
+        }
+
+        // Los parámetros nacen con nombres de relleno: se les pone el de AudioVolumes.
+        private static void RenameExposed(PropertyInfo exposedProperty, object mixer, List<(object guid, string name)> names)
+        {
             var exposed = (Array)exposedProperty.GetValue(mixer);
             var paramType = exposed.GetType().GetElementType();
             for (var i = 0; i < exposed.Length; i++)
@@ -86,8 +93,6 @@ namespace RescueRanch.EditorTools
             }
 
             exposedProperty.SetValue(mixer, exposed);
-            EditorUtility.SetDirty((UnityEngine.Object)mixer);
-            AssetDatabase.SaveAssets();
         }
     }
 }
