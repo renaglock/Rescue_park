@@ -27,6 +27,10 @@ namespace RescueRanch.Saving
         public int[] Employees;
         /// Los regalos de amistad sin colocar, más los que ya no cabían en el parque.
         public GiftInventory Gifts;
+        /// El día que ya había abierto el parque; 0 si no es el día del reloj.
+        public int OpenedDay;
+        /// Los visitantes que fijó ese día al abrir, entre 0 y la capacidad del nivel.
+        public int OpenedVisitors;
         // Lo que no cuadraba y se reparó al cargar (texto de depuración, no para el jugador).
         public List<string> Repairs = new List<string>();
     }

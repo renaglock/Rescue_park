@@ -58,7 +58,7 @@ namespace RescueRanch.Game
 
             ConnectSystems();
             OnParkChanged(null);
-            if (IsOpenHour(Clock.Hour)) OpenToday();
+            if (loaded.OpenedDay == Clock.Day || IsOpenHour(Clock.Hour)) OpenToday(loaded.OpenedDay == Clock.Day ? loaded.OpenedVisitors : (int?)null);
         }
 
         // Una especie que ya no existe (datos cambiados o partida editada a mano) no se puede simular: el animal se descarta.
@@ -145,8 +145,13 @@ namespace RescueRanch.Game
         }
 
         /// La partida tal como está, para guardarla.
-        public SaveData Capture() => SaveGame.Capture(Wallet, Clock, Grid, Cleaning, _animals, Level, Forage.Backpack, Forage.Forest, Forage.Jungle,
-            Missions, Neighbors, Employees, Gifts);
+        public SaveData Capture()
+        {
+            var data = SaveGame.Capture(Wallet, Clock, Grid, Cleaning, _animals, Level, Forage.Backpack, Forage.Forest, Forage.Jungle, Missions,
+                Neighbors, Employees, Gifts);
+            if (Days.OpenedDay == Clock.Day) (data.openedDay, data.openedVisitors) = (Days.OpenedDay, Days.OpenedVisitors);
+            return data;
+        }
 
         /// Avanza el reloj; en el modo edición o con el recuento abierto está detenido.
         public void Tick(double gameSeconds) => Clock.Tick(gameSeconds);
@@ -257,10 +262,10 @@ namespace RescueRanch.Game
 
         private void OnMissionCompleted(MissionData mission) => MissionRewards.Apply(mission, Wallet, Level);
 
-        // Al abrir se fija cuántos vienen hoy y se reparte su llegada.
-        private void OpenToday()
+        // Al abrir se fija cuántos vienen hoy; savedVisitors retoma una partida abierta hoy, aunque se cargue después del cierre.
+        private void OpenToday(int? savedVisitors = null)
         {
-            Today = Days.OpenDay(Clock.Day, Clock.Season, 0);
+            Today = savedVisitors is int saved ? Days.ResumeDay(Clock.Day, Clock.Season, 0, saved) : Days.OpenDay(Clock.Day, Clock.Season, 0);
             Crowd.StartDay(Today.Visitors, new Random(Clock.Day));
         }
 

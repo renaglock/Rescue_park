@@ -131,6 +131,7 @@ namespace RescueRanch.Saving
             result.Wallet = new Wallet((int)Math.Min(int.MaxValue, coins));
 
             result.Clock = RestoreClock(data, result.Repairs);
+            RestoreOpenedDay(data, result);
             result.Cleaning = RestoreCleaning(data, settings, result);
             result.Animals = RestoreAnimals(data, result);
             RestoreForage(data, result);
@@ -147,6 +148,23 @@ namespace RescueRanch.Saving
             var seconds = data.secondsIntoDay >= 0 && data.secondsIntoDay < GameClock.SecondsPerDay ? data.secondsIntoDay : 0;
             if (day != data.day || seconds != data.secondsIntoDay) repairs.Add($"Reloj inválido: día {data.day}, {data.secondsIntoDay} s");
             return new GameClock(day, seconds);
+        }
+
+        // Solo vale para el día del reloj: un día anterior ya cerró y el de hoy todavía no abre. Los visitantes no pasan de la
+        // capacidad del nivel (el mismo tope de VisitorRules; el nivel solo sube al dormir), para no desbordar las entradas.
+        private static void RestoreOpenedDay(SaveData data, LoadedGame result)
+        {
+            if (data.openedDay != result.Clock.Day) return;
+            if (data.openedVisitors < 0)
+            {
+                result.Repairs.Add($"Visitantes del día inválidos: {data.openedVisitors}");
+                return;
+            }
+
+            var capacity = result.Progress.Current.DailyCapacity;
+            if (data.openedVisitors > capacity) result.Repairs.Add($"Visitantes del día sobre la capacidad: {data.openedVisitors} > {capacity}");
+            result.OpenedDay = data.openedDay;
+            result.OpenedVisitors = Math.Min(data.openedVisitors, capacity);
         }
 
         private static CleaningSystem RestoreCleaning(SaveData data, AnimalSettings settings, LoadedGame result)

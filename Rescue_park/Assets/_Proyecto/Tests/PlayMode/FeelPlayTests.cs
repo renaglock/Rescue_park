@@ -62,12 +62,23 @@ namespace RescueRanch.Tests
             yield return new WaitForSeconds(0.3f);
             yield return Captures.Take(Task, "corazon");
 
+            // Con mala suerte come, descansa y vuelve a comer más de 12 s. Semilla fija y cuadros de 1/60 s: sin pasos del
+            // jugador, el conejo es el único que usa Random acá, así que hace siempre lo mismo.
+            Random.InitState(20261220);
+            Time.captureFramerate = 60;
             var start = rabbit.transform.position;
             var moved = false;
-            for (var t = 0f; t < 12f && !moved; t += Time.deltaTime)
+            try
             {
-                moved = Vector3.Distance(start, rabbit.transform.position) > 0.2f;
-                yield return null;
+                for (var t = 0f; t < 20f && !moved; t += Time.deltaTime)
+                {
+                    moved = Vector3.Distance(start, rabbit.transform.position) > 0.2f;
+                    yield return null;
+                }
+            }
+            finally
+            {
+                Time.captureFramerate = 0;
             }
 
             Assert.IsTrue(moved, "Copito pasea por su recinto");

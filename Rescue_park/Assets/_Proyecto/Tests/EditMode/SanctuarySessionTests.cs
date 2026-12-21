@@ -46,6 +46,17 @@ namespace RescueRanch.Tests
 
         private static void TickTo(SanctuarySession session, float hour) => session.Tick(session.Clock.SecondsUntil(hour));
 
+        // Un parque mucho más lindo: 40 árboles donde quepan.
+        private void PlaceTrees(SanctuarySession session)
+        {
+            session.Wallet.Add(5000);
+            var tree = _content.Item("Arbol");
+            var placed = 0;
+            for (var x = 0; x < session.Grid.Width && placed < 40; x++)
+                for (var y = 0; y < session.Grid.Height && placed < 40; y++)
+                    if (session.Editor.Place(tree, x, y) == EditError.None) placed++;
+        }
+
         [Test]
         public void NewGame_StartsWithCopitoInItsEnclosureAndAPathFromTheEntrance()
         {
@@ -205,6 +216,55 @@ namespace RescueRanch.Tests
             Assert.AreEqual(CareKind.Water, session.Care(copito, 40f));
             copito.isSick = true;
             Assert.AreEqual(CareKind.NeedsClinic, session.Care(copito, 40f));
+        }
+
+        [Test]
+        public void LoadAtMidday_KeepsTheVisitorsFixedWhenTheParkOpened()
+        {
+            // El día 1 trae siempre los mismos visitantes: se prueba el 2.
+            var session = NewGame();
+            TickTo(session, 20f);
+            session.TrySleep();
+            session.CloseSummary();
+            TickTo(session, 12f);
+            Assert.AreEqual(2, session.Clock.Day);
+            var visitors = session.Today.Visitors;
+            // Un parque mucho más lindo después de abrir no trae más visitantes hoy, ni al guardar y volver a cargar.
+            PlaceTrees(session);
+            Assert.AreEqual(visitors, session.Today.Visitors);
+            var saved = session.Capture();
+
+            var loaded = SanctuarySession.Load(_content, JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(saved)));
+            Assert.IsEmpty(loaded.Repairs, string.Join("\n", loaded.Repairs));
+            Assert.AreEqual(visitors, loaded.Today.Visitors);
+            saved.openedDay = 0;
+            Assert.AreNotEqual(visitors, SanctuarySession.Load(_content, saved).Today.Visitors, "Sin lo guardado, el día se abre de nuevo con el parque nuevo");
+        }
+
+        [Test]
+        public void LoadAfterClosing_StillClosesTheDayWithTheVisitorsFixedWhenItOpened()
+        {
+            // Quedarse despierto pasadas las 21:00, decorar y volver a cargar no cambia los visitantes que se cobran a medianoche.
+            var session = NewGame();
+            TickTo(session, 20f);
+            session.TrySleep();
+            session.CloseSummary();
+            TickTo(session, 22f);
+            Assert.AreEqual(2, session.Clock.Day);
+            var visitors = session.Today.Visitors;
+            var saved = session.Capture();
+
+            var loaded = SanctuarySession.Load(_content, JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(saved)));
+            PlaceTrees(loaded);
+            TickTo(loaded, 0f);
+            Assert.AreEqual(2, loaded.LastDay.Day);
+            Assert.AreEqual(visitors, loaded.LastDay.Visitors);
+
+            saved.openedDay = 0;
+            var reopened = SanctuarySession.Load(_content, saved);
+            PlaceTrees(reopened);
+            TickTo(reopened, 0f);
+            Assert.AreNotEqual(visitors, reopened.LastDay.Visitors, "Sin lo guardado, la medianoche cuenta el parque nuevo");
         }
 
         [Test]

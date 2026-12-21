@@ -29,8 +29,7 @@ namespace RescueRanch.Sanctuary
         private readonly EconomySettings _economy;
         private readonly int _seed;
         private readonly Dictionary<int, float> _happiness = new Dictionary<int, float>();
-        // shortcut: no se guardan; al cargar a mitad del día OpenDay vuelve a fijarlos con el atractivo de ese momento.
-        // Pasan a SaveData cuando el día se conecte al juego con el guardado.
+        // Se guardan (SaveData.openedDay) para que cargar a mitad del día no cambie los visitantes.
         private int _openedDay;
         private int _openedVisitors;
 
@@ -89,6 +88,21 @@ namespace RescueRanch.Sanctuary
             _openedDay = day;
             _openedVisitors = summary.Visitors;
             return summary;
+        }
+
+        /// El último día que abrió (0 si todavía ninguno), para guardarlo.
+        public int OpenedDay => _openedDay;
+        /// Los visitantes que fijó ese día al abrir, para guardarlos.
+        public int OpenedVisitors => _openedVisitors;
+
+        /// Vuelve a abrir un día guardado a mitad de camino con los visitantes que ya había fijado.
+        public DaySummary ResumeDay(int day, Season season, int litterOnGround, int visitors)
+        {
+            if (day < 1) throw new ArgumentOutOfRangeException(nameof(day));
+            if (visitors < 0) throw new ArgumentOutOfRangeException(nameof(visitors));
+            _openedDay = day;
+            _openedVisitors = visitors;
+            return Preview(day, season, litterOnGround);
         }
 
         /// Atractivo, visitantes y satisfacción del día con el parque de ahora, con las mismas reglas que el cierre y sin

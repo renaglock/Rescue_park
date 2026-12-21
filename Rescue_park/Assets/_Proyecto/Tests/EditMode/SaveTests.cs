@@ -141,6 +141,44 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void Restore_OpenedToday_KeepsItsVisitors()
+        {
+            var data = Capture();
+            (data.openedDay, data.openedVisitors) = (data.day, 7);
+            var loaded = Restore(data);
+            Assert.AreEqual((data.day, 7), (loaded.OpenedDay, loaded.OpenedVisitors));
+            Assert.IsEmpty(loaded.Repairs);
+        }
+
+        [Test]
+        public void Restore_OpenedOnAnEarlierDay_DoesNotCount()
+        {
+            var data = Capture();
+            (data.openedDay, data.openedVisitors) = (data.day - 1, 7);
+            Assert.AreEqual(0, Restore(data).OpenedDay, "Un día que ya cerró no cuenta");
+        }
+
+        [Test]
+        public void Restore_OpenedWithNegativeVisitors_IsRepairedAndOpensAgain()
+        {
+            var data = Capture();
+            (data.openedDay, data.openedVisitors) = (data.day, -1);
+            var loaded = Restore(data);
+            Assert.AreEqual(0, loaded.OpenedDay);
+            Assert.AreEqual(1, loaded.Repairs.Count(r => r.Contains("Visitantes del día")));
+        }
+
+        [Test]
+        public void Restore_OpenedWithVisitorsOverCapacity_IsCappedToTheLevel()
+        {
+            var data = Capture();
+            (data.openedDay, data.openedVisitors) = (data.day, 2_000_000_000);
+            var loaded = Restore(data);
+            Assert.AreEqual(loaded.Progress.Current.DailyCapacity, loaded.OpenedVisitors);
+            Assert.AreEqual(1, loaded.Repairs.Count(r => r.Contains("sobre la capacidad")));
+        }
+
+        [Test]
         public void Restore_BenchInsideAnEnclosure_IsRemovedAndRefunded()
         {
             // Una partida de antes de decisiones.md, 4 puede tener una banca dentro de un recinto: la carga usa la misma regla.
