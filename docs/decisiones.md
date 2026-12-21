@@ -36,3 +36,7 @@ Son las respuestas a las preguntas que dejaron los reportes. Cuando no calzan co
 15. **Basurero lejos de los caminos.** La vista previa avisa si no hay ninguna casilla de camino a 4 casillas o menos, porque ahí nadie lo usaría. Igual se puede colocar.
 16. **Entrada decorada.** Solo va donde está la entrada del parque, en la esquina (0, 0), y reemplaza a la entrada simple. Cuenta como camino, para que los visitantes entren por ella. Nunca va dentro de un recinto ni en otro lugar.
 17. **Dormir desde las 20:00.** Solo se puede dormir desde las 20:00; antes, la cama responde con una frase y el día no pasa. Esto reemplaza el "se puede dormir cuando se quiera" del GDD, porque el día se podía saltar apenas empezaba. A medianoche el día se sigue cerrando solo, sin castigo. El acelerador del tiempo existe solo en el editor y en las builds de desarrollo, dentro del panel de depuración. La hora queda en un ajuste, por si hay que moverla.
+
+## 21 de diciembre
+
+18. **Herramientas de arte y música.** El arte se retoca en Pixelorama y la música se produce en FL Studio, los dos instalados en el PC del proyecto. Esto reemplaza a BeepBox y jsfxr en `docs/musica.md`; la dirección musical no cambia. Lo que se genera por código sigue funcionando sin ellos, y lo hecho en ellos gana siempre.
