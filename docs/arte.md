@@ -4,7 +4,7 @@ Cómo se dibuja todo en Rescue Ranch. Junta la "Guía de pixel art" del GDD, las
 
 ## Paleta
 
-48 colores en `herramientas/arte/sprites/paleta.txt`: un carácter por color, y `.` es transparente. La misma paleta está en `herramientas/arte/semilla/paleta_semilla.gpl`, que Pixelorama importa. No se agregan colores: si hace falta uno, se cambia uno que no se use.
+48 colores en `herramientas/arte/sprites/paleta.txt`: un carácter por color, y `.` es transparente. **Rescue Ranch > Retocar en Pixelorama** la copia a Pixelorama con el nombre «Rescue Ranch». No se agregan colores: si hace falta uno, se cambia uno que no se use.
 
 Cada material tiene su rampa, de oscuro a claro. Un material usa 3 o 4 tonos de su rampa, y el más oscuro es también su contorno.
 

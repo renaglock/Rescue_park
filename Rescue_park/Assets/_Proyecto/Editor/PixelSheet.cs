@@ -81,6 +81,28 @@ namespace RescueRanch.EditorTools
             new PixelSheet(name, FrameWidth, FrameHeight, Columns, PivotBottom, Frames.ToArray(),
                 _rows.Select(r => new string(r.Select(c => swap.TryGetValue(c, out var to) ? to : c).ToArray())).ToArray());
 
+        /// La misma hoja con los píxeles de una Texture2D (de abajo hacia arriba); null si no mide lo mismo o usa otros colores.
+        public PixelSheet WithPixels(Color32[] pixels, int width, IReadOnlyDictionary<char, Color32> palette)
+        {
+            if (width != Width || pixels.Length != Width * Height) return null;
+            var characters = palette.ToDictionary(p => (p.Value.r, p.Value.g, p.Value.b), p => p.Key);
+            var rows = new string[Height];
+            for (var y = 0; y < Height; y++)
+            {
+                var row = new char[Width];
+                for (var x = 0; x < Width; x++)
+                {
+                    var pixel = pixels[(Height - 1 - y) * Width + x];
+                    if (pixel.a == 0) row[x] = Transparent;
+                    else if (!characters.TryGetValue((pixel.r, pixel.g, pixel.b), out row[x])) return null;
+                }
+
+                rows[y] = new string(row);
+            }
+
+            return new PixelSheet(Name, FrameWidth, FrameHeight, Columns, PivotBottom, Frames.ToArray(), rows);
+        }
+
         /// Los píxeles para una Texture2D (de abajo hacia arriba).
         public Color32[] Pixels(IReadOnlyDictionary<char, Color32> palette)
         {

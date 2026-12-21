@@ -78,6 +78,9 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (21 dic) Dibujar en un script que solo acepta caracteres de la paleta evita los colores de afuera, pero no los defectos de lectura: 29 de 44 sprites que se veían "bien" en la lámina no llegaban a 9. Lo que más falla a 16×16: marcos gruesos, tramas en superficies chicas y contornos más claros que el relleno. La lámina se mira a tamaño real y sobre pasto antes de pedir la revisión.
 - (21 dic) Lo más delicado del catálogo (el puente, el camino de piedra y la entrada) no salía en ninguna captura, y ahí estaba el error más visible. La lista de capturas se arma mirando qué es nuevo, no qué es fácil de colocar.
 - (21 dic) Una vista que redibuja un objeto con `Hide` y `Show` pierde lo que otro evento le agregó (las heces del recinto). Redibujar tiene que reponer todo.
+- (21 dic) Exportar directo sobre el archivo bueno y revisarlo después es tarde: si sale mal, ya se perdió. Se exporta a una carpeta temporal, se revisa y recién ahí se copia.
+- (21 dic) Un programa externo que se corre desde las pruebas usa la configuración del usuario (recientes, carpeta por defecto). Se le da una carpeta de datos propia, con la variable `APPDATA` del proceso.
+- (21 dic) Godot corta los decimales al pasar un color a 8 bits: en la paleta para Pixelorama cada valor va un cuarto de paso más arriba, o 47 se pinta como 46.
 
 ## Lo que funcionó (repetirlo)
 

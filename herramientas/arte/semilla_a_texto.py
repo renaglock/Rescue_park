@@ -3,7 +3,6 @@
 Uso: python semilla_a_texto.py            (desde cualquier carpeta)
 
 - herramientas/arte/paleta.png: 48 colores, un píxel por color.
-- herramientas/arte/paleta.json: la misma paleta para Pixelorama 1.x.
 - herramientas/arte/sprites/paleta.txt: el carácter de cada color ('.' es transparente).
 - herramientas/arte/sprites/<carpeta>/<hoja>.txt: un carácter por píxel, con la cabecera de la hoja (tamaño de cuadro,
   columnas, pivote y nombres de los cuadros). Cada píxel va al color más cercano de la paleta.
@@ -74,13 +73,6 @@ def main():
     for i, c in enumerate(colors):
         strip.putpixel((i, 0), c + (255,))
     strip.save(ARTE / "paleta.png")
-    pixelorama = {
-        "comment": "Rescue Ranch: la paleta del juego (48 colores)",
-        "colors": [{"color": f"({r / 255:.4f}, {g / 255:.4f}, {b / 255:.4f}, 1)", "index": i} for i, (r, g, b) in enumerate(colors)],
-        "width": 8,
-        "height": (len(colors) + 7) // 8,
-    }
-    (ARTE / "paleta.json").write_text(json.dumps(pixelorama, indent=1), encoding="utf-8", newline="\n")
     (SPRITES / "paleta.txt").write_text(
         "# Un carácter por color de la paleta; '.' es transparente.\n"
         + "".join(f"{CHARS[i]} #{r:02x}{g:02x}{b:02x}\n" for i, (r, g, b) in enumerate(colors)),

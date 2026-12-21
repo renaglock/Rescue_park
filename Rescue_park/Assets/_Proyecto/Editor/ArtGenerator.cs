@@ -1,12 +1,10 @@
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using RescueRanch.View;
 using UnityEditor;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
-using Debug = UnityEngine.Debug;
 
 namespace RescueRanch.EditorTools
 {
@@ -28,8 +26,9 @@ namespace RescueRanch.EditorTools
         [MenuItem("Rescue Ranch/Generar arte")]
         public static void Generate()
         {
-            ExportPixelorama();
-            var palette = PixelSheet.ParsePalette(File.ReadAllText(Path.Combine(SpritesFolder, "paleta.txt")));
+            var palette = LoadPalette();
+            PixeloramaBridge.ExportAll(LoadSheets(palette), palette);
+            // Recién ahora está al día Final, de donde salen las estaciones de lo retocado.
             var sheets = LoadSheets(palette);
             var grass = sheets.First(s => s.Name == "tiles/suelo").Frame(0);
             var path = sheets.First(s => s.Name == "tiles/camino_centro").Frame(0);
@@ -59,6 +58,9 @@ namespace RescueRanch.EditorTools
             Debug.Log($"[ArtGenerator] {sheets.Count} hojas en {GeneratedFolder}; hojas de contacto en Logs/arte");
         }
 
+        /// El color de cada carácter de los mapas (paleta.txt), en orden.
+        public static Dictionary<char, Color32> LoadPalette() => PixelSheet.ParsePalette(File.ReadAllText(Path.Combine(SpritesFolder, "paleta.txt")));
+
         /// Las hojas de texto y sus variantes de estación (estaciones.txt).
         public static List<PixelSheet> LoadSheets(IReadOnlyDictionary<char, Color32> palette)
         {
@@ -73,52 +75,23 @@ namespace RescueRanch.EditorTools
                 var source = sheets.FirstOrDefault(s => s.Name == parts[0]) ?? throw new FileNotFoundException($"estaciones.txt: no existe la hoja {parts[0]}");
                 var swap = parts.Skip(2).ToDictionary(p => p[0], p => p[2]);
                 if (swap.Values.Any(c => !palette.ContainsKey(c))) throw new InvalidDataException($"estaciones.txt: color fuera de la paleta en \"{line}\"");
-                sheets.Add(source.Recolor($"{parts[0]}_{parts[1]}", swap));
+                sheets.Add(Retouched(source, palette).Recolor($"{parts[0]}_{parts[1]}", swap));
             }
 
             return sheets;
         }
 
-        // Los .pxo de herramientas/arte/pixelorama pasan a PNG en Arte/Final, con la misma ruta (cuadros en una fila).
-        private static void ExportPixelorama()
+        // La hoja como quedó en Final, para que las demás estaciones hereden el retoque; la del texto si no está retocada.
+        private static PixelSheet Retouched(PixelSheet sheet, IReadOnlyDictionary<char, Color32> palette)
         {
-            var folder = Path.Combine(ArtFolder, "pixelorama");
-            if (!Directory.Exists(folder)) return;
-            string exe = null;
-            foreach (var pxo in Directory.GetFiles(folder, "*.pxo", SearchOption.AllDirectories))
-            {
-                // La ruta se lee solo si hay algo que exportar: sin .pxo, Generar arte no necesita rutas.local.json.
-                exe ??= ToolPaths.Load().pixelorama;
-                var relative = Path.ChangeExtension(Path.GetRelativePath(folder, pxo), ".png");
-                var output = Path.GetFullPath(Path.Combine(FinalFolder, relative));
-                Directory.CreateDirectory(Path.GetDirectoryName(output));
-                if (!File.Exists(exe))
-                {
-                    Debug.LogWarning($"[ArtGenerator] No está Pixelorama en \"{exe}\" (herramientas/rutas.local.json): exporta {relative} a mano a {FinalFolder}");
-                    return;
-                }
-
-                var info = new ProcessStartInfo(exe, $"--headless --quit -- \"{pxo}\" --export --spritesheet --output \"{output}\"")
-                {
-                    UseShellExecute = false,
-                    CreateNoWindow = true,
-                    RedirectStandardOutput = true,
-                    RedirectStandardError = true
-                };
-                using var process = new Process { StartInfo = info };
-                // Las dos salidas se leen a la vez y se descartan: leer una tras otra puede trabar a Pixelorama si la otra se llena.
-                process.OutputDataReceived += (_, __) => { };
-                process.ErrorDataReceived += (_, __) => { };
-                process.Start();
-                process.BeginOutputReadLine();
-                process.BeginErrorReadLine();
-                if (!process.WaitForExit(60000))
-                {
-                    process.Kill();
-                    Debug.LogWarning($"[ArtGenerator] Pixelorama tardó más de un minuto con {pxo}: se cerró");
-                }
-                else if (!File.Exists(output)) Debug.LogWarning($"[ArtGenerator] Pixelorama no exportó {pxo}");
-            }
+            var final = Path.Combine(FinalFolder, sheet.Name + ".png");
+            if (!File.Exists(final)) return sheet;
+            var texture = new Texture2D(2, 2);
+            texture.LoadImage(File.ReadAllBytes(final));
+            var retouched = sheet.WithPixels(texture.GetPixels32(), texture.width, palette);
+            Object.DestroyImmediate(texture);
+            if (retouched == null) Debug.LogWarning($"[ArtGenerator] {sheet.Name}: el PNG de Final no mide lo mismo o usa colores de afuera de la paleta; sus otras estaciones salen del dibujo original");
+            return retouched ?? sheet;
         }
 
         // Configura la importación (GDD: 16 PPU, Point, sin compresión) y corta los cuadros con su pivote. Si hay una versión

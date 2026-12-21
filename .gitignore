@@ -4,3 +4,6 @@ herramientas/musica/.venv/
 
 # Caché de Python de herramientas/
 __pycache__/
+
+# Borradores para retocar en Pixelorama; lo terminado se guarda en herramientas/arte/pixelorama, que sí va en git
+herramientas/arte/retoques/
