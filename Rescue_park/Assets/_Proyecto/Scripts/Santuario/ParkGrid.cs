@@ -28,7 +28,8 @@ namespace RescueRanch.Sanctuary
         public int Width { get; }
         public int Height { get; }
         /// La entrada del parque, desde donde caminan los visitantes: la esquina (0, 0), terreno abierto en todos los niveles.
-        public Vector2Int Entrance => Vector2Int.zero;
+        // De instancia y no estática: los que llaman usan grid.Entrance, y cada grilla podría tener la suya.
+        public Vector2Int Entrance { get; } = Vector2Int.zero;
 
         /// Terreno abierto: un rectángulo desde la esquina (0, 0). Crece con el nivel del parque.
         public int OpenWidth { get; private set; }
@@ -72,7 +73,7 @@ namespace RescueRanch.Sanctuary
         }
 
         // Todas las casillas del rectángulo abiertas; lo común (dentro del terreno del nivel) sale sin recorrerlas.
-        private bool IsOpenArea(int x, int y, int width, int height, int openWidth, int openHeight)
+        internal bool IsOpenArea(int x, int y, int width, int height, int openWidth, int openHeight)
         {
             if (x + width <= openWidth && y + height <= openHeight) return true;
             for (var cx = x; cx < x + width; cx++)
@@ -121,35 +122,9 @@ namespace RescueRanch.Sanctuary
         public EditError Validate(ItemDefinition item, int x, int y, int coins, bool replacingPaths = false, int giftsInHand = int.MaxValue)
         {
             if (item == null) throw new ArgumentNullException(nameof(item));
-            if (x < 0 || y < 0 || x + item.Width > Width || y + item.Height > Height) return EditError.OutOfBounds;
-            if (!IsOpenArea(x, y, item.Width, item.Height, OpenWidth, OpenHeight)) return EditError.OutsideTerrain;
-            if (item.Id == EntranceRules.DecoratedEntranceItem && (x != Entrance.x || y != Entrance.y)) return EditError.EntranceOnly;
-            if (item.MaxPerPark > 0 && CountOf(item.Id) >= item.MaxPerPark) return EditError.OnePerPark;
-
-            var replaced = replacingPaths ? EntranceRules.ReplacedBy(this, item, x, y) : Array.Empty<PlacedItem>();
-            var occupied = false;
-            var water = false;
-            var crossesFence = false;
-            var enclosure = _cells[x, y].EnclosureId;
-            for (var cx = x; cx < x + item.Width; cx++)
-                for (var cy = y; cy < y + item.Height; cy++)
-                {
-                    var cell = _cells[cx, cy];
-                    var isReplaced = replaced.Count > 0 && replaced.Any(p => p.Id == cell.PlacementId);
-                    if (!isReplaced && (cell.Content == CellContent.Object || cell.Content == CellContent.Path || cell.BridgeId != 0)) occupied = true;
-                    else if (cell.Content == CellContent.Water) water = true;
-
-                    // Un recinto no pisa otro; un objeto queda todo adentro o todo afuera de un recinto.
-                    if (item.Kind == ItemKind.Enclosure) occupied |= cell.EnclosureId != 0;
-                    else crossesFence |= cell.EnclosureId != enclosure;
-                }
-
-            if (occupied) return EditError.Occupied;
-            // El puente pide agua debajo; todo lo demás, que no la haya.
-            if (item.Kind == ItemKind.Bridge && !water) return EditError.NeedsWater;
-            if (item.Kind != ItemKind.Bridge && water) return EditError.Water;
-            if (crossesFence) return EditError.CrossesFence;
-            if (enclosure != 0 && item.Kind != ItemKind.Enclosure && !item.GoesInsideEnclosures) return EditError.OutsideEnclosuresOnly;
+            var error = PlacementChecks.CheckArea(this, item, x, y);
+            if (error == EditError.None) error = PlacementChecks.CheckCells(this, item, x, y, replacingPaths);
+            if (error != EditError.None) return error;
             if (coins < item.Cost) return EditError.NotEnoughCoins;
             if (item.IsGift && giftsInHand < 1) return EditError.NoGiftLeft;
             return EditError.None;

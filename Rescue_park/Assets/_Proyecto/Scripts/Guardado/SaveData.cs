@@ -28,18 +28,18 @@ namespace RescueRanch.Saving
         // Solo el estado propio de cada animal; los datos de la especie se buscan por speciesId.
         public List<AnimalState> animals = new List<AnimalState>();
         // Versión 4: la mochila y lo que queda por recolectar hoy, en el orden de Inventory.Forage.
-        public int[] backpack = new int[0];
-        public int[] forest = new int[0];
-        public int[] jungle = new int[0];
+        public int[] backpack = System.Array.Empty<int>();
+        public int[] forest = System.Array.Empty<int>();
+        public int[] jungle = System.Array.Empty<int>();
         // Versión 5: por misión, el paso y después el progreso del paso (MissionSystem.ToArray).
-        public int[] missions = new int[0];
+        public int[] missions = System.Array.Empty<int>();
         // Versión 6: la amistad con los vecinos (NeighborSystem.ToArray).
-        public int[] neighbors = new int[0];
+        public int[] neighbors = System.Array.Empty<int>();
         // Versión 7: las áreas extra (x, y, ancho y alto de cada una) y los empleados (EmployeeSystem.ToArray).
-        public int[] extraAreas = new int[0];
-        public int[] employees = new int[0];
+        public int[] extraAreas = System.Array.Empty<int>();
+        public int[] employees = System.Array.Empty<int>();
         // Versión 8: AnimalState.ateBasicFood (decisiones.md, 8). Una partida vieja carga con false: nadie comió comida básica.
         // Versión 9: los regalos de amistad sin colocar (GiftInventory.ToArray).
-        public string[] gifts = new string[0];
+        public string[] gifts = System.Array.Empty<string>();
     }
 }

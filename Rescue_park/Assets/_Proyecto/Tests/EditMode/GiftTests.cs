@@ -116,7 +116,11 @@ namespace RescueRanch.Tests
             var neighbors = AssetDatabase.FindAssets("t:NeighborData", new[] { NeighborAssetCreator.Folder })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<RescueRanch.Neighbors.NeighborData>(AssetDatabase.GUIDToAssetPath(guid))).ToList();
             Assert.AreEqual(3, neighbors.Count, "Corre Rescue Ranch > Crear vecinos");
-            foreach (var n in neighbors) Assert.IsTrue(catalog.Find(n.ExclusiveItem)?.IsGift == true, n.name);
+            foreach (var n in neighbors)
+            {
+                var item = catalog.Find(n.ExclusiveItem);
+                Assert.IsTrue(item != null && item.IsGift, n.name);
+            }
         }
 
         [Test]

@@ -17,16 +17,16 @@ namespace RescueRanch.Missions
         [Tooltip("Id de la especie rescatada (el de especies.csv)")]
         [SerializeField] private string _speciesId;
         [SerializeField] private RescueType _rescueType;
-        [SerializeField] private MissionStep[] _steps = new MissionStep[0];
+        [SerializeField] private MissionStep[] _steps = System.Array.Empty<MissionStep>();
         [Tooltip("Clave en Localization de la pista del misterio")]
         [SerializeField] private string _clueKey;
         [SerializeField] private int _rewardCoins;
         [Tooltip("Ids de catálogo que llegan de regalo, colocados sin costo")]
-        [SerializeField] private string[] _giftItems = new string[0];
+        [SerializeField] private string[] _giftItems = System.Array.Empty<string>();
         [Tooltip("Especies que se desbloquean al terminarla")]
-        [SerializeField] private string[] _unlockSpecies = new string[0];
+        [SerializeField] private string[] _unlockSpecies = System.Array.Empty<string>();
         [Tooltip("Ids de catálogo que se desbloquean al terminarla (además del nivel que piden)")]
-        [SerializeField] private string[] _unlockItems = new string[0];
+        [SerializeField] private string[] _unlockItems = System.Array.Empty<string>();
         [Tooltip("Abre el camino a la selva")]
         [SerializeField] private bool _opensJungle;
 
@@ -48,17 +48,17 @@ namespace RescueRanch.Missions
         public static List<MissionData> CreateDefaults() => new List<MissionData>
         {
             Create(1, Zone.Forest, MissionCondition.Start, 0, "Conejo", RescueType.NetOrFence, 1, 0,
-                new[] { "RecintoPequeno", "Comedero", "Bebedero" }, new string[0], new string[0], false),
+                new[] { "RecintoPequeno", "Comedero", "Bebedero" }, System.Array.Empty<string>(), System.Array.Empty<string>(), false),
             Create(2, Zone.Forest, MissionCondition.Level, 2, "Tortuga", RescueType.Litter, 5, 300,
-                new string[0], new[] { "Tortuga" }, new string[0], false),
+                System.Array.Empty<string>(), new[] { "Tortuga" }, System.Array.Empty<string>(), false),
             Create(3, Zone.Forest, MissionCondition.Level, 4, "PandaRojo", RescueType.Storm, 1, 800,
-                new string[0], new[] { "PandaRojo" }, new[] { "PlataformaAlta" }, true),
+                System.Array.Empty<string>(), new[] { "PandaRojo" }, new[] { "PlataformaAlta" }, true),
             Create(4, Zone.Jungle, MissionCondition.AfterMission, 3, "Coati", RescueType.None, 1, 600,
-                new string[0], new[] { "Tucan", "Capibara", "Coati" }, new[] { "AviarioMediano" }, false),
+                System.Array.Empty<string>(), new[] { "Tucan", "Capibara", "Coati" }, new[] { "AviarioMediano" }, false),
             Create(5, Zone.Jungle, MissionCondition.JungleAnimals, 3, "MonoCapuchino", RescueType.Tracks, 1, 900,
-                new string[0], new[] { "Perezoso", "Guacamayo", "MonoCapuchino" }, new string[0], false),
+                System.Array.Empty<string>(), new[] { "Perezoso", "Guacamayo", "MonoCapuchino" }, System.Array.Empty<string>(), false),
             Create(6, Zone.Jungle, MissionCondition.JungleAnimals, 6, "Okapi", RescueType.Shy, 1, 1500,
-                new string[0], new[] { "Tapir", "Okapi" }, new[] { "CharcoDeBarro", "VegetacionDensa" }, false)
+                System.Array.Empty<string>(), new[] { "Tapir", "Okapi" }, new[] { "CharcoDeBarro", "VegetacionDensa" }, false)
         };
 
         // freeAmount: cuántas veces se repite la acción de liberar (la misión 2 pide 5 basuras).

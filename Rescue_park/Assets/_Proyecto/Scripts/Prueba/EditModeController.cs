@@ -140,7 +140,7 @@ namespace RescueRanch.Playtest
                 _playerMap.Disable();
                 _editMap.Enable();
                 _enteredFrame = Time.frameCount;
-                Cursor = _scene.CellAt(_camera.transform.position);
+                Cursor = TestSceneController.CellAt(_camera.transform.position);
                 _lastPointer = _point.ReadValue<Vector2>();
             }
             else
@@ -160,7 +160,7 @@ namespace RescueRanch.Playtest
             {
                 _lastPointer = pointer;
                 var world = _camera.ScreenToWorldPoint(new Vector3(pointer.x, pointer.y, -_camera.transform.position.z));
-                Cursor = _scene.CellAt(world);
+                Cursor = TestSceneController.CellAt(world);
             }
 
             var stick = _cursor.ReadValue<Vector2>();

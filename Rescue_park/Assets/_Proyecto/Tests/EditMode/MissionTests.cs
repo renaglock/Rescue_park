@@ -142,7 +142,7 @@ namespace RescueRanch.Tests
             var other = new MissionSystem(_data);
             Assert.AreEqual(0, other.Load(saved));
             CollectionAssert.AreEqual(saved, other.ToArray());
-            Assert.AreEqual(0, other.Load(new int[0]), "Partida vieja: todo cerrado y se abre con Refresh");
+            Assert.AreEqual(0, other.Load(System.Array.Empty<int>()), "Partida vieja: todo cerrado y se abre con Refresh");
             Assert.IsFalse(other.IsOpen(1));
             // Misión 1 con paso 9 (pasa a terminada), misión 2 cerrada con progreso 4 (se descarta) y misión 3 en el paso 1
             // con progreso 99 (el paso pide 1).

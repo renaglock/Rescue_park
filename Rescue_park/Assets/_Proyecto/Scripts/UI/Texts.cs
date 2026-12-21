@@ -17,7 +17,7 @@ namespace RescueRanch.UI
         public static void Localize(VisualElement root) =>
             root.Query<TextElement>().ForEach(element =>
             {
-                if (element.text != null && element.text.StartsWith("@")) element.text = Get(element.text.Substring(1));
+                if (element.text != null && element.text.StartsWith('@')) element.text = Get(element.text.Substring(1));
             });
     }
 }

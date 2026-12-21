@@ -43,7 +43,7 @@ namespace RescueRanch.EditorTools
         public static Dictionary<char, Color32> ParsePalette(string text)
         {
             var palette = new Dictionary<char, Color32>();
-            foreach (var line in Lines(text).Where(l => !l.StartsWith("#")))
+            foreach (var line in Lines(text).Where(l => !l.StartsWith('#')))
             {
                 var parts = line.Split(' ');
                 if (parts.Length != 2 || parts[0].Length != 1 || !ColorUtility.TryParseHtmlString(parts[1], out var color))
@@ -64,7 +64,7 @@ namespace RescueRanch.EditorTools
             string Field(string key) => header.TryGetValue(key, out var value) ? value : throw new FormatException($"Falta \"# {key}:\" en la cabecera");
             var name = Field("hoja");
             var size = Field("cuadro").Split('x');
-            var rows = lines.Where(l => !l.StartsWith("#")).ToArray();
+            var rows = lines.Where(l => !l.StartsWith('#')).ToArray();
             var sheet = new PixelSheet(name, int.Parse(size[0]), int.Parse(size[1]), int.Parse(Field("columnas")), Field("pivote") == "abajo",
                 Field("cuadros").Split(' ', StringSplitOptions.RemoveEmptyEntries), rows);
             if (rows.Length == 0 || rows.Any(r => r.Length != rows[0].Length)) throw new FormatException($"{name}: las filas no tienen el mismo ancho");

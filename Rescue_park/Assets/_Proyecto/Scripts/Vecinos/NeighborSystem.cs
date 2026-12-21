@@ -178,7 +178,7 @@ namespace RescueRanch.Neighbors
             if (after != before) HeartsChanged?.Invoke(n, after);
         }
 
-        private class State
+        private sealed class State
         {
             public int Points;
             // 0 = nunca conversaron (los días empiezan en 1).

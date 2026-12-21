@@ -172,7 +172,7 @@ namespace RescueRanch.Playtest
         public static Vector3 CellCenter(int x, int y) => new Vector3(x + 0.5f, y + 0.5f, 0f);
 
         /// La casilla que contiene ese punto del mundo.
-        public Vector2Int CellAt(Vector3 world) => new Vector2Int(Mathf.FloorToInt(world.x), Mathf.FloorToInt(world.y));
+        public static Vector2Int CellAt(Vector3 world) => new Vector2Int(Mathf.FloorToInt(world.x), Mathf.FloorToInt(world.y));
 
         public float RabbitHappiness => Session.Happiness(Rabbit);
 

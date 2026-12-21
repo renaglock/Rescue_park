@@ -35,7 +35,7 @@ namespace RescueRanch.EditorTools
 
             // Los regalos se crean recién aquí, para no dejar instancias sueltas si una fila viene mal.
             var gifts = ItemData.CreateGifts();
-            var clash = gifts.FirstOrDefault(g => ids.Contains(g.Id))?.Id;
+            var clash = gifts.Where(g => ids.Contains(g.Id)).Select(g => g.Id).FirstOrDefault();
             if (clash != null)
             {
                 foreach (var gift in gifts) UnityEngine.Object.DestroyImmediate(gift);

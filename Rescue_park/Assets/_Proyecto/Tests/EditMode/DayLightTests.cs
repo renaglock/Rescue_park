@@ -66,7 +66,7 @@ namespace RescueRanch.Tests
         public void Evaluate_NoKeys_Throws()
         {
             Assert.Throws<System.ArgumentNullException>(() => DayLight.Evaluate(null, 1f));
-            Assert.Throws<System.ArgumentException>(() => DayLight.Evaluate(new DayLightKey[0], 1f));
+            Assert.Throws<System.ArgumentException>(() => DayLight.Evaluate(System.Array.Empty<DayLightKey>(), 1f));
         }
     }
 }

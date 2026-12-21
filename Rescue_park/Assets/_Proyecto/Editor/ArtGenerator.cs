@@ -177,7 +177,7 @@ namespace RescueRanch.EditorTools
                 .Select(p => new ArtLibrary.ItemArt { itemId = p[0], sheet = p[1], frame = p[2] }).ToArray();
 
         private static IEnumerable<string> DataLines(string file) =>
-            File.ReadAllLines(Path.Combine(SpritesFolder, file)).Select(l => l.Trim()).Where(l => l.Length > 0 && !l.StartsWith("#"));
+            File.ReadAllLines(Path.Combine(SpritesFolder, file)).Select(l => l.Trim()).Where(l => l.Length > 0 && !l.StartsWith('#'));
 
         // La hoja a ×8 sobre un gris medio, para revisarla con los ojos.
         private static Texture2D Preview(Texture2D source)

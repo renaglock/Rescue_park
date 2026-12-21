@@ -14,7 +14,11 @@ namespace RescueRanch.UI
         public const float EntrySeconds = 1.2f;
 
         private static readonly string[] MoodKeys = { "animo_feliz", "animo_normal", "animo_triste", "animo_enfermo" };
-        private static readonly string[] MoodColors = { "#E4F0D3", "#F3EAD3", "#E8E0EE", "#F6DCD3" };
+        // #E4F0D3, #F3EAD3, #E8E0EE y #F6DCD3 de la maqueta, como colores ya armados: nada que interpretar en el juego.
+        private static readonly Color32[] MoodColors =
+        {
+            new Color32(0xE4, 0xF0, 0xD3, 0xFF), new Color32(0xF3, 0xEA, 0xD3, 0xFF), new Color32(0xE8, 0xE0, 0xEE, 0xFF), new Color32(0xF6, 0xDC, 0xD3, 0xFF)
+        };
 
         private VisualElement _root;
         private SummaryModel _model;
@@ -134,8 +138,7 @@ namespace RescueRanch.UI
             {
                 var box = new VisualElement();
                 box.AddToClassList("animo");
-                ColorUtility.TryParseHtmlString(MoodColors[i], out var color);
-                box.style.backgroundColor = color;
+                box.style.backgroundColor = (Color)MoodColors[i];
                 var count = new Label(model.Moods[i].ToString(System.Globalization.CultureInfo.InvariantCulture));
                 count.AddToClassList("numero-grande");
                 var name = new Label(Texts.Get(MoodKeys[i]));

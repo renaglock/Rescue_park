@@ -33,7 +33,11 @@ namespace RescueRanch.Sanctuary
         }
 
         /// La definición que usa la grilla para ese id, o null (la firma que pide SaveGame.Restore).
-        public ItemDefinition FindDefinition(string id) => Find(id)?.Definition;
+        public ItemDefinition FindDefinition(string id)
+        {
+            var item = Find(id);
+            return item == null ? null : item.Definition;
+        }
 
         /// Reemplaza la lista; solo para el importador.
         public void SetItems(IEnumerable<ItemData> items)

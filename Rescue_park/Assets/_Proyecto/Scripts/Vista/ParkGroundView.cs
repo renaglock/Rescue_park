@@ -33,8 +33,8 @@ namespace RescueRanch.View
         private static readonly string[] WaterCenterSheets = { "tiles/agua_centro_0", "tiles/agua_centro_1", "tiles/agua_centro_2" };
         private int _waterFrame;
         private float _waterTime;
-        private Vector3Int[] _waterCells = new Vector3Int[0];
-        private TileBase[] _waterTiles = new TileBase[0];
+        private Vector3Int[] _waterCells = System.Array.Empty<Vector3Int>();
+        private TileBase[] _waterTiles = System.Array.Empty<TileBase>();
 
         /// Conecta la vista con la partida y pinta el suelo.
         public void Bind(SanctuarySession session)

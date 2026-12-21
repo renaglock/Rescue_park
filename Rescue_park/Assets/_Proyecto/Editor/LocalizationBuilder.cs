@@ -46,12 +46,12 @@ namespace RescueRanch.EditorTools
                 LocalizationEditorSettings.AddLocale(locale);
             }
 
-            var collection = LocalizationEditorSettings.GetStringTableCollection(TableName)
-                             ?? LocalizationEditorSettings.CreateStringTableCollection(TableName, Folder);
-            var table = collection.GetTable(locale.Identifier) as UnityEngine.Localization.Tables.StringTable
-                        ?? collection.AddNewTable(locale.Identifier) as UnityEngine.Localization.Tables.StringTable;
+            var collection = LocalizationEditorSettings.GetStringTableCollection(TableName);
+            if (collection == null) collection = LocalizationEditorSettings.CreateStringTableCollection(TableName, Folder);
+            var table = collection.GetTable(locale.Identifier) as UnityEngine.Localization.Tables.StringTable;
+            if (table == null) table = collection.AddNewTable(locale.Identifier) as UnityEngine.Localization.Tables.StringTable;
             var count = 0;
-            foreach (var line in File.ReadAllLines(SourcePath).Where(l => l.Length > 0 && !l.StartsWith("#")))
+            foreach (var line in File.ReadAllLines(SourcePath).Where(l => l.Length > 0 && !l.StartsWith('#')))
             {
                 var parts = line.Split('\t');
                 if (parts.Length != 2) throw new InvalidDataException($"{SourcePath}: la línea \"{line}\" no es clave<TAB>texto");

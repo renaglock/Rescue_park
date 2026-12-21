@@ -93,6 +93,8 @@ namespace RescueRanch.Tests
 
         // UI Toolkit deja su RenderTexture con alfa premultiplicado. El proyecto mezcla en espacio lineal y los bytes del RT
         // están en sRGB: se pasan a lineal, se mezclan como lo haría la GPU sobre la pantalla y se vuelven a sRGB.
+        // La mezcla se hace con decimales en lineal (ver CaptureTests): SetPixels32 redondearía cada canal a 8 bits antes de tiempo.
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "UNT0017:SetPixels invocation is slow", Justification = "Mezcla en lineal con decimales")]
         private static void Blend(Texture2D under, Texture2D over)
         {
             var bottom = under.GetPixels();

@@ -101,7 +101,7 @@ namespace RescueRanch.Saving
         // Las áreas extra van con el terreno, antes que los objetos; las que no caben en la grilla se descartan.
         private static void RestoreExtraAreas(SaveData data, LoadedGame result)
         {
-            var values = data.extraAreas ?? new int[0];
+            var values = data.extraAreas ?? System.Array.Empty<int>();
             if (values.Length % 4 != 0) result.Repairs.Add($"Áreas extra: {values.Length} valores, sobran {values.Length % 4}");
             for (var i = 0; i + 3 < values.Length; i += 4)
             {
@@ -161,9 +161,9 @@ namespace RescueRanch.Saving
             }
 
             RestoreForage(data, result);
-            result.Missions = data.missions ?? new int[0];
-            result.Neighbors = data.neighbors ?? new int[0];
-            result.Employees = data.employees ?? new int[0];
+            result.Missions = data.missions ?? System.Array.Empty<int>();
+            result.Neighbors = data.neighbors ?? System.Array.Empty<int>();
+            result.Employees = data.employees ?? System.Array.Empty<int>();
             result.Gifts = RestoreGifts(data.gifts, returnedGifts, findItem, result);
             return result;
         }
@@ -226,7 +226,7 @@ namespace RescueRanch.Saving
         // inventario, porque cada vecino lo da una vez.
         private static GiftInventory RestoreGifts(string[] saved, IEnumerable<string> returned, Func<string, ItemDefinition> findItem, LoadedGame result)
         {
-            var all = (saved ?? new string[0]).Concat(returned).ToList();
+            var all = (saved ?? System.Array.Empty<string>()).Concat(returned).ToList();
             var kept = new List<string>();
             foreach (var id in all)
                 if (!string.IsNullOrEmpty(id) && findItem(id)?.IsGift == true && result.Grid.CountOf(id) == 0 && !kept.Contains(id)) kept.Add(id);

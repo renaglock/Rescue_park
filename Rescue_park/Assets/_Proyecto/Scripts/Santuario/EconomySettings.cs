@@ -206,15 +206,15 @@ namespace RescueRanch.Sanctuary
             enclosuresPerCleaner = Math.Max(1, enclosuresPerCleaner);
             visitorsPerJanitor = Math.Max(1, visitorsPerJanitor);
             maxEmployeesPerKind = Math.Max(0, maxEmployeesPerKind);
-            extraAreaPrices ??= new int[0];
+            extraAreaPrices ??= System.Array.Empty<int>();
             for (var i = 0; i < extraAreaPrices.Length; i++) extraAreaPrices[i] = Math.Max(0, extraAreaPrices[i]);
             extraAreaSize = Math.Max(1, extraAreaSize);
-            extraAreaSlots ??= new Vector2Int[0];
+            extraAreaSlots ??= System.Array.Empty<Vector2Int>();
             antlerPrice = Math.Max(0, antlerPrice);
             antlerLevel = Math.Max(1, antlerLevel);
             talkPoints = Math.Max(0, talkPoints);
             errandPoints = Math.Max(0, errandPoints);
-            heartThresholds ??= new int[0];
+            heartThresholds ??= System.Array.Empty<int>();
             titoRationDiscount = Math.Max(0f, Math.Min(1f, titoRationDiscount));
             anaClinicSpeedup = Math.Max(0f, Math.Min(0.9f, anaClinicSpeedup));
             errandRepeatExtra = Math.Max(0, errandRepeatExtra);

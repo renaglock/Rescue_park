@@ -9,7 +9,7 @@ namespace RescueRanch.Neighbors
     public class NeighborData : ScriptableObject
     {
         [SerializeField] private Neighbor _neighbor;
-        [SerializeField] private Errand[] _errands = new Errand[0];
+        [SerializeField] private Errand[] _errands = System.Array.Empty<Errand>();
         [Tooltip("Id del regalo exclusivo de los 4 corazones (un regalo del catálogo, ver ItemData.CreateGifts)")]
         [SerializeField] private string _exclusiveItem;
         [Tooltip("GDD: la escena de 5 corazones espera su momento en la historia (Tito, nivel 3; Rosa, la Reserva)")]
