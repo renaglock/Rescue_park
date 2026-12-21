@@ -474,6 +474,10 @@ MonoBehaviour:
     m_Localized: "Men\xFA"
     m_Metadata:
       m_Items: []
+  - m_Id: 12111748669440
+    m_Localized: "D\xEDa {0} \xB7 {1} \xB7 1 animal"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

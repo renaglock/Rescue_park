@@ -29,8 +29,8 @@ namespace RescueRanch.UI
         {
             _root.Q("continuar").style.display = model.ShowContinue ? DisplayStyle.Flex : DisplayStyle.None;
             if (model.ShowContinue)
-                _root.Q<Label>("continuar-detalle").text = Texts.Get("menu_continuar_detalle", model.SavedDay, Texts.Get($"nivel_{model.SavedLevel}"),
-                    model.SavedAnimals);
+                _root.Q<Label>("continuar-detalle").text = Texts.Get(model.SavedAnimals == 1 ? "menu_continuar_detalle_uno" : "menu_continuar_detalle",
+                    model.SavedDay, Texts.Get($"nivel_{model.SavedLevel}"), model.SavedAnimals);
             var newGame = _root.Q("nueva");
             // La primera vez, "Nueva partida" es el botón verde y lleva el aviso de Rosa.
             newGame.EnableInClassList("boton-verde", model.FirstTime);

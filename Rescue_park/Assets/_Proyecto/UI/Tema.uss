@@ -188,9 +188,11 @@ Label {
     -unity-text-align: middle-center;
 }
 
+/* El aviso va centrado arriba, entre la tarjeta del día y las monedas, sin tapar ninguna. */
 .aviso {
     position: absolute;
-    left: 400px;
+    left: 50%;
+    translate: -50% 0;
     top: 16px;
     width: 420px;
     padding: 10px 12px;
@@ -225,16 +227,7 @@ Label {
     top: 10px;
 }
 
-.movil .boton-menu {
-    height: 48px;
-    margin-left: 10px;
-    padding: 0 14px;
-    font-size: 16px;
-    -unity-text-align: middle-center;
-}
-
-.aviso {
-    left: 230px;
+.movil .aviso {
     top: 10px;
     width: 380px;
     font-size: 14px;

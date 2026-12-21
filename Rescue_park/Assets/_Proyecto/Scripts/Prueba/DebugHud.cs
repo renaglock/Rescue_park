@@ -14,6 +14,10 @@ namespace RescueRanch.Playtest
         [SerializeField] private TestSceneController _scene;
         [SerializeField] private EditModeController _editMode;
         [SerializeField] private bool _visible = true;
+
+        /// Si el panel se ve (F3). Se lee fuera del #if para que la build final, sin el panel, no avise que el campo sobra.
+        public bool Visible => _visible;
+
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         // Las velocidades del acelerador: ×1 es un día en 15 minutos.
         private static readonly float[] Speeds = { 1f, 10f, 60f, 240f };

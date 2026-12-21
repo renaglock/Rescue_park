@@ -4,6 +4,7 @@
     "references": [
         "Unity.Localization",
         "Unity.Localization.Editor",
+        "Unity.Addressables.Editor",
         "RescueRanch",
         "Unity.InputSystem",
         "Unity.RenderPipelines.Universal.Runtime",

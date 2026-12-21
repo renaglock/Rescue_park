@@ -471,6 +471,10 @@ MonoBehaviour:
     m_Key: hud_menu
     m_Metadata:
       m_Items: []
+  - m_Id: 12111748669440
+    m_Key: menu_continuar_detalle_uno
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

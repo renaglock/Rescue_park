@@ -76,6 +76,7 @@ menu_titulo_2	Ranch
 menu_subtitulo	Un santuario al pie del Dormilón
 menu_continuar	Continuar
 menu_continuar_detalle	Día {0} · {1} · {2} animales
+menu_continuar_detalle_uno	Día {0} · {1} · 1 animal
 menu_nueva	Nueva partida
 menu_nueva_primera	Rosa dejó un aviso en el almacén de Tito
 menu_opciones	Opciones
