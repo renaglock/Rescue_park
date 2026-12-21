@@ -18,8 +18,10 @@ namespace RescueRanch.View
         [SerializeField] private Audio.SoundPlayer _sounds;
 
         private readonly Dictionary<int, GameObject> _placements = new Dictionary<int, GameObject>();
-        private readonly List<SpriteRenderer> _poops = new List<SpriteRenderer>();
+        // Las heces de cada recinto, por id de recinto.
+        private readonly Dictionary<int, List<SpriteRenderer>> _poops = new Dictionary<int, List<SpriteRenderer>>();
         private SanctuarySession _session;
+        private bool _subscribed;
         private Transform _root;
         private Transform _forest;
         private Core.Season _season;
@@ -30,7 +32,7 @@ namespace RescueRanch.View
         /// Conecta la vista con la partida y dibuja todo.
         public void Bind(SanctuarySession session)
         {
-            Unbind();
+            Unsubscribe();
             _session = session;
             if (_root == null)
             {
@@ -38,27 +40,42 @@ namespace RescueRanch.View
                 _root.SetParent(transform, false);
             }
 
-            session.Editor.ItemPlaced += OnPlaced;
-            session.Editor.ItemRemoved += Hide;
-            session.Editor.ItemMoved += OnMoved;
-            session.Cleaning.PoopsChanged += OnPoopsChanged;
-            session.Level.LevelChanged += OnLevelChanged;
-            session.Clock.DayChanged += OnDayChanged;
+            if (isActiveAndEnabled) Subscribe();
             Redraw();
         }
 
-        private void OnDestroy() => Unbind();
-
-        private void Unbind()
+        // La partida vive en GameRoot más que esta vista: se suscribe mientras está activa (docs/calidad.md).
+        private void OnEnable()
         {
-            if (_session == null) return;
+            if (_session == null || _subscribed) return;
+            Subscribe();
+            Redraw();
+        }
+
+        private void OnDisable() => Unsubscribe();
+
+        private void Subscribe()
+        {
+            if (_subscribed) return;
+            _subscribed = true;
+            _session.Editor.ItemPlaced += OnPlaced;
+            _session.Editor.ItemRemoved += Hide;
+            _session.Editor.ItemMoved += OnMoved;
+            _session.Cleaning.PoopsChanged += OnPoopsChanged;
+            _session.Level.LevelChanged += OnLevelChanged;
+            _session.Clock.DayChanged += OnDayChanged;
+        }
+
+        private void Unsubscribe()
+        {
+            if (!_subscribed) return;
+            _subscribed = false;
             _session.Editor.ItemPlaced -= OnPlaced;
             _session.Editor.ItemRemoved -= Hide;
             _session.Editor.ItemMoved -= OnMoved;
             _session.Cleaning.PoopsChanged -= OnPoopsChanged;
             _session.Level.LevelChanged -= OnLevelChanged;
             _session.Clock.DayChanged -= OnDayChanged;
-            _session = null;
         }
 
         private void Redraw()
@@ -67,6 +84,8 @@ namespace RescueRanch.View
             foreach (var view in _placements.Values) Destroy(view);
             _placements.Clear();
             foreach (var placed in _session.Grid.Placements) Show(placed);
+            // Las heces de una partida cargada ya estaban antes de conectar la vista.
+            foreach (var poops in _session.Cleaning.AllPoops) OnPoopsChanged(poops.Key, poops.Value);
             DrawForest();
         }
 
@@ -106,6 +125,8 @@ namespace RescueRanch.View
 
         private void Hide(PlacedItem placed)
         {
+            if (_poops.TryGetValue(placed.Id, out var poops))
+                foreach (var poop in poops) poop.gameObject.SetActive(false);
             if (!_placements.TryGetValue(placed.Id, out var view)) return;
             Destroy(view);
             _placements.Remove(placed.Id);
@@ -178,24 +199,26 @@ namespace RescueRanch.View
         private void OnPoopsChanged(int enclosureId, int count)
         {
             var enclosure = _session.Grid.GetPlacement(enclosureId);
-            if (enclosure == null) return;
-            while (_poops.Count < count)
+            if (!_poops.TryGetValue(enclosureId, out var poops)) _poops[enclosureId] = poops = new List<SpriteRenderer>();
+            if (enclosure == null) count = 0;
+            while (poops.Count < count)
             {
                 var go = new GameObject("Hez");
                 go.transform.SetParent(_root, false);
                 var renderer = go.AddComponent<SpriteRenderer>();
                 renderer.sprite = _art.Get("efectos/heces", "heces");
-                _poops.Add(renderer);
+                poops.Add(renderer);
             }
 
-            var w = enclosure.Item.Width;
-            for (var i = 0; i < _poops.Count; i++)
+            for (var i = 0; i < poops.Count; i++)
             {
-                _poops[i].gameObject.SetActive(i < count);
+                poops[i].gameObject.SetActive(i < count);
+                if (i >= count) continue;
+                var w = enclosure.Item.Width;
                 var cell = i % (w * enclosure.Item.Height);
                 var y = enclosure.Y + cell / w + 0.3f;
-                _poops[i].transform.localPosition = new Vector3(enclosure.X + cell % w + 0.3f, y, 0f);
-                _poops[i].sortingOrder = SpriteSort.ForY(y);
+                poops[i].transform.localPosition = new Vector3(enclosure.X + cell % w + 0.3f, y, 0f);
+                poops[i].sortingOrder = SpriteSort.ForY(y);
             }
         }
     }

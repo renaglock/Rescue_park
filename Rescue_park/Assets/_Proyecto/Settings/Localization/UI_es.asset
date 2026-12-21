@@ -478,6 +478,15 @@ MonoBehaviour:
     m_Localized: "D\xEDa {0} \xB7 {1} \xB7 1 animal"
     m_Metadata:
       m_Items: []
+  - m_Id: 17652067737600
+    m_Localized: No se pudo guardar la partida. Revisa que haya espacio y vuelve
+      a intentarlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17652118069248
+    m_Localized: "S\xED, borrar el d\xEDa {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

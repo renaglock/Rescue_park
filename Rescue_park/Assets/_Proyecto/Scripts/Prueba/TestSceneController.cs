@@ -49,6 +49,7 @@ namespace RescueRanch.Playtest
         [SerializeField] private float _interactDistance = 1.5f;
 
         private InputAction _interact;
+        private InputAction _pause;
         private AnimalView _rabbitView;
         private int _coins;
 
@@ -115,48 +116,46 @@ namespace RescueRanch.Playtest
                 EnclosureCell = _enclosureCell,
                 FirstAnimalSpecies = _rabbitSpecies.Id
             });
-            Rabbit = Session.Animals[0];
+            // shortcut: la escena solo dibuja al primer animal; los rescatados necesitan su vista (tanda de rescates).
+            Rabbit = Session.Animals.Count > 0 ? Session.Animals[0] : null;
             _rabbitView = _rabbit.GetComponent<AnimalView>();
             _ground.Bind(Session);
             _objects.Bind(Session);
             _visitors.Bind(Session.Crowd);
             _interact = _controls.FindAction("Jugador/Interactuar", true);
+            _pause = _controls.FindAction("Jugador/Pausa", true);
         }
 
         // La UI se conecta en Start: los UIDocument arman su árbol en su OnEnable, después del Awake de este controlador.
         private void Start()
         {
-            PlaceRabbitInEnclosure();
-            _coins = Wallet.Coins;
-            Wallet.CoinsChanged += OnCoinsChanged;
             _hud.Bind(Session);
             _hud.MenuRequested += BackToMenu;
             _summary.Closed += Session.CloseSummary;
+            PlaceRabbitInEnclosure();
         }
 
         private void OnEnable()
         {
             _controls.FindActionMap("Jugador", true).Enable();
             Editor.ItemMoved += OnItemMoved;
+            _coins = Wallet.Coins;
+            Wallet.CoinsChanged += OnCoinsChanged;
         }
 
         private void OnDisable()
         {
             _controls.Disable();
             Editor.ItemMoved -= OnItemMoved;
-        }
-
-        // La partida sigue viva en GameRoot al salir de la escena: no puede quedar llamando a esta.
-        private void OnDestroy()
-        {
-            if (Session != null) Wallet.CoinsChanged -= OnCoinsChanged;
+            Wallet.CoinsChanged -= OnCoinsChanged;
         }
 
         private void Update()
         {
             Session.Tick(Time.deltaTime * TimeScale);
             if (_interact.WasPressedThisFrame()) Interact();
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) BackToMenu();
+            // Escape o Start: la acción Pausa es del mapa Jugador, que se apaga en el modo edición (ahí Escape sale de editar).
+            if (_pause.WasPressedThisFrame()) BackToMenu();
             // El recuento se abre al despertar y se cierra con su botón o con E.
             if (_hud.IsBound && Session.SummaryOpen != _summary.IsOpen)
             {
@@ -181,12 +180,15 @@ namespace RescueRanch.Playtest
 
         private void OnItemMoved(PlacedItem from, PlacedItem to)
         {
-            if (to.Id == Rabbit.enclosureId) PlaceRabbitInEnclosure();
+            if (Rabbit != null && to.Id == Rabbit.enclosureId) PlaceRabbitInEnclosure();
         }
 
         private void PlaceRabbitInEnclosure()
         {
-            var enclosure = Grid.GetPlacement(Rabbit.enclosureId);
+            var enclosure = Rabbit == null ? null : Grid.GetPlacement(Rabbit.enclosureId);
+            // Sin recinto (una partida reparada lo deja en la caja de transporte), Copito no se dibuja.
+            _rabbit.gameObject.SetActive(enclosure != null);
+            if (enclosure == null) return;
             _rabbitView.SetHome(new Rect(enclosure.X, enclosure.Y, enclosure.Item.Width, enclosure.Item.Height));
         }
 
@@ -213,15 +215,15 @@ namespace RescueRanch.Playtest
         {
             var result = Session.TrySleep();
             if (result == SleepResult.TooEarly) _hud.ShowTooEarly();
-            if (result == SleepResult.Slept && GameRoot.Instance != null) GameRoot.Instance.Save();
+            if (result == SleepResult.Slept && GameRoot.Instance != null && !GameRoot.Instance.Save()) _hud.ShowNotice(Texts.Get("aviso_no_guardo"));
             LastCare = $"Cama: {result}";
             return result;
         }
 
-        /// Al menú, sin guardar: "Continuar" vuelve a la mañana del último día dormido. Sin Boot (escena de prueba) no hace nada.
+        /// Guarda y vuelve al menú; si no se pudo guardar, avisa y se queda. Sin Boot (escena de prueba) no hace nada.
         public void BackToMenu()
         {
-            if (GameRoot.Instance != null && !Session.SummaryOpen) GameRoot.Instance.BackToMenu();
+            if (GameRoot.Instance != null && !Session.SummaryOpen && !GameRoot.Instance.BackToMenu()) _hud.ShowNotice(Texts.Get("aviso_no_guardo"));
         }
 
         // Con el panel abierto, cierra el panel. Junto a la cama: duerme. Junto al conejo: llena la barra más baja (comida,
@@ -246,15 +248,16 @@ namespace RescueRanch.Playtest
                 return;
             }
 
-            if (Vector2.Distance(_player.position, _rabbit.position) <= _interactDistance)
+            if (_rabbit.gameObject.activeSelf && Vector2.Distance(_player.position, _rabbit.position) <= _interactDistance)
             {
                 CareForRabbit();
                 return;
             }
 
             var cell = CellAt(_player.position);
-            if (Grid.IsInside(cell.x, cell.y) && Grid.GetCell(cell.x, cell.y).EnclosureId == Rabbit.enclosureId)
-                LastCare = Cleaning.Shovel(Rabbit.enclosureId) ? "Pala" : "No hay nada que limpiar";
+            // La pala limpia el recinto donde está el jugador.
+            var enclosureId = Grid.IsInside(cell.x, cell.y) ? Grid.GetCell(cell.x, cell.y).EnclosureId : 0;
+            if (enclosureId != 0) LastCare = Cleaning.Shovel(enclosureId) ? "Pala" : "No hay nada que limpiar";
         }
     }
 }

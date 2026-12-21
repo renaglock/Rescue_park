@@ -14,7 +14,7 @@
                 <ui:Label name="continuar-detalle" class="detalle" />
             </ui:Button>
             <ui:Button name="nueva" class="boton">
-                <ui:Label text="@menu_nueva" />
+                <ui:Label name="nueva-texto" text="@menu_nueva" />
                 <ui:Label name="nueva-detalle" text="@menu_nueva_primera" class="detalle" />
             </ui:Button>
             <ui:Button name="opciones" text="@menu_opciones" class="boton" />

@@ -13,9 +13,13 @@ namespace RescueRanch.View
         [Tooltip("Cuadros por segundo quieto (respirar)")]
         [SerializeField] private float _idleFps = 2f;
 
+        // Los nombres de las animaciones por dirección (abajo, lado, arriba), armados una vez: nada de strings por cuadro.
+        private static readonly string[] WalkNames = { "abajo_camina", "lado_camina", "arriba_camina" };
+        private static readonly string[] IdleNames = { "abajo_quieto", "lado_quieto", "arriba_quieto" };
+
         private SpriteRenderer _body;
         private Vector3 _last;
-        private string _direction = "abajo";
+        private int _direction;
         private float _time;
 
         /// Si se movió en el último cuadro.
@@ -48,6 +52,13 @@ namespace RescueRanch.View
             Refresh(0f);
         }
 
+        /// Para un lugar del pozo que pasa a otra persona: aparece donde está, sin "caminar" desde el anterior.
+        public void Teleport()
+        {
+            _last = transform.position;
+            _direction = 0;
+        }
+
         private void LateUpdate() => Refresh(Time.deltaTime);
 
         private void Refresh(float deltaTime)
@@ -59,18 +70,18 @@ namespace RescueRanch.View
             {
                 if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
                 {
-                    _direction = "lado";
+                    _direction = 1;
                     _body.flipX = delta.x < 0f;
                 }
                 else
                 {
-                    _direction = delta.y > 0f ? "arriba" : "abajo";
+                    _direction = delta.y > 0f ? 2 : 0;
                     _body.flipX = false;
                 }
             }
 
             _time += deltaTime;
-            var frames = _art.Sequence(_sheet, IsWalking ? $"{_direction}_camina" : $"{_direction}_quieto");
+            var frames = _art.Sequence(_sheet, (IsWalking ? WalkNames : IdleNames)[_direction]);
             _body.sprite = frames[(int)(_time * (IsWalking ? _walkFps : _idleFps)) % frames.Length];
             _body.sortingOrder = SpriteSort.ForY(transform.position.y);
         }

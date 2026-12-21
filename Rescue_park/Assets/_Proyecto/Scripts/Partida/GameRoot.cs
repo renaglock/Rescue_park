@@ -103,14 +103,32 @@ namespace RescueRanch.Game
             StartCoroutine(Go(SanctuaryScene));
         }
 
-        public void Save() => SaveGame.WriteFile(Session.Capture(), SavePath);
-
-        /// Vuelve al menú sin guardar: la partida queda como estaba al dormir por última vez.
-        public void BackToMenu()
+        /// Guarda la partida en curso. Devuelve false si no hay partida o si el archivo no se pudo escribir (un antivirus o
+        /// la nube pueden tenerlo tomado): la partida anterior queda intacta y quien llama avisa al jugador.
+        public bool Save()
         {
-            if (IsLoading) return;
+            if (Session == null) return false;
+            try
+            {
+                SaveGame.WriteFile(Session.Capture(), SavePath);
+                return true;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"[GameRoot] No se pudo guardar la partida en {SavePath}: {e.Message}");
+                return false;
+            }
+        }
+
+        /// Guarda y vuelve al menú (GDD: "guardar y salir al menú"). Si no se pudo guardar, se queda en el juego y devuelve
+        /// false, para no perder el día.
+        public bool BackToMenu()
+        {
+            if (IsLoading) return true;
+            if (!Save()) return false;
             Session = null;
             StartCoroutine(Go(MenuScene));
+            return true;
         }
 
         public static void Quit() => Application.Quit();

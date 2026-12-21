@@ -88,6 +88,13 @@ namespace RescueRanch.Tests
             yield return GameFlowTests.WaitForScene(GameRoot.MenuScene);
             yield return Captures.Take(Task, "08_menu_continuar");
 
+            // Con una partida guardada, "Nueva partida" pide un segundo toque antes de borrarla.
+            var menu = Object.FindAnyObjectByType<MenuView>();
+            menu.PressNewGame();
+            Assert.IsTrue(menu.IsConfirming, "El primer toque solo pide confirmar");
+            Assert.AreEqual(GameRoot.MenuScene, UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, "Sigue en el menú");
+            yield return Captures.Take(Task, "08_menu_confirmar");
+
             root.Continue();
             yield return GameFlowTests.WaitForScene(GameRoot.SanctuaryScene);
             yield return new WaitForSeconds(0.3f);

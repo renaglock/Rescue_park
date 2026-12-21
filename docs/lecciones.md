@@ -51,12 +51,24 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (20 dic) La Pixel Perfect Camera recorta `camera.pixelRect` con el tamaño anterior: para medir la pantalla, usa el `targetTexture` o `Screen`, nunca `camera.pixelWidth`, o el recorte se retroalimenta (la captura móvil salía a escala 1 con franjas).
 - (20 dic) La Pixel Perfect Camera dibuja mal con una resolución de referencia impar: `PixelFit` la redondea a par (lo encontró la revisión).
 - (20 dic) Sin un tema, la raíz de un `UIDocument` mide 0 de alto y no se dibuja nada; el tema del juego la estira. En las capturas, la UI se mezcla en lineal con alfa premultiplicado, y lo confirma una prueba con un panel blanco al 50 %.
+- (20 dic) El tema por defecto de UI Toolkit no corta las líneas: sin `.unity-text-element { white-space: normal; }` los textos largos se salen de las tarjetas. Solo se notó en las capturas.
+- (20 dic) `rootVisualElement` de un `UIDocument` es null hasta su `OnEnable`. Un controlador con `DefaultExecutionOrder` negativo que conecta la UI en `Awake` falla: la UI se conecta en `Start`.
+- (20 dic) Abrir una escena nueva desde un script de editor descarga los assets que nada usa, y una referencia cargada antes queda vacía sin error (el menú quedó sin su `PanelSettings`). Carga los assets después de `NewScene`.
+- (20 dic) En modo batch cada cuadro de una captura dura unos 0,3 s: lo que dura menos que eso (el polvo) nace y se apaga en el mismo cuadro y no sale en la foto. Para capturar algo animado, fija `Time.captureFramerate = 60` mientras se toma.
+- (20 dic) Una prueba que espera "N cuadros" no sirve en modo batch, donde los cuadros pasan sin esperar a la pantalla: espera por tiempo real (`Time.realtimeSinceStartup`).
+- (20 dic) Leer una tecla directo (`Keyboard.current.escapeKey`) se salta los mapas de Input Actions: Escape salía del modo edición y además mandaba al menú. Las teclas del juego van siempre por una acción de su mapa.
+- (20 dic) Una prueba de tiempo con un solo intento falla de vez en cuando con la máquina ocupada (44 ms donde lo normal es 3). Se toma la mejor de 3 corridas.
+- (20 dic) La build final compila sin `DEVELOPMENT_BUILD`: un campo serializado que solo se lee dentro del `#if` da la advertencia CS0414, que aquí es error. Las builds de prueba también se corren, no basta con el Editor.
 
 ## Herramientas
 
 - (19 dic) Un script de Python con muchas ediciones que se corta en la segunda deja el código a medias y no se puede volver a correr igual. Antes de escribir, comprueba que todos los textos a reemplazar existan; o haz un script por archivo.
 - (19 dic) En Git Bash los `heredoc` con caracteres como `·` pueden llegar mal a Python: usa la herramienta Edit para esas líneas.
 - (19 dic) Si un script de edición y el `git commit` van en líneas separadas del mismo comando, el commit corre aunque el script falle. Encadena con `&&` o haz el commit en otra llamada.
+- (20 dic) Un reemplazo de texto en un `.uss` cambió también `.movil .aviso` porque contenía `.aviso {`, y partió la regla del móvil en dos: el aviso quedó en la posición del móvil también en PC. Antes de reemplazar, comprueba que el texto aparezca una sola vez (`count == 1`), no solo que exista.
+- (20 dic) Python en Windows escribe `\r\n` si abres el archivo sin `newline=''`: `dotnet format` lo marca como error de fin de línea.
+- (20 dic) Unity no tiene una API pública para crear un `AudioMixer`: se arma por reflexión con `AudioMixerController` (ver `SoundGenerator`). `AddGroupToCurrentView` falla en un mezclador recién creado; no hace falta.
+- (20 dic) Construir la build reescribe `ProjectSettings.asset` y la configuración de URP con valores por defecto. No se suben: se descartan con `git checkout` después de cada build.
 - (19 dic) La revisión de formato marcó en `DayCycleTests` un inicializador viejo de un commit que no revisó ese archivo. Revisa todos los `.cs` del commit (`git diff --ignore-cr-at-eol --name-only`) y arregla con el mismo comando sin `--verify-no-changes`, solo en ese archivo.
 
 ## Lo que funcionó (repetirlo)

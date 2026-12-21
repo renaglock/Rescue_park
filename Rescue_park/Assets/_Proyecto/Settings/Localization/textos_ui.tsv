@@ -22,6 +22,7 @@ meta_JungleAnimals	Animales de la selva
 hud_atractivo	Atractivo
 hud_menu	Menú
 aviso_dormir	Ya puedes dormir. La cama te espera.
+aviso_no_guardo	No se pudo guardar la partida. Revisa que haya espacio y vuelve a intentarlo.
 cama_temprano_1	Todavía hay sol. Copito te mira como diciendo: ¿y la pega?
 cama_temprano_2	Es muy temprano para dormir. Hasta Bandida sigue despierta.
 cama_temprano_3	La almohada dice que no. Vuelve cuando salga la luna.
@@ -79,6 +80,7 @@ menu_continuar_detalle	Día {0} · {1} · {2} animales
 menu_continuar_detalle_uno	Día {0} · {1} · 1 animal
 menu_nueva	Nueva partida
 menu_nueva_primera	Rosa dejó un aviso en el almacén de Tito
+menu_nueva_confirmar	Sí, borrar el día {0}
 menu_opciones	Opciones
 menu_salir	Salir
 menu_version	Versión 0.1 · MVP

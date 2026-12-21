@@ -25,15 +25,21 @@ namespace RescueRanch.View
         private readonly Dictionary<Sprite, Tile> _tiles = new Dictionary<Sprite, Tile>();
         private readonly List<(Vector3Int cell, int index, int variant)> _water = new List<(Vector3Int, int, int)>();
         private SanctuarySession _session;
+        private bool _subscribed;
         private Tilemap _tilemap;
         private Season _season;
+        // Las hojas de los 3 cuadros del agua, armadas una vez.
+        private static readonly string[] WaterSheets = { "tiles/agua_0", "tiles/agua_1", "tiles/agua_2" };
+        private static readonly string[] WaterCenterSheets = { "tiles/agua_centro_0", "tiles/agua_centro_1", "tiles/agua_centro_2" };
         private int _waterFrame;
         private float _waterTime;
+        private Vector3Int[] _waterCells = new Vector3Int[0];
+        private TileBase[] _waterTiles = new TileBase[0];
 
         /// Conecta la vista con la partida y pinta el suelo.
         public void Bind(SanctuarySession session)
         {
-            Unbind();
+            Unsubscribe();
             _session = session;
             if (_tilemap == null)
             {
@@ -45,25 +51,40 @@ namespace RescueRanch.View
                 map.AddComponent<TilemapRenderer>().sortingOrder = SpriteSort.Ground;
             }
 
-            session.Editor.ItemPlaced += OnPlacement;
-            session.Editor.ItemRemoved += OnPlacement;
-            session.Editor.ItemMoved += OnMoved;
-            session.Level.LevelChanged += OnLevelChanged;
-            session.Clock.DayChanged += OnDayChanged;
+            if (isActiveAndEnabled) Subscribe();
             Redraw();
         }
 
-        private void OnDestroy() => Unbind();
-
-        private void Unbind()
+        // La partida vive en GameRoot más que esta vista: se suscribe mientras está activa (docs/calidad.md).
+        private void OnEnable()
         {
-            if (_session == null) return;
+            if (_session == null || _subscribed) return;
+            Subscribe();
+            Redraw();
+        }
+
+        private void OnDisable() => Unsubscribe();
+
+        private void Subscribe()
+        {
+            if (_subscribed) return;
+            _subscribed = true;
+            _session.Editor.ItemPlaced += OnPlacement;
+            _session.Editor.ItemRemoved += OnPlacement;
+            _session.Editor.ItemMoved += OnMoved;
+            _session.Level.LevelChanged += OnLevelChanged;
+            _session.Clock.DayChanged += OnDayChanged;
+        }
+
+        private void Unsubscribe()
+        {
+            if (!_subscribed) return;
+            _subscribed = false;
             _session.Editor.ItemPlaced -= OnPlacement;
             _session.Editor.ItemRemoved -= OnPlacement;
             _session.Editor.ItemMoved -= OnMoved;
             _session.Level.LevelChanged -= OnLevelChanged;
             _session.Clock.DayChanged -= OnDayChanged;
-            _session = null;
         }
 
         private void Update()
@@ -73,7 +94,19 @@ namespace RescueRanch.View
             if (_waterTime < _waterFrameSeconds) return;
             _waterTime = 0f;
             _waterFrame = (_waterFrame + 1) % 3;
-            foreach (var (cell, index, variant) in _water) _tilemap.SetTile(cell, WaterTile(index, variant));
+            if (_waterCells.Length != _water.Count)
+            {
+                _waterCells = new Vector3Int[_water.Count];
+                _waterTiles = new TileBase[_water.Count];
+            }
+
+            for (var i = 0; i < _water.Count; i++)
+            {
+                _waterCells[i] = _water[i].cell;
+                _waterTiles[i] = WaterTile(_water[i].index, _water[i].variant);
+            }
+
+            _tilemap.SetTiles(_waterCells, _waterTiles);
         }
 
         private void OnPlacement(PlacedItem placed)
@@ -141,7 +174,7 @@ namespace RescueRanch.View
                 : x == grid.Entrance.x && y < grid.Entrance.y;
 
         private Tile WaterTile(int index, int variant) =>
-            TileFor(variant >= 0 ? _art.At($"tiles/agua_centro_{_waterFrame}", variant) : _art.At($"tiles/agua_{_waterFrame}", index));
+            TileFor(variant >= 0 ? _art.At(WaterCenterSheets[_waterFrame], variant) : _art.At(WaterSheets[_waterFrame], index));
 
         private Tile TileFor(Sprite sprite)
         {

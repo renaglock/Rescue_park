@@ -13,10 +13,12 @@ namespace RescueRanch.View
         [SerializeField] private int _looks = 4;
         [SerializeField] private FeelSettings _feel;
 
-        private readonly List<CharacterView> _pool = new List<CharacterView>();
-        private readonly List<SpriteRenderer> _icons = new List<SpriteRenderer>();
-        private readonly List<Visitor> _shown = new List<Visitor>();
-        private readonly List<float> _iconAge = new List<float>();
+        // Cada visitante conserva su vista (y su ropa) mientras está; al irse, su vista vuelve al pozo.
+        private readonly Dictionary<Visitor, Slot> _slots = new Dictionary<Visitor, Slot>();
+        private readonly Stack<Slot> _free = new Stack<Slot>();
+        private readonly List<Visitor> _gone = new List<Visitor>();
+        private int _created;
+        private int _frame;
         private VisitorCrowd _crowd;
         private Transform _root;
 
@@ -38,49 +40,74 @@ namespace RescueRanch.View
             }
 
             var visitors = _crowd.Visitors;
-            while (_pool.Count < visitors.Count)
+            _frame++;
+            VisibleIcons = 0;
+            for (var i = 0; i < visitors.Count; i++)
             {
-                var go = new GameObject("Visitante");
-                go.transform.SetParent(_root, false);
-                var view = go.AddComponent<CharacterView>();
-                view.Init(_art, $"personajes/visitante_{_pool.Count % _looks + 1}");
-                _pool.Add(view);
-                var icon = new GameObject("Ícono").AddComponent<SpriteRenderer>();
-                icon.transform.SetParent(go.transform, false);
-                icon.sprite = _art.Get("efectos/iconos", "corazon");
-                icon.sortingOrder = SpriteSort.Overlay;
-                icon.enabled = false;
-                _icons.Add(icon);
-                _shown.Add(null);
-                _iconAge.Add(float.MaxValue);
+                var visitor = visitors[i];
+                // Los pies van un poco bajo el centro de la casilla del camino.
+                var position = new Vector3(visitor.Position.x + 0.5f, visitor.Position.y + 0.3f, 0f);
+                if (!_slots.TryGetValue(visitor, out var slot))
+                {
+                    slot = _free.Count > 0 ? _free.Pop() : NewSlot();
+                    slot.View.gameObject.SetActive(true);
+                    slot.View.transform.localPosition = position;
+                    slot.View.Teleport();
+                    slot.IconAge = float.MaxValue;
+                    _slots[visitor] = slot;
+                }
+
+                slot.Frame = _frame;
+                slot.View.transform.localPosition = position;
+                var bob = slot.View.IsWalking ? Feel.Bob(Time.time + slot.Number * 0.17f, _feel.bobSpeed, _feel.bobHeight) : 0f;
+                slot.View.Body.transform.localPosition = new Vector3(0f, bob, 0f);
+                // El corazón sale al empezar a mirar y se apaga solo.
+                if (!visitor.IsLooking) slot.IconAge = float.MaxValue;
+                else if (slot.IconAge == float.MaxValue) slot.IconAge = 0f;
+                if (slot.IconAge < float.MaxValue) slot.IconAge += Time.deltaTime;
+                var (rise, alpha) = Feel.Reaction(slot.IconAge, _feel.likeSeconds, 0.5f);
+                slot.Icon.enabled = slot.IconAge < _feel.likeSeconds;
+                if (!slot.Icon.enabled) continue;
+                VisibleIcons++;
+                slot.Icon.transform.localPosition = new Vector3(0f, 1.6f + rise, 0f);
+                slot.Icon.color = new Color(1f, 1f, 1f, alpha);
             }
 
-            VisibleIcons = 0;
-            for (var i = 0; i < _pool.Count; i++)
+            // Los que no aparecieron en este cuadro ya se fueron: su vista vuelve al pozo.
+            _gone.Clear();
+            foreach (var pair in _slots)
+                if (pair.Value.Frame != _frame) _gone.Add(pair.Key);
+            foreach (var visitor in _gone)
             {
-                var active = i < visitors.Count;
-                if (_pool[i].gameObject.activeSelf != active) _pool[i].gameObject.SetActive(active);
-                // Los pies van un poco bajo el centro de la casilla del camino.
-                if (!active) continue;
-                var visitor = visitors[i];
-                _pool[i].transform.localPosition = new Vector3(visitor.Position.x + 0.5f, visitor.Position.y + 0.3f, 0f);
-                var bob = _pool[i].IsWalking ? Feel.Bob(Time.time + i * 0.17f, _feel.bobSpeed, _feel.bobHeight) : 0f;
-                _pool[i].Body.transform.localPosition = new Vector3(0f, bob, 0f);
-                // El lugar del pozo puede pasar a otro visitante cuando uno se va: el ícono es de quien está ahora.
-                if (_shown[i] != visitor) _iconAge[i] = float.MaxValue;
-                else if (visitor.IsLooking && _iconAge[i] == float.MaxValue) _iconAge[i] = 0f;
-                if (!visitor.IsLooking) _iconAge[i] = float.MaxValue;
-                _shown[i] = visitor;
-                _iconAge[i] += _iconAge[i] < float.MaxValue ? Time.deltaTime : 0f;
-                var (rise, alpha) = Feel.Reaction(_iconAge[i], _feel.likeSeconds, 0.5f);
-                _icons[i].enabled = _iconAge[i] < _feel.likeSeconds;
-                if (!_icons[i].enabled) continue;
-                VisibleIcons++;
-                _icons[i].transform.localPosition = new Vector3(0f, 1.6f + rise, 0f);
-                _icons[i].color = new Color(1f, 1f, 1f, alpha);
+                _slots[visitor].View.gameObject.SetActive(false);
+                _free.Push(_slots[visitor]);
+                _slots.Remove(visitor);
             }
 
             ActiveCount = visitors.Count;
+        }
+
+        private Slot NewSlot()
+        {
+            var go = new GameObject("Visitante");
+            go.transform.SetParent(_root, false);
+            var view = go.AddComponent<CharacterView>();
+            view.Init(_art, $"personajes/visitante_{_created % _looks + 1}");
+            var icon = new GameObject("Ícono").AddComponent<SpriteRenderer>();
+            icon.transform.SetParent(go.transform, false);
+            icon.sprite = _art.Get("efectos/iconos", "corazon");
+            icon.sortingOrder = SpriteSort.Overlay;
+            icon.enabled = false;
+            return new Slot { View = view, Icon = icon, Number = _created++, IconAge = float.MaxValue };
+        }
+
+        private sealed class Slot
+        {
+            public CharacterView View;
+            public SpriteRenderer Icon;
+            public int Number;
+            public float IconAge;
+            public int Frame;
         }
     }
 }

@@ -35,6 +35,7 @@ namespace RescueRanch.Playtest
         // La vista previa se recalcula solo si cambió algo: PreviewMove arma y desarma el grupo, y no va en cada cuadro.
         private (Vector2Int cursor, int carrying, int item, int version) _previewKey;
         private int _parkVersion;
+        private bool _subscribed;
 
         public bool IsEditing { get; private set; }
         public Vector2Int Cursor { get; private set; }
@@ -46,6 +47,38 @@ namespace RescueRanch.Playtest
         public EditError LastResult { get; private set; }
         /// Lo que se está moviendo, o null.
         public PlacedItem Carrying => _carryingId == 0 ? null : _scene.Grid.GetPlacement(_carryingId);
+
+        // La partida vive en GameRoot más que esta escena: se suscribe mientras está activo (docs/calidad.md).
+        private void OnEnable()
+        {
+            if (_items != null) Subscribe();
+        }
+
+        private void OnDisable()
+        {
+            if (!_subscribed) return;
+            _subscribed = false;
+            _scene.Editor.ItemPlaced -= OnParkChanged;
+            _scene.Editor.ItemRemoved -= OnParkChanged;
+            _scene.Editor.ItemMoved -= OnParkMoved;
+            _scene.Wallet.CoinsChanged -= OnCoinsChanged;
+        }
+
+        private void Subscribe()
+        {
+            if (_subscribed) return;
+            _subscribed = true;
+            _scene.Editor.ItemPlaced += OnParkChanged;
+            _scene.Editor.ItemRemoved += OnParkChanged;
+            _scene.Editor.ItemMoved += OnParkMoved;
+            _scene.Wallet.CoinsChanged += OnCoinsChanged;
+        }
+
+        private void OnParkChanged(PlacedItem _) => _parkVersion++;
+
+        private void OnParkMoved(PlacedItem from, PlacedItem to) => _parkVersion++;
+
+        private void OnCoinsChanged(int coins) => _parkVersion++;
 
         private void Start()
         {
@@ -63,10 +96,7 @@ namespace RescueRanch.Playtest
             _exit = controls.FindAction("Edicion/Salir", true);
             _move = controls.FindAction("Edicion/Mover", true);
 
-            _scene.Editor.ItemPlaced += _ => _parkVersion++;
-            _scene.Editor.ItemRemoved += _ => _parkVersion++;
-            _scene.Editor.ItemMoved += (_, __) => _parkVersion++;
-            _scene.Wallet.CoinsChanged += _ => _parkVersion++;
+            Subscribe();
             var catalog = _scene.Catalog.ToDictionary(i => i.Id);
             _items = _palette.Where(catalog.ContainsKey).Select(id => catalog[id]).ToList();
             _preview = PixelSquare.Create("Vista previa", transform, Color.clear, RescueRanch.View.SpriteSort.Overlay);

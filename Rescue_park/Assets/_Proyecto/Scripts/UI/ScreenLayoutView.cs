@@ -12,7 +12,6 @@ namespace RescueRanch.UI
         [SerializeField] private PanelSettings _settings;
         [SerializeField] private UIDocument[] _documents;
 
-        private Vector2 _oldReference;
         private Vector2Int _size;
         private bool _mobile;
 
@@ -20,13 +19,14 @@ namespace RescueRanch.UI
 
         private void Awake()
         {
-            _oldReference = _settings.referenceResolution;
             _settings.scaleMode = PanelScaleMode.ScaleWithScreenSize;
             _settings.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
             _settings.match = 0.5f;
         }
 
-        private void OnDestroy() => _settings.referenceResolution = Vector2Int.RoundToInt(_oldReference);
+        // Vuelve a lo que escribe UiBuilder en el asset (escala, modo y match ya quedan iguales). No se usa el valor leído en
+        // Awake: si dos escenas con esta vista se cruzan en un cambio de escena, la segunda leería el del móvil.
+        private void OnDestroy() => _settings.referenceResolution = ScreenLayout.PcReference;
 
         private void Update()
         {

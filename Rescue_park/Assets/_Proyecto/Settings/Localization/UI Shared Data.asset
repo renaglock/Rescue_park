@@ -475,6 +475,14 @@ MonoBehaviour:
     m_Key: menu_continuar_detalle_uno
     m_Metadata:
       m_Items: []
+  - m_Id: 17652067737600
+    m_Key: aviso_no_guardo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17652118069248
+    m_Key: menu_nueva_confirmar
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

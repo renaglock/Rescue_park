@@ -151,3 +151,9 @@ Actualiza esta lista al cerrar cada tarea grande.
   - La Reserva: empleados con sueldo y zona (`Santuario/EmployeeSystem`) y 7 áreas extra (`ExtraAreaRules`), que necesitan una grilla de 62×46.
   - Guardado versión 7. 394 pruebas EditMode y 1 PlayMode. Los vecinos y la Reserva todavía no se ven en una escena.
   - Detalle en la tanda 3 de `docs/reportes/2026-12-19.md`. Las respuestas a sus preguntas están en `docs/decisiones.md`, que aplica la tanda del 20 (`docs/tandas/2026-12-20.md`).
+- 20 dic, tercera tanda (`docs/tandas/2026-12-20-3.md`, rama `desarrollo`): el juego se ve y se juega de punta a punta.
+  - Escenas `Boot`, `MenuPrincipal` y `Santuario` en Build Settings, armadas con `Rescue Ranch/Armar escenas del juego`. `Partida/GameRoot` vive en Boot, lleva la partida entre escenas con fundidos, guarda al dormir y carga con "Continuar". `Prueba.unity` queda para depurar (F3).
+  - Arte en texto (`herramientas/arte/sprites/`) que `Rescue Ranch/Generar arte` pasa a PNG y a `Arte/Arte.asset`; el parque, el jugador, Copito y los visitantes ya son pixel art.
+  - UI Toolkit (`UI/*.uxml`, `UI/Tema.uss`, versión de PC y de móvil) con HUD, recuento del día, menú y opciones. Los textos salen de Localization: se escriben en `Settings/Localization/textos_ui.tsv` y `Rescue Ranch/Armar Localization` arma la tabla UI. Localization trajo Addressables (`Assets/AddressableAssetsData`).
+  - Sensaciones en `Datos/Sensaciones.asset`; sonidos generados (`Rescue Ranch/Generar sonidos`) y mezclador `Audio/Mezclador.mixer` con Música, Efectos y Ambiente.
+  - Capturas para revisar lo que se ve (`-testCategory Capturas`, en `Logs/capturas/`) y builds en `E:/Rena/Builds/` con `Rescue Ranch/Builds`. 547 pruebas EditMode y 8 PlayMode. Detalle en la tanda 3 de `docs/reportes/2026-12-20.md`.
