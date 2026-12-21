@@ -88,6 +88,8 @@ namespace RescueRanch.Tests
             text.Append($"\nAnimales el día 45 (mediana): {Median(animals)} (GDD: unos 60)\n");
             text.Append($"Crías en {DaysPerRun} días (mediana): {Median(players.Select(p => p.Days.Sum(d => d.Births.Count)))} (GDD: unas 9)\n");
             text.Append($"Días sin pagar raciones: {players.Sum(p => p.Days.Count(d => !d.RationsPaid))}\n");
+            text.Append($"Sueldos el día {DaysPerRun}, con el parque de la Reserva armado (mediana): {Median(players.Select(p => p.Wages.Last()))} (GDD: unas 1.300)\n");
+            text.Append($"Caminos al día {DaysPerRun} (mediana): {Median(players.Select(p => p.PathCoins))} monedas\n");
             File.WriteAllText(Path.Combine(Application.dataPath, "..", "Logs", "simulacion.txt"), text.ToString());
             Debug.Log(text.ToString());
         }
@@ -102,6 +104,30 @@ namespace RescueRanch.Tests
         public void Simulation_TypicalPlayer_NeverMissesRations()
         {
             Assert.That(Players().SelectMany(p => p.Days), Has.All.Matches<DaySummary>(d => d.RationsPaid));
+        }
+
+        [Test]
+        public void Simulation_Reserve_HiresStaffAndAlwaysPaysTheWages()
+        {
+            // Desde la mañana siguiente a contratar, nunca faltan monedas para los sueldos.
+            foreach (var player in Players())
+            {
+                var firstPaid = player.Wages.FindIndex(w => w > 0);
+                Assert.GreaterOrEqual(firstPaid, 0, "Contrata empleados en la Reserva");
+                Assert.That(player.Wages.Skip(firstPaid), Is.All.GreaterThan(0));
+            }
+        }
+
+        [Test]
+        public void Simulation_TypicalPlayer_PavesAndPaysTheWholeReserveBorder()
+        {
+            // El camino del borde crece con el terreno de cada nivel, y solo el de la partida nueva sale gratis.
+            foreach (var p in Players())
+            {
+                Assert.That(Enumerable.Range(0, p.Grid.OpenWidth), Is.All.Matches<int>(x => p.Grid.IsWalkable(x, 0)));
+                Assert.That(Enumerable.Range(0, p.Grid.OpenHeight), Is.All.Matches<int>(y => p.Grid.IsWalkable(0, y)));
+                Assert.Greater(p.PathCoins, 0);
+            }
         }
 
         [Test]
@@ -129,7 +155,7 @@ namespace RescueRanch.Tests
         [TestCase(5)]
         public void Simulation_TypicalPlayer_DailyIncomeMatchesTheGdd(int level)
         {
-            // Los niveles 2 y 3 ganan más que en el GDD (sin caminos ni errores del jugador): la diferencia va al reporte.
+            // Los niveles 2 y 3 ganan más que en el GDD (sin errores del jugador): la diferencia va al reporte.
             var income = DaysAtLevel(Players(), level).Average(d => d.Income);
             Assert.AreEqual(GddIncome[level - 1], income, GddIncome[level - 1] * MoneyTolerance);
         }

@@ -12,8 +12,9 @@ namespace RescueRanch.Tests
     /// Un jugador típico para la simulación de la economía (GDD, "Ritmo del dinero del jugador típico"): cuida a todos cada día,
     /// rescata lo que aparece, aloja, compra los servicios que piden los visitantes y decora con una parte de lo que gana
     /// (nada en los niveles 1 y 2, un tercio en el 3 y 70 % desde el 4). Cada recinto nuevo lleva comedero, bebedero y lo que
-    /// exige su especie. Los caminos van por los bordes, desde la entrada, y por ahora salen gratis. No se simulan: sueldos
-    /// (tarea 12), astas, heces, enfermos ni basura (la recoge a diario).
+    /// exige su especie. Los caminos van por los bordes, desde la entrada, y se pagan. En la Reserva contrata los empleados que
+    /// pide su parque y les paga cada mañana. No se simulan: astas, heces, enfermos ni basura (la recoge a diario), y como
+    /// cuida a todos él mismo, los empleados no cambian las barras.
     public class TypicalPlayer
     {
         // Misiones de historia: nivel o animales de la selva para abrirse, premio, especies que desbloquea y su animal.
@@ -47,6 +48,7 @@ namespace RescueRanch.Tests
         private readonly DayCycle _cycle;
         private readonly List<NeighborData> _neighborData = NeighborData.CreateDefaults();
         private readonly NeighborSystem _neighbors;
+        private readonly EmployeeSystem _staff;
         private readonly bool _friendly;
         private readonly List<AnimalState> _animals = new List<AnimalState>();
         private int _missionsDone;
@@ -71,10 +73,11 @@ namespace RescueRanch.Tests
             LevelTerrain.Apply(Grid, Level.Current);
             // El jugador simulado no recolecta: valida el peor caso, con todas las raciones pagadas.
             _neighbors = new NeighborSystem(_neighborData, _economy);
+            _staff = new EmployeeSystem(_economy);
             _cycle = new DayCycle(Grid, Wallet, new RescueRanch.Inventory.Backpack(), _neighbors, Level, new CleaningSystem(new AnimalSettings()), _animals, id => _species[id], new AnimalSettings(),
                 _economy, seed);
 
-            PaveStreets();
+            PaveStreets(free: true);
             TryPlace(ParkServices.ClinicItem, free: true);
             var enclosure = TryPlace("RecintoPequeno", free: true);
             Grid.Place(_items["Comedero"], enclosure.X, enclosure.Y, 0);
@@ -91,6 +94,10 @@ namespace RescueRanch.Tests
         /// Día en que se llegó a cada nivel (al dormir esa noche).
         public Dictionary<int, int> LevelDay { get; } = new Dictionary<int, int> { { 1, 1 } };
         public List<DaySummary> Days { get; } = new List<DaySummary>();
+        /// Los sueldos pagados cada mañana (0 si no había empleados o no alcanzó), uno por día como Days.
+        public List<int> Wages { get; } = new List<int>();
+        /// Lo que costaron los caminos.
+        public int PathCoins { get; private set; }
 
         /// Los vecinos que la simulación del GDD supone: conversa con todos cada día y cumple un encargo cada 2 días
         /// (lo que pida lo trae de afuera, sin simular la recolección).
@@ -120,6 +127,7 @@ namespace RescueRanch.Tests
         public DaySummary PlayDay()
         {
             var day = Days.Count + 1;
+            Wages.Add(_staff.PayDay(Wallet));
             if (day > 1)
             {
                 DoMission();
@@ -131,6 +139,7 @@ namespace RescueRanch.Tests
             PaveStreets();
             BuyServices();
             Decorate();
+            HireStaff();
             foreach (var a in _animals) a.food = a.water = a.fun = NeedsRules.Max; // el jugador típico cuida a todos
 
             var summary = _cycle.CloseDay(day, GameClock.SeasonOf(day), 0);
@@ -243,16 +252,41 @@ namespace RescueRanch.Tests
             }
         }
 
+        // En la Reserva: un cuidador y un limpiador por cada 6 recintos con animales y un conserje por cada 150 visitantes
+        // esperados, sin pasar del aforo. Contratar no cuesta; cobran desde la mañana siguiente.
+        private void HireStaff()
+        {
+            if (!Level.IsMaxLevel) return;
+            var enclosures = _animals.Where(a => a.enclosureId != 0).Select(a => a.enclosureId).Distinct().Count();
+            HireUpTo(Staff.Keeper, CeilDiv(enclosures, _economy.enclosuresPerKeeper));
+            HireUpTo(Staff.Cleaner, CeilDiv(enclosures, _economy.enclosuresPerCleaner));
+            HireUpTo(Staff.Janitor, CeilDiv(Math.Min(_expectedVisitors, Level.Current.DailyCapacity), _economy.visitorsPerJanitor));
+        }
+
+        private static int CeilDiv(int amount, int per) => (amount + per - 1) / per;
+
+        private void HireUpTo(Staff kind, int wanted)
+        {
+            for (var n = _staff.Count(kind); n < wanted; n++)
+                if (!_staff.Hire(kind, Level)) return;
+        }
+
         // Un camino por el borde de abajo y otro por el de la izquierda, desde la entrada y hasta donde llegue el terreno: los
-        // servicios y basureros van junto a ellos, porque lejos de un camino no atienden (decisiones.md, 10).
-        // shortcut: los caminos salen gratis; la tarea 2 de la noche del 20 los cobra en la simulación.
-        private void PaveStreets()
+        // servicios y basureros van junto a ellos, porque lejos de un camino no atienden (decisiones.md, 10). Cada casilla se
+        // paga; si no alcanza, sigue al día siguiente. El de la partida nueva es un regalo de Rosa (NewGameData), como en el juego.
+        private void PaveStreets(bool free = false)
+        {
+            for (var x = 0; x < Grid.OpenWidth; x++) Pave(x, 0, free);
+            for (var y = 1; y < Grid.OpenHeight; y++) Pave(0, y, free);
+        }
+
+        private void Pave(int x, int y, bool free)
         {
             var path = _items["CaminoDeTierra"];
-            for (var x = 0; x < Grid.OpenWidth; x++)
-                if (Grid.Validate(path, x, 0, int.MaxValue) == EditError.None) Grid.Place(path, x, 0, 0);
-            for (var y = 1; y < Grid.OpenHeight; y++)
-                if (Grid.Validate(path, 0, y, int.MaxValue) == EditError.None) Grid.Place(path, 0, y, 0);
+            var cost = free ? 0 : path.Cost;
+            if (Grid.Validate(path, x, y, Wallet.Coins) != EditError.None || !Wallet.TrySpend(cost)) return;
+            Grid.Place(path, x, y, cost);
+            PathCoins += cost;
         }
 
         // Coloca y cobra; null si no alcanza o no cabe. Los servicios y basureros van en la primera casilla libre donde atiendan;
