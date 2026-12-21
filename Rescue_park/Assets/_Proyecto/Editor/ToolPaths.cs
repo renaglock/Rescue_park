@@ -4,15 +4,15 @@ using UnityEngine;
 
 namespace RescueRanch.EditorTools
 {
-    /// Las rutas de los programas de este PC (Unity, Pixelorama, FL Studio y ffmpeg). Viven en herramientas/rutas.local.json,
+    /// Las rutas de los programas de este PC (Unity, Pixelorama, LMMS y ffmpeg). Viven en herramientas/rutas.local.json,
     /// fuera de git: cada uno copia herramientas/rutas.ejemplo.json con sus rutas y no toca nada más.
     [Serializable]
     public class ToolPaths
     {
+        // Una ruta vacía quiere decir que el programa no está instalado.
         public string unity;
         public string pixelorama;
-        public string flStudio;
-        // Vacío si no está instalado.
+        public string lmms;
         public string ffmpeg;
 
         /// herramientas/rutas.local.json, junto al proyecto de Unity.

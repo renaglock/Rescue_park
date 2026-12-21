@@ -44,7 +44,7 @@ Rescue_park\                      raíz del repo; abre Claude Code aquí
 
 ## Motor y paquetes
 
-- Unity 6000.3.30f1 (6.3 LTS). Las rutas de los programas en cada PC (Unity, Pixelorama, FL Studio y ffmpeg) van en `herramientas/rutas.local.json`, fuera de git: se crea copiando `herramientas/rutas.ejemplo.json` con las rutas propias. El código las lee con `Editor/ToolPaths`.
+- Unity 6000.3.30f1 (6.3 LTS). Las rutas de los programas en cada PC (Unity, Pixelorama, LMMS y ffmpeg) van en `herramientas/rutas.local.json`, fuera de git: se crea copiando `herramientas/rutas.ejemplo.json` con las rutas propias. El código las lee con `Editor/ToolPaths`.
 - URP con 2D Renderer (`Assets/Settings/UniversalRP.asset` y `Renderer2D.asset`).
 - Pixel Perfect Camera en la Main Camera: 16 PPU, referencia de 320×180, Crop Frame en Letterbox y Grid Snapping en Upscale Render Texture. No cambies estos valores. La referencia es el mínimo: en el juego, `View/PixelPerfectFit` la agranda según la pantalla (`Core/PixelFit`, escala entera y resolución par), para mostrar más parque en vez de franjas negras, como pide el GDD.
 - Input System 1.20, con el Input Manager antiguo desactivado.

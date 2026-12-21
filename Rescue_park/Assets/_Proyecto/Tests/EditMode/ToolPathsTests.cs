@@ -22,7 +22,7 @@ namespace RescueRanch.Tests
             var example = ToolPaths.Load(Path.Combine(Application.dataPath, "..", "..", "herramientas", "rutas.ejemplo.json"));
             Assert.IsNotEmpty(example.unity);
             Assert.IsNotEmpty(example.pixelorama);
-            Assert.IsNotEmpty(example.flStudio);
+            Assert.IsNotEmpty(example.lmms);
             Assert.IsNotNull(example.ffmpeg);
         }
     }
