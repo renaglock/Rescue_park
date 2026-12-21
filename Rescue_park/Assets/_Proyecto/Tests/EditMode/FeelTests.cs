@@ -27,20 +27,54 @@ namespace RescueRanch.Tests
         }
 
         [Test]
-        public void Facing_Diagonal_DoesNotFlickerWithRounding()
+        public void Facing_DiagonalWithRounding_DoesNotFlicker()
         {
             // Arriba + derecha con teclado: dx y dy son casi iguales y el redondeo cambia cuál gana en cada cuadro.
             var facing = Feel.Facing(new Vector2(0.70711f, 0.70710f), 0, false);
-            Assert.AreEqual((1, false), facing, "Desde quieto mira de lado");
             for (var i = 0; i < 20; i++)
             {
                 var jitter = i % 2 == 0 ? 1e-5f : -1e-5f;
                 facing = Feel.Facing(new Vector2(0.70710f + jitter, 0.70710f - jitter), facing.direction, facing.flip);
                 Assert.AreEqual((1, false), facing);
             }
+        }
 
-            Assert.AreEqual((2, false), Feel.Facing(new Vector2(0.7f, 0.7f), 2, false), "Si ya iba hacia arriba, sigue mirando arriba");
-            Assert.AreEqual((1, false), Feel.Facing(new Vector2(0.7f, 0.7f), 1, true), "Mirando a la izquierda y yendo a la derecha, se da vuelta");
+        [Test]
+        public void Facing_DiagonalWhileLookingUp_KeepsLookingUp()
+        {
+            Assert.AreEqual((2, false), Feel.Facing(new Vector2(0.7f, 0.7f), 2, false));
+        }
+
+        [Test]
+        public void Facing_DiagonalDownWhileLookingDown_KeepsLookingDown()
+        {
+            Assert.AreEqual((0, false), Feel.Facing(new Vector2(0.7f, -0.7f), 0, false));
+        }
+
+        [Test]
+        public void Facing_DiagonalAgainstTheSideItLooks_TurnsAround()
+        {
+            Assert.AreEqual((1, false), Feel.Facing(new Vector2(0.7f, 0.7f), 1, true));
+        }
+
+        [Test]
+        public void Facing_EnteringTheDiagonalFromAnotherDirection_LooksWhereItMovesMost()
+        {
+            // Mirando abajo y yendo arriba a la derecha, casi hacia arriba: mira arriba, no de lado.
+            Assert.AreEqual((2, false), Feel.Facing(new Vector2(0.6f, 0.8f), 0, false));
+        }
+
+        [Test]
+        public void Facing_EdgeOfTheDiagonal_ChangesOnlyPastTheBand()
+        {
+            Assert.AreEqual((2, false), Feel.Facing(new Vector2(1.5f, 1f), 2, false), "En el borde sigue mirando arriba");
+            Assert.AreEqual((1, false), Feel.Facing(new Vector2(1.51f, 1f), 2, false), "Pasado el borde, de lado");
+        }
+
+        [Test]
+        public void Facing_UnknownDirection_Throws()
+        {
+            Assert.Throws<System.ArgumentOutOfRangeException>(() => Feel.Facing(Vector2.right, 3, false));
         }
 
         [Test]

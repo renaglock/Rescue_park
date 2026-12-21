@@ -57,13 +57,15 @@ namespace RescueRanch.View
         {
             _last = transform.position;
             _direction = 0;
+            IsWalking = false;
+            if (_body != null) _body.flipX = false;
         }
 
         private void LateUpdate() => Refresh(Time.deltaTime);
 
         private void Refresh(float deltaTime)
         {
-            var delta = transform.position - _last;
+            var delta = (Vector2)(transform.position - _last);
             _last = transform.position;
             IsWalking = delta.sqrMagnitude > 1e-8f;
             if (IsWalking)

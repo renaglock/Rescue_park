@@ -24,10 +24,12 @@ namespace RescueRanch.Animals
 
         public bool IsDirty(int enclosureId) => PoopsIn(enclosureId) >= _settings.dirtyFromPoops;
 
-        public void Advance(IEnumerable<AnimalState> animals, float days)
+        public void Advance(IReadOnlyList<AnimalState> animals, float days)
         {
-            foreach (var animal in animals)
+            // for y no foreach: se llama en cada cuadro, y el foreach sobre la interfaz crea un enumerador nuevo cada vez.
+            for (var i = 0; i < animals.Count; i++)
             {
+                var animal = animals[i];
                 if (animal.enclosureId == 0 || animal.inClinic) continue;
                 // GDD: el ordenado ensucia la mitad.
                 var interval = _settings.poopIntervalDays * (animal.personality == Personality.Tidy ? 2f : 1f);

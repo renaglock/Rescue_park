@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace RescueRanch.View
@@ -20,17 +21,23 @@ namespace RescueRanch.View
         private const float DiagonalBand = 1.5f;
 
         /// Hacia dónde mira quien se movió delta: 0 abajo, 1 de lado (flip: a la izquierda), 2 arriba. En diagonal sigue
-        /// mirando a donde miraba si esa dirección es parte del movimiento, y si no, de lado: comparar dx con dy lo haría
-        /// saltar entre lado y arriba en cada cuadro, porque el redondeo cambia cuál es mayor.
+        /// mirando a donde miraba si esa dirección es parte del movimiento, y si no, hacia el eje que más avanza: comparar
+        /// dx con dy en cada cuadro lo haría saltar entre lado y arriba, porque el redondeo cambia cuál es mayor.
         public static (int direction, bool flip) Facing(Vector2 delta, int direction, bool flip)
         {
+            if (direction < 0 || direction > 2) throw new ArgumentOutOfRangeException(nameof(direction));
             var ax = Mathf.Abs(delta.x);
             var ay = Mathf.Abs(delta.y);
-            if (ax > ay * DiagonalBand) return (1, delta.x < 0f);
-            if (ay > ax * DiagonalBand) return (delta.y > 0f ? 2 : 0, false);
-            var keeps = direction == 1 ? flip == delta.x < 0f : direction == 2 ? delta.y > 0f : delta.y < 0f;
-            return keeps ? (direction, flip) : (1, delta.x < 0f);
+            if (ax > ay * DiagonalBand) return Side(delta);
+            if (ay > ax * DiagonalBand) return Vertical(delta);
+            var keeps = direction == 1 ? flip == (delta.x < 0f) : direction == 2 ? delta.y > 0f : delta.y < 0f;
+            if (keeps) return (direction, flip);
+            return ax >= ay ? Side(delta) : Vertical(delta);
         }
+
+        private static (int, bool) Side(Vector2 delta) => (1, delta.x < 0f);
+
+        private static (int, bool) Vertical(Vector2 delta) => (delta.y > 0f ? 2 : 0, false);
 
         /// El rebote al caminar: siempre hacia arriba, de 0 a height, redondeado a píxeles enteros.
         public static float Bob(float time, float speed, float height) => SnapToPixel(Mathf.Abs(Mathf.Sin(time * speed * Mathf.PI)) * height);
