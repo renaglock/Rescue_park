@@ -9,7 +9,8 @@ using UnityEngine;
 
 namespace RescueRanch.Tests
 {
-    /// Control del arte (tanda del 20, tarea 11): paleta, tamaños, sin semitransparencias y contorno en personajes y animales.
+    /// Control del arte (tanda del 20, tarea 11, y tanda del 21, tarea 2): paleta, tamaños, sin semitransparencias, contorno
+    /// cerrado, sin píxeles sueltos, pies en el suelo, sin temblor, espejo correcto y la hoja de contacto.
     public class ArtTests
     {
         // Los tamaños de cuadro de la guía de pixel art del GDD, por carpeta.
@@ -23,8 +24,8 @@ namespace RescueRanch.Tests
             ["iconos"] = new[] { (16, 16) }
         };
 
-        // Los colores del contorno: oscuros, sin ser negro (GDD, "Estilo y tono").
-        private static readonly string[] OutlineColors = { "#46303f", "#2e2438", "#4a2b33", "#22443e", "#6e5a70" };
+        // Cuánto puede cambiar solo entre dos cuadros seguidos: un ojo que parpadea es un píxel.
+        private const int MaxLoneChanges = 2;
 
         private Dictionary<char, Color32> _palette;
         private List<PixelSheet> _sheets;
@@ -57,21 +58,102 @@ namespace RescueRanch.Tests
         }
 
         [Test]
-        public void CharactersAndAnimals_HaveAnOutline()
+        public void CharactersAndAnimals_HaveAClosedOutline()
         {
-            var outline = OutlineColors.Select(h => _palette.First(p => "#" + ColorUtility.ToHtmlStringRGB(p.Value).ToLowerInvariant() == h).Key).ToHashSet();
-            // Las capas del jugador (cuerpo, ropa, pelo) no llevan contorno propio: lo trae la hoja completa.
-            foreach (var sheet in _sheets.Where(s => (s.Name.StartsWith("personajes/") || s.Name.StartsWith("animales/")) && !s.Name.Contains("jugador_")))
+            var outline = ArtChecks.OutlineColors.Select(h => _palette.First(p => "#" + ColorUtility.ToHtmlStringRGB(p.Value).ToLowerInvariant() == h).Key).ToList();
+            foreach (var (sheet, i) in FigureFrames())
+            {
+                var frame = sheet.Frame(i);
+                Assert.Less(ArtChecks.FeetGap(frame), sheet.FrameHeight, $"{sheet.Name} {sheet.Frames[i]} está vacío");
+                // Mientras come, la comida puede asomar por la boca.
+                var allowed = sheet.Frames[i].Contains("come") ? 3 : 0;
+                var gaps = ArtChecks.OutlineGaps(frame, outline);
+                Assert.LessOrEqual(gaps.Count, allowed, $"{sheet.Name} {sheet.Frames[i]}: borde sin contorno en {string.Join(" ", gaps)}");
+            }
+        }
+
+        [Test]
+        public void FiguresAndObjects_HaveNoStrayPixels()
+        {
+            // Los efectos (polvo, brillos) y los tiles (texturas) pueden tener píxeles sueltos a propósito.
+            var sheets = _sheets.Where(s => !s.Name.StartsWith("efectos/") && !s.Name.StartsWith("tiles/") && !s.Name.Contains("jugador_"));
+            foreach (var sheet in sheets)
                 for (var i = 0; i < sheet.Frames.Count; i++)
                 {
                     if (sheet.Frames[i] == "-") continue;
-                    var frame = sheet.Frame(i);
-                    var edge = EdgePixels(frame).ToList();
-                    Assert.Greater(edge.Count, 0, $"{sheet.Name} {sheet.Frames[i]} está vacío");
-                    var outlined = edge.Count(c => outline.Contains(c)) / (float)edge.Count;
-                    // Se permite algo de borde sin contorno: la comida en la boca o un brillo.
-                    Assert.GreaterOrEqual(outlined, 0.9f, $"{sheet.Name} {sheet.Frames[i]}: solo {outlined:P0} del borde es contorno");
+                    var stray = ArtChecks.StrayPixels(sheet.Frame(i));
+                    Assert.IsEmpty(stray, $"{sheet.Name} {sheet.Frames[i]}: píxeles sueltos en {string.Join(" ", stray)}");
                 }
+        }
+
+        [Test]
+        public void CharactersAndAnimals_StandOnTheLastRow()
+        {
+            foreach (var (sheet, i) in FigureFrames())
+            {
+                // Al saltar sube el cuerpo y la sombra se queda en el suelo (docs/arte.md, "Animación").
+                if (sheet.Frames[i].Contains("salta") || sheet.Frames[i].Contains("feliz")) continue;
+                Assert.AreEqual(0, ArtChecks.FeetGap(sheet.Frame(i)), $"{sheet.Name} {sheet.Frames[i]} no apoya los pies en la última fila");
+            }
+        }
+
+        [Test]
+        public void Animations_HaveNoJitterBetweenFrames()
+        {
+            // Las capas del jugador también: un píxel que tiembla en una capa se ve en el juego.
+            var checkedPairs = 0;
+            foreach (var sheet in _sheets.Where(s => s.Name.StartsWith("personajes/") || s.Name.StartsWith("animales/")))
+                foreach (var frames in Animations(sheet))
+                    for (var k = 0; k < frames.Count; k++, checkedPairs++)
+                    {
+                        int a = frames[k], b = frames[(k + 1) % frames.Count];
+                        var lone = ArtChecks.LoneChanges(sheet.Frame(a), sheet.Frame(b));
+                        Assert.LessOrEqual(lone, MaxLoneChanges, $"{sheet.Name}: {lone} píxeles cambian solos de {sheet.Frames[a]} a {sheet.Frames[b]}");
+                    }
+
+            Assert.Greater(checkedPairs, 0, "No encontró animaciones: ¿cambió cómo se nombran los cuadros?");
+        }
+
+        [Test]
+        public void SideFrames_DoNotMoveWhenMirrored()
+        {
+            // "lado" mira a la derecha y el juego lo espeja para la izquierda: si no está centrado, salta al darse vuelta.
+            var side = FigureFrames().Where(f => f.sheet.Frames[f.index].StartsWith("lado")).ToList();
+            Assert.IsNotEmpty(side);
+            foreach (var (sheet, i) in side)
+                Assert.LessOrEqual(ArtChecks.MirrorShift(sheet.Frame(i)), 1, $"{sheet.Name} {sheet.Frames[i]} se corre al espejarse");
+        }
+
+        [Test]
+        public void SideFrames_FaceTheSameWayAsTheFrameBefore()
+        {
+            var checkedPairs = 0;
+            foreach (var sheet in _sheets.Where(IsFigure))
+                foreach (var frames in Animations(sheet).Where(f => sheet.Frames[f[0]].StartsWith("lado")))
+                    for (var k = 1; k < frames.Count; k++, checkedPairs++)
+                        Assert.IsFalse(ArtChecks.FacesOpposite(sheet.Frame(frames[k - 1]), sheet.Frame(frames[k])), $"{sheet.Name} {sheet.Frames[frames[k]]} mira al revés");
+
+            Assert.Greater(checkedPairs, 0, "No encontró animaciones de lado");
+        }
+
+        [Test]
+        public void ContactSheet_HasTheSheetAtEightTimesAndTwoCopiesAtRealSize()
+        {
+            var sheet = _sheets.First(s => s.Name == "animales/copito");
+            var grass = _sheets.First(s => s.Name == "tiles/suelo").Frame(0);
+            var contact = ContactSheet.Build(sheet, _palette, grass, _sheets.First(s => s.Name == "tiles/camino_centro").Frame(0));
+            try
+            {
+                Assert.AreEqual(Mathf.Max(sheet.Width * ContactSheet.Scale, 2 * sheet.Width + 3 * ContactSheet.Margin), contact.width);
+                Assert.AreEqual(sheet.Height * ContactSheet.Scale + sheet.Height + 2 * ContactSheet.Margin, contact.height);
+                // Arriba a la izquierda Copito es transparente: en la copia a ×1 sobre pasto se ve el pasto.
+                var topLeft = contact.GetPixels32()[(sheet.Height + ContactSheet.Margin - 1) * contact.width + ContactSheet.Margin];
+                Assert.AreEqual(_palette[grass[0, 0]], topLeft);
+            }
+            finally
+            {
+                Object.DestroyImmediate(contact);
+            }
         }
 
         [Test]
@@ -105,18 +187,17 @@ namespace RescueRanch.Tests
             Assert.AreEqual(4, library.Sequence("personajes/jugador", "abajo_camina").Length);
         }
 
-        // Los píxeles opacos que tocan uno transparente o el borde del cuadro.
-        private static IEnumerable<char> EdgePixels(char[,] frame)
-        {
-            int w = frame.GetLength(0), h = frame.GetLength(1);
-            for (var y = 0; y < h; y++)
-                for (var x = 0; x < w; x++)
-                {
-                    if (frame[x, y] == PixelSheet.Transparent) continue;
-                    if (x == 0 || y == 0 || x == w - 1 || y == h - 1 || frame[x - 1, y] == PixelSheet.Transparent || frame[x + 1, y] == PixelSheet.Transparent
-                        || frame[x, y - 1] == PixelSheet.Transparent || frame[x, y + 1] == PixelSheet.Transparent)
-                        yield return frame[x, y];
-                }
-        }
+        // Personajes y animales completos: las capas del jugador (cuerpo, ropa y pelo) son partes sueltas a propósito.
+        private static bool IsFigure(PixelSheet sheet) =>
+            (sheet.Name.StartsWith("personajes/") || sheet.Name.StartsWith("animales/")) && !sheet.Name.Contains("jugador_");
+
+        private IEnumerable<(PixelSheet sheet, int index)> FigureFrames() =>
+            _sheets.Where(IsFigure).SelectMany(s => Enumerable.Range(0, s.Frames.Count).Where(i => s.Frames[i] != "-").Select(i => (s, i)));
+
+        // Los cuadros de cada animación, en orden: "abajo_camina0" a "abajo_camina3" son la animación "abajo_camina".
+        private static IEnumerable<List<int>> Animations(PixelSheet sheet) =>
+            Enumerable.Range(0, sheet.Frames.Count).Where(i => sheet.Frames[i] != "-")
+                .GroupBy(i => sheet.Frames[i].TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9'))
+                .Select(g => g.ToList()).Where(g => g.Count > 1);
     }
 }

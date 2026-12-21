@@ -20,7 +20,6 @@ namespace RescueRanch.EditorTools
         public const string FinalFolder = "Assets/_Proyecto/Arte/Final";
         public const string LibraryPath = "Assets/_Proyecto/Arte/Arte.asset";
         public const int PixelsPerUnit = 16;
-        private const int PreviewScale = 8;
 
         /// herramientas/arte, fuera del proyecto de Unity.
         public static string ArtFolder => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "herramientas", "arte"));
@@ -32,14 +31,18 @@ namespace RescueRanch.EditorTools
             ExportPixelorama();
             var palette = PixelSheet.ParsePalette(File.ReadAllText(Path.Combine(SpritesFolder, "paleta.txt")));
             var sheets = LoadSheets(palette);
+            var grass = sheets.First(s => s.Name == "tiles/suelo").Frame(0);
+            var path = sheets.First(s => s.Name == "tiles/camino_centro").Frame(0);
             foreach (var sheet in sheets)
             {
                 var texture = new Texture2D(sheet.Width, sheet.Height, TextureFormat.RGBA32, false);
                 texture.SetPixels32(sheet.Pixels(palette));
                 texture.Apply();
                 Write(Path.Combine(GeneratedFolder, sheet.Name + ".png"), texture.EncodeToPNG());
-                Write(Path.Combine(Application.dataPath, "..", "Logs", "arte", sheet.Name + ".png"), Preview(texture).EncodeToPNG());
                 Object.DestroyImmediate(texture);
+                var contact = ContactSheet.Build(sheet, palette, grass, path);
+                Write(Path.Combine(Application.dataPath, "..", "Logs", "arte", sheet.Name + ".png"), contact.EncodeToPNG());
+                Object.DestroyImmediate(contact);
             }
 
             AssetDatabase.Refresh();
@@ -53,7 +56,7 @@ namespace RescueRanch.EditorTools
             library.Set(sheets.Select(Import).ToArray(), ItemArt());
             EditorUtility.SetDirty(library);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[ArtGenerator] {sheets.Count} hojas en {GeneratedFolder}; vistas a ×{PreviewScale} en Logs/arte");
+            Debug.Log($"[ArtGenerator] {sheets.Count} hojas en {GeneratedFolder}; hojas de contacto en Logs/arte");
         }
 
         /// Las hojas de texto y sus variantes de estación (estaciones.txt).
@@ -194,25 +197,6 @@ namespace RescueRanch.EditorTools
 
         private static IEnumerable<string> DataLines(string file) =>
             File.ReadAllLines(Path.Combine(SpritesFolder, file)).Select(l => l.Trim()).Where(l => l.Length > 0 && !l.StartsWith('#'));
-
-        // La hoja a ×8 sobre un gris medio, para revisarla con los ojos.
-        private static Texture2D Preview(Texture2D source)
-        {
-            var preview = new Texture2D(source.width * PreviewScale, source.height * PreviewScale, TextureFormat.RGBA32, false);
-            var src = source.GetPixels32();
-            var pixels = new Color32[preview.width * preview.height];
-            var background = new Color32(96, 96, 104, 255);
-            for (var y = 0; y < preview.height; y++)
-                for (var x = 0; x < preview.width; x++)
-                {
-                    var c = src[y / PreviewScale * source.width + x / PreviewScale];
-                    pixels[y * preview.width + x] = c.a == 0 ? background : c;
-                }
-
-            preview.SetPixels32(pixels);
-            preview.Apply();
-            return preview;
-        }
 
         private static void Write(string path, byte[] bytes)
         {
