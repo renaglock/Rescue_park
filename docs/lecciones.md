@@ -48,6 +48,7 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (21 dic) Una prueba PlayMode que espera algo al azar (Copito que pasea) fija `Random.InitState` y también `Time.captureFramerate`: la semilla sola no basta si el azar depende de cuánto dura cada cuadro. Con 12 s y sin fijar nada, fallaba 1 vez en unas 6 corridas.
 - (21 dic) Una prueba de "no cambia al cargar" tiene que comprobar que sin el arreglo sí cambiaría: el día 1 trae siempre los mismos visitantes y la primera versión pasaba sin probar nada.
 - (21 dic) La simulación del jugador típico copia lo que regala la partida nueva (`NewGameData`) y no pasa del aforo al anticipar visitantes: si no, cobró el camino inicial y contrató un conserje de más. Una prueba de "se paga" comprueba el resultado completo (el borde pavimentado), no solo que el total sea mayor que 0.
+- (21 dic) Una imagen de prueba sin píxeles transparentes se importa sin canal alfa (RGB24), aunque no esté comprimida. Para probar "sin compresión", la imagen lleva transparencia, como un sprite real.
 
 ## Lo que se ve
 
