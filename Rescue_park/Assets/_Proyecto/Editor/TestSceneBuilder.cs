@@ -76,7 +76,13 @@ namespace RescueRanch.EditorTools
             Set(preview, "_art", art);
             Set(editMode, "_preview", preview);
             if (!debug) return;
+            var music = Music(new GameObject("Música"));
+            Set(controller, "_music", music);
+            var room = music.gameObject.AddComponent<MusicRoom>();
+            Set(room, "_music", music);
+            Set(room, "_scene", controller);
             var hud = park.AddComponent<DebugHud>();
+            Set(hud, "_musicRoom", room);
             Set(hud, "_scene", controller);
             Set(hud, "_editMode", editMode);
         }
@@ -120,7 +126,6 @@ namespace RescueRanch.EditorTools
             camera.orthographicSize = 180f / 16f / 2f;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color32(40, 44, 52, 255);
-            cameraGo.AddComponent<AudioListener>();
             cameraGo.AddComponent<UniversalAdditionalCameraData>();
             // Los mismos valores que la Main Camera de SampleScene (CLAUDE.md: no se cambian).
             var pixelPerfect = cameraGo.AddComponent<PixelPerfectCamera>();
@@ -228,6 +233,22 @@ namespace RescueRanch.EditorTools
             SetArray(so.FindProperty("_clips"), SoundGenerator.Clips());
             so.ApplyModifiedPropertiesWithoutUndo();
             return player;
+        }
+
+        /// La música del juego sobre ese objeto, con la biblioteca de Datos/Musica.asset (la genera si falta).
+        public static RescueRanch.Game.GameMusic Music(GameObject host)
+        {
+            var library = AssetDatabase.LoadAssetAtPath<RescueRanch.Audio.MusicLibrary>(MusicLibraryBuilder.LibraryPath);
+            if (library == null)
+            {
+                MusicGenerator.Generate();
+                library = AssetDatabase.LoadAssetAtPath<RescueRanch.Audio.MusicLibrary>(MusicLibraryBuilder.LibraryPath);
+            }
+
+            var manager = host.AddComponent<RescueRanch.Audio.MusicManager>();
+            Set(manager, "_library", library);
+            Set(manager, "_group", SoundGenerator.Group("Música"));
+            return host.AddComponent<RescueRanch.Game.GameMusic>();
         }
 
         /// Las misiones, en orden (las crea si faltan).

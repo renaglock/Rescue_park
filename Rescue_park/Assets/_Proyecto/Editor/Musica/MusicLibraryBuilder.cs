@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using RescueRanch.Audio;
+using RescueRanch.Core;
 using UnityEditor;
 using UnityEngine;
 
@@ -25,16 +26,22 @@ namespace RescueRanch.EditorTools
             {
                 var path = $"{TracksFolder}/{score.Name}.asset";
                 var folder = MusicFiles.FindFolder(score, $"{MusicGenerator.FinalFolder}/{score.Name}", $"{MusicGenerator.GeneratedFolder}/{score.Name}");
-                if (folder == null)
+                // Con otro largo, el audio es de una versión anterior de la partitura: con el tempo nuevo, los cambios de pista no caerían en
+                // el compás.
+                var problem = folder == null ? "le faltan audios. Usa Rescue Ranch > Generar música"
+                    : Layers(score, folder).Any(l => l.Clip(Season.Spring).samples != MusicFiles.LengthOf(score, SynthVoices.Rate)) ? "su audio no dura lo mismo que la partitura. Usa Rescue Ranch > Renderizar música en LMMS" : null;
+                if (problem != null)
                 {
-                    Debug.LogWarning($"[Música] {score.Name}: le faltan audios. Usa Rescue Ranch > Generar música.");
+                    Debug.LogWarning($"[Música] {score.Name}: {problem}. Queda como estaba.");
                     var old = AssetDatabase.LoadAssetAtPath<MusicTrack>(path);
                     if (old != null) tracks.Add(old);
                     continue;
                 }
 
                 var track = LoadOrCreate<MusicTrack>(path);
-                track.Set(score.Title, score.Tempo, score.BeatsPerBar, score.BeatUnit, score.Loops, Layers(score, folder));
+                // El tempo de verdad: el largo del loop se redondea (Score.Samples) y los cambios de pista cuentan sus compases.
+                var tempo = score.Tempo * score.Seconds * SynthVoices.Rate / score.Samples(SynthVoices.Rate);
+                track.Set(score.Title, (float)tempo, score.BeatsPerBar, score.BeatUnit, score.Loops, Layers(score, folder));
                 EditorUtility.SetDirty(track);
                 tracks.Add(track);
             }
@@ -47,7 +54,7 @@ namespace RescueRanch.EditorTools
         }
 
         private static List<MusicLayer> Layers(Score score, string folder) => score.Stems
-            ? score.Layers.Select(layer => new MusicLayer(layer.Name, layer.Level, MusicFiles.Takes(score).Where(t => t.Layer == layer).Select(t => Clip(folder, t.Name)).ToArray())).ToList()
+            ? score.Layers.Select(layer => new MusicLayer(layer.Name, layer.Level, MusicFiles.Takes(score).Where(t => t.Layer.Name == layer.Name).Select(t => Clip(folder, t.Name)).ToArray())).ToList()
             : new List<MusicLayer> { new MusicLayer(MusicFiles.MixName, 1, new[] { Clip(folder, MusicFiles.MixName) }) };
 
         private static AudioClip Clip(string folder, string name) =>

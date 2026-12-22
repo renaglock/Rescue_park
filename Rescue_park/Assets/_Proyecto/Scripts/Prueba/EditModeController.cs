@@ -131,6 +131,7 @@ namespace RescueRanch.Playtest
             if (IsEditing == editing) return;
             IsEditing = editing;
             _scene.Clock.IsPaused = editing || _scene.SummaryOpen; // el panel del recuento también detiene el reloj
+            if (_scene.Music != null) _scene.Music.SetEditing(editing);
             if (editing) _preview.Show(_scene.Grid);
             else _preview.Hide();
             // Ninguna versión del parque es −1: la vista previa se calcula siempre al entrar.

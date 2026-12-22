@@ -86,6 +86,10 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (21 dic) Un control que no pudo medir tiene que decir «sin medir», nunca «100 %». El de las notas daba perfecto en 22 pistas que no miraba, y nadie lo habría notado: se descubrió callando capas a propósito. Cada control nuevo se prueba con el defecto puesto.
 - (21 dic) Un umbral comparado con toda la pista esconde lo local: un corte en la unión del loop era más chico que un ataque de guitarra. Se compara con los 50 ms de alrededor, que es lo que el oído compara.
 - (21 dic) Varios archivos que valen juntos (las capas de una pista) se escriben en una carpeta temporal y se copian al final. Y se usan solo si están todos.
+- (22 dic) Un clip hecho con `AudioClip.Create` no revive después de `UnloadAudioData`: dice que está cargado y no suena. Las pruebas que sueltan y vuelven a pedir una pista usan los clips del proyecto.
+- (22 dic) `Object.Destroy` en un `TearDown` espera al final del cuadro: la prueba siguiente encontró un `AudioListener` que estaba por irse, no creó el suyo y midió silencio. En las pruebas, `DestroyImmediate`.
+- (22 dic) Una prueba que falla «a veces» se repite sola varias veces antes de culpar al azar. Las del MusicManager fallaban siempre al correrlas sin las demás.
+- (22 dic) Buscar archivos con `*.mmp*` también trae las copias `.bak`, y una sola que no se puede leer detenía todo el render. Se filtra por la extensión exacta, y un archivo dañado se nombra y se salta.
 
 ## Lo que funcionó (repetirlo)
 

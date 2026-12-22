@@ -20,3 +20,4 @@ MonoBehaviour:
   _maxDc: 0.002
   _maxSeam: 1.2
   _minNotesFound: 0.9
+  _minMelodyLift: -2.5

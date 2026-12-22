@@ -56,7 +56,8 @@ namespace RescueRanch.EditorTools
             Directory.CreateDirectory(LogsFolder);
             File.WriteAllBytes(Path.Combine(LogsFolder, $"{name}_{version}.png"), Spectrogram.Png(build.FullMix, rate));
             var notes = report.NotesFound.HasValue ? report.NotesFound.Value.ToString("P0") : "sin medir";
-            Debug.Log($"[Música] {name} ({version}): {report.Lufs:0.0} LUFS, pico {report.TruePeak:0.0} dBTP, unión {report.Seam:0.0}, notas {notes}");
+            var melody = report.MelodyLift.HasValue ? $"{report.MelodyLift.Value:+0.0;-0.0} LU" : "sin medir";
+            Debug.Log($"[Música] {name} ({version}): {report.Lufs:0.0} LUFS, pico {report.TruePeak:0.0} dBTP, unión {report.Seam:0.0}, notas {notes}, melodía {melody}");
             foreach (var problem in report.Problems) Debug.LogWarning($"[Música] {name} ({version}): {problem}");
             return report;
         }
@@ -69,7 +70,7 @@ namespace RescueRanch.EditorTools
             Directory.CreateDirectory(temporary);
             try
             {
-                foreach (var file in files) write(Path.Combine(temporary, file.Name), file.Audio);
+                foreach (var file in files) write(Path.Combine(temporary, file.Name), MusicMix.ForUnity(file.Audio));
                 Directory.CreateDirectory(folder);
                 var written = Directory.GetFiles(temporary);
                 foreach (var old in Directory.GetFiles(folder).Where(f => MusicFiles.Extensions.Contains(Path.GetExtension(f))))

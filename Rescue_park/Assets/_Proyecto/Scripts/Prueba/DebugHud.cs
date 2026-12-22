@@ -13,6 +13,7 @@ namespace RescueRanch.Playtest
         // Los campos quedan fuera del #if: así la escena se serializa igual en todas las builds.
         [SerializeField] private TestSceneController _scene;
         [SerializeField] private EditModeController _editMode;
+        [SerializeField] private MusicRoom _musicRoom;
         [SerializeField] private bool _visible = true;
 
         /// Si el panel se ve (F3). Se lee fuera del #if para que la build final, sin el panel, no avise que el campo sobra.
@@ -32,7 +33,8 @@ namespace RescueRanch.Playtest
         private void OnGUI()
         {
             if (_scene.Rabbit == null) return;
-            if (!_visible) return;
+            // La sala de música ocupa la pantalla: detrás no se dibuja nada.
+            if (!_visible || _musicRoom.IsOpen) return;
             _style ??= new GUIStyle(GUI.skin.label) { fontSize = Mathf.Max(12, Screen.height / 45) };
             var clock = _scene.Clock;
             var rabbit = _scene.Rabbit;
@@ -64,8 +66,10 @@ namespace RescueRanch.Playtest
         private void Shortcuts()
         {
             var size = new Vector2(Screen.height / 9f, Screen.height / 22f);
-            var x = Screen.width - size.x * (Speeds.Length + 1) - 8;
+            var x = Screen.width - size.x * (Speeds.Length + 2) - 8;
             var y = Screen.height - size.y - 8;
+            if (!_editMode.IsEditing && GUI.Button(new Rect(x, y, size.x, size.y), "Música")) _musicRoom.Toggle();
+            x += size.x;
             foreach (var speed in Speeds)
             {
                 if (GUI.Button(new Rect(x, y, size.x, size.y), $"×{speed}")) _scene.TimeScale = speed;

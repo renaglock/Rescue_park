@@ -6,7 +6,7 @@ tono: Re mayor
 loop: no
 forma: J
 capa melodia: caja_de_musica
-capa flauta: flauta volumen 0.55
+capa flauta: flauta volumen 0.4
 capa guitarra: guitarra volumen 0.6
 
 [J]

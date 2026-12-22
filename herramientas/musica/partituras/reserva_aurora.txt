@@ -5,14 +5,14 @@ compas: 3/4
 tono: Re mayor
 loop: sí
 forma: T1 T2 V T3
-capa guitarra: guitarra volumen 0.75
+capa guitarra: guitarra volumen 0.55
 capa melodia: flauta
-capa acordeon: acordeon volumen 0.85
-capa caja: caja_de_musica volumen 0.7
-capa bajo: onda_triangular volumen 0.8
-capa marimba: marimba volumen 0.55
-capa percusion: percusion volumen 0.55
-capa contracanto: acordeon volumen 0.6
+capa acordeon: acordeon volumen 0.95
+capa caja: caja_de_musica volumen 0.6
+capa bajo: onda_triangular volumen 0.6
+capa marimba: marimba volumen 0.45
+capa percusion: percusion volumen 0.4
+capa contracanto: acordeon volumen 0.45
 
 # La primera vuelta es la caja de música del prólogo, con la guitarra que ahora la acompaña.
 [T1]
@@ -57,15 +57,15 @@ melodia: F#5:4 G5:4 A5:4 | B5:8 A5:4 | F#5:4 E5:4 D5:4 | E5:10 -:2
   | F#5:4 G5:4 A5:4 | D6:8 B5:4 | A5:4 G5:4 F#5:4 | E5:10 -:2
   | F#6:4' E6:4 D6:4 | C#6:8 B5:4 | B5:4 C#6:4 D6:4 | E6:10 -:2
   | F#5:4 G5:4 A5:4 | B5:8 A5:4 | G5:4 E5:4 C#5:4 | D5:12
-caja: F#5:4 G5:4 A5:4 | B5:8 A5:4 | F#5:4 E5:4 D5:4 | E5:12
-  | F#5:4 G5:4 A5:4 | D6:8 B5:4 | A5:4 G5:4 F#5:4 | E5:12
-  | F#6:4 E6:4 D6:4 | C#6:8 B5:4 | B5:4 C#6:4 D6:4 | E6:12
-  | F#5:4 G5:4 A5:4 | B5:8 A5:4 | G5:4 E5:4 C#5:4 | D5:12
+caja: F#6:4 G6:4 A6:4 | B6:8 A6:4 | F#6:4 E6:4 D6:4 | E6:12
+  | F#6:4 G6:4 A6:4 | D7:8 B6:4 | A6:4 G6:4 F#6:4 | E6:12
+  | A6:4 G6:4 F#6:4 | E6:8 D6:4 | D6:4 E6:4 F#6:4 | A6:12
+  | F#6:4 G6:4 A6:4 | B6:8 A6:4 | G6:4 E6:4 C#6:4 | D6:12
 guitarra: @vals_tonada
 bajo: @bajo3
 marimba: @marimba3
 percusion: @percusion3_llena
-contracanto: D5:12 | D5:12 | A4:12 | C#5:12
-  | A4:12 | G4:12 | D5:12 | C#5:12
-  | A4:12 | E5:12 | G4:12 | C#5:12
-  | A4:12 | D5:12 | C#5:12 | F#4:12
+contracanto: A4:12 | G4:12 | A4:12 | C#5:12
+  | D5:12 | B4:12 | A4:12 | C#5:12
+  | D5:12 | E5:12 | D5:12 | C#5:12
+  | D5:12 | D5:12 | A4:8 G4:4 | F#4:12

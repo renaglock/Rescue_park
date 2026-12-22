@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acd8d591d260c8647a9fbf0d09925368, type: 3}
+  m_Name: Musica
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Audio.MusicLibrary
+  _tracks:
+  - {fileID: 11400000, guid: 08ddd44a649ab274eaed254c5fb60296, type: 2}
+  - {fileID: 11400000, guid: 791f34ba80d0dc446965a48777279329, type: 2}
+  - {fileID: 11400000, guid: e02650171caaadd41bae28a7263038fb, type: 2}
+  - {fileID: 11400000, guid: 9b4796108916c984b865f64f0b0ab065, type: 2}
+  - {fileID: 11400000, guid: ab9792b5650ca824c94936e2c660bf39, type: 2}
+  - {fileID: 11400000, guid: 740195d0ad71d1d4b81bd8e5e55f43ba, type: 2}
+  - {fileID: 11400000, guid: f9cf59c90e8dac44c9c78ef174b67349, type: 2}
+  - {fileID: 11400000, guid: 41d846343d9e59e4db872fb6a3984850, type: 2}
+  - {fileID: 11400000, guid: d55e7031817052c4cbcc4f134c918843, type: 2}
+  - {fileID: 11400000, guid: bd4898b05b52fef4d9a000bd23efbc01, type: 2}
+  - {fileID: 11400000, guid: 026253c1a633c3b4c9c397ebc390fb8f, type: 2}
+  - {fileID: 11400000, guid: f7c5e0419c3cc5240b5261c47f99a5ec, type: 2}
+  - {fileID: 11400000, guid: 8df4452d2a0dcb64c90f8d5aac4a8365, type: 2}
+  - {fileID: 11400000, guid: 5fd76694c2a210e47ab0c819bf2cdb7a, type: 2}
+  - {fileID: 11400000, guid: 5db6ae57cd33c8d4f8f4b026ab5d8972, type: 2}
+  - {fileID: 11400000, guid: 4d0b045e2a2d4484e878032d08c7014f, type: 2}
+  - {fileID: 11400000, guid: 06c3e159a13f6324d808c3b2dc73de4c, type: 2}
+  - {fileID: 11400000, guid: c68a309eca775e84ba199ee4011b0569, type: 2}
+  - {fileID: 11400000, guid: 8685606a83ceed64085f738e50780a49, type: 2}
+  - {fileID: 11400000, guid: 2660380f81d899f4f8b1284708cce91b, type: 2}
+  - {fileID: 11400000, guid: 06210d26176936a45b2dd569a7a4678b, type: 2}
+  - {fileID: 11400000, guid: e19c205fd18f69c45966eddaecf468fe, type: 2}
+  - {fileID: 11400000, guid: 4596db788aeff274780d5b393a9a0134, type: 2}
+  - {fileID: 11400000, guid: 2f842fa906155cf4ab0a3829e71746f0, type: 2}
+  - {fileID: 11400000, guid: a6c3f07e8b4f47f4aa8facae9871cf0c, type: 2}
+  - {fileID: 11400000, guid: a79f90685d361744596c43ac95e4eab9, type: 2}
+  _settings:
+    morningHour: 6
+    dayHour: 10
+    afternoonHour: 17
+    nightHour: 20
+    trackFade: 4
+    levelFade: 8
+    editFade: 2
+    silenceFade: 0.5
+    managementVolume: 0.6
+    stingerVolume: 0.5
+    stingerSeconds: 2
+    jingleVolume: 0.15
+    duckFade: 0.4

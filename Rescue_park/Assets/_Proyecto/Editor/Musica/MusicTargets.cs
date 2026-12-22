@@ -21,6 +21,8 @@ namespace RescueRanch.EditorTools
         [SerializeField] private float _maxSeam = 1.2f;
         [Tooltip("Qué parte de las notas de la partitura tiene que oírse, de 0 a 1")]
         [SerializeField] private float _minNotesFound = 0.9f;
+        [Tooltip("Cuánto puede quedar la melodía bajo el resto de las capas mientras canta, en LU")]
+        [SerializeField] private float _minMelodyLift = -2.5f;
 
         public float MusicLufs => _musicLufs;
         public float JingleLufs => _jingleLufs;
@@ -30,6 +32,7 @@ namespace RescueRanch.EditorTools
         public float MaxDc => _maxDc;
         public float MaxSeam => _maxSeam;
         public float MinNotesFound => _minNotesFound;
+        public float MinMelodyLift => _minMelodyLift;
 
         /// La meta de volumen de una partitura.
         public float LufsOf(Score score) => score.Loops ? _musicLufs : _jingleLufs;

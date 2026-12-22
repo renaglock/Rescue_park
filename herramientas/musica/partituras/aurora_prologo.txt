@@ -1,9 +1,10 @@
-# El prólogo: la primera mitad del tema en caja de música, cortada en Mi sin resolver, igual que la reja.
+# El prólogo: la primera mitad del tema en caja de música, que termina en Mi sin resolver. Se repite hasta que se cierra el candado,
+# y ahí se corta, igual que la reja.
 titulo: Veinte años antes
 tempo: 72
 compas: 3/4
 tono: Re mayor
-loop: no
+loop: sí
 forma: P
 capa melodia: caja_de_musica
 capa acompanamiento: caja_de_musica volumen 0.45

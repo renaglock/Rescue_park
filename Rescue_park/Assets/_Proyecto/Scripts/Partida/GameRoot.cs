@@ -30,11 +30,14 @@ namespace RescueRanch.Game
         [SerializeField] private NeighborData[] _neighbors;
         [SerializeField] private SceneFader _fader;
         [SerializeField] private UnityEngine.Audio.AudioMixer _mixer;
+        [SerializeField] private GameMusic _music;
 
         /// El que está vivo; null si se abrió una escena directo en el Editor, sin pasar por Boot.
         public static GameRoot Instance { get; private set; }
 
         public GameContent Content { get; private set; }
+        /// La música del juego: dura entre escenas, así que las pistas se cruzan al viajar.
+        public GameMusic Music => _music;
         /// La partida en juego; null en el menú.
         public SanctuarySession Session { get; private set; }
         /// Dónde se guarda. Las pruebas lo cambian para no tocar la partida del jugador.
@@ -138,6 +141,7 @@ namespace RescueRanch.Game
             IsLoading = true;
             yield return _fader.FadeOut();
             yield return SceneManager.LoadSceneAsync(scene);
+            if (scene == MenuScene) _music.EnterMenu();
             yield return _fader.FadeIn();
             IsLoading = false;
         }

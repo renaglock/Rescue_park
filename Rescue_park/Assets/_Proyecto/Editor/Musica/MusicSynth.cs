@@ -10,12 +10,6 @@ namespace RescueRanch.EditorTools
         /// Lo que se deja sonar después del último compás.
         public const double TailSeconds = 3.0;
 
-        // De -1 (izquierda) a 1: lo que lleva el pulso va al centro y los acompañamientos, a los lados.
-        private static readonly Dictionary<string, double> Pans = new Dictionary<string, double>
-        {
-            ["guitarra"] = -0.3, ["marimba"] = 0.35, ["acordeon"] = 0.3, ["caja"] = 0.3, ["contracanto"] = -0.35, ["melodia"] = 0.05, ["flauta"] = -0.3
-        };
-
         private static readonly Dictionary<string, double> Echoes = new Dictionary<string, double>
         {
             ["guitarra"] = 0.16, ["onda_cuadrada"] = 0.2, ["onda_triangular"] = 0.03, ["marimba"] = 0.2, ["flauta"] = 0.32, ["acordeon"] = 0.18,
@@ -40,7 +34,7 @@ namespace RescueRanch.EditorTools
                 for (var i = 0; i < count; i++) dry[start + i] += sound[i];
             }
 
-            Pans.TryGetValue(layer.Name, out var pan);
+            var pan = MusicMix.PanOf(layer.Name);
             var echo = Echoes[instrument];
             return MusicInstruments.Get(instrument).Mono
                 ? new[] { Mix(dry, Reverb.Wet(dry, 0), 1, echo) }

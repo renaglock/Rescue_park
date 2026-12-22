@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c81fa99c2000041ae607150dcb8616, type: 3}
+  m_Name: parque_manana
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Audio.MusicTrack
+  _title: "Parque, ma\xF1ana"
+  _tempo: 95.99942
+  _beatsPerBar: 6
+  _beatUnit: 8
+  _loops: 1
+  _layers:
+  - _name: guitarra
+    _level: 1
+    _clips:
+    - {fileID: 8300000, guid: d25bd33a416e74a4eab41c3f000a9d75, type: 3}
+  - _name: melodia
+    _level: 1
+    _clips:
+    - {fileID: 8300000, guid: 69a999187d2c3854e81707716563c683, type: 3}
+    - {fileID: 8300000, guid: 97cade4b366ff4a41a7b4fe665f5e376, type: 3}
+    - {fileID: 8300000, guid: dbefe1b6b32ebde4bb6f50d8e19c3ae8, type: 3}
+    - {fileID: 8300000, guid: 110820c117482ac49a1f462f685caeb3, type: 3}
+  - _name: bajo
+    _level: 2
+    _clips:
+    - {fileID: 8300000, guid: f209e958bed0fee429c8ed126bbc457c, type: 3}

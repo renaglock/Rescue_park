@@ -53,6 +53,9 @@ namespace RescueRanch.EditorTools
             TestSceneBuilder.SetArray(so.FindProperty("_missions"), TestSceneBuilder.Missions());
             TestSceneBuilder.SetArray(so.FindProperty("_neighbors"), TestSceneBuilder.Neighbors());
             so.FindProperty("_mixer").objectReferenceValue = SoundGenerator.Mixer();
+            // El que escucha va aquí y no en las cámaras: así no se corta el sonido entre una escena y otra.
+            go.AddComponent<AudioListener>();
+            so.FindProperty("_music").objectReferenceValue = TestSceneBuilder.Music(go);
             // El fundido va encima de todas las pantallas.
             var document = go.AddComponent<UIDocument>();
             document.panelSettings = panel;

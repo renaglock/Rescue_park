@@ -40,6 +40,8 @@ namespace RescueRanch.Playtest
         [SerializeField] private HudView _hud;
         [SerializeField] private SummaryView _summary;
         [SerializeField] private RescueRanch.Audio.SoundPlayer _sounds;
+        [Tooltip("Solo en la escena de prueba; en el juego la música viene de Boot")]
+        [SerializeField] private GameMusic _music;
         [SerializeField] private int _width = 20;
         [SerializeField] private int _height = 12;
         [SerializeField] private int _startCoins = 600;
@@ -73,6 +75,8 @@ namespace RescueRanch.Playtest
         /// Los regalos de amistad sin colocar; llegan con el cuarto corazón.
         public GiftInventory Gifts => Session.Gifts;
         public DayCycle Days => Session.Days;
+        /// La música de Boot o la de la escena de prueba; null si se abrió Santuario directo en el Editor.
+        public GameMusic Music => GameRoot.Instance != null ? GameRoot.Instance.Music : _music;
         /// El recuento del último día cerrado; null hasta la primera medianoche.
         public DaySummary LastDay => Session.LastDay;
         /// Atractivo del parque, recalculado cada hora y cuando cambia el parque.
@@ -116,6 +120,8 @@ namespace RescueRanch.Playtest
                 EnclosureCell = _enclosureCell,
                 FirstAnimalSpecies = _rabbitSpecies.Id
             });
+            // En el juego el que escucha está en GameRoot, para que la música no se corte al cambiar de escena.
+            if (root == null) gameObject.AddComponent<AudioListener>();
             Rabbit = Session.Animals.Count > 0 ? Session.Animals[0] : null;
             _rabbitView = _rabbit.GetComponent<AnimalView>();
             _ground.Bind(Session);
@@ -131,6 +137,7 @@ namespace RescueRanch.Playtest
             _hud.Bind(Session);
             _hud.MenuRequested += BackToMenu;
             _summary.Closed += Session.CloseSummary;
+            if (Music != null) Music.Enter(Session, Audio.MusicPlace.Park);
             PlaceRabbitInEnclosure();
         }
 

@@ -5,10 +5,12 @@ compas: 4/4
 tono: Re mayor
 loop: no
 forma: M
-capa pasitos: onda_triangular volumen 0.9
+capa pasitos: onda_triangular volumen 0.5
+capa puntas: marimba volumen 0.3
 capa zas: marimba
 
 [M]
 acordes: D
-pasitos: D3:1 -:1 A2:1 -:1 D3:1 -:1 A2:1 -:5 D2:4
+pasitos: D4:1 -:1 A3:1 -:1 D4:1 -:1 A3:1 -:5 D3:4
+puntas: D5:1 -:1 A4:1 -:1 D5:1 -:1 A4:1 -:9
 zas: -:8 D4:0.5 F#4:0.5 A4:0.5 B4:0.5 D5:0.5 F#5:0.5 A5:0.5 D6:0.5 F#6:4'

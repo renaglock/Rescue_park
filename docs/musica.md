@@ -59,7 +59,7 @@ Cada personaje tiene un motivo corto. Los de la comedia duran 1 a 3 segundos y s
 
 ### Bocetos para escuchar
 
-Son síntesis simples hechas con código para escuchar las ideas; la música final se compone en BeepBox.
+Son síntesis simples hechas con código para escuchar las ideas. La música del juego está en `Audio/Musica/Final`, tocada por LMMS (ver "Producción"), y para opinar sobre ella está `docs/musica-escucha.md`.
 
 - **tema\_aurora\_final.mp3:** el vals completo con melodía, bajo, guitarra, marimba y cascabel (36 segundos).
 - **tema\_aurora\_prologo.mp3:** la primera mitad en caja de música, cortada sin resolver (20 segundos).
@@ -101,7 +101,7 @@ La música del parque se arma en capas que suenan juntas y al mismo tiempo, y el
 | Percusión suave |  |  |  | ✓ | ✓ |
 | Contracanto de flauta o acordeón |  |  |  |  | ✓ |
 
-La capa nueva entra la mañana después de subir de nivel, con un fundido de 8 segundos, justo después del jingle de nivel.
+La capa nueva entra la mañana después de subir de nivel, con un fundido de 8 segundos, justo después del jingle de nivel. La marimba, la percusión y el contracanto solo están en la pista del día: esa primera vez entran con el mismo fundido cuando empieza esa pista.
 
 ### Otros cambios
 
@@ -117,8 +117,9 @@ La capa nueva entra la mañana después de subir de nivel, con un fundido de 8 s
 
 - Un **MusicManager** escucha los eventos del juego (nivel, hora, estación, modo y escena), igual que el resto de los sistemas, y cada pista vive en un ScriptableObject con su tempo, su compás y sus capas.
 - Cada capa es un AudioSource con un clip del mismo largo. Todas parten con **PlayScheduled** en el mismo instante, así que nunca se desfasan, y los cambios de pista se programan para el comienzo del compás siguiente.
-- Cada capa va a su propio grupo del **AudioMixer**, y el volumen de cada grupo se cambia desde código.
+- Todas las capas van al grupo Música del **AudioMixer**, que es el que mueve el volumen de Opciones. El volumen de cada capa se cambia en su AudioSource.
 - **En la versión Web** el mezclador solo permite cambiar el volumen de los grupos, por eso el diseño no depende de filtros ni efectos: todo se logra subiendo y bajando capas. Además, en Web un loop puede sonar con un salto en el punto de unión, así que hay que probar cada loop en esa versión ([Unity: audio en Web](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/webgl/develop/audio)).
+- **Lo que se midió en la Web** (22 de diciembre, en Edge): el salto era silencio de relleno, de hasta 23 milésimas de segundo por vuelta, porque la Web comprime en bloques de 1.024 muestras. Por eso cada loop mide un número entero de bloques, lo que mueve su final a lo más 12 milésimas.
 
 ## Momentos musicales de la historia
 
@@ -144,7 +145,7 @@ La música sigue el misterio con una pista sonora: cada vez que aparece una pist
 
 ## Efectos de sonido
 
-Cada acción tiene un sonido corto y suave, como pide la guía de estilo. Los efectos chiptune salen de jsfxr, y los ambientes se pueden grabar con el teléfono en el sur (lluvia, río, pájaros) y bajarles la calidad para que calcen con el resto.
+Cada acción tiene un sonido corto y suave, como pide la guía de estilo. Los efectos chiptune se hacen con código (`Rescue Ranch > Generar sonidos`), y los ambientes se pueden grabar con el teléfono en el sur (lluvia, río, pájaros) y bajarles la calidad para que calcen con el resto.
 
 | Sistema | Sonidos |
 | --- | --- |
@@ -162,11 +163,16 @@ Cada acción tiene un sonido corto y suave, como pide la guía de estilo. Los ef
 
 ## Producción
 
-La música se compone en BeepBox y los efectos se hacen en jsfxr, las dos herramientas gratis que ya eligió el documento de diseño. La programación del audio cabe en las semanas que ya existen del plan; componer se hace en paralelo, una o dos pistas por semana.
+La música se escribe como partituras en texto y la toca LMMS, gratis y de código abierto, con el SoundFont GeneralUser GS para los instrumentos acústicos (decisión 21). Reemplaza a BeepBox y jsfxr. Los efectos se generan con código. Cómo escribir una partitura, tocarla y retocarla en LMMS está en `herramientas/musica/LEEME.md`.
+
+1. **Partitura:** `herramientas/musica/partituras/`, con el tempo, los acordes y las notas de cada capa. Los controles revisan el tono, el registro y los choques.
+2. **LMMS:** un menú de Unity escribe el proyecto, lo toca y lo mezcla. Lo que se guarda a mano en `lmms/final/` gana siempre.
+3. **Oídos:** cada pista se mide sola (volumen, pico, largo, unión, notas y melodía tapada) y deja su espectrograma en `Logs/musica/`.
+4. **Escucha:** las notas van en `docs/musica-escucha.md`. Se rehace lo que tenga menos de 9.
 
 ### Formato y peso
 
-- **Exportar:** cada capa se exporta en WAV desde BeepBox, con el largo exacto en compases para que el loop calce, y Unity la comprime en OGG para Android y PC. En la versión Web, Unity la convierte a AAC por su cuenta ([Unity: audio en Web](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/webgl/develop/audio)).
+- **Exportar:** cada capa sale de LMMS, se corta al largo exacto y queda en OGG en `Audio/Musica/Final`. Unity la comprime en Vorbis para Android y PC, y en AAC para la Web ([Unity: audio en Web](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/webgl/develop/audio)).
 - **Peso:** la meta es unos 25 MB de audio en total. Para no pasarse, las capas de bajo y percusión van en mono, los loops duran de 1 a 2 minutos y solo la pista de día del parque usa las 6 capas completas; las otras horas usan 3.
 - **Volúmenes:** las opciones tienen controles separados para música, efectos y ambiente. Por defecto, la música queda más baja que los efectos, porque se escucha horas seguidas.
 

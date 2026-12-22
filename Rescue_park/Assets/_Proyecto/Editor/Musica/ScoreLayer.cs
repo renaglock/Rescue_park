@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RescueRanch.EditorTools
 {
@@ -16,8 +17,13 @@ namespace RescueRanch.EditorTools
         public List<ScoreNote> Notes { get; } = new List<ScoreNote>();
         public bool IsPercussion => Instrument == "percusion";
 
-        /// Los instrumentos que tocan esta capa: uno por estación si cambia, o el suyo.
-        public IReadOnlyList<string> Instruments => Seasonal ? MusicInstruments.MelodyBySeason : new[] { Instrument };
+        /// La misma capa, tantos semitonos más arriba.
+        internal ScoreLayer Raised(int semitones)
+        {
+            var raised = new ScoreLayer { Name = Name, Instrument = Instrument, Level = Level, Seasonal = Seasonal, Volume = Volume };
+            raised.Notes.AddRange(Notes.Select(n => new ScoreNote(n.Pitch + semitones, n.Start, n.Length, n.Velocity, n.Chromatic)));
+            return raised;
+        }
 
         /// Ordena las notas y corta cada una donde la misma altura se vuelve a tocar: en una cuerda, la nota nueva calla a la
         /// anterior, y en MIDI el final de la primera apagaría a la segunda.

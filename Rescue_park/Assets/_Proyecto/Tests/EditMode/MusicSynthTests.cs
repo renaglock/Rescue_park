@@ -55,9 +55,20 @@ namespace RescueRanch.Tests
             var score = SmallScore();
             var files = Build(score);
             CollectionAssert.AreEqual(new[] { "guitarra", "melodia_primavera", "melodia_verano", "melodia_otono", "melodia_invierno", "bajo", "percusion" }, files.Select(f => f.Name));
-            Assert.IsTrue(files.All(f => f.Audio.All(c => c.Length == 4 * Rate)), "Dos compases a 120 son 4 segundos justos");
+            // Dos compases a 120 son 4 segundos; el loop se redondea a bloques de 1.024 muestras.
+            Assert.AreEqual((172 * 1024, 4 * Rate), (score.Samples(Rate), SmallScore("no").Samples(Rate)));
+            Assert.IsTrue(files.All(f => f.Audio.All(c => c.Length == score.Samples(Rate))));
             // Bajo y percusión en mono (musica.md, "Formato y peso").
             CollectionAssert.AreEqual(new[] { 2, 2, 2, 2, 2, 1, 1 }, files.Select(f => f.Audio.Length));
+        }
+
+        // A la altura de los acordes, las campanitas del invierno no se oían (primera revisión del director musical).
+        [Test]
+        public void Takes_WinterMelody_IsAnOctaveHigher()
+        {
+            var melodies = MusicFiles.Takes(SmallScore()).Where(t => t.Name.StartsWith("melodia", StringComparison.Ordinal)).ToDictionary(t => t.Name, t => t.Layer.Notes);
+            CollectionAssert.AreEqual(melodies["melodia_otono"].Select(n => (n.Pitch + 12, n.Start, n.Length)), melodies["melodia_invierno"].Select(n => (n.Pitch, n.Start, n.Length)));
+            CollectionAssert.AreEqual(melodies["melodia_otono"], melodies["melodia_primavera"]);
         }
 
         [Test]
@@ -70,8 +81,9 @@ namespace RescueRanch.Tests
         [Test]
         public void Build_OtherTracks_GiveASingleMix()
         {
-            var file = Build(SmallScore(stems: "juntas")).Single();
-            Assert.AreEqual((MusicFiles.MixName, 2, 4 * Rate), (file.Name, file.Audio.Length, file.Audio[0].Length));
+            var score = SmallScore(stems: "juntas");
+            var file = Build(score).Single();
+            Assert.AreEqual((MusicFiles.MixName, 2, score.Samples(Rate)), (file.Name, file.Audio.Length, file.Audio[0].Length));
         }
 
         [Test]
@@ -91,6 +103,26 @@ namespace RescueRanch.Tests
             var loop = MusicMix.Fit(new[] { raw }, Rate, true, Rate)[0];
             Assert.AreEqual(Rate, loop.Length);
             Assert.AreEqual(100, Array.FindIndex(loop, s => s > 0.5f));
+        }
+
+        // La Web corta el loop en milisegundos enteros: el último milisegundo va en silencio, y el resto queda igual.
+        [Test]
+        public void Fit_Loop_EndsInASilentMillisecond()
+        {
+            var tone = Enumerable.Range(0, Rate).Select(i => (float)Math.Sin(i * 0.05)).ToArray();
+            var loop = MusicMix.Fit(new[] { tone }, Rate, true, Rate)[0];
+            Assert.IsTrue(loop.Skip(Rate - 44).All(s => s == 0f));
+            Assert.Greater(loop.Skip(Rate - 400).Take(200).Max(), 0.95f);
+            Assert.Greater(loop.Skip(100).Take(200).Max(), 0.95f);
+        }
+
+        // Unity baja 3 dB un clip mono al centrarlo (medido en MusicManagerTests): sin compensarlo, el bajo y la percusión se pierden.
+        [Test]
+        public void ForUnity_OnlyMonoGoesUp()
+        {
+            Assert.AreEqual(0.5f * Mathf.Sqrt(2f), MusicMix.ForUnity(new[] { new[] { 0.5f } })[0][0], 1e-6f);
+            var stereo = new[] { new[] { 0.5f }, new[] { 0.5f } };
+            Assert.AreSame(stereo, MusicMix.ForUnity(stereo));
         }
 
         [Test]
@@ -123,7 +155,7 @@ namespace RescueRanch.Tests
             var score = SmallScore(stems: "juntas");
             var whole = MusicFiles.Build(score, Rate, -20, take => MusicSynth.Render(score, take.Layer, take.Instrument)).FullMix;
             var build = MusicFiles.FromMix(score, Rate, -18, whole);
-            Assert.AreEqual((MusicFiles.MixName, 4 * Rate), (build.Files.Single().Name, build.FullMix[0].Length));
+            Assert.AreEqual((MusicFiles.MixName, score.Samples(Rate)), (build.Files.Single().Name, build.FullMix[0].Length));
             Assert.AreEqual(-18, Loudness.Integrated(build.FullMix, Rate), 0.1);
             CollectionAssert.IsEmpty(build.Takes, "Sin tomas no hay notas que revisar");
         }

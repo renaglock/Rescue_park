@@ -60,6 +60,8 @@ namespace RescueRanch.Tests
         [TestCase("otra", "guitarra: solo se encuentra el")]
         [TestCase("salto", "guitarra: la unión del loop salta")]
         [TestCase("tarde", "ms de silencio")]
+        [TestCase("tapada", "la melodía queda")]
+        [TestCase("tapada en invierno", "la melodía queda")]
         public void Check_BadTrack_SaysWhatIsWrong(string defect, string expected)
         {
             var (build, targets) = Good();
@@ -76,10 +78,25 @@ namespace RescueRanch.Tests
                 case "corta": files[0] = new MusicFile(files[0].Name, files[0].Take, guitar.Select(c => c.Take(c.Length - 5).ToArray()).ToArray()); break;
                 case "otra": foreach (var c in guitar) Array.Copy(Tone(466, 0.1, 4), c, c.Length); break;
                 case "salto": foreach (var c in guitar) for (var i = c.Length - 2000; i < c.Length; i++) c[i] += (i - c.Length + 2000) / 2000f * 0.8f; break;
+                case "tapada": MusicMix.Scale(files.First(f => f.Name == "melodia_verano").Audio, 0.4); break;
+                case "tapada en invierno": MusicMix.Scale(files.First(f => f.Name == "melodia_invierno").Audio, 0.4); break;
                 case "tarde": foreach (var file in files) foreach (var c in file.Audio) Array.Clear(c, 0, Rate / 50); break;
             }
 
             Assert.That(AudioChecks.Check(new MusicBuild(build.Score, files, files, build.Gains, clipped), Rate, targets).Problems, Has.Some.Contains(expected));
+        }
+
+        // Se compara solo mientras la melodía canta: en el silencio de la segunda mitad, el acompañamiento no cuenta.
+        [Test]
+        public void MelodyLift_ComparesOnlyWhileItSings()
+        {
+            var score = ScoreParser.Parse("dos", "titulo: Dos\ntempo: 120\ncompas: 4/4\ntono: Re mayor\nloop: no\nforma: A\ncapa melodia: flauta\ncapa fondo: colchon\n[A]\nacordes: D | D\nmelodia: D5:16 | -:16\nfondo: D4:16 | D4:16\n", new Dictionary<string, AccompanimentPattern>());
+            var takes = MusicFiles.Takes(score);
+            var quiet = Tone(997, 0.05, 2);
+            MusicFile File(int take, float[] audio) => new MusicFile(takes[take].Name, takes[take], new[] { audio });
+            var lift = AudioChecks.MelodyLift(new[] { File(0, Tone(997, 0.1, 2).Concat(new float[2 * Rate]).ToArray()), File(1, quiet.Concat(Tone(997, 0.9, 2)).ToArray()) }, Rate, score);
+            Assert.AreEqual(6, lift.Value, 0.3);
+            Assert.IsNull(AudioChecks.MelodyLift(new[] { File(0, quiet) }, Rate, score), "Sola no hay con qué compararla");
         }
 
         // En una pista que suena en un solo archivo también se revisa cada capa: antes, una callada pasaba con "notas 100 %".

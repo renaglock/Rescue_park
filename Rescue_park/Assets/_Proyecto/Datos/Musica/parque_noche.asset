@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c81fa99c2000041ae607150dcb8616, type: 3}
+  m_Name: parque_noche
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Audio.MusicTrack
+  _title: Parque, noche
+  _tempo: 71.999565
+  _beatsPerBar: 3
+  _beatUnit: 4
+  _loops: 1
+  _layers:
+  - _name: colchon
+    _level: 1
+    _clips:
+    - {fileID: 8300000, guid: 6a76116fb8857b14597cdefa990c3613, type: 3}
+  - _name: melodia
+    _level: 1
+    _clips:
+    - {fileID: 8300000, guid: 2bf33efa2d754174b8d69cbc3026cdc5, type: 3}
+  - _name: bajo
+    _level: 2
+    _clips:
+    - {fileID: 8300000, guid: 8294d0fc35b5ed748a8d22a82f31b0ed, type: 3}

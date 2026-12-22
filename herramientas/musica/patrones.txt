@@ -13,11 +13,11 @@ arpegio3_lento 12: b 0 11 0.7 | 2 4 7 0.45 | 3 8 4 0.45
 bajo3 12: b 0 7 0.8 | q 8 3 0.55
 bajo3_largo 12: b 0 11 0.75
 marimba3 12: 2 4 2 0.45 | 4 6 2 0.35 | 3 8 2 0.45 | 4 10 2 0.35
-acordeon3 12: b 0 3 0.55 | c 4 3 0.4 | c 8 3 0.35
+acordeon3 12: b 0 3 0.55 | c 4 2 0.4 | c 8 2 0.35
 colchon3 12: b 0 12 0.4 | c 0 12 0.4
 percusion3 12: bombo 0 3 0.5 | cascabel 4 2 0.3 | cascabel 8 2 0.3
 percusion3_llena 12: bombo 0 3 0.55 | semilla 2 1 0.2 | cascabel 4 2 0.35 | semilla 6 1 0.2 | cascabel 8 2 0.35 | semilla 10 1 0.25
-cristales3 12: 5 0 6 0.35 | 3 6 5 0.3
+cristales3 12: 5 0 6 0.6 | 3 6 5 0.5
 
 # Tonada en 6/8 (12 semicorcheas, dos pulsos: 0 y 6)
 tonada 12: b 0 2 0.8 | r 2 2 0.4 | s 4 2 0.35 | q 6 2 0.65 | r 8 2 0.4 | s 10 2 0.35
@@ -35,6 +35,7 @@ marimba4_selva 16: 1 0 2 0.6 | 3 3 2 0.45 | 4 6 2 0.55 | 2 8 2 0.45 | 4 11 2 0.5
 percusion4 16: bombo 0 4 0.55 | semilla 2 1 0.22 | cascabel 4 2 0.3 | semilla 6 1 0.22 | bombo 8 3 0.4 | semilla 10 1 0.22 | cascabel 12 2 0.3 | semilla 14 1 0.25
 cascabel4 16: cascabel 4 2 0.32 | semilla 8 1 0.2 | cascabel 12 2 0.3
 madera4 16: madera 0 1 0.45 | madera2 3 1 0.35 | madera 6 1 0.4 | bombo 8 3 0.4 | madera2 10 1 0.35 | madera 12 1 0.4 | semilla 14 1 0.25
+madera4_suave 16: madera 0 1 0.4 | semilla 4 1 0.25 | madera2 6 1 0.35 | bombo 8 3 0.3 | semilla 12 1 0.25 | madera2 14 1 0.3
 pulso4 16: bombo 0 3 0.5 | semilla 4 1 0.25 | bombo 6 2 0.3 | semilla 8 1 0.25 | semilla 12 1 0.3 | madera 14 1 0.3
 
 # Polca, en 2/4 (8 semicorcheas)

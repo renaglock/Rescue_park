@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using RescueRanch.Core;
 
 namespace RescueRanch.EditorTools
 {
@@ -17,14 +18,20 @@ namespace RescueRanch.EditorTools
         /// Los sufijos de la melodía de cada estación, en el orden de Core.Season.
         public static readonly IReadOnlyList<string> SeasonNames = new[] { "primavera", "verano", "otono", "invierno" };
 
+        // Las campanitas tocan la melodía una octava arriba: a la altura de los acordes no se oyen.
+        private const int WinterRise = 12;
+
         /// Las tomas que hay que tocar: una por capa, y cuatro de la melodía si cambia con la estación.
         public static List<MusicTake> Takes(Score score) =>
             score.Layers.SelectMany(layer => layer.Seasonal
-                ? MusicInstruments.MelodyBySeason.Select((instrument, season) => new MusicTake($"{layer.Name}_{SeasonNames[season]}", layer, instrument))
+                ? MusicInstruments.MelodyBySeason.Select((instrument, season) => new MusicTake($"{layer.Name}_{SeasonNames[season]}", season == (int)Season.Winter ? layer.Raised(WinterRise) : layer, instrument))
                 : new[] { new MusicTake(layer.Name, layer, layer.Instrument) }).ToList();
 
         /// Los nombres de los archivos que el juego necesita de esa pista.
         public static IEnumerable<string> Names(Score score) => score.Stems ? Takes(score).Select(t => t.Name) : new[] { MixName };
+
+        /// Cuántas muestras duran sus archivos: un loop, justo sus compases; lo demás lleva su cola al final.
+        public static int LengthOf(Score score, int rate) => score.Samples(rate) + (score.Loops ? 0 : (int)(rate * MusicMix.JingleTailSeconds));
 
         /// La primera de esas carpetas que tiene todos los archivos de la pista; null si ninguna. A medias no sirve: faltarían capas.
         public static string FindFolder(Score score, params string[] folders) =>

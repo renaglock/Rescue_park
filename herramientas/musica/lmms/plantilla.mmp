@@ -1,0 +1,374 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE lmms-project >
+<lmms-project version="1.0" type="song" creator="LMMS" creatorversion="1.2.2">
+  <head bpm="104" timesig_numerator="4" timesig_denominator="4" mastervol="100" masterpitch="0" />
+  <song>
+    <trackcontainer type="song" visible="1" x="5" y="5" width="900" height="420">
+      <track type="0" name="guitarra" muted="0" solo="0">
+        <instrumenttrack vol="100" pan="-30" pitch="0" pitchrange="1" basenote="57" usemasterpitch="1" fxch="1">
+          <instrument name="sf2player">
+            <sf2player src="GeneralUser-GS.sf2" bank="0" patch="24" gain="2.5" reverbOn="0" chorusOn="0" />
+          </instrument>
+          <eldata fwet="0" ftype="0" fcut="1400" fres="0.5">
+            <elvol pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elcut pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elres pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+          </eldata>
+          <chordcreator chord-enabled="0" chord="0" chordrange="1" />
+          <arpeggiator arp-enabled="0" />
+          <midiport basevelocity="100" inputchannel="0" outputchannel="1" readable="0" writable="0" />
+          <fxchain enabled="0" numofeffects="0" />
+        </instrumenttrack>
+        <pattern type="1" name="guitarra" muted="0" steps="16" pos="0" len="9216" />
+      </track>
+      <track type="0" name="melodia_primavera" muted="1" solo="0">
+        <instrumenttrack vol="100" pan="5" pitch="0" pitchrange="1" basenote="57" usemasterpitch="1" fxch="2">
+          <instrument name="sf2player">
+            <sf2player src="GeneralUser-GS.sf2" bank="0" patch="73" gain="2.5" reverbOn="0" chorusOn="0" />
+          </instrument>
+          <eldata fwet="0" ftype="0" fcut="1400" fres="0.5">
+            <elvol pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elcut pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elres pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+          </eldata>
+          <chordcreator chord-enabled="0" chord="0" chordrange="1" />
+          <arpeggiator arp-enabled="0" />
+          <midiport basevelocity="100" inputchannel="0" outputchannel="1" readable="0" writable="0" />
+          <fxchain enabled="0" numofeffects="0" />
+        </instrumenttrack>
+        <pattern type="1" name="melodia_primavera" muted="0" steps="16" pos="0" len="9216" />
+      </track>
+      <track type="0" name="melodia_verano" muted="0" solo="0">
+        <instrumenttrack vol="100" pan="5" pitch="0" pitchrange="1" basenote="57" usemasterpitch="1" fxch="3">
+          <instrument name="tripleoscillator">
+            <tripleoscillator modalgo1="2" modalgo2="2" modalgo3="2" wavetype0="3" vol0="40" pan0="0" coarse0="0" finel0="0" finer0="0" phoffset0="0" stphdetun0="0" userwavefile0="" wavetype1="3" vol1="40" pan1="0" coarse1="0" finel1="3" finer1="3" phoffset1="0" stphdetun1="0" userwavefile1="" wavetype2="3" vol2="0" pan2="0" coarse2="0" finel2="0" finer2="0" phoffset2="0" stphdetun2="0" userwavefile2="" />
+          </instrument>
+          <eldata fwet="1" ftype="0" fcut="3200" fres="0.5">
+            <elvol pdel="0" att="0.04" hold="0.05" dec="0.28" sustain="0.72" rel="0.13" amt="1" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elcut pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elres pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+          </eldata>
+          <chordcreator chord-enabled="0" chord="0" chordrange="1" />
+          <arpeggiator arp-enabled="0" />
+          <midiport basevelocity="100" inputchannel="0" outputchannel="1" readable="0" writable="0" />
+          <fxchain enabled="0" numofeffects="0" />
+        </instrumenttrack>
+        <pattern type="1" name="melodia_verano" muted="0" steps="16" pos="0" len="9216" />
+      </track>
+      <track type="0" name="melodia_otono" muted="1" solo="0">
+        <instrumenttrack vol="100" pan="5" pitch="0" pitchrange="1" basenote="57" usemasterpitch="1" fxch="4">
+          <instrument name="sf2player">
+            <sf2player src="GeneralUser-GS.sf2" bank="0" patch="21" gain="2.5" reverbOn="0" chorusOn="0" />
+          </instrument>
+          <eldata fwet="0" ftype="0" fcut="1400" fres="0.5">
+            <elvol pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elcut pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elres pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+          </eldata>
+          <chordcreator chord-enabled="0" chord="0" chordrange="1" />
+          <arpeggiator arp-enabled="0" />
+          <midiport basevelocity="100" inputchannel="0" outputchannel="1" readable="0" writable="0" />
+          <fxchain enabled="0" numofeffects="0" />
+        </instrumenttrack>
+        <pattern type="1" name="melodia_otono" muted="0" steps="16" pos="0" len="9216" />
+      </track>
+      <track type="0" name="melodia_invierno" muted="1" solo="0">
+        <instrumenttrack vol="100" pan="5" pitch="0" pitchrange="1" basenote="57" usemasterpitch="1" fxch="5">
+          <instrument name="sf2player">
+            <sf2player src="GeneralUser-GS.sf2" bank="0" patch="9" gain="2.5" reverbOn="0" chorusOn="0" />
+          </instrument>
+          <eldata fwet="0" ftype="0" fcut="1400" fres="0.5">
+            <elvol pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elcut pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elres pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+          </eldata>
+          <chordcreator chord-enabled="0" chord="0" chordrange="1" />
+          <arpeggiator arp-enabled="0" />
+          <midiport basevelocity="100" inputchannel="0" outputchannel="1" readable="0" writable="0" />
+          <fxchain enabled="0" numofeffects="0" />
+        </instrumenttrack>
+        <pattern type="1" name="melodia_invierno" muted="0" steps="16" pos="0" len="9216" />
+      </track>
+      <track type="0" name="bajo" muted="0" solo="0">
+        <instrumenttrack vol="100" pan="0" pitch="0" pitchrange="1" basenote="57" usemasterpitch="1" fxch="6">
+          <instrument name="tripleoscillator">
+            <tripleoscillator modalgo1="2" modalgo2="2" modalgo3="2" wavetype0="1" vol0="40" pan0="0" coarse0="0" finel0="0" finer0="0" phoffset0="0" stphdetun0="0" userwavefile0="" wavetype1="1" vol1="0" pan1="0" coarse1="0" finel1="3" finer1="3" phoffset1="0" stphdetun1="0" userwavefile1="" wavetype2="1" vol2="0" pan2="0" coarse2="0" finel2="0" finer2="0" phoffset2="0" stphdetun2="0" userwavefile2="" />
+          </instrument>
+          <eldata fwet="1" ftype="0" fcut="1400" fres="0.5">
+            <elvol pdel="0" att="0.04" hold="0.05" dec="0.28" sustain="0.72" rel="0.13" amt="1" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elcut pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elres pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+          </eldata>
+          <chordcreator chord-enabled="0" chord="0" chordrange="1" />
+          <arpeggiator arp-enabled="0" />
+          <midiport basevelocity="100" inputchannel="0" outputchannel="1" readable="0" writable="0" />
+          <fxchain enabled="0" numofeffects="0" />
+        </instrumenttrack>
+        <pattern type="1" name="bajo" muted="0" steps="16" pos="0" len="9216" />
+      </track>
+      <track type="0" name="marimba" muted="0" solo="0">
+        <instrumenttrack vol="100" pan="35" pitch="0" pitchrange="1" basenote="57" usemasterpitch="1" fxch="7">
+          <instrument name="sf2player">
+            <sf2player src="GeneralUser-GS.sf2" bank="0" patch="12" gain="2.5" reverbOn="0" chorusOn="0" />
+          </instrument>
+          <eldata fwet="0" ftype="0" fcut="1400" fres="0.5">
+            <elvol pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elcut pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elres pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+          </eldata>
+          <chordcreator chord-enabled="0" chord="0" chordrange="1" />
+          <arpeggiator arp-enabled="0" />
+          <midiport basevelocity="100" inputchannel="0" outputchannel="1" readable="0" writable="0" />
+          <fxchain enabled="0" numofeffects="0" />
+        </instrumenttrack>
+        <pattern type="1" name="marimba" muted="0" steps="16" pos="0" len="9216" />
+      </track>
+      <track type="0" name="percusion" muted="0" solo="0">
+        <instrumenttrack vol="100" pan="0" pitch="0" pitchrange="1" basenote="57" usemasterpitch="1" fxch="8">
+          <instrument name="sf2player">
+            <sf2player src="GeneralUser-GS.sf2" bank="128" patch="40" gain="2.5" reverbOn="0" chorusOn="0" />
+          </instrument>
+          <eldata fwet="0" ftype="0" fcut="1400" fres="0.5">
+            <elvol pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elcut pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elres pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+          </eldata>
+          <chordcreator chord-enabled="0" chord="0" chordrange="1" />
+          <arpeggiator arp-enabled="0" />
+          <midiport basevelocity="100" inputchannel="0" outputchannel="1" readable="0" writable="0" />
+          <fxchain enabled="0" numofeffects="0" />
+        </instrumenttrack>
+        <pattern type="1" name="percusion" muted="0" steps="16" pos="0" len="9216" />
+      </track>
+      <track type="0" name="contracanto" muted="0" solo="0">
+        <instrumenttrack vol="100" pan="-35" pitch="0" pitchrange="1" basenote="57" usemasterpitch="1" fxch="9">
+          <instrument name="sf2player">
+            <sf2player src="GeneralUser-GS.sf2" bank="0" patch="73" gain="2.5" reverbOn="0" chorusOn="0" />
+          </instrument>
+          <eldata fwet="0" ftype="0" fcut="1400" fres="0.5">
+            <elvol pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elcut pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+            <elres pdel="0" att="0" hold="0.5" dec="0.5" sustain="0.5" rel="0.1" amt="0" lamt="0" lspd="0.1" latt="0" lpdel="0" lshp="0" x100="0" ctlenvamt="0" />
+          </eldata>
+          <chordcreator chord-enabled="0" chord="0" chordrange="1" />
+          <arpeggiator arp-enabled="0" />
+          <midiport basevelocity="100" inputchannel="0" outputchannel="1" readable="0" writable="0" />
+          <fxchain enabled="0" numofeffects="0" />
+        </instrumenttrack>
+        <pattern type="1" name="contracanto" muted="0" steps="16" pos="0" len="9216" />
+      </track>
+    </trackcontainer>
+    <fxmixer visible="1" x="5" y="440" width="900" height="332">
+      <fxchannel num="0" name="Master" volume="1" muted="0" soloed="0">
+        <fxchain enabled="0" numofeffects="0" />
+      </fxchannel>
+      <fxchannel num="1" name="guitarra" volume="1" muted="0" soloed="0">
+        <fxchain enabled="1" numofeffects="2">
+          <effect name="ladspaeffect" on="1" wet="1" autoquit="1" gate="0">
+            <ladspacontrols ports="7" link="1">
+              <port00 data="0.5" link="1" />
+              <port01 data="20" link="1" />
+              <port02 data="200" link="1" />
+              <port03 data="-24" link="1" />
+              <port04 data="2" link="1" />
+              <port05 data="6" link="1" />
+              <port06 data="0" link="1" />
+            </ladspacontrols>
+            <key>
+              <attribute name="file" value="sc4_1882.dll" />
+              <attribute name="plugin" value="sc4" />
+            </key>
+          </effect>
+          <effect name="reverbsc" on="1" wet="0.16" autoquit="1" gate="0">
+            <ReverbSCControls input_gain="0" size="0.72" color="6500" output_gain="0" />
+          </effect>
+        </fxchain>
+        <send channel="0" amount="1" />
+      </fxchannel>
+      <fxchannel num="2" name="melodia_primavera" volume="1" muted="0" soloed="0">
+        <fxchain enabled="1" numofeffects="2">
+          <effect name="ladspaeffect" on="1" wet="1" autoquit="1" gate="0">
+            <ladspacontrols ports="7" link="1">
+              <port00 data="0.5" link="1" />
+              <port01 data="20" link="1" />
+              <port02 data="200" link="1" />
+              <port03 data="-24" link="1" />
+              <port04 data="2" link="1" />
+              <port05 data="6" link="1" />
+              <port06 data="0" link="1" />
+            </ladspacontrols>
+            <key>
+              <attribute name="file" value="sc4_1882.dll" />
+              <attribute name="plugin" value="sc4" />
+            </key>
+          </effect>
+          <effect name="reverbsc" on="1" wet="0.28" autoquit="1" gate="0">
+            <ReverbSCControls input_gain="0" size="0.72" color="6500" output_gain="0" />
+          </effect>
+        </fxchain>
+        <send channel="0" amount="1" />
+      </fxchannel>
+      <fxchannel num="3" name="melodia_verano" volume="1" muted="0" soloed="0">
+        <fxchain enabled="1" numofeffects="2">
+          <effect name="ladspaeffect" on="1" wet="1" autoquit="1" gate="0">
+            <ladspacontrols ports="7" link="1">
+              <port00 data="0.5" link="1" />
+              <port01 data="20" link="1" />
+              <port02 data="200" link="1" />
+              <port03 data="-24" link="1" />
+              <port04 data="2" link="1" />
+              <port05 data="6" link="1" />
+              <port06 data="0" link="1" />
+            </ladspacontrols>
+            <key>
+              <attribute name="file" value="sc4_1882.dll" />
+              <attribute name="plugin" value="sc4" />
+            </key>
+          </effect>
+          <effect name="reverbsc" on="1" wet="0.2" autoquit="1" gate="0">
+            <ReverbSCControls input_gain="0" size="0.72" color="6500" output_gain="0" />
+          </effect>
+        </fxchain>
+        <send channel="0" amount="1" />
+      </fxchannel>
+      <fxchannel num="4" name="melodia_otono" volume="1" muted="0" soloed="0">
+        <fxchain enabled="1" numofeffects="2">
+          <effect name="ladspaeffect" on="1" wet="1" autoquit="1" gate="0">
+            <ladspacontrols ports="7" link="1">
+              <port00 data="0.5" link="1" />
+              <port01 data="20" link="1" />
+              <port02 data="200" link="1" />
+              <port03 data="-24" link="1" />
+              <port04 data="2" link="1" />
+              <port05 data="6" link="1" />
+              <port06 data="0" link="1" />
+            </ladspacontrols>
+            <key>
+              <attribute name="file" value="sc4_1882.dll" />
+              <attribute name="plugin" value="sc4" />
+            </key>
+          </effect>
+          <effect name="reverbsc" on="1" wet="0.16" autoquit="1" gate="0">
+            <ReverbSCControls input_gain="0" size="0.72" color="6500" output_gain="0" />
+          </effect>
+        </fxchain>
+        <send channel="0" amount="1" />
+      </fxchannel>
+      <fxchannel num="5" name="melodia_invierno" volume="1" muted="0" soloed="0">
+        <fxchain enabled="1" numofeffects="2">
+          <effect name="ladspaeffect" on="1" wet="1" autoquit="1" gate="0">
+            <ladspacontrols ports="7" link="1">
+              <port00 data="0.5" link="1" />
+              <port01 data="20" link="1" />
+              <port02 data="200" link="1" />
+              <port03 data="-24" link="1" />
+              <port04 data="2" link="1" />
+              <port05 data="6" link="1" />
+              <port06 data="0" link="1" />
+            </ladspacontrols>
+            <key>
+              <attribute name="file" value="sc4_1882.dll" />
+              <attribute name="plugin" value="sc4" />
+            </key>
+          </effect>
+          <effect name="reverbsc" on="1" wet="0.3" autoquit="1" gate="0">
+            <ReverbSCControls input_gain="0" size="0.72" color="6500" output_gain="0" />
+          </effect>
+        </fxchain>
+        <send channel="0" amount="1" />
+      </fxchannel>
+      <fxchannel num="6" name="bajo" volume="1" muted="0" soloed="0">
+        <fxchain enabled="1" numofeffects="2">
+          <effect name="ladspaeffect" on="1" wet="1" autoquit="1" gate="0">
+            <ladspacontrols ports="7" link="1">
+              <port00 data="0.5" link="1" />
+              <port01 data="20" link="1" />
+              <port02 data="200" link="1" />
+              <port03 data="-24" link="1" />
+              <port04 data="2" link="1" />
+              <port05 data="6" link="1" />
+              <port06 data="0" link="1" />
+            </ladspacontrols>
+            <key>
+              <attribute name="file" value="sc4_1882.dll" />
+              <attribute name="plugin" value="sc4" />
+            </key>
+          </effect>
+          <effect name="reverbsc" on="1" wet="0.03" autoquit="1" gate="0">
+            <ReverbSCControls input_gain="0" size="0.72" color="6500" output_gain="0" />
+          </effect>
+        </fxchain>
+        <send channel="0" amount="1" />
+      </fxchannel>
+      <fxchannel num="7" name="marimba" volume="1" muted="0" soloed="0">
+        <fxchain enabled="1" numofeffects="2">
+          <effect name="ladspaeffect" on="1" wet="1" autoquit="1" gate="0">
+            <ladspacontrols ports="7" link="1">
+              <port00 data="0.5" link="1" />
+              <port01 data="20" link="1" />
+              <port02 data="200" link="1" />
+              <port03 data="-24" link="1" />
+              <port04 data="2" link="1" />
+              <port05 data="6" link="1" />
+              <port06 data="0" link="1" />
+            </ladspacontrols>
+            <key>
+              <attribute name="file" value="sc4_1882.dll" />
+              <attribute name="plugin" value="sc4" />
+            </key>
+          </effect>
+          <effect name="reverbsc" on="1" wet="0.18" autoquit="1" gate="0">
+            <ReverbSCControls input_gain="0" size="0.72" color="6500" output_gain="0" />
+          </effect>
+        </fxchain>
+        <send channel="0" amount="1" />
+      </fxchannel>
+      <fxchannel num="8" name="percusion" volume="1" muted="0" soloed="0">
+        <fxchain enabled="1" numofeffects="2">
+          <effect name="ladspaeffect" on="1" wet="1" autoquit="1" gate="0">
+            <ladspacontrols ports="7" link="1">
+              <port00 data="0.5" link="1" />
+              <port01 data="20" link="1" />
+              <port02 data="200" link="1" />
+              <port03 data="-24" link="1" />
+              <port04 data="2" link="1" />
+              <port05 data="6" link="1" />
+              <port06 data="0" link="1" />
+            </ladspacontrols>
+            <key>
+              <attribute name="file" value="sc4_1882.dll" />
+              <attribute name="plugin" value="sc4" />
+            </key>
+          </effect>
+          <effect name="reverbsc" on="1" wet="0.1" autoquit="1" gate="0">
+            <ReverbSCControls input_gain="0" size="0.72" color="6500" output_gain="0" />
+          </effect>
+        </fxchain>
+        <send channel="0" amount="1" />
+      </fxchannel>
+      <fxchannel num="9" name="contracanto" volume="1" muted="0" soloed="0">
+        <fxchain enabled="1" numofeffects="2">
+          <effect name="ladspaeffect" on="1" wet="1" autoquit="1" gate="0">
+            <ladspacontrols ports="7" link="1">
+              <port00 data="0.5" link="1" />
+              <port01 data="20" link="1" />
+              <port02 data="200" link="1" />
+              <port03 data="-24" link="1" />
+              <port04 data="2" link="1" />
+              <port05 data="6" link="1" />
+              <port06 data="0" link="1" />
+            </ladspacontrols>
+            <key>
+              <attribute name="file" value="sc4_1882.dll" />
+              <attribute name="plugin" value="sc4" />
+            </key>
+          </effect>
+          <effect name="reverbsc" on="1" wet="0.28" autoquit="1" gate="0">
+            <ReverbSCControls input_gain="0" size="0.72" color="6500" output_gain="0" />
+          </effect>
+        </fxchain>
+        <send channel="0" amount="1" />
+      </fxchannel>
+    </fxmixer>
+  </song>
+</lmms-project>

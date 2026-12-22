@@ -30,15 +30,12 @@ namespace RescueRanch.EditorTools
 
         private static IEnumerable<string> RegisterProblems(Score score)
         {
-            foreach (var layer in score.Layers)
+            // Por toma y no por capa: una melodía que cambia con la estación la tienen que poder tocar sus cuatro instrumentos.
+            foreach (var take in MusicFiles.Takes(score))
             {
-                // Una melodía que cambia con la estación la tienen que poder tocar sus cuatro instrumentos.
-                foreach (var name in layer.Instruments)
-                {
-                    var instrument = MusicInstruments.Get(name);
-                    foreach (var note in layer.Notes.Where(n => n.Pitch < instrument.Low || n.Pitch > instrument.High))
-                        yield return $"{layer.Name}, {Where(score, note)}: la nota {note.Pitch} no la toca {name}";
-                }
+                var instrument = MusicInstruments.Get(take.Instrument);
+                foreach (var note in take.Layer.Notes.Where(n => n.Pitch < instrument.Low || n.Pitch > instrument.High))
+                    yield return $"{take.Layer.Name}, {Where(score, note)}: la nota {note.Pitch} no la toca {take.Instrument}";
             }
         }
 

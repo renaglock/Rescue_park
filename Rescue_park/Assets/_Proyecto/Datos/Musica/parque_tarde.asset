@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c81fa99c2000041ae607150dcb8616, type: 3}
+  m_Name: parque_tarde
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Audio.MusicTrack
+  _title: Parque, tarde
+  _tempo: 92.011314
+  _beatsPerBar: 3
+  _beatUnit: 4
+  _loops: 1
+  _layers:
+  - _name: guitarra
+    _level: 1
+    _clips:
+    - {fileID: 8300000, guid: b0b3de1dd1e862f48bf85a909feddef5, type: 3}
+  - _name: melodia
+    _level: 1
+    _clips:
+    - {fileID: 8300000, guid: 2cc28770a48cb5c42903f032574c7389, type: 3}
+    - {fileID: 8300000, guid: 70af3d80655f7cf4980cc7320378cf52, type: 3}
+    - {fileID: 8300000, guid: a3183692fd9c2c64890c6462096e52e0, type: 3}
+    - {fileID: 8300000, guid: 0eef09b08e28cdf4d82fcf2b93e08244, type: 3}
+  - _name: acordeon
+    _level: 2
+    _clips:
+    - {fileID: 8300000, guid: ff3b82b622a51ad42b534e824891d2d6, type: 3}

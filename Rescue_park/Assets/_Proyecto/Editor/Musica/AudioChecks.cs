@@ -27,6 +27,8 @@ namespace RescueRanch.EditorTools
             /// Qué parte de las notas de la partitura se encuentra en la toma peor, de 0 a 1. Null si no se midió, porque la pista
             /// llegó ya mezclada.
             public double? NotesFound { get; internal set; }
+            /// Cuánto sobresale la melodía del resto mientras canta, en LU. Null si no se midió o si va sola.
+            public double? MelodyLift { get; internal set; }
             public List<string> Problems { get; } = new List<string>();
         }
 
@@ -45,7 +47,7 @@ namespace RescueRanch.EditorTools
             Fail(report.TruePeak > targets.MaxTruePeak, $"el pico real es {report.TruePeak:0.0} dBTP (máximo {targets.MaxTruePeak:0.0})");
             var silence = MusicMix.StartOf(mix) * 1000.0 / rate;
             Fail(silence > targets.MaxStartSilenceMs, $"parte con {silence:0} ms de silencio");
-            var length = score.Samples(rate) + (score.Loops ? 0 : (int)(rate * MusicMix.JingleTailSeconds));
+            var length = MusicFiles.LengthOf(score, rate);
             foreach (var name in build.Clipped) Fail(true, $"{name}: llega saturado de LMMS");
             foreach (var file in build.Files)
             {
@@ -59,6 +61,8 @@ namespace RescueRanch.EditorTools
             }
 
             foreach (var take in build.Takes.Where(t => t.Take.Layer.Notes.Count > 0)) CheckNotes(report, take, score, rate, targets);
+            report.MelodyLift = MelodyLift(build.Takes, rate, score);
+            Fail(report.MelodyLift < targets.MinMelodyLift, $"la melodía queda {-report.MelodyLift:0.0} LU bajo el resto (máximo {-targets.MinMelodyLift:0.0})");
             return report;
         }
 
@@ -73,6 +77,21 @@ namespace RescueRanch.EditorTools
             var found = NotesFound(take.Audio, rate, score, take.Take.Layer);
             report.NotesFound = Math.Min(report.NotesFound ?? 1, found);
             if (found < targets.MinNotesFound) report.Problems.Add($"{take.Name}: solo se encuentra el {found:P0} de las notas de la partitura");
+        }
+
+        /// Cuánto sobresale la melodía de todas las demás capas juntas, en LU, solo mientras canta y en la estación en que menos se
+        /// oye. Null si no hay melodía o va sola. Encontrar sus notas no basta: pueden estar todas y no oírse bajo el acompañamiento.
+        /// Es el promedio de la pista: una sección floja, o la que canta otra capa, no se ve aquí.
+        public static double? MelodyLift(IReadOnlyList<MusicFile> takes, int rate, Score score)
+        {
+            var melodies = takes.Where(t => t.Take.Layer.Name == "melodia").ToList();
+            var rest = takes.Where(t => t.Take.IsMain && !melodies.Contains(t)).Select(t => t.Audio).ToList();
+            if (melodies.Count == 0 || rest.Count == 0) return null;
+            var sings = new bool[melodies[0].Audio[0].Length];
+            foreach (var note in melodies[0].Take.Layer.Notes)
+                for (var i = (int)(note.Start * score.SecondsPerStep * rate); i < Math.Min(sings.Length, note.End * score.SecondsPerStep * rate); i++) sings[i] = true;
+            double While(float[][] audio) => Loudness.Integrated(audio.Select(c => c.Select((s, i) => sings[i] ? s : 0f).ToArray()).ToArray(), rate);
+            return melodies.Min(m => While(m.Audio)) - While(MusicMix.Sum(rest));
         }
 
         /// El salto del final al comienzo, frente al más grande que hay alrededor de la unión: si pasa de 1, se oye un clic. Se compara

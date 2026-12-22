@@ -6,12 +6,12 @@ tono: Re mayor
 loop: sí
 capas: separadas
 forma: A A2 B A C A2
-capa guitarra: guitarra volumen 0.75
+capa guitarra: guitarra volumen 0.6
 capa melodia: onda_cuadrada estaciones
-capa bajo: onda_triangular nivel 2 volumen 0.85
-capa marimba: marimba nivel 3 volumen 0.6
-capa percusion: percusion nivel 4 volumen 0.7
-capa contracanto: flauta nivel 5 volumen 0.6
+capa bajo: onda_triangular nivel 2 volumen 0.7
+capa marimba: marimba nivel 3 volumen 0.5
+capa percusion: percusion nivel 4 volumen 0.55
+capa contracanto: flauta nivel 5 volumen 0.5
 
 [A]
 acordes: D | G | D | A | D | G | A7 | D
@@ -43,8 +43,8 @@ guitarra: @rasgueo
 bajo: @bajo4
 marimba: @marimba4
 percusion: @percusion4
-contracanto: D5:8 B4:8 | A4:16 | C#5:8 A4:8 | F#4:8 B4:8
-  | D5:8 B4:8 | C#5:8 A4:8 | A4:8 D5:8 | C#5:8 A4:8
+contracanto: G4:8 B4:8 | A4:16 | F#4:8 A4:8 | F#4:8 B4:8
+  | G4:8 B4:8 | C#5:8 A4:8 | A4:8 D5:8 | C#5:8 A4:8
 
 [C]
 acordes: Em7 | A7 | D | Bm | Em7 | A7 | G | A7
@@ -54,5 +54,5 @@ guitarra: @arpegio4
 bajo: @bajo4_largo
 marimba: @marimba4
 percusion: @cascabel4
-contracanto: E5:8 G5:8 | E5:8 C#5:8 | A4:8 F#4:8 | D5:8 F#5:8
-  | E5:8 G5:8 | A4:16 | B4:8 D5:8 | C#5:8 E5:8
+contracanto: -:16 | -:8 C#5:4 E5:4 | F#5:12 -:4 | -:4 D5:4 F#5:8
+  | -:16 | -:8 E5:4 G5:4 | G5:12 -:4 | -:4 E5:4 C#5:8

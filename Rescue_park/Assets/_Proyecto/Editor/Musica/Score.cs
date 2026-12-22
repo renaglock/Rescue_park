@@ -7,6 +7,8 @@ namespace RescueRanch.EditorTools
     /// herramientas/musica/LEEME.md.
     public sealed class Score
     {
+        private const int WebBlock = 1024;
+
         /// El nombre del archivo, sin extensión.
         public string Name { get; internal set; }
         public string Title { get; internal set; }
@@ -29,7 +31,8 @@ namespace RescueRanch.EditorTools
         public float SecondsPerStep => 60f / Tempo / 4f;
         public double Seconds => (double)Steps * 15.0 / Tempo;
 
-        /// El largo exacto en muestras.
-        public int Samples(int rate) => (int)Math.Round(Seconds * rate);
+        /// El largo exacto en muestras. El de un loop se redondea a bloques de 1.024, a lo más 12 ms: la Web comprime en bloques de ese
+        /// tamaño y rellena el último con silencio, que en cada vuelta se oiría como un hueco.
+        public int Samples(int rate) => Loops ? (int)Math.Round(Seconds * rate / WebBlock) * WebBlock : (int)Math.Round(Seconds * rate);
     }
 }

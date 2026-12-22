@@ -13,4 +13,4 @@ capa bajo: guitarra volumen 0.6
 acordes: D | G | D | A | D | G | D | A
 melodia: F#4:4 G4:4 A4:4 | B4:8 A4:4 | F#4:4 E4:4 D4:4 | E4:12
   | F#4:4 G4:4 A4:4 | D5:8 B4:4 | A4:4 G4:4 F#4:4 | E4:12
-bajo: D3:4 A3:8 | G2:4 D3:8 | D3:4 A3:8 | A2:4 E3:8 | D3:4 A3:8 | G2:4 D3:8 | D3:4 A3:8 | A2:4 E3:8
+bajo: D3:4 A3:8 | G2:4 D3:8 | D3:4 A3:8 | A2:4 E3:4 C#4:4 | D3:4 A3:8 | G2:4 D3:8 | D3:4 A3:8 | A2:4 E3:4 C#4:4

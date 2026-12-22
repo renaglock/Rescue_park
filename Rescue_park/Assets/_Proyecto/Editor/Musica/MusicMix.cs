@@ -16,6 +16,21 @@ namespace RescueRanch.EditorTools
         // Bajo lo que se oye: solo quita la corriente continua que traen algunas muestras del SoundFont.
         private const double RumbleHz = 20;
 
+        // El lugar de cada capa en el estéreo: lo que lleva el pulso va al centro y el acompañamiento, a los lados de la melodía.
+        private static readonly Dictionary<string, double> Pans = new Dictionary<string, double>
+        {
+            ["guitarra"] = -0.2,
+            ["marimba"] = 0.35,
+            ["acordeon"] = 0.3,
+            ["caja"] = 0.3,
+            ["contracanto"] = -0.35,
+            ["melodia"] = 0.05,
+            ["flauta"] = 0.3
+        };
+
+        /// Dónde suena una capa, de -1 (izquierda) a 1; 0 es el centro.
+        public static double PanOf(string layer) => Pans.TryGetValue(layer, out var pan) ? pan : 0;
+
         /// En un loop, pliega la cola sobre el comienzo, para que la vuelta no corte ninguna nota. En un jingle, la deja al final
         /// con un fundido.
         public static float[][] Fit(float[][] channels, int length, bool loops, int rate) => channels.Select(samples =>
@@ -26,11 +41,23 @@ namespace RescueRanch.EditorTools
             // Lo que todavía suene donde se corta la cola se apaga de a poco: un corte seco se oye como un clic.
             var fade = (int)(rate * (loops ? LoopFadeSeconds : JingleFadeSeconds));
             for (var i = 0; i < count; i++) kept[i % kept.Length] += (float)rumble.Next(samples[i]) * (count > length ? Math.Min(1f, (count - 1 - i) / (float)fade) : 1f);
+            if (loops) SmoothEdges(kept, rate / 1000);
             return kept;
         }).ToArray();
 
+        // La Web corta el loop en milisegundos enteros: con el último en silencio, ese corte no hace clic. Son 5 ms entre el final y el
+        // comienzo, que el oído no separa.
+        private static void SmoothEdges(float[] loop, int millisecond)
+        {
+            for (var i = 0; i < 4 * millisecond; i++) loop[loop.Length - 1 - i] *= Math.Max(0, i - millisecond) / (3f * millisecond);
+            for (var i = 0; i < millisecond; i++) loop[i] *= i / (float)millisecond;
+        }
+
         /// Los dos lados promediados: el bajo y la percusión van al centro y así pesan la mitad.
         public static float[][] ToMono(float[][] channels) => channels.Length == 1 ? channels : new[] { channels[0].Zip(channels[1], (l, r) => (l + r) / 2f).ToArray() };
+
+        /// Como se guarda para Unity, que baja 3 dB un clip mono al ponerlo al centro (en la Web no, y lo compensa MusicDeck).
+        public static float[][] ForUnity(float[][] channels) => channels.Length > 1 ? channels : new[] { channels[0].Select(s => s * (float)Math.Sqrt(2)).ToArray() };
 
         /// Si la onda llegó cortada: tres muestras seguidas pegadas al tope. El sintetizador puede pasarse de 1 sin perder nada, porque
         /// usa coma flotante y después se baja; LMMS exporta enteros, y ahí lo cortado no vuelve.

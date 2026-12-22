@@ -1,11 +1,11 @@
 # Arquitectura de Rescue Ranch
 
-Cómo está armado el código hoy (20 de diciembre de 2026, rama `desarrollo`). Se actualiza en cada tanda que cambie la estructura. Las reglas de fondo están en `CLAUDE.md` ("Arquitectura") y en `docs/calidad.md`.
+Cómo está armado el código hoy (22 de diciembre de 2026, rama `desarrollo`). Se actualiza en cada tanda que cambie la estructura. Las reglas de fondo están en `CLAUDE.md` ("Arquitectura") y en `docs/calidad.md`.
 
 ## Las tres capas
 
 1. **Lógica en C# puro** (`Core`, `Animales`, `Santuario`, `Misiones`, `Inventario`, `Guardado`, `Vecinos`). No conoce escenas, `MonoBehaviour`, UI ni `UnityEditor`. Usa de Unity solo tipos de valor (`Vector2Int`, `Mathf`, `RectInt`) y los `ScriptableObject` de datos. Toda regla tiene su prueba EditMode.
-2. **La partida** (`Partida`). `SanctuarySession` arma los sistemas de una partida y los conecta con eventos. `GameRoot` es el único `MonoBehaviour` que vive entre escenas: lleva la partida, guarda y carga, y cambia de escena.
+2. **La partida** (`Partida`). `SanctuarySession` arma los sistemas de una partida y los conecta con eventos. En la escena vive `GameRoot`, que dura todo el juego: lleva la partida, guarda y carga, y cambia de escena. En su mismo objeto van `GameMusic` y `MusicManager`, para que la música no se corte al viajar, y el único `AudioListener`.
 3. **Lo que se ve y se oye** (`Vista`, `UI`, `Sonido`, `Prueba`). `MonoBehaviour` que leen la partida y escuchan sus eventos. Lo que deciden (qué texto, qué barra, qué curva) va en clases puras con pruebas: `HudModel`, `SummaryModel`, `MenuModel`, `LevelGoals`, `TextFormat`, `Feel`, `BlobTiles`, `EnclosureFence`, `PixelFit`.
 
 ## Assemblies
@@ -30,11 +30,11 @@ flowchart TD
         Vecinos["Vecinos<br/>NeighborSystem"]
         Guardado["Guardado<br/>SaveGame, PlacementRestore, SaveData"]
     end
-    Partida["Partida<br/>SanctuarySession, GameRoot"]
+    Partida["Partida<br/>SanctuarySession, GameRoot, GameMusic"]
     subgraph Escena["Lo que se ve y se oye"]
         Vista["Vista<br/>parque, personajes, sensaciones"]
         UI["UI<br/>HUD, recuento, menú, opciones"]
-        Sonido["Sonido<br/>SoundPlayer, AudioVolumes"]
+        Sonido["Sonido<br/>SoundPlayer, MusicManager, AudioVolumes"]
         Prueba["Prueba<br/>controlador de escena, depuración"]
     end
     Animales --> Core
@@ -50,6 +50,7 @@ flowchart TD
     Guardado --> Vecinos
     Partida --> Guardado
     Partida --> Santuario
+    Partida --> Sonido
     Vista --> Partida
     UI --> Partida
     Prueba --> Vista
@@ -64,17 +65,19 @@ Ninguna flecha sube: la lógica no sabe que existe una escena. `Tests/EditMode/A
 
 | Sistema | Publica | Lo escuchan |
 | --- | --- | --- |
-| `GameClock` | `Advanced(días)`, `HourChanged(hora)`, `DayChanged(día)`, `SeasonChanged` | `SanctuarySession` (avanza animales, limpieza y visitantes; aviso de la hora de dormir; cierre del día), `ParkObjectsView` (árboles de cada estación) |
+| `GameClock` | `Advanced(días)`, `HourChanged(hora)`, `DayChanged(día)`, `SeasonChanged` | `SanctuarySession` (avanza animales, limpieza y visitantes; aviso de la hora de dormir; cierre del día), `ParkObjectsView` (árboles de cada estación), `GameMusic` (la pista de la hora y el instrumento de la estación) |
 | `Wallet` | `CoinsChanged(monedas)` | `TestSceneController` (sonido de la moneda) |
 | `ParkEditor` | `ItemPlaced`, `ItemRemoved`, `ItemMoved` | `SanctuarySession` (recalcula recintos, calma y atractivo), `ParkObjectsView`, `ParkGroundView`, `TestSceneController` (mueve a Copito con su recinto) |
 | `CleaningSystem` | `PoopsChanged(recinto, cantidad)` | `ParkObjectsView` |
-| `LevelProgress` | `LevelChanged(nivel)` | `SanctuarySession` (terreno nuevo, misiones), `ParkObjectsView`, `ParkGroundView` |
+| `LevelProgress` | `LevelChanged(nivel)` | `SanctuarySession` (terreno nuevo, misiones), `ParkObjectsView`, `ParkGroundView`, `GameMusic` (el jingle, y la capa nueva a la mañana siguiente) |
 | `DayCycle` | `DayClosed(resumen)` | `SanctuarySession` |
-| `MissionSystem` | `MissionOpened`, `StepAdvanced`, `MissionCompleted` | `SanctuarySession` (paga el premio) |
+| `MissionSystem` | `MissionOpened`, `StepAdvanced`, `MissionCompleted` | `SanctuarySession` (paga el premio), `GameMusic` (el jingle) |
 | `NeighborSystem` | `HeartsChanged`, `ErrandArrived`, `RewardArrived`, `GiftArrived` | `SanctuarySession` (guarda el regalo en `GiftInventory`) |
 | `Backpack`, `GiftInventory` | `Changed` | (todavía nadie: llegan con su UI) |
-| `SanctuarySession` | `SleepTimeArrived`, `Slept`, `DayClosed(resumen)` | `HudView` lo lee cada 0,25 s en vez de escucharlo |
+| `SanctuarySession` | `SleepTimeArrived`, `Slept`, `DayClosed(resumen)` | `GameMusic` (los jingles de dormir y de una cría). `HudView` la lee cada 0,25 s en vez de escucharla |
 | Vistas de UI | `MenuView.NewGame/Continue/Options/Quit`, `OptionsView.VolumeChanged/Back`, `SummaryView.Closed`, `HudView.MenuRequested` | `MainMenuController`, `TestSceneController` |
+
+`GameMusic` ya tiene listos el rescate, la vista de gestión, las escenas, el silencio y los remates de comedia (`MusicManager.PlayStinger`), pero todavía nadie los llama: se conectan cuando lleguen esas pantallas. Hoy se escuchan en la sala de música (F3).
 
 La partida vive en `GameRoot` y dura más que las escenas: toda vista que se suscribe a un evento de la partida se desuscribe en su `OnDestroy`.
 
@@ -114,7 +117,7 @@ sequenceDiagram
 
 | Escena | Qué tiene | Quién la arma |
 | --- | --- | --- |
-| `Boot` | `GameRoot` (contenido, partida, guardado, mezclador) y el fundido | `Rescue Ranch/Armar escenas del juego` |
+| `Boot` | `GameRoot` (contenido, partida, guardado, mezclador), la música y el fundido | `Rescue Ranch/Armar escenas del juego` |
 | `MenuPrincipal` | Menú y Opciones (UI Toolkit) y `MainMenuController` | ídem |
 | `Santuario` | El parque, el jugador, Copito, los visitantes, el HUD y el recuento | ídem, con `TestSceneBuilder.BuildScene` |
 | `Prueba` | Lo mismo que Santuario más el panel de depuración (F3), con su propia partida | `Rescue Ranch/Armar escena de prueba` |
@@ -140,5 +143,6 @@ Lo que hace fallar la compilación o las pruebas sin que nadie mire (detalle en 
 - **Textos:** `Settings/Localization/textos_ui.tsv` → `Rescue Ranch/Armar Localization` → tabla `UI` en español. En el UXML, un texto que empieza con `@` es una clave.
 - **Arte:** `herramientas/arte/sprites/*.txt` → `Rescue Ranch/Generar arte` → `Arte/Generado/` y `Arte/Arte.asset`. Un PNG en `Arte/Final/` gana sobre el generado.
 - **Sonido:** `Rescue Ranch/Generar sonidos` → `Audio/Efectos/*.wav` y `Audio/Mezclador.mixer`.
+- **Música:** `herramientas/musica/partituras/*.txt` → `Rescue Ranch/Renderizar música en LMMS` → `Audio/Musica/Final/` y `Datos/Musica.asset`. Sin LMMS, `Rescue Ranch/Generar música` la toca con el sintetizador propio (`Audio/Musica/Generado/`, fuera de git). Los pasos están en `herramientas/musica/LEEME.md`.
 - **Sensaciones:** `Datos/Sensaciones.asset` (`FeelSettings`).
 - **Builds:** `Rescue Ranch/Builds` → la carpeta `Builds` junto al repo.
