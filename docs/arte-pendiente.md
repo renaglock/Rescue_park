@@ -180,7 +180,7 @@ Los 63 objetos tienen su dibujo, y también los 3 regalos de amistad (banca tall
 | --- | --- | --- | --- | --- |
 | Suelo del santuario (pasto, flores, gastado y tierra) | 16×16 | 8 variantes | 1 | Hecho, con las 4 estaciones por paleta |
 | Camino de piedra (nivel 3) | 16×16 | 47 bordes y variantes del centro, como el de tierra | 3 | Hecho (`tiles/camino_de_piedra`): sale del de tierra con `dibujar/suelo.py` |
-| Agua congelada en invierno (decisión 20) | 16×16 | 47 bordes, sin animar | 8 | Falta |
+| Agua congelada en invierno (decisión 20) | 16×16 | 47 bordes, sin animar | 8 | Hecho: cambio de paleta de `tiles/agua_0` y su centro |
 | Mapa del bosque: suelo, sendero, árboles del borde, rocas, troncos y los puntos de recolección | 16×16 | Pasto y agua: 2–4 | 5 | Falta; se define con el mapa |
 | Mapa de la selva: suelo, vegetación, río, lianas y los puntos de recolección | 16×16 | Agua: 2–4 | 9 | Falta; se define con el mapa |
 

@@ -89,7 +89,8 @@ namespace RescueRanch.View
 
         private void Update()
         {
-            if (_water.Count == 0) return;
+            // En invierno el agua está congelada y no se anima
+            if (_water.Count == 0 || _season == Season.Winter) return;
             _waterTime += Time.deltaTime;
             if (_waterTime < _waterFrameSeconds) return;
             _waterTime = 0f;
@@ -130,6 +131,7 @@ namespace RescueRanch.View
             var grid = _session.Grid;
             _season = _session.Clock.Season;
             _water.Clear();
+            if (_season == Season.Winter) _waterFrame = 0;
             var ground = _art.ForSeason("tiles/suelo", _season);
             var cells = new Vector3Int[(grid.Width + 2 * _margin) * (grid.Height + 2 * _margin)];
             var tiles = new TileBase[cells.Length];
@@ -176,7 +178,7 @@ namespace RescueRanch.View
         private static bool IsBridge(ParkGrid grid, int x, int y) => grid.IsInside(x, y) && grid.GetCell(x, y).BridgeId != 0;
 
         private Tile WaterTile(int index, int variant) =>
-            TileFor(variant >= 0 ? _art.At(WaterCenterSheets[_waterFrame], variant) : _art.At(WaterSheets[_waterFrame], index));
+            TileFor(variant >= 0 ? _art.At(_art.ForSeason(WaterCenterSheets[_waterFrame], _season), variant) : _art.At(_art.ForSeason(WaterSheets[_waterFrame], _season), index));
 
         private Tile TileFor(Sprite sprite)
         {

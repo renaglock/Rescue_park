@@ -2945,6 +2945,114 @@ MonoBehaviour:
     - jardin_de_flores
     sprites:
     - {fileID: -451571376, guid: e503f1553a6ae8543ba2a775cd0ad9cc, type: 3}
+  - name: tiles/agua_0_invierno
+    frames:
+    - mascara_0
+    - mascara_1
+    - mascara_4
+    - mascara_5
+    - mascara_7
+    - mascara_16
+    - mascara_17
+    - mascara_20
+    - mascara_21
+    - mascara_23
+    - mascara_28
+    - mascara_29
+    - mascara_31
+    - mascara_64
+    - mascara_65
+    - mascara_68
+    - mascara_69
+    - mascara_71
+    - mascara_80
+    - mascara_81
+    - mascara_84
+    - mascara_85
+    - mascara_87
+    - mascara_92
+    - mascara_93
+    - mascara_95
+    - mascara_112
+    - mascara_113
+    - mascara_116
+    - mascara_117
+    - mascara_119
+    - mascara_124
+    - mascara_125
+    - mascara_127
+    - mascara_193
+    - mascara_197
+    - mascara_199
+    - mascara_209
+    - mascara_213
+    - mascara_215
+    - mascara_221
+    - mascara_223
+    - mascara_241
+    - mascara_245
+    - mascara_247
+    - mascara_253
+    - mascara_255
+    sprites:
+    - {fileID: -2099074020, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1011530188, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 329271404, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1025716368, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -808475431, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -112346944, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 165269722, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 535911618, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 619990415, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 895425419, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -93467474, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -118578235, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1399765686, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -1417901297, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 339825563, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -2007181305, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 956542898, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -666258834, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1146593166, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -134377274, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1709491204, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -2033127770, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 482518981, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -1240066125, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1782156647, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -1969827858, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -1179628237, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1505546867, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1972107952, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 911051052, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -641482982, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -1456510835, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1901122726, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 212496715, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -1723094413, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 426888645, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -1862640157, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1762076423, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -1900701901, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 47016636, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: -1214496390, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1262419649, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 2135585467, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1318646022, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 1899771440, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 581379951, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+    - {fileID: 2085152895, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
+  - name: tiles/agua_centro_0_invierno
+    frames:
+    - variante1
+    - variante2
+    - variante3
+    - variante4
+    sprites:
+    - {fileID: -988850895, guid: 6ec94a6b920fa34439b8abe42a72d571, type: 3}
+    - {fileID: -436631546, guid: 6ec94a6b920fa34439b8abe42a72d571, type: 3}
+    - {fileID: 1138665591, guid: 6ec94a6b920fa34439b8abe42a72d571, type: 3}
+    - {fileID: 537397698, guid: 6ec94a6b920fa34439b8abe42a72d571, type: 3}
   _items:
   - itemId: ArcoDeFlores
     sheet: objetos/grandes_32

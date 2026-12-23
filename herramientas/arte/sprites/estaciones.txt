@@ -16,3 +16,6 @@ objetos/arbol invierno 4>o 5>p 6>q 7>B 8>A
 objetos/jardin_de_flores verano E>w K>t F>C L>D A>v B>u
 objetos/jardin_de_flores otono 5>f 6>g 4>e E>v K>u F>C L>D A>d B>c
 objetos/jardin_de_flores invierno 6>B w>A t>B E>F K>L C>m D>l
+# El agua congelada (decisión 20): el juego usa solo este cuadro, sin animar. La orilla de arena queda con nieve.
+tiles/agua_0 invierno 2>r j>m k>m l>n m>A n>A a>q b>r c>B
+tiles/agua_centro_0 invierno j>m m>A n>A
