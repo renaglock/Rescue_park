@@ -483,6 +483,54 @@ MonoBehaviour:
     m_Key: menu_nueva_confirmar
     m_Metadata:
       m_Items: []
+  - m_Id: 1078249966411776
+    m_Key: historia_saltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354816
+    m_Key: historia_seguir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354817
+    m_Key: historia_seguir_movil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354818
+    m_Key: persona_mujer_joven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354819
+    m_Key: persona_mujer_mayor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354820
+    m_Key: prologo_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354821
+    m_Key: prologo_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354822
+    m_Key: prologo_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354823
+    m_Key: prologo_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354824
+    m_Key: prologo_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354825
+    m_Key: prologo_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354826
+    m_Key: prologo_despues
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

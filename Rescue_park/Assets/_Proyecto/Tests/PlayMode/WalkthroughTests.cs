@@ -50,7 +50,7 @@ namespace RescueRanch.Tests
             yield return Captures.Take(Task, "01_menu");
 
             root.NewGame();
-            yield return GameFlowTests.WaitForScene(GameRoot.SanctuaryScene);
+            yield return GameFlowTests.SkipPrologue();
             yield return Captures.Take(Task, "02_santuario");
             var scene = Object.FindAnyObjectByType<TestSceneController>();
 

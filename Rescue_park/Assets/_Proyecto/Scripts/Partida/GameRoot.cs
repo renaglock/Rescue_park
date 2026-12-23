@@ -19,6 +19,7 @@ namespace RescueRanch.Game
     public sealed class GameRoot : MonoBehaviour
     {
         public const string MenuScene = "MenuPrincipal";
+        public const string PrologueScene = "Prologo";
         public const string SanctuaryScene = "Santuario";
 
         [SerializeField] private ItemCatalog _catalog;
@@ -88,11 +89,19 @@ namespace RescueRanch.Game
             }
         }
 
+        /// Empieza una partida: la guarda y muestra el prólogo, que después llama a EnterSanctuary.
         public void NewGame()
         {
             if (IsLoading) return;
             Session = SanctuarySession.NewGame(Content, new NewGameOptions());
             Save();
+            StartCoroutine(Go(PrologueScene));
+        }
+
+        /// Entra al parque con la partida en curso, al terminar el prólogo.
+        public void EnterSanctuary()
+        {
+            if (IsLoading || Session == null) return;
             StartCoroutine(Go(SanctuaryScene));
         }
 

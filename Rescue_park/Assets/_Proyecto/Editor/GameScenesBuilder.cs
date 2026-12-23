@@ -3,14 +3,16 @@ using RescueRanch.Animals;
 using RescueRanch.Game;
 using RescueRanch.Sanctuary;
 using RescueRanch.UI;
+using RescueRanch.View;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace RescueRanch.EditorTools
 {
-    /// Arma las escenas del juego y las pone en Build Settings, en orden: Boot (GameRoot y el fundido), MenuPrincipal y
+    /// Arma las escenas del juego y las pone en Build Settings, en orden: Boot (GameRoot y el fundido), MenuPrincipal, Prologo y
     /// Santuario (el parque de la escena de prueba, sin el panel de depuración). En modo batch:
     /// -executeMethod RescueRanch.EditorTools.GameScenesBuilder.Build
     public static class GameScenesBuilder
@@ -18,6 +20,7 @@ namespace RescueRanch.EditorTools
         public const string Folder = "Assets/_Proyecto/Escenas";
         public const string BootPath = Folder + "/Boot.unity";
         public const string MenuPath = Folder + "/" + GameRoot.MenuScene + ".unity";
+        public const string ProloguePath = Folder + "/" + GameRoot.PrologueScene + ".unity";
         public const string SanctuaryPath = Folder + "/" + GameRoot.SanctuaryScene + ".unity";
 
         [MenuItem("Rescue Ranch/Armar escenas del juego")]
@@ -26,10 +29,11 @@ namespace RescueRanch.EditorTools
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             BuildBoot();
             BuildMenu();
+            BuildPrologue();
             TestSceneBuilder.BuildScene(SanctuaryPath, false);
-            EditorBuildSettings.scenes = new[] { BootPath, MenuPath, SanctuaryPath }.Select(p => new EditorBuildSettingsScene(p, true)).ToArray();
+            EditorBuildSettings.scenes = new[] { BootPath, MenuPath, ProloguePath, SanctuaryPath }.Select(p => new EditorBuildSettingsScene(p, true)).ToArray();
             AssetDatabase.SaveAssets();
-            Debug.Log("[GameScenesBuilder] Boot, MenuPrincipal y Santuario armadas y en Build Settings");
+            Debug.Log("[GameScenesBuilder] Boot, MenuPrincipal, Prologo y Santuario armadas y en Build Settings");
         }
 
         // Cada escena carga el PanelSettings después de NewScene: abrir una escena descarga los assets que nada usa, y una
@@ -79,6 +83,38 @@ namespace RescueRanch.EditorTools
             TestSceneBuilder.Set(controller, "_menu", menuDocument.gameObject.AddComponent<MenuView>());
             TestSceneBuilder.Set(controller, "_options", optionsDocument.gameObject.AddComponent<OptionsView>());
             EditorSceneManager.SaveScene(scene, MenuPath);
+        }
+
+        // El prólogo: las imágenes con la misma cámara del parque, y encima el cuadro de diálogo.
+        private static void BuildPrologue()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var panel = UiBuilder.Panel();
+            SceneParts.GlobalLight();
+            var camera = SceneParts.PixelCamera(Vector3.zero);
+            camera.backgroundColor = Color.black;
+            var view = new GameObject("Imágenes").AddComponent<StoryView>();
+            TestSceneBuilder.Set(view, "_art", TestSceneBuilder.LoadArt());
+            TestSceneBuilder.Set(view, "_camera", camera.transform);
+            var ui = new GameObject("UI");
+            var document = UiBuilder.Document(ui.transform, panel, "Historia.uxml", 0);
+            UiBuilder.Layout(ui, panel, TestSceneBuilder.Sounds(), document);
+            var controller = new GameObject("Prólogo").AddComponent<PrologueController>();
+            TestSceneBuilder.Set(controller, "_story", StoryAssetCreator.Prologue());
+            TestSceneBuilder.Set(controller, "_view", view);
+            TestSceneBuilder.Set(controller, "_dialog", document.gameObject.AddComponent<StoryDialogView>());
+            TestSceneBuilder.Set(controller, "_controls", AssetDatabase.LoadAssetAtPath<InputActionAsset>(TestSceneBuilder.ControlsPath));
+            TestSceneBuilder.Set(controller, "_ambience", Source(controller.gameObject, "Ambiente"));
+            TestSceneBuilder.Set(controller, "_effects", Source(controller.gameObject, "Efectos"));
+            EditorSceneManager.SaveScene(scene, ProloguePath);
+        }
+
+        private static AudioSource Source(GameObject host, string group)
+        {
+            var source = host.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.outputAudioMixerGroup = SoundGenerator.Group(group);
+            return source;
         }
 
         private static GameObject Camera(string name)

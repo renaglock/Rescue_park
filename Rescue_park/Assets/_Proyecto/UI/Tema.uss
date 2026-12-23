@@ -608,3 +608,80 @@ Label {
 .movil .deslizador {
     width: 200px;
 }
+
+/* ---------- Historia: imágenes y cuadro de diálogo ---------- */
+
+.cortina {
+    background-color: #000000;
+}
+
+.historia-titulo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 42%;
+    font-size: 44px;
+    color: #F4DCAA;
+    -unity-text-align: middle-center;
+}
+
+.dialogo {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    bottom: 20px;
+    width: 820px;
+    height: 138px;
+}
+
+.dialogo-quien {
+    font-size: 17px;
+    -unity-font-style: bold;
+    color: #7A4E2E;
+}
+
+.dialogo-texto {
+    margin-top: 4px;
+    font-size: 24px;
+}
+
+.dialogo-seguir {
+    position: absolute;
+    right: 14px;
+    bottom: 6px;
+}
+
+.historia-saltar {
+    position: absolute;
+    right: 20px;
+    top: 16px;
+    height: 48px;
+    padding: 0 16px;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+}
+
+.movil .historia-titulo {
+    font-size: 32px;
+}
+
+.movil .dialogo {
+    bottom: 10px;
+    width: 600px;
+    height: 98px;
+    padding: 6px 14px;
+}
+
+.movil .dialogo-quien {
+    font-size: 14px;
+}
+
+.movil .dialogo-texto {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.movil .historia-saltar {
+    right: 12px;
+    top: 10px;
+}

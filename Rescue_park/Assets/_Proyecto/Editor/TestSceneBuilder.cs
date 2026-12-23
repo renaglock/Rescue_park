@@ -37,8 +37,7 @@ namespace RescueRanch.EditorTools
             var controls = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath);
             if (controls == null) throw new FileNotFoundException("Faltan los controles", ControlsPath);
 
-            var light = new GameObject("Luz global").AddComponent<Light2D>();
-            light.lightType = Light2D.LightType.Global;
+            var light = SceneParts.GlobalLight();
             var art = LoadArt();
             var feel = Feel();
             var sounds = Sounds();
@@ -87,7 +86,8 @@ namespace RescueRanch.EditorTools
             Set(hud, "_editMode", editMode);
         }
 
-        private static ArtLibrary LoadArt()
+        /// Arte/Arte.asset; lo genera si falta.
+        public static ArtLibrary LoadArt()
         {
             var art = AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
             if (art != null) return art;
@@ -119,24 +119,8 @@ namespace RescueRanch.EditorTools
 
         private static Camera CreateCamera(Transform player, FeelSettings feel)
         {
-            var cameraGo = new GameObject("Main Camera") { tag = "MainCamera" };
-            cameraGo.transform.position = new Vector3(player.position.x, player.position.y, -10f);
-            var camera = cameraGo.AddComponent<Camera>();
-            camera.orthographic = true;
-            camera.orthographicSize = 180f / 16f / 2f;
-            camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color32(40, 44, 52, 255);
-            cameraGo.AddComponent<UniversalAdditionalCameraData>();
-            // Los mismos valores que la Main Camera de SampleScene (CLAUDE.md: no se cambian).
-            var pixelPerfect = cameraGo.AddComponent<PixelPerfectCamera>();
-            pixelPerfect.assetsPPU = 16;
-            pixelPerfect.refResolutionX = 320;
-            pixelPerfect.refResolutionY = 180;
-            pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.Letterbox;
-            pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
-            // Muestra más parque en las pantallas alargadas en vez de franjas (PixelFit).
-            cameraGo.AddComponent<RescueRanch.View.PixelPerfectFit>();
-            var follow = cameraGo.AddComponent<CameraFollow>();
+            var camera = SceneParts.PixelCamera(player.position);
+            var follow = camera.gameObject.AddComponent<CameraFollow>();
             Set(follow, "_target", player);
             Set(follow, "_feel", feel);
             return camera;

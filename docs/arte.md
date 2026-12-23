@@ -24,6 +24,8 @@ Cada material tiene su rampa, de oscuro a claro. Un material usa 3 o 4 tonos de 
 | Rosados y lilas | `L` `K` `E` `F` | Flores, corazones, orejas por dentro y narices |
 | Piel | `J` `I` `H` `G` | Los tonos de piel de las personas, de oscuro a claro |
 
+**Sepia** (el prólogo): `y` `x` `9` `a` `b` `c` `d` y `A` solo para el sol y el brillo de la llave. A contraluz manda el sol de cada imagen: la luz viene de donde está, no de arriba a la izquierda.
+
 Las estaciones no son colores nuevos: cambian unos caracteres por otros (`herramientas/arte/sprites/estaciones.txt`). El verano aclara el pasto, el otoño lo lleva a la madera y el invierno a la piedra y la nieve.
 
 ## Luz y sombra

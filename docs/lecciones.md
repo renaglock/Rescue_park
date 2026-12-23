@@ -91,6 +91,11 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (22 dic) Una prueba que falla «a veces» se repite sola varias veces antes de culpar al azar. Las del MusicManager fallaban siempre al correrlas sin las demás.
 - (22 dic) Buscar archivos con `*.mmp*` también trae las copias `.bak`, y una sola que no se puede leer detenía todo el render. Se filtra por la extensión exacta, y un archivo dañado se nombra y se salta.
 
+- (23 dic) Unity Hub puede ser el de la Microsoft Store: no tiene `.exe` a la vista. Se abre con `Start-Process "shell:AppsFolder\UnityTechnologies.UnityHub_2vrhnee42bhxm!UnityHub"`.
+- (23 dic) En modo batch la Game view no tiene foco y el teclado simulado no llega al juego: las pruebas de controles usan un `Gamepad` simulado y revisan aparte que las teclas estén en su acción.
+- (23 dic) Un botón de UI Toolkit que se puede enfocar también responde al mando: el botón que avanza el diálogo podía pulsar «Saltar». Donde el mando tiene su propia acción, el botón va con `focusable="false"`.
+- (23 dic) Un fondo se prueba con `PixelFit.For` sobre una lista de pantallas (16:9, 16:10, 21:9 y 4:3), no con un tamaño escrito a mano: en 16:10 se veía bajo el suelo y la prueba pasaba.
+
 ## Lo que funcionó (repetirlo)
 
 - (19 dic) Pruebas primero, código después, y un commit por tarea con todo en verde. Ninguna tarea de la primera tanda se trabó.

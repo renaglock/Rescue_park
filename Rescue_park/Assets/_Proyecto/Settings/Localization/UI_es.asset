@@ -487,6 +487,54 @@ MonoBehaviour:
     m_Localized: "S\xED, borrar el d\xEDa {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 1078249966411776
+    m_Localized: Saltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354816
+    m_Localized: Clic o Espacio para seguir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354817
+    m_Localized: Toca para seguir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354818
+    m_Localized: Mujer joven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354819
+    m_Localized: Mujer mayor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354820
+    m_Localized: Se llevaron a casi todos. Quedan los que no pudimos atrapar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354821
+    m_Localized: Los del invernadero y la tortuga vieja. Saben esconderse.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354822
+    m_Localized: Yo me quedo con ellos. Puedo sola.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354823
+    m_Localized: Un bosque no se cuida de a uno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354824
+    m_Localized: "Puedo sola, mam\xE1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354825
+    m_Localized: "Entonces guarda esto. Y el d\xEDa que no puedas, pide ayuda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078250008354826
+    m_Localized: "Veinte a\xF1os despu\xE9s"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

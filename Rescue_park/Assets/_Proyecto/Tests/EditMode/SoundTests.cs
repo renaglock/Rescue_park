@@ -22,6 +22,20 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void Synth_StorySoundsDoNotSaturateAndTheWindLoops()
+        {
+            foreach (var sound in new Func<float[]>[] { Synth.Wind, Synth.Truck, Synth.Padlock })
+            {
+                var samples = sound();
+                Assert.That(samples.Max(Math.Abs), Is.InRange(0.05f, 0.99f), "Se oye y no satura");
+            }
+
+            var wind = Synth.Wind();
+            var step = Enumerable.Range(1, wind.Length - 1).Max(i => Math.Abs(wind[i] - wind[i - 1]));
+            Assert.LessOrEqual(Math.Abs(wind[0] - wind[wind.Length - 1]), step, "La unión del loop no salta");
+        }
+
+        [Test]
         public void Wav_HasTheRightHeader()
         {
             var bytes = Wav.Encode(new[] { 0f, 1f, -1f }, 22050);

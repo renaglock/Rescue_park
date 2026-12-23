@@ -55,10 +55,12 @@ namespace RescueRanch.Game
             Manager.Refresh();
         }
 
-        /// Una escena que trae su propia pista, como el prólogo. La música del lugar vuelve con Enter o EnterMenu.
+        /// Una escena que trae su propia pista, como el prólogo. Lo que sonaba calla primero: así la pista parte a todo volumen y
+        /// no se pierden sus primeras notas en un fundido. La música del lugar vuelve con Enter o EnterMenu.
         public void EnterScene(string track)
         {
-            LeavePlace();
+            Silence();
+            Manager.State.Silent = false;
             Manager.State.Scene = track;
             Manager.Refresh();
         }

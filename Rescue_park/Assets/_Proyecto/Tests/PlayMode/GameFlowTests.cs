@@ -40,6 +40,14 @@ namespace RescueRanch.Tests
             Assert.Fail($"No se llegó a la escena {scene}");
         }
 
+        /// Salta el prólogo de una partida nueva y espera el Santuario.
+        public static IEnumerator SkipPrologue()
+        {
+            yield return WaitForScene(GameRoot.PrologueScene);
+            Object.FindAnyObjectByType<PrologueController>().Player.Skip();
+            yield return WaitForScene(GameRoot.SanctuaryScene);
+        }
+
         [UnityTest]
         public IEnumerator NewGame_SleepSaves_ContinueLoadsTheSameDay()
         {
@@ -50,7 +58,7 @@ namespace RescueRanch.Tests
             Assert.IsNull(root.ReadSave(), "Sin partida no hay Continuar");
 
             root.NewGame();
-            yield return WaitForScene(GameRoot.SanctuaryScene);
+            yield return SkipPrologue();
             var scene = Object.FindAnyObjectByType<TestSceneController>();
             Assert.AreSame(root.Session, scene.Session, "La escena usa la partida de GameRoot");
             Assert.AreEqual(SleepResult.TooEarly, scene.Sleep());

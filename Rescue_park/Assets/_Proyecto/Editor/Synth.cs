@@ -24,6 +24,40 @@ namespace RescueRanch.EditorTools
         /// El clic de un botón: un golpecito agudo.
         public static float[] Click() => Shape(0.03f, t => Square(t, 1800f) * 0.65f * Decay(t, 0.03f, 4f));
 
+        /// El viento de la tarde: ruido muy grave que sube y baja. Dura 8 s y el final se funde con el comienzo, para el loop.
+        public static float[] Wind()
+        {
+            const float seconds = 8f, blend = 1f;
+            var wave = Shape(seconds + blend, t => Noise(t) * (1.6f + 0.7f * Sine(t, 2f / seconds) + 0.4f * Sine(t, 5f / seconds)), lowPass: 0.03f);
+            var loop = new float[(int)(seconds * Rate)];
+            Array.Copy(wave, loop, loop.Length);
+            var fade = (int)(blend * Rate);
+            for (var i = 0; i < fade; i++)
+            {
+                // Raíz: el ruido no se suma en fase, y así el volumen no baja en la unión.
+                var k = i / (float)fade;
+                loop[i] = wave[i] * (float)Math.Sqrt(k) + wave[loop.Length + i] * (float)Math.Sqrt(1f - k);
+            }
+
+            return loop;
+        }
+
+        /// El motor de un camión viejo que se aleja: explosiones graves y ruido, cada vez más bajo y lejano.
+        public static float[] Truck()
+        {
+            const float seconds = 7.5f;
+            return Shape(seconds, t =>
+            {
+                var beat = t * (26f - t * 0.6f) % 1f;
+                var engine = Decay(beat, 1f, 3f) * (0.75f + 0.5f * Noise(t)) - 0.2f;
+                return engine * Math.Min(1f, t / 0.3f) * Decay(t, seconds, 1.6f);
+            }, lowPass: 0.12f);
+        }
+
+        /// El candado que cierra: el golpe del arco y el eco corto del fierro.
+        public static float[] Padlock() =>
+            Shape(0.5f, t => Noise(t) * 0.7f * Decay(t, 0.03f, 2f) + (Sine(t, 1730f) + 0.6f * Sine(t, 2670f) + 0.8f * Sine(t, 410f)) * 0.22f * Decay(t, 0.5f, 5f));
+
         private static float[] Shape(float seconds, Func<float, float> wave, float lowPass = 1f)
         {
             var samples = new float[(int)(seconds * Rate)];

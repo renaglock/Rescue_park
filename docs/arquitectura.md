@@ -4,7 +4,7 @@ Cómo está armado el código hoy (22 de diciembre de 2026, rama `desarrollo`). 
 
 ## Las tres capas
 
-1. **Lógica en C# puro** (`Core`, `Animales`, `Santuario`, `Misiones`, `Inventario`, `Guardado`, `Vecinos`). No conoce escenas, `MonoBehaviour`, UI ni `UnityEditor`. Usa de Unity solo tipos de valor (`Vector2Int`, `Mathf`, `RectInt`) y los `ScriptableObject` de datos. Toda regla tiene su prueba EditMode.
+1. **Lógica en C# puro** (`Core`, `Animales`, `Santuario`, `Misiones`, `Inventario`, `Guardado`, `Vecinos`, `Historia`). No conoce escenas, `MonoBehaviour`, UI ni `UnityEditor`. Usa de Unity solo tipos de valor (`Vector2Int`, `Mathf`, `RectInt`) y los `ScriptableObject` de datos. Toda regla tiene su prueba EditMode.
 2. **La partida** (`Partida`). `SanctuarySession` arma los sistemas de una partida y los conecta con eventos. En la escena vive `GameRoot`, que dura todo el juego: lleva la partida, guarda y carga, y cambia de escena. En su mismo objeto van `GameMusic` y `MusicManager`, para que la música no se corte al viajar, y el único `AudioListener`.
 3. **Lo que se ve y se oye** (`Vista`, `UI`, `Sonido`, `Prueba`). `MonoBehaviour` que leen la partida y escuchan sus eventos. Lo que deciden (qué texto, qué barra, qué curva) va en clases puras con pruebas: `HudModel`, `SummaryModel`, `MenuModel`, `LevelGoals`, `TextFormat`, `Feel`, `BlobTiles`, `EnclosureFence`, `PixelFit`.
 
@@ -28,6 +28,7 @@ flowchart TD
         Misiones["Misiones<br/>MissionSystem"]
         Inventario["Inventario<br/>Backpack, ForageSystem, GiftInventory"]
         Vecinos["Vecinos<br/>NeighborSystem"]
+        Historia["Historia<br/>StoryPlayer, StoryData"]
         Guardado["Guardado<br/>SaveGame, PlacementRestore, SaveData"]
     end
     Partida["Partida<br/>SanctuarySession, GameRoot, GameMusic"]
@@ -51,6 +52,8 @@ flowchart TD
     Partida --> Guardado
     Partida --> Santuario
     Partida --> Sonido
+    Partida --> Historia
+    Vista --> Historia
     Vista --> Partida
     UI --> Partida
     Prueba --> Vista
@@ -75,9 +78,10 @@ Ninguna flecha sube: la lógica no sabe que existe una escena. `Tests/EditMode/A
 | `NeighborSystem` | `HeartsChanged`, `ErrandArrived`, `RewardArrived`, `GiftArrived` | `SanctuarySession` (guarda el regalo en `GiftInventory`) |
 | `Backpack`, `GiftInventory` | `Changed` | (todavía nadie: llegan con su UI) |
 | `SanctuarySession` | `SleepTimeArrived`, `Slept`, `DayClosed(resumen)` | `GameMusic` (los jingles de dormir y de una cría). `HudView` la lee cada 0,25 s en vez de escucharla |
+| `StoryPlayer` | `CueReached(imagen)`, `PanelLeft` | `PrologueController` (el sonido de cada imagen y el corte de la música). La vista y el cuadro de diálogo leen su estado en cada cuadro |
 | Vistas de UI | `MenuView.NewGame/Continue/Options/Quit`, `OptionsView.VolumeChanged/Back`, `SummaryView.Closed`, `HudView.MenuRequested` | `MainMenuController`, `TestSceneController` |
 
-`GameMusic` ya tiene listos el rescate, la vista de gestión, las escenas, el silencio y los remates de comedia (`MusicManager.PlayStinger`), pero todavía nadie los llama: se conectan cuando lleguen esas pantallas. Hoy se escuchan en la sala de música (F3).
+El prólogo usa `GameMusic.EnterScene` y `Silence`. `GameMusic` ya tiene listos además el rescate, la vista de gestión y los remates de comedia (`MusicManager.PlayStinger`), pero todavía nadie los llama: se conectan cuando lleguen esas pantallas. Hoy se escuchan en la sala de música (F3).
 
 La partida vive en `GameRoot` y dura más que las escenas: toda vista que se suscribe a un evento de la partida se desuscribe en su `OnDestroy`.
 
@@ -119,6 +123,7 @@ sequenceDiagram
 | --- | --- | --- |
 | `Boot` | `GameRoot` (contenido, partida, guardado, mezclador), la música y el fundido | `Rescue Ranch/Armar escenas del juego` |
 | `MenuPrincipal` | Menú y Opciones (UI Toolkit) y `MainMenuController` | ídem |
+| `Prologo` | «Veinte años antes»: `StoryView` (las capas), `StoryDialogView` (el cuadro de diálogo) y `PrologueController`. Se ve al elegir «Nueva partida» y sigue al Santuario | ídem; la historia es `Datos/Historia/Prologo.asset` |
 | `Santuario` | El parque, el jugador, Copito, los visitantes, el HUD y el recuento | ídem, con `TestSceneBuilder.BuildScene` |
 | `Prueba` | Lo mismo que Santuario más el panel de depuración (F3), con su propia partida | `Rescue Ranch/Armar escena de prueba` |
 

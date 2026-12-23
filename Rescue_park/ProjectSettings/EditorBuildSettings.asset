@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/_Proyecto/Escenas/MenuPrincipal.unity
     guid: 6ac199afe02154f4c840d1d7524be329
   - enabled: 1
+    path: Assets/_Proyecto/Escenas/Prologo.unity
+    guid: 7e77f21ed64888d4186f629c4f6e7579
+  - enabled: 1
     path: Assets/_Proyecto/Escenas/Santuario.unity
     guid: b33b04fb3a5b2b247a02c23ca87ec3e7
   m_configObjects:

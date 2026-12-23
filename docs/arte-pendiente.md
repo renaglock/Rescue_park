@@ -25,6 +25,7 @@ Cada sprite y animación que el juego necesita según el GDD, con su tamaño, su
 | `efectos/sombra_grande` | 32x8 | sombra_grande |
 | `efectos/sombra_*` | varios | De edificios (32, 48 y 64), franja, postes, redonda, glorieta y entrada |
 | `iconos/hud` | 16x16 | sol, luna, moneda, campana |
+| `prologo/*` | 480x320 los fondos | 22 hojas en capas, que dibuja `dibujar/prologo.py`. El final reutiliza `reja`, `candado_*`, las manos y las siluetas, con otros colores |
 | `objetos/arbol` | 32x32 | arbol, arbol_frutal |
 | `objetos/banca` | 32x16 | banca |
 | `objetos/cama` | 16x16 | cama |
@@ -210,4 +211,3 @@ Los 63 objetos tienen su dibujo, y también los 3 regalos de amistad (banca tall
 | Corazones de amistad de los vecinos | 8×8 | 5 | Falta |
 | Marco del diario y marco especial de las especies raras | — | 12 | Falta |
 | Joystick y botones del HUD móvil | — | 12 | Falta |
-| Escena en sepia de la introducción | 320×180 | 12 | Falta; el GDD no dice cuántas pantallas |

@@ -684,6 +684,162 @@ MonoBehaviour:
     - {fileID: -1292105977, guid: e0d64445415d04242881b6161f477da5, type: 3}
     - {fileID: -346512321, guid: e0d64445415d04242881b6161f477da5, type: 3}
     - {fileID: -1662136623, guid: e0d64445415d04242881b6161f477da5, type: 3}
+  - name: prologo/camion
+    frames:
+    - rueda0
+    - rueda1
+    sprites:
+    - {fileID: 546164794, guid: 971ff8ca1864f514aba458bf500a2bea, type: 3}
+    - {fileID: -1731346468, guid: 971ff8ca1864f514aba458bf500a2bea, type: 3}
+  - name: prologo/camion_fondo
+    frames:
+    - 0
+    sprites:
+    - {fileID: 5500117643266864942, guid: 0fba3b44d3cd1a54b8ac05f13cb6e7bb, type: 3}
+  - name: prologo/camion_suelo
+    frames:
+    - 0
+    sprites:
+    - {fileID: 5260521987661029545, guid: 30df5d9c7c80abb4281e70924853e895, type: 3}
+  - name: prologo/candado_barras
+    frames:
+    - 0
+    sprites:
+    - {fileID: 705841887914771315, guid: e86f9a7cbfe6cbb4084b085f609c1081, type: 3}
+  - name: prologo/candado_cadena
+    frames:
+    - 0
+    sprites:
+    - {fileID: 6493229572458942680, guid: 90d1670026becc241879a89581e97391, type: 3}
+  - name: prologo/candado_fondo
+    frames:
+    - 0
+    sprites:
+    - {fileID: -7831108963835006658, guid: 718f5c73053a11945a30c92cf53853d4, type: 3}
+  - name: prologo/joven
+    frames:
+    - viento0
+    - viento1
+    sprites:
+    - {fileID: 284822017, guid: 862c9492072365c498c60871cbbe7dda, type: 3}
+    - {fileID: -1079444745, guid: 862c9492072365c498c60871cbbe7dda, type: 3}
+  - name: prologo/llave
+    frames:
+    - mece0
+    - mece1
+    - mece2
+    - mece3
+    - mece4
+    - mece5
+    - mece6
+    - mece7
+    - mece8
+    - mece9
+    - mece10
+    - mece11
+    sprites:
+    - {fileID: 171675504, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: 1354733022, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: -81003884, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: 603162252, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: 8776319, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: 1283959733, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: -1303033594, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: -772473291, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: 1915077149, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: -1227940954, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: -1433000297, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+    - {fileID: -1599020570, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
+  - name: prologo/llave_fondo
+    frames:
+    - 0
+    sprites:
+    - {fileID: -3102280859504907702, guid: 6a4c811bf13b36740bd7f9e209be2089, type: 3}
+  - name: prologo/llave_joven
+    frames:
+    - 0
+    sprites:
+    - {fileID: 1047865467182668589, guid: 907ad1cbd177ff644a34435dcd060efc, type: 3}
+  - name: prologo/mano_derecha
+    frames:
+    - 0
+    sprites:
+    - {fileID: -808127207374789341, guid: 478491214ad48e2418d8595e901a362e, type: 3}
+  - name: prologo/mano_izquierda
+    frames:
+    - 0
+    sprites:
+    - {fileID: 2779368877843638771, guid: dc7c8b27dd6967943b6274353f5fddc7, type: 3}
+  - name: prologo/mayor
+    frames:
+    - viento0
+    - viento1
+    sprites:
+    - {fileID: -1203324507, guid: 24ff2831fb87d564fb17ad7f4dd4e7c0, type: 3}
+    - {fileID: -1651563771, guid: 24ff2831fb87d564fb17ad7f4dd4e7c0, type: 3}
+  - name: prologo/ocaso_fondo
+    frames:
+    - 0
+    sprites:
+    - {fileID: 3556036669512851843, guid: a8086c674fbb9ea4992c980d09f9470f, type: 3}
+  - name: prologo/ocaso_reflejo
+    frames:
+    - baja0
+    - baja1
+    - baja2
+    - baja3
+    - baja4
+    - baja5
+    - baja6
+    - baja7
+    sprites:
+    - {fileID: -194647070, guid: 22c148fabd4d6664f8cc8d2a66f86b0e, type: 3}
+    - {fileID: -887590692, guid: 22c148fabd4d6664f8cc8d2a66f86b0e, type: 3}
+    - {fileID: 420048819, guid: 22c148fabd4d6664f8cc8d2a66f86b0e, type: 3}
+    - {fileID: 201833819, guid: 22c148fabd4d6664f8cc8d2a66f86b0e, type: 3}
+    - {fileID: 54162257, guid: 22c148fabd4d6664f8cc8d2a66f86b0e, type: 3}
+    - {fileID: -332783175, guid: 22c148fabd4d6664f8cc8d2a66f86b0e, type: 3}
+    - {fileID: 1979993024, guid: 22c148fabd4d6664f8cc8d2a66f86b0e, type: 3}
+    - {fileID: -1126148991, guid: 22c148fabd4d6664f8cc8d2a66f86b0e, type: 3}
+  - name: prologo/ocaso_siluetas
+    frames:
+    - 0
+    sprites:
+    - {fileID: 1159455141919561008, guid: 4331a0bd002b6804ba3c8200c9a62f5b, type: 3}
+  - name: prologo/ocaso_volcan
+    frames:
+    - 0
+    sprites:
+    - {fileID: 3978771581424040107, guid: c0bd43965da1e8447b8385c7e3466269, type: 3}
+  - name: prologo/polvo
+    frames:
+    - polvo0
+    - polvo1
+    sprites:
+    - {fileID: 472161206, guid: 75ad1cc89bd499945a239e9184c1e708, type: 3}
+    - {fileID: 720851540, guid: 75ad1cc89bd499945a239e9184c1e708, type: 3}
+  - name: prologo/reja
+    frames:
+    - cerrada
+    - sin_candado
+    sprites:
+    - {fileID: 721355098, guid: a70736e2cb8093442b3fa283b61dea23, type: 3}
+    - {fileID: -1148194863, guid: a70736e2cb8093442b3fa283b61dea23, type: 3}
+  - name: prologo/reja_fondo
+    frames:
+    - 0
+    sprites:
+    - {fileID: -1562551233514222776, guid: 6326abc803f1f0a459178fb46c9c357f, type: 3}
+  - name: prologo/reja_suelo
+    frames:
+    - 0
+    sprites:
+    - {fileID: -585529268674842103, guid: 8d64295fdf0262d4fa4691ac27b47824, type: 3}
+  - name: prologo/sol
+    frames:
+    - 0
+    sprites:
+    - {fileID: 70364811865627504, guid: 5c26e642295f3fd4abc3bdd8c55791e0, type: 3}
   - name: tiles/agua_0
     frames:
     - mascara_0

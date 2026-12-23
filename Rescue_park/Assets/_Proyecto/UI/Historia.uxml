@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- Lo que va encima de las imágenes de la historia: fundido, texto al centro, cuadro de diálogo y Saltar. -->
+    <ui:VisualElement name="raiz" class="pantalla">
+        <ui:VisualElement name="cortina" class="pantalla cortina" picking-mode="Ignore" />
+        <ui:Label name="titulo" class="historia-titulo" picking-mode="Ignore" />
+        <ui:VisualElement name="cuadro" class="papel dialogo oculto">
+            <ui:Label name="quien" class="dialogo-quien" />
+            <ui:Label name="texto" class="dialogo-texto" />
+            <ui:VisualElement name="seguir" class="dialogo-seguir">
+                <ui:Label text="@historia_seguir" class="t-sec chica solo-pc" />
+                <ui:Label text="@historia_seguir_movil" class="t-sec chica solo-movil" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <!-- Sin foco: con el mando, el mismo botón que avanza lo pulsaría. Con teclado o mando se salta con su acción. -->
+        <ui:Button name="saltar" focusable="false" text="@historia_saltar" class="boton historia-saltar" />
+    </ui:VisualElement>
+</ui:UXML>

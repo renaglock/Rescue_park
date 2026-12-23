@@ -40,7 +40,7 @@ namespace RescueRanch.Tests
             yield return Plays(music, "aguas_tibias");
 
             root.NewGame();
-            yield return GameFlowTests.WaitForScene(GameRoot.SanctuaryScene);
+            yield return GameFlowTests.SkipPrologue();
             Assert.AreEqual(1, Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length);
             var scene = Object.FindAnyObjectByType<TestSceneController>();
             Assert.AreSame(root.Music, scene.Music);

@@ -23,19 +23,32 @@ namespace RescueRanch.EditorTools
         /// El archivo de cada Sfx, en el orden del enum.
         public static readonly IReadOnlyList<string> Files = new[] { "pasos", "pop", "moneda", "comer", "clic" };
 
+        /// Los sonidos de las escenas de la historia, que no son efectos de Sfx.
+        public static readonly IReadOnlyList<string> StoryFiles = new[] { "viento", "camion", "candado" };
+
         [MenuItem("Rescue Ranch/Generar sonidos")]
         public static void Generate()
         {
             Directory.CreateDirectory(EffectsFolder);
             var sounds = new Func<float[]>[] { Synth.Step, Synth.Pop, Synth.Coin, Synth.Eat, Synth.Click };
             for (var i = 0; i < Files.Count; i++) File.WriteAllBytes($"{EffectsFolder}/{Files[i]}.wav", Wav.Encode(sounds[i](), Synth.Rate));
+            sounds = new Func<float[]>[] { Synth.Wind, Synth.Truck, Synth.Padlock };
+            for (var i = 0; i < StoryFiles.Count; i++) File.WriteAllBytes($"{EffectsFolder}/{StoryFiles[i]}.wav", Wav.Encode(sounds[i](), Synth.Rate));
             AssetDatabase.Refresh();
             if (AssetDatabase.LoadAssetAtPath<AudioMixer>(MixerPath) == null) BuildMixer();
-            Debug.Log($"[SoundGenerator] {Files.Count} sonidos en {EffectsFolder} y el mezclador en {MixerPath}");
+            Debug.Log($"[SoundGenerator] {Files.Count + StoryFiles.Count} sonidos en {EffectsFolder} y el mezclador en {MixerPath}");
         }
 
         /// Los clips en el orden de Sfx.
         public static AudioClip[] Clips() => Files.Select(f => AssetDatabase.LoadAssetAtPath<AudioClip>($"{EffectsFolder}/{f}.wav")).ToArray();
+
+        /// Un sonido de StoryFiles; los genera si falta.
+        public static AudioClip StoryClip(string name)
+        {
+            var path = $"{EffectsFolder}/{name}.wav";
+            if (AssetDatabase.LoadAssetAtPath<AudioClip>(path) == null) Generate();
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+        }
 
         public static AudioMixer Mixer() => AssetDatabase.LoadAssetAtPath<AudioMixer>(MixerPath);
 
