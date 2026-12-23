@@ -132,6 +132,15 @@ namespace RescueRanch.Tests
             Assert.AreEqual(new[] { "sale", "suena" }, events.ToArray(), "Al revés, el corte callaría el sonido que recién parte");
         }
 
+        // Decisión 24: en vertical, el prólogo y el parque quedarían en una franja.
+        [Test]
+        public void Phone_NeverTurnsToPortrait()
+        {
+            Assert.AreEqual(UIOrientation.AutoRotation, PlayerSettings.defaultInterfaceOrientation);
+            Assert.IsFalse(PlayerSettings.allowedAutorotateToPortrait || PlayerSettings.allowedAutorotateToPortraitUpsideDown);
+            Assert.IsTrue(PlayerSettings.allowedAutorotateToLandscapeLeft && PlayerSettings.allowedAutorotateToLandscapeRight);
+        }
+
         [Test]
         public void Skip_FinishesAtOnce()
         {
