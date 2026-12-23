@@ -17,7 +17,7 @@ namespace RescueRanch.Tests
         private static readonly Dictionary<string, (int w, int h)[]> Sizes = new Dictionary<string, (int, int)[]>
         {
             ["personajes"] = new[] { (16, 24) },
-            ["animales"] = new[] { (16, 16) },
+            ["animales"] = new[] { (16, 16), (32, 32) },
             ["tiles"] = new[] { (16, 16), (16, 32) },
             // Los edificios miden su huella (48×48 y 64×64) y lo que es más alto que ella crece hacia arriba.
             ["objetos"] = new[] { (16, 16), (16, 24), (16, 32), (32, 16), (32, 24), (32, 32), (32, 48), (48, 48), (64, 48), (64, 64) },

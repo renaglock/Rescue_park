@@ -73,7 +73,7 @@ GDD: quieto 2–4 cuadros y caminar 4–6, en 4 direcciones. El jugador se dibuj
 | Qué | Lo que falta | Semana | Estado |
 | --- | --- | --- | --- |
 | Jugador | Tonos de piel (cambio de paleta de `jugador_cuerpo`), más peinados y ropa inicial para el editor de personaje, y la capa del sombrero | 5 | Cuerpo, pelo y ropa: 1 variante cada uno |
-| Rosa, Ana y Tito (vecinos) | Quieto y caminar en 4 direcciones | 5 | Falta |
+| Rosa, Ana y Tito (vecinos) | Quieto y caminar en 4 direcciones | 5 | Hecho: personajes/rosa, ana y tito (18 cuadros cada uno, de `dibujar/vecinos.py`) |
 | Visitantes | Con gorro y sin gorro (el mono capuchino se los quita) | 10 | 4 visitantes hechos |
 | Cuidador, limpiador y conserje | Quieto y caminar en 4 direcciones | 11 | Falta |
 
@@ -85,22 +85,22 @@ GDD: quieto, caminar, comer y feliz. Propuesta, igual que Copito: quieto 2, come
 
 | Especie | Zona | Tamaño (px) | Además de lo básico | Semana | Cría | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| Conejo | Bosque | 16×16 | Excavar en la tierra blanda (2–4) | 2 | 7 | Hecho: animales/copito (quieto, come, feliz y salta) |
-| Erizo | Bosque | 16×16 | Dormir de día (2) e hibernar (1) | 2 | 7 | 1 cuadro: animales/erizo_tortuga |
-| Ardilla | Bosque | 16×16 (decisión 19) | Esconder una nuez (2–4) | 6 | 7 | Falta |
-| Tortuga | Bosque | 16×16 | Asolearse en la roca (1–2) e hibernar (1); pone huevos | 2 | 7 | 1 cuadro: animales/erizo_tortuga |
-| Mapache | Bosque | 16×16 (decisión 19) | Lavar la comida junto al bebedero (4), decisión 3 | 6 | 7 | Falta |
-| Zorro rojo | Bosque | 32×32 | Cavar bajo la cerca (2–4) | 2 | 7 | Falta |
-| Ciervo | Bosque | 32×32 | Todos los cuadros con astas y sin astas | 6 | 7 | Falta |
-| Panda rojo | Bosque | 32×32 (decisión 19) | Dormir en la plataforma alta (2) | 6 | 7 | Falta |
-| Tucán | Selva | 16×16 (decisión 19) | Pone huevos | 9 | 10 | Falta |
-| Capibara | Selva | 32×32 (decisión 19) | Triste cuando está sola (2) | 9 | 10 | Falta |
-| Coatí | Selva | 32×32 (decisión 19) | Hurgar en el basurero (2–4) | 9 | 10 | Falta |
-| Perezoso | Selva | 32×32 (decisión 19) | Colgado durmiendo (2) y estresado (1) | 9 | 10 | Falta |
-| Guacamayo | Selva | 16×16 (decisión 19) | Conversar con los visitantes (2–3); pone huevos | 10 | 10 | Falta |
-| Mono capuchino | Selva | 32×32 (decisión 19) | Quitar un gorro (3–4) | 10 | 10 | Falta |
-| Tapir | Selva | 32×32 (decisión 19) | Revolcarse en el barro (2–4) | 10 | 10 | Falta |
-| Okapi | Selva | 32×32 (decisión 19) | Esconderse en la vegetación densa (2) | 10 | 10 | Falta |
+| Conejo | Bosque | 16×16 | Excavar en la tierra blanda (2–4) | 2 | 7 | Hecho: animales/copito (quieto, come, feliz y salta) y copito_cria |
+| Erizo | Bosque | 16×16 | Dormir de día (2) e hibernar (1) | 2 | 7 | Lo básico y la cría: animales/erizo y _cria. Falta «además de lo básico» |
+| Ardilla | Bosque | 16×16 (decisión 19) | Esconder una nuez (2–4) | 6 | 7 | Lo básico y la cría: animales/ardilla y _cria. Falta «además de lo básico» |
+| Tortuga | Bosque | 16×16 | Asolearse en la roca (1–2) e hibernar (1); pone huevos | 2 | 7 | Lo básico y la cría: animales/tortuga y _cria. Falta «además de lo básico» |
+| Mapache | Bosque | 16×16 (decisión 19) | Lavar la comida junto al bebedero (4), decisión 3 | 6 | 7 | Lo básico y la cría: animales/mapache y _cria. Falta «además de lo básico» |
+| Zorro rojo | Bosque | 32×32 | Cavar bajo la cerca (2–4) | 2 | 7 | Lo básico y la cría: animales/zorro y _cria. Falta «además de lo básico» |
+| Ciervo | Bosque | 32×32 | Todos los cuadros con astas y sin astas | 6 | 7 | Lo básico y la cría: animales/ciervo y _cria. Falta «además de lo básico» (hoy va con astas) |
+| Panda rojo | Bosque | 32×32 (decisión 19) | Dormir en la plataforma alta (2) | 6 | 7 | Lo básico y la cría: animales/panda_rojo y _cria. Falta «además de lo básico» |
+| Tucán | Selva | 16×16 (decisión 19) | Pone huevos | 9 | 10 | Lo básico y la cría: animales/tucan y _cria. Falta «además de lo básico» |
+| Capibara | Selva | 32×32 (decisión 19) | Triste cuando está sola (2) | 9 | 10 | Lo básico y la cría: animales/capibara y _cria. Falta «además de lo básico» |
+| Coatí | Selva | 32×32 (decisión 19) | Hurgar en el basurero (2–4) | 9 | 10 | Lo básico y la cría: animales/coati y _cria. Falta «además de lo básico» |
+| Perezoso | Selva | 32×32 (decisión 19) | Colgado durmiendo (2) y estresado (1) | 9 | 10 | Lo básico y la cría: animales/perezoso y _cria. Falta «además de lo básico» |
+| Guacamayo | Selva | 16×16 (decisión 19) | Conversar con los visitantes (2–3); pone huevos | 10 | 10 | Lo básico y la cría: animales/guacamayo y _cria. Falta «además de lo básico» |
+| Mono capuchino | Selva | 32×32 (decisión 19) | Quitar un gorro (3–4) | 10 | 10 | Lo básico y la cría: animales/mono_capuchino y _cria. Falta «además de lo básico» |
+| Tapir | Selva | 32×32 (decisión 19) | Revolcarse en el barro (2–4) | 10 | 10 | Lo básico y la cría: animales/tapir y _cria. Falta «además de lo básico» |
+| Okapi | Selva | 32×32 (decisión 19) | Esconderse en la vegetación densa (2) | 10 | 10 | Lo básico y la cría: animales/okapi y _cria. Falta «además de lo básico» |
 
 ## Objetos del catálogo
 

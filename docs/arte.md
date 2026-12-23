@@ -47,21 +47,21 @@ Las estaciones no son colores nuevos: cambian unos caracteres por otros (`herram
 
 ## Escala
 
-Una casilla mide 16×16 px. La persona es la medida: 16 px de alto. Los animales chicos se agrandan para que se lean, y los grandes no pasan del doble de una persona.
+Una casilla mide 16×16 px. La persona es la medida: 16 px de alto. Los animales chicos se agrandan para que se lean, y los grandes no pasan del doble de una persona. De frente, los animales van sentados o con la cabeza grande, para que se les lea la cara: por eso miden más que de lado.
 
 | Qué | Cuadro | Cuerpo dentro del cuadro | De dónde sale |
 | --- | --- | --- | --- |
 | Jugador y visitantes | 16×24 | 10×16 | Medido en `personajes/jugador` |
 | Conejo (Copito) | 16×16 | 11×11 | Medido en `animales/copito` |
-| Erizo | 16×16 | 14×6 | Medido en `animales/erizo_tortuga` |
-| Tortuga | 16×16 | 11×6 | Medido en `animales/erizo_tortuga` |
-| Ardilla y mapache | 16×16 | 11 a 13 de alto con la cola | Propuesta, a la escala del conejo |
-| Tucán y guacamayo | 16×16 | 10 a 13 de alto, con la cola del guacamayo | Propuesta, a la escala del conejo |
-| Zorro, coatí y panda rojo | 32×32 | 20 a 24 de largo y 12 a 15 de alto | Propuesta: un poco más bajos que una persona |
-| Capibara | 32×32 | 22 de largo y 13 de alto | Propuesta: bajo y largo |
-| Mono capuchino y perezoso | 32×32 | 16 a 20 de alto | Propuesta: como una persona |
-| Ciervo, tapir y okapi | 32×32 | 24 a 28 de largo; el ciervo, hasta 28 de alto con las astas | Propuesta: lo más grande del parque |
-| Crías | 16×16 | La mitad del alto del adulto, con la cabeza más grande | Propuesta |
+| Erizo | 16×16 | erizo 14×11 de frente y 15×8 de lado | Medido en `animales/` |
+| Tortuga | 16×16 | tortuga 14×10 de frente y 16×10 de lado | Medido en `animales/` |
+| Ardilla y mapache | 16×16 | ardilla 15×13 de frente y 16×12 de lado; mapache 15×13 de frente y 16×12 de lado | Medido en `animales/` |
+| Tucán y guacamayo | 16×16 | tucan 12×14 de frente y 16×13 de lado; guacamayo 12×15 de frente y 15×14 de lado | Medido en `animales/` |
+| Zorro, coatí y panda rojo | 32×32 | zorro 23×24 de frente y 30×20 de lado; coati 21×23 de frente y 30×27 de lado; panda rojo 25×23 de frente y 31×20 de lado | Medido en `animales/` |
+| Capibara | 32×32 | capibara 22×23 de frente y 31×21 de lado | Medido en `animales/` |
+| Mono capuchino y perezoso | 32×32 | mono capuchino 23×26 de frente y 24×24 de lado; perezoso 20×24 de frente y 26×18 de lado | Medido en `animales/` |
+| Ciervo, tapir y okapi | 32×32 | ciervo 24×28 de frente y 31×31 de lado; tapir 22×24 de frente y 31×23 de lado; okapi 22×29 de frente y 31×31 de lado | Medido en `animales/` |
+| Crías | 16×16 | La mitad del alto del adulto, con la cabeza más grande | `animales/*_cria` |
 | Árbol | 32×32 | 29×30 | Medido en `objetos/arbol` |
 | Farol | 16×32 | 8×26 | Medido en `objetos/farol` |
 | Banca | 32×16 | 28×11 | Medido en `objetos/banca` |
@@ -100,7 +100,7 @@ Proporciones y colores de cada animal real, llevados a la paleta. Lo que hace re
 | Conejo | Orejas largas (un tercio del alto), cuerpo de pera y cola de pompón | Blanco `A` `B`, contorno `z` y orejas por dentro `E` |
 | Erizo | Bajo y ancho, púas en abanico hacia atrás y hocico en punta | Púas `e` `f` `g` con puntas `i`, cara `c` `d` y nariz `x` |
 | Ardilla | Cola tupida tan alta como el cuerpo, curvada hacia arriba, y orejas con penacho | Rojizo `g` `h`, vientre `d` y contorno `e` |
-| Tortuga | Caparazón en domo con placas, cabeza y patas cortas | Caparazón `4` `5` `6`, piel `1` `2` |
+| Tortuga | Caparazón en domo con placas, cabeza y patas cortas | Caparazón `4` `5` `6`, piel `3` con sombra `1` (el `2` es el color del pasto y desaparece) |
 | Mapache | Antifaz oscuro, cola con 4 o 5 anillos y patas oscuras | Gris `p` `q`, antifaz y anillos `o` `y`, borde de las orejas `A` |
 | Zorro rojo | Orejas grandes en triángulo, patas negras como medias, punta de la cola blanca y pecho blanco | Naranja `u` `v` `h`, patas `y`, punta y pecho `A` |
 | Ciervo | Patas largas y finas (la mitad del alto), cuello largo y cola corta con blanco debajo; astas que bota al final del invierno | Café `f` `g`, vientre `c`, astas `h` `i`; la cría con manchas `A` |

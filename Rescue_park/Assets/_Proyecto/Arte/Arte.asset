@@ -13,6 +13,158 @@ MonoBehaviour:
   m_Name: Arte
   m_EditorClassIdentifier: RescueRanch::RescueRanch.View.ArtLibrary
   _sheets:
+  - name: animales/ardilla
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -1332664457, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
+    - {fileID: -1227475534, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
+    - {fileID: -1193879726, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
+    - {fileID: 85424632, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
+    - {fileID: 915245138, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
+    - {fileID: -1363004722, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
+    - {fileID: 1420126622, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
+    - {fileID: 1329035856, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
+    - {fileID: 1940839065, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
+    - {fileID: -498938708, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
+  - name: animales/ardilla_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -2051813705, guid: 2f22b391fa378ba488e0bf394aaa935b, type: 3}
+    - {fileID: -128962203, guid: 2f22b391fa378ba488e0bf394aaa935b, type: 3}
+    - {fileID: 1637826521, guid: 2f22b391fa378ba488e0bf394aaa935b, type: 3}
+    - {fileID: -1243811006, guid: 2f22b391fa378ba488e0bf394aaa935b, type: 3}
+    - {fileID: 26114451, guid: 2f22b391fa378ba488e0bf394aaa935b, type: 3}
+    - {fileID: -1433175616, guid: 2f22b391fa378ba488e0bf394aaa935b, type: 3}
+  - name: animales/capibara
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 1892780356, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
+    - {fileID: 221750161, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
+    - {fileID: -1704751152, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
+    - {fileID: -2001663458, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
+    - {fileID: -165517972, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
+    - {fileID: -908148233, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
+    - {fileID: 801486715, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
+    - {fileID: 678653004, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
+    - {fileID: 712547058, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
+    - {fileID: 1853073820, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
+  - name: animales/capibara_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 984204661, guid: 12480aad9b9835c419310f6a88c25a0f, type: 3}
+    - {fileID: -1607353262, guid: 12480aad9b9835c419310f6a88c25a0f, type: 3}
+    - {fileID: 1383424695, guid: 12480aad9b9835c419310f6a88c25a0f, type: 3}
+    - {fileID: 1770177075, guid: 12480aad9b9835c419310f6a88c25a0f, type: 3}
+    - {fileID: 1668777684, guid: 12480aad9b9835c419310f6a88c25a0f, type: 3}
+    - {fileID: -258598573, guid: 12480aad9b9835c419310f6a88c25a0f, type: 3}
+  - name: animales/ciervo
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 542846910, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
+    - {fileID: -1197263103, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
+    - {fileID: 2034644698, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
+    - {fileID: -590295473, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
+    - {fileID: 536364560, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
+    - {fileID: 706110392, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
+    - {fileID: 104673666, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
+    - {fileID: -1100977744, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
+    - {fileID: 1593653356, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
+    - {fileID: -1788432233, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
+  - name: animales/ciervo_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -931989552, guid: 806a412600b6f4b478df58608a17e4d8, type: 3}
+    - {fileID: 1961784512, guid: 806a412600b6f4b478df58608a17e4d8, type: 3}
+    - {fileID: 1000069103, guid: 806a412600b6f4b478df58608a17e4d8, type: 3}
+    - {fileID: 1064272897, guid: 806a412600b6f4b478df58608a17e4d8, type: 3}
+    - {fileID: -523663137, guid: 806a412600b6f4b478df58608a17e4d8, type: 3}
+    - {fileID: 2015009286, guid: 806a412600b6f4b478df58608a17e4d8, type: 3}
+  - name: animales/coati
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 787816757, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
+    - {fileID: 294506623, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
+    - {fileID: -344163009, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
+    - {fileID: -748784516, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
+    - {fileID: 1942964055, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
+    - {fileID: -1272248630, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
+    - {fileID: -1974043729, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
+    - {fileID: -452252783, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
+    - {fileID: -1700838049, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
+    - {fileID: -907104500, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
+  - name: animales/coati_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -1200714734, guid: a0b1e1e3cf0601146822952131bc7e63, type: 3}
+    - {fileID: 497562670, guid: a0b1e1e3cf0601146822952131bc7e63, type: 3}
+    - {fileID: -1949809545, guid: a0b1e1e3cf0601146822952131bc7e63, type: 3}
+    - {fileID: 1338045915, guid: a0b1e1e3cf0601146822952131bc7e63, type: 3}
+    - {fileID: -583183243, guid: a0b1e1e3cf0601146822952131bc7e63, type: 3}
+    - {fileID: 1331849004, guid: a0b1e1e3cf0601146822952131bc7e63, type: 3}
   - name: animales/copito
     frames:
     - frente_quieto0
@@ -40,6 +192,59 @@ MonoBehaviour:
     - {fileID: -1492819109, guid: 24347c9832e3cc540bd213016be31357, type: 3}
     - {fileID: 0}
     - {fileID: 0}
+  - name: animales/copito_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 253946594, guid: 36ba1615cd7cc9247a3c9fef024fea4c, type: 3}
+    - {fileID: -967478138, guid: 36ba1615cd7cc9247a3c9fef024fea4c, type: 3}
+    - {fileID: -271680553, guid: 36ba1615cd7cc9247a3c9fef024fea4c, type: 3}
+    - {fileID: 1094530048, guid: 36ba1615cd7cc9247a3c9fef024fea4c, type: 3}
+    - {fileID: 1081316015, guid: 36ba1615cd7cc9247a3c9fef024fea4c, type: 3}
+    - {fileID: -918566468, guid: 36ba1615cd7cc9247a3c9fef024fea4c, type: 3}
+  - name: animales/erizo
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 908681143, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
+    - {fileID: -2026765100, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
+    - {fileID: -1678741685, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
+    - {fileID: 570527224, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
+    - {fileID: 658322059, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
+    - {fileID: -827155818, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
+    - {fileID: 152451099, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
+    - {fileID: 1701650452, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
+    - {fileID: 482959238, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
+    - {fileID: -262551511, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
+  - name: animales/erizo_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -538200926, guid: 6a0c2263e5d5fbd418d070909fc5a23a, type: 3}
+    - {fileID: 250659457, guid: 6a0c2263e5d5fbd418d070909fc5a23a, type: 3}
+    - {fileID: 1886275036, guid: 6a0c2263e5d5fbd418d070909fc5a23a, type: 3}
+    - {fileID: 2111890559, guid: 6a0c2263e5d5fbd418d070909fc5a23a, type: 3}
+    - {fileID: -1089023590, guid: 6a0c2263e5d5fbd418d070909fc5a23a, type: 3}
+    - {fileID: -1480518490, guid: 6a0c2263e5d5fbd418d070909fc5a23a, type: 3}
   - name: animales/erizo_tortuga
     frames:
     - erizo
@@ -47,6 +252,386 @@ MonoBehaviour:
     sprites:
     - {fileID: 608594107, guid: 4278e5a06ab806141aa2fd3751cc9544, type: 3}
     - {fileID: -263527339, guid: 4278e5a06ab806141aa2fd3751cc9544, type: 3}
+  - name: animales/guacamayo
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 1230793258, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
+    - {fileID: -1264992931, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
+    - {fileID: -168811983, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
+    - {fileID: 1595239821, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
+    - {fileID: -235087334, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
+    - {fileID: 1716330299, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
+    - {fileID: -449696680, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
+    - {fileID: 1853709622, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
+    - {fileID: -1933241318, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
+    - {fileID: 544998653, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
+  - name: animales/guacamayo_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -2088271903, guid: abeceded9c06fc54998f3ac21725f004, type: 3}
+    - {fileID: -1655492926, guid: abeceded9c06fc54998f3ac21725f004, type: 3}
+    - {fileID: -1374031076, guid: abeceded9c06fc54998f3ac21725f004, type: 3}
+    - {fileID: -342889992, guid: abeceded9c06fc54998f3ac21725f004, type: 3}
+    - {fileID: 1269187834, guid: abeceded9c06fc54998f3ac21725f004, type: 3}
+    - {fileID: 1799125134, guid: abeceded9c06fc54998f3ac21725f004, type: 3}
+  - name: animales/mapache
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 260343132, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
+    - {fileID: 467157367, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
+    - {fileID: 386685398, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
+    - {fileID: 1322268964, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
+    - {fileID: -1816273470, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
+    - {fileID: 562484425, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
+    - {fileID: -1267228325, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
+    - {fileID: 1817887002, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
+    - {fileID: 326673718, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
+    - {fileID: 1303528866, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
+  - name: animales/mapache_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -67865850, guid: db426de7f23c2584aa5fbd4d6fce0c62, type: 3}
+    - {fileID: 1963703912, guid: db426de7f23c2584aa5fbd4d6fce0c62, type: 3}
+    - {fileID: 629419188, guid: db426de7f23c2584aa5fbd4d6fce0c62, type: 3}
+    - {fileID: -1417767686, guid: db426de7f23c2584aa5fbd4d6fce0c62, type: 3}
+    - {fileID: 494109142, guid: db426de7f23c2584aa5fbd4d6fce0c62, type: 3}
+    - {fileID: 1505114379, guid: db426de7f23c2584aa5fbd4d6fce0c62, type: 3}
+  - name: animales/mono_capuchino
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 2080244476, guid: d705c0333003e234bb431cfce4571666, type: 3}
+    - {fileID: -383123197, guid: d705c0333003e234bb431cfce4571666, type: 3}
+    - {fileID: -680925863, guid: d705c0333003e234bb431cfce4571666, type: 3}
+    - {fileID: 942608093, guid: d705c0333003e234bb431cfce4571666, type: 3}
+    - {fileID: 692698163, guid: d705c0333003e234bb431cfce4571666, type: 3}
+    - {fileID: -695208274, guid: d705c0333003e234bb431cfce4571666, type: 3}
+    - {fileID: -1184585274, guid: d705c0333003e234bb431cfce4571666, type: 3}
+    - {fileID: 1074654449, guid: d705c0333003e234bb431cfce4571666, type: 3}
+    - {fileID: -593465788, guid: d705c0333003e234bb431cfce4571666, type: 3}
+    - {fileID: 2010059232, guid: d705c0333003e234bb431cfce4571666, type: 3}
+  - name: animales/mono_capuchino_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -1797011656, guid: 539e93c9538a93c418b0259dadc75550, type: 3}
+    - {fileID: 28822690, guid: 539e93c9538a93c418b0259dadc75550, type: 3}
+    - {fileID: 1568928132, guid: 539e93c9538a93c418b0259dadc75550, type: 3}
+    - {fileID: -273603465, guid: 539e93c9538a93c418b0259dadc75550, type: 3}
+    - {fileID: 2054480731, guid: 539e93c9538a93c418b0259dadc75550, type: 3}
+    - {fileID: 151420669, guid: 539e93c9538a93c418b0259dadc75550, type: 3}
+  - name: animales/okapi
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 1399646335, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
+    - {fileID: -1994984142, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
+    - {fileID: -974169954, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
+    - {fileID: 1517174395, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
+    - {fileID: -1351076770, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
+    - {fileID: -2052074486, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
+    - {fileID: 1150041733, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
+    - {fileID: 557579121, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
+    - {fileID: -1078467636, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
+    - {fileID: -22319977, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
+  - name: animales/okapi_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -1505184446, guid: 9ffd870bd90feea428adf49e3b226e2c, type: 3}
+    - {fileID: 357156825, guid: 9ffd870bd90feea428adf49e3b226e2c, type: 3}
+    - {fileID: 1448320127, guid: 9ffd870bd90feea428adf49e3b226e2c, type: 3}
+    - {fileID: -1427854168, guid: 9ffd870bd90feea428adf49e3b226e2c, type: 3}
+    - {fileID: -1988927533, guid: 9ffd870bd90feea428adf49e3b226e2c, type: 3}
+    - {fileID: 362024862, guid: 9ffd870bd90feea428adf49e3b226e2c, type: 3}
+  - name: animales/panda_rojo
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -106839613, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
+    - {fileID: 20370123, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
+    - {fileID: -1861171191, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
+    - {fileID: 544739675, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
+    - {fileID: 1031314163, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
+    - {fileID: -2090122624, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
+    - {fileID: -266856916, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
+    - {fileID: -923722562, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
+    - {fileID: -93422875, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
+    - {fileID: -1433993344, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
+  - name: animales/panda_rojo_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 1383895012, guid: 20e634803ed1fa243830af8a136042d4, type: 3}
+    - {fileID: 851388184, guid: 20e634803ed1fa243830af8a136042d4, type: 3}
+    - {fileID: -347188773, guid: 20e634803ed1fa243830af8a136042d4, type: 3}
+    - {fileID: -1132179456, guid: 20e634803ed1fa243830af8a136042d4, type: 3}
+    - {fileID: 217587346, guid: 20e634803ed1fa243830af8a136042d4, type: 3}
+    - {fileID: -82114244, guid: 20e634803ed1fa243830af8a136042d4, type: 3}
+  - name: animales/perezoso
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -1111937452, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
+    - {fileID: -707831120, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
+    - {fileID: -923822093, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
+    - {fileID: -1161905019, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
+    - {fileID: -1784067200, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
+    - {fileID: 757074402, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
+    - {fileID: -316370529, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
+    - {fileID: -2025569716, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
+    - {fileID: -363035932, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
+    - {fileID: 2004823478, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
+  - name: animales/perezoso_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -1835928927, guid: 7384b4e2ec7f6484a800abac03cf3a4f, type: 3}
+    - {fileID: 1038701532, guid: 7384b4e2ec7f6484a800abac03cf3a4f, type: 3}
+    - {fileID: 1189174545, guid: 7384b4e2ec7f6484a800abac03cf3a4f, type: 3}
+    - {fileID: 2100978174, guid: 7384b4e2ec7f6484a800abac03cf3a4f, type: 3}
+    - {fileID: 1085000959, guid: 7384b4e2ec7f6484a800abac03cf3a4f, type: 3}
+    - {fileID: -1339363532, guid: 7384b4e2ec7f6484a800abac03cf3a4f, type: 3}
+  - name: animales/tapir
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 713291994, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
+    - {fileID: -472606336, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
+    - {fileID: -1632869724, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
+    - {fileID: 1044178697, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
+    - {fileID: -1839151641, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
+    - {fileID: -1166441464, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
+    - {fileID: 606124117, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
+    - {fileID: -381136736, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
+    - {fileID: -1609902622, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
+    - {fileID: 521482551, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
+  - name: animales/tapir_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 1324435348, guid: 5d438c46370a5c242be639591d3af6f4, type: 3}
+    - {fileID: -1037832039, guid: 5d438c46370a5c242be639591d3af6f4, type: 3}
+    - {fileID: -103106598, guid: 5d438c46370a5c242be639591d3af6f4, type: 3}
+    - {fileID: 1785824904, guid: 5d438c46370a5c242be639591d3af6f4, type: 3}
+    - {fileID: 310733438, guid: 5d438c46370a5c242be639591d3af6f4, type: 3}
+    - {fileID: 473194937, guid: 5d438c46370a5c242be639591d3af6f4, type: 3}
+  - name: animales/tortuga
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -475891230, guid: 4935659e46123594cbeae027a2928c04, type: 3}
+    - {fileID: 502307060, guid: 4935659e46123594cbeae027a2928c04, type: 3}
+    - {fileID: -851642107, guid: 4935659e46123594cbeae027a2928c04, type: 3}
+    - {fileID: -1506987300, guid: 4935659e46123594cbeae027a2928c04, type: 3}
+    - {fileID: -476203779, guid: 4935659e46123594cbeae027a2928c04, type: 3}
+    - {fileID: -1693695748, guid: 4935659e46123594cbeae027a2928c04, type: 3}
+    - {fileID: -2114921948, guid: 4935659e46123594cbeae027a2928c04, type: 3}
+    - {fileID: -253879975, guid: 4935659e46123594cbeae027a2928c04, type: 3}
+    - {fileID: -1220409033, guid: 4935659e46123594cbeae027a2928c04, type: 3}
+    - {fileID: -303084485, guid: 4935659e46123594cbeae027a2928c04, type: 3}
+  - name: animales/tortuga_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 1137861057, guid: e9eee79e34749f84398840893e3085a2, type: 3}
+    - {fileID: 1485995950, guid: e9eee79e34749f84398840893e3085a2, type: 3}
+    - {fileID: 1716119559, guid: e9eee79e34749f84398840893e3085a2, type: 3}
+    - {fileID: 1573166060, guid: e9eee79e34749f84398840893e3085a2, type: 3}
+    - {fileID: 931459056, guid: e9eee79e34749f84398840893e3085a2, type: 3}
+    - {fileID: 494328793, guid: e9eee79e34749f84398840893e3085a2, type: 3}
+  - name: animales/tucan
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 168275427, guid: fcab018578784904ca4141133d2d9155, type: 3}
+    - {fileID: 6319703, guid: fcab018578784904ca4141133d2d9155, type: 3}
+    - {fileID: -223753284, guid: fcab018578784904ca4141133d2d9155, type: 3}
+    - {fileID: 1316493366, guid: fcab018578784904ca4141133d2d9155, type: 3}
+    - {fileID: 23334120, guid: fcab018578784904ca4141133d2d9155, type: 3}
+    - {fileID: 1073501538, guid: fcab018578784904ca4141133d2d9155, type: 3}
+    - {fileID: 272125627, guid: fcab018578784904ca4141133d2d9155, type: 3}
+    - {fileID: -769844065, guid: fcab018578784904ca4141133d2d9155, type: 3}
+    - {fileID: 1468257937, guid: fcab018578784904ca4141133d2d9155, type: 3}
+    - {fileID: -576153277, guid: fcab018578784904ca4141133d2d9155, type: 3}
+  - name: animales/tucan_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -834220050, guid: a85d7be92a505c9478bc295409e0e9e8, type: 3}
+    - {fileID: -1912412267, guid: a85d7be92a505c9478bc295409e0e9e8, type: 3}
+    - {fileID: 354331679, guid: a85d7be92a505c9478bc295409e0e9e8, type: 3}
+    - {fileID: 1490041383, guid: a85d7be92a505c9478bc295409e0e9e8, type: 3}
+    - {fileID: -2098047358, guid: a85d7be92a505c9478bc295409e0e9e8, type: 3}
+    - {fileID: -1860111735, guid: a85d7be92a505c9478bc295409e0e9e8, type: 3}
+  - name: animales/zorro
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - frente_come0
+    - frente_come1
+    - frente_feliz0
+    - frente_feliz1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -1728929923, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
+    - {fileID: 1032096808, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
+    - {fileID: 953984810, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
+    - {fileID: -857776185, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
+    - {fileID: 885813481, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
+    - {fileID: -639717386, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
+    - {fileID: -1587260577, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
+    - {fileID: 1139214418, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
+    - {fileID: -1204618281, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
+    - {fileID: 471304716, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
+  - name: animales/zorro_cria
+    frames:
+    - frente_quieto0
+    - frente_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 1049666900, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
+    - {fileID: -1112313745, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
+    - {fileID: 121205037, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
+    - {fileID: 1615467038, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
+    - {fileID: 696963263, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
+    - {fileID: 332276203, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
   - name: efectos/edicion
     frames:
     - relleno
@@ -372,6 +957,45 @@ MonoBehaviour:
     - tronco_caido
     sprites:
     - {fileID: 836256261, guid: 4053919f9fb48674b878776ad0f243a4, type: 3}
+  - name: personajes/ana
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: 18396735, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: 23826111, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -402803777, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -2041494140, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -643962761, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -1563567456, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: 1408869522, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -1435315441, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: 424246877, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -1619116139, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -1619301346, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -1766463, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: 87172558, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: 2089388781, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -113492889, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -1414208770, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: 1855460471, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
+    - {fileID: -1073889444, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
   - name: personajes/jugador
     frames:
     - abajo_quieto0
@@ -528,6 +1152,84 @@ MonoBehaviour:
     - {fileID: 260717943, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
     - {fileID: 1915308211, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
     - {fileID: -1167634462, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
+  - name: personajes/rosa
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -373078571, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: -757045149, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: -1089051526, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: 803850228, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: 1466068476, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: 1863926063, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: 1420533904, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: -628857602, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: -1150774771, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: 1512659440, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: 1519955922, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: -879137971, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: 1339640346, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: 1345205040, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: -23546649, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: -451902727, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: -996917654, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+    - {fileID: -730653210, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
+  - name: personajes/tito
+    frames:
+    - abajo_quieto0
+    - abajo_quieto1
+    - abajo_camina0
+    - abajo_camina1
+    - abajo_camina2
+    - abajo_camina3
+    - arriba_quieto0
+    - arriba_quieto1
+    - arriba_camina0
+    - arriba_camina1
+    - arriba_camina2
+    - arriba_camina3
+    - lado_quieto0
+    - lado_quieto1
+    - lado_camina0
+    - lado_camina1
+    - lado_camina2
+    - lado_camina3
+    sprites:
+    - {fileID: -795765128, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -78643897, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -1592211167, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: 1697111484, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -675341731, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: 506905842, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: 1057002971, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -1517706210, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -1704587103, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: 1196398719, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -799352597, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -1079033764, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -1520612839, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -823395278, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -62640220, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: 1058531766, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: 89397366, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
+    - {fileID: -680035550, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
   - name: personajes/visitante_1
     frames:
     - abajo_quieto0

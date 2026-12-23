@@ -45,3 +45,7 @@ Son las respuestas a las preguntas que dejaron los reportes. Cuando no calzan co
 21. **Música en LMMS.** La versión final de la música se hace en LMMS, gratis y de código abierto, con el SoundFont GeneralUser GS para los instrumentos acústicos. Reemplaza a FL Studio en la decisión 18; el arte sigue en Pixelorama. FL Studio no se usa para el juego.
 22. **El prólogo como cuento.** La escena en sepia de hace 20 años se cuenta con varias imágenes fijas, una tras otra, con los diálogos del guion. Es más trabajo que una sola imagen, pero se siente más cuidado.
 23. **Qué cambia con el agua congelada** (sigue a la 20). Los bebederos no se congelan, para no sumar una tarea cada mañana. Los estanques congelados siguen sirviendo a la tortuga, el capibara y el tapir: el invierno no castiga. El jugador puede caminar sobre el hielo como atajo de invierno; los visitantes siguen usando los caminos.
+
+## 23 de diciembre
+
+24. **Solo en horizontal.** En el teléfono el juego no gira a vertical: se puede dar vuelta hacia los dos lados, siempre acostado. Aprobado el cambio en `ProjectSettings`.
