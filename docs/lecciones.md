@@ -95,6 +95,11 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (23 dic) En modo batch la Game view no tiene foco y el teclado simulado no llega al juego: las pruebas de controles usan un `Gamepad` simulado y revisan aparte que las teclas estén en su acción.
 - (23 dic) Un botón de UI Toolkit que se puede enfocar también responde al mando: el botón que avanza el diálogo podía pulsar «Saltar». Donde el mando tiene su propia acción, el botón va con `focusable="false"`.
 - (23 dic) Un fondo se prueba con `PixelFit.For` sobre una lista de pantallas (16:9, 16:10, 21:9 y 4:3), no con un tamaño escrito a mano: en 16:10 se veía bajo el suelo y la prueba pasaba.
+- (23 dic) Un dibujo de 32 px achicado a 16 pierde el contorno y los letreros. Los objetos simples salen bien achicados por código; los árboles y los edificios se dibujan de nuevo al tamaño del ícono.
+- (23 dic) Las plantas se miran sobre el suelo de su mapa, no sobre un fondo cualquiera: el helecho tenía hojas del mismo verde que el pasto del bosque y solo se notó en la lámina del mapa armado.
+- (23 dic) Que una build termine sin errores no dice que funcione: la Web salió «bien» y sin ningún texto. Addressables arma los textos para la plataforma activa del editor, así que en modo batch va `-buildTarget WebGL`. Toda build se abre y se mira antes de darla por buena.
+- (23 dic) Una build Web cambia sola los `.meta` de la música (pasa a AAC), los ajustes de URP y `ProjectSettings`. Se devuelven con git antes del commit; Unity los vuelve a hacer cuando los necesita.
+- (23 dic) Este PC tiene 16 GB: una build Web junto con el navegador y el juego abierto en una pestaña lo deja sin memoria, y se corta. Se arma sola, con lo demás cerrado.
 
 ## Lo que funcionó (repetirlo)
 

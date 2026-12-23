@@ -44,6 +44,32 @@ Estas reglas se cumplen siempre, también en una tanda sin nadie mirando. Si una
 - La lógica se prueba con pruebas; lo que se ve, con capturas. Toda tarea que cambie lo que se ve toma sus capturas en PC (1280×720) y en móvil (844×390) con `Tests/PlayMode/Captures` (el comando está en `docs/tandas/reglas.md`), las mira y las compara con su maqueta antes del commit.
 - Se corrige antes del commit: bordes borrosos, píxeles de distinto tamaño, texto cortado o desalineado, colores fuera de la paleta, objetos sin sombra o mal ordenados, y franjas negras (la cámara muestra más parque, `Core/PixelFit`).
 
+## Arte y música
+
+Cada sprite y cada pista pasan sus controles automáticos y después una revisión con la rúbrica. Entran con 9 de 10 o más. Si en 3 vueltas no llegan, queda en el reporte lo que falta.
+
+**Controles del arte** (`Editor/ArtChecks`, los corre `ArtTests`): todo pasa paleta, tamaño y píxeles sueltos; los personajes y animales, además, contorno cerrado, pies en la última fila, temblor en sus animaciones y espejo en sus cuadros de lado. `ItemSpritesTests` exige dibujo e ícono para cada objeto del catálogo.
+
+**Controles de la música** (`Editor/Musica/ScoreChecks` y `AudioChecks`): tono, registro, choques, largo exacto, unión del loop, volumen y pico, saturación, notas que de verdad suenan y melodía tapada.
+
+**Rúbrica del arte**, 2 puntos por criterio (en un dibujo quieto, Limpieza vale doble en lugar de Animación):
+
+- **Estilo:** calza con las maquetas y con la semilla de sprites.
+- **Lectura:** la silueta y la especie se reconocen a tamaño real.
+- **Limpieza:** líneas sin dientes ni píxeles sueltos.
+- **Luz y volumen:** luz desde arriba a la izquierda, rampas de la paleta, sin sombreado de almohada.
+- **Animación:** tiempos, peso, movimiento secundario y nada de temblor entre cuadros.
+
+**Rúbrica de la música**, 2 puntos por criterio:
+
+- **Melodía:** se puede tararear, con frases claras.
+- **Armonía y forma:** cadencias, secciones que cambian, y un loop que vuelve al inicio con naturalidad.
+- **Carácter:** el tempo, el compás, el tono y los instrumentos de `docs/musica.md`, con su sello del sur.
+- **Mezcla:** cada capa suena bien sola y con las demás, sin choques, dentro de la meta de volumen.
+- **Técnica:** loop sin salto, largos exactos y sin saturar.
+
+La revisión la hace un subagente que no vio el trabajo mientras se hacía. Recibe las láminas, los espectrogramas, los números de los controles y la rúbrica, y devuelve un puntaje por criterio y arreglos concretos.
+
 ## Formato
 
 - El código sigue el `.editorconfig` de la raíz del repo.

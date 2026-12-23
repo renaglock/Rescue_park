@@ -168,7 +168,9 @@ La música se escribe como partituras en texto y la toca LMMS, gratis y de códi
 1. **Partitura:** `herramientas/musica/partituras/`, con el tempo, los acordes y las notas de cada capa. Los controles revisan el tono, el registro y los choques.
 2. **LMMS:** un menú de Unity escribe el proyecto, lo toca y lo mezcla. Lo que se guarda a mano en `lmms/final/` gana siempre.
 3. **Oídos:** cada pista se mide sola (volumen, pico, largo, unión, notas y melodía tapada) y deja su espectrograma en `Logs/musica/`.
-4. **Escucha:** las notas van en `docs/musica-escucha.md`. Se rehace lo que tenga menos de 9.
+4. **Escucha:** las notas van en `docs/musica-escucha.md`. Se rehace lo que tenga menos de 9, con la rúbrica de `docs/calidad.md`.
+
+**Estado al 23 de diciembre:** las 26 partituras están tocadas en LMMS y pasan los controles. `Sonido/MusicManager` ya las usa en el parque. Hoy solo se oyen en la sala de música las pistas del bosque, la selva y el rescate, los motivos de los personajes, la vista de gestión y las pistas de Rosa y de Tito: se conectan cuando exista cada pantalla.
 
 ### Formato y peso
 

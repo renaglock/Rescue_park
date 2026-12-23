@@ -1,6 +1,6 @@
 # Biblia del arte
 
-Cómo se dibuja todo en Rescue Ranch. Junta la "Guía de pixel art" del GDD, las maquetas (`docs/maquetas/arte/parque3.png`) y la semilla de sprites (`herramientas/arte/semilla/`). Las medidas salen de los sprites que ya existen. Lo que falta dibujar está en `docs/arte-pendiente.md`, y la rúbrica con que se revisa cada sprite, en `docs/tandas/2026-12-21.md` (pasa a `docs/calidad.md` al cerrar esa tanda).
+Cómo se dibuja todo en Rescue Ranch. Junta la "Guía de pixel art" del GDD, las maquetas (`docs/maquetas/arte/parque3.png`) y la semilla de sprites (`herramientas/arte/semilla/`). Las medidas salen de los sprites que ya existen. Lo que falta dibujar está en `docs/arte-pendiente.md`, y la rúbrica con que se revisa cada sprite, en `docs/calidad.md` ("Arte y música").
 
 ## Paleta
 
