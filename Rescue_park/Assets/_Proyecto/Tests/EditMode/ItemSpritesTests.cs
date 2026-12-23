@@ -37,6 +37,31 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void Water_InWinter_IsFrozenInTheParkAndInThePreview()
+        {
+            var water = new PlacedItem(1, Item("Arroyo"), 2, 2, 0);
+            var root = new GameObject("Agua");
+            try
+            {
+                ItemDrawing.Draw(root.transform, _art, _grid, water, Season.Winter);
+                Assert.AreSame(_art.At("tiles/agua_0_invierno", 0), root.GetComponentInChildren<SpriteRenderer>().sprite);
+                Assert.AreEqual("tiles/agua_centro_0_invierno", _art.ForSeason("tiles/agua_centro_0", Season.Winter));
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        [Test]
+        public void EveryItemAndCategory_HasItsIcon()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>("Assets/_Proyecto/Datos/Catalogo.asset");
+            foreach (var item in catalog.Items) Assert.IsNotNull(_art.Get("iconos/catalogo", item.Id), item.Id);
+            foreach (var category in System.Enum.GetNames(typeof(ItemCategory))) Assert.IsNotNull(_art.Get("iconos/categorias", category), category);
+        }
+
+        [Test]
         public void ForItem_InEverySeason_FindsTheSprite()
         {
             foreach (var id in _art.ItemsWithArt.Where(id => !_art.IsPathSheet(id)))

@@ -181,8 +181,8 @@ Los 63 objetos tienen su dibujo, y también los 3 regalos de amistad (banca tall
 | Suelo del santuario (pasto, flores, gastado y tierra) | 16×16 | 8 variantes | 1 | Hecho, con las 4 estaciones por paleta |
 | Camino de piedra (nivel 3) | 16×16 | 47 bordes y variantes del centro, como el de tierra | 3 | Hecho (`tiles/camino_de_piedra`): sale del de tierra con `dibujar/suelo.py` |
 | Agua congelada en invierno (decisión 20) | 16×16 | 47 bordes, sin animar | 8 | Hecho: cambio de paleta de `tiles/agua_0` y su centro |
-| Mapa del bosque: suelo, sendero, árboles del borde, rocas, troncos y los puntos de recolección | 16×16 | Pasto y agua: 2–4 | 5 | Falta; se define con el mapa |
-| Mapa de la selva: suelo, vegetación, río, lianas y los puntos de recolección | 16×16 | Agua: 2–4 | 9 | Falta; se define con el mapa |
+| Mapa del bosque: suelo, sendero, árboles del borde, rocas, troncos y los puntos de recolección | 16×16 | Pasto y agua: 2–4 | 5 | Hecho: paleta `_bosque` de suelo, camino y agua, `objetos/bosque_altos` (32×48) y `objetos/bosque_chicos` (`dibujar/mapas.py`). Faltan los troncos caídos y el mapa armado |
+| Mapa de la selva: suelo, vegetación, río, lianas y los puntos de recolección | 16×16 | Agua: 2–4 | 9 | Hecho: paleta `_selva` de suelo, camino y agua, `objetos/selva_altos` (32×48, la ceiba con lianas), `objetos/selva_chicos` y `objetos/bambu`. Falta el mapa armado |
 
 ## Efectos e íconos (16×16 px salvo que se diga otra cosa)
 
@@ -205,9 +205,9 @@ Los 63 objetos tienen su dibujo, y también los 3 regalos de amistad (banca tall
 | --- | --- | --- | --- |
 | Íconos del HUD (sol, luna, moneda y campana) | 16×16 | 1 | Hecho (`iconos/hud`) |
 | Fuente pixel con licencia libre | — | 1 | Hecho: Pixelify Sans (`UI/Fuentes`) |
-| Íconos de las 7 categorías del modo edición | 16×16 | 3 | Falta |
+| Íconos de las 7 categorías y de los 66 objetos del modo edición | 16×16 | 3 | Hecho: iconos/categorias e iconos/catalogo (`dibujar/iconos.py`); falta la pantalla que los use |
 | Necesidades del animal: comida, agua y diversión | 16×16 | 2 | Falta |
-| Inventario: baya, hierba, rama, piedra y fruta | 16×16 | 5 | Falta (el arbusto con bayas está) |
+| Inventario: baya, hierba, rama, piedra y fruta | 16×16 | 5 | Hecho: iconos/inventario; falta la pantalla que los use |
 | Corazones de amistad de los vecinos | 8×8 | 5 | Falta |
 | Marco del diario y marco especial de las especies raras | — | 12 | Falta |
 | Joystick y botones del HUD móvil | — | 12 | Falta |

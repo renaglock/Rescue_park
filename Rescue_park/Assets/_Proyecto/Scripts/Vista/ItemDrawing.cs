@@ -48,7 +48,7 @@ namespace RescueRanch.View
         private static Sprite SpriteFor(ArtLibrary art, ParkGrid grid, PlacedItem placed, Season season)
         {
             // Una casilla suelta de agua o de camino: la pieza sin vecinas.
-            if (placed.Item.Kind == ItemKind.Water) return art.At("tiles/agua_0", 0);
+            if (placed.Item.Kind == ItemKind.Water) return art.At(art.ForSeason("tiles/agua_0", season), 0);
             if (placed.Item.Kind == ItemKind.Path) return art.At(art.ForSeason(art.PathSheets(placed.Item.Id).edges, season), 0);
             return art.ForItem(placed.Item.Id, season, art.Connects(placed.Item.Id) ? Connections(grid, placed) : 0);
         }
