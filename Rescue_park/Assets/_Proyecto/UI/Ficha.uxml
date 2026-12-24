@@ -1,0 +1,47 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- La ficha del animal (RF-03, maquetas Ficha y FichaMovil). Los textos con @ salen de la tabla UI de Localization. -->
+    <ui:VisualElement name="raiz" class="pantalla velo">
+        <ui:VisualElement class="papel ficha">
+            <ui:VisualElement class="fila ficha-cabeza">
+                <ui:VisualElement name="retrato" class="retrato" />
+                <ui:VisualElement class="ficha-datos">
+                    <ui:VisualElement class="fila">
+                        <ui:Label name="nombre" class="titulo ficha-nombre" />
+                        <ui:Button name="renombrar" text="@ficha_renombrar" class="boton boton-chico" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="fila ficha-chips">
+                        <ui:Label name="sexo" class="ficha-chip negrita" />
+                        <ui:Label name="especie" class="ficha-chip" />
+                        <ui:Label name="edad" class="ficha-chip" />
+                        <ui:Label name="peso" class="ficha-chip" />
+                        <ui:Label name="estado" class="ficha-chip negrita" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="fila">
+                        <ui:Label name="personalidad" class="ficha-chip ficha-personalidad negrita" />
+                        <ui:Label name="personalidad-efecto" class="ficha-efecto" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="cerrar" text="@ficha_cerrar" class="boton boton-chico ficha-cerrar" />
+            </ui:VisualElement>
+            <ui:VisualElement class="ficha-cuerpo">
+                <ui:VisualElement class="tarjeta ficha-col">
+                    <ui:Label text="@ficha_necesidades" class="h2" />
+                    <ui:VisualElement name="barras" />
+                    <ui:VisualElement class="separador" />
+                    <ui:Label name="felicidad" class="negrita" />
+                    <ui:Label name="consejo" class="ficha-consejo" />
+                </ui:VisualElement>
+                <ui:VisualElement class="tarjeta ficha-col">
+                    <ui:Label text="@ficha_rasgo" class="h2" />
+                    <ui:Label name="rasgo" />
+                    <ui:Label name="falta" class="gasto" />
+                    <ui:Label text="@ficha_gusta" class="h2 ficha-seccion" />
+                    <ui:Label name="favorita" />
+                    <ui:Label text="@ficha_vive_con" class="h2 ficha-seccion" />
+                    <ui:Label name="companeros" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button name="cuidar" class="boton boton-verde ficha-cuidar" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

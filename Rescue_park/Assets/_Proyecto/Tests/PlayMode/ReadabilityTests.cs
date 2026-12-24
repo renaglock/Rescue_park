@@ -23,6 +23,7 @@ namespace RescueRanch.Tests
         private const int ManyCoins = 9_999_999;
         private const int LateDay = 999;
         private const int ManyAnimals = 100;
+        private const string LongAnimalName = "Wenceslao Mm";
         private const string LongName = "Queltehue Mayor";
 
         private readonly List<string> _problems = new List<string>();
@@ -177,15 +178,60 @@ namespace RescueRanch.Tests
             foreach (Forage kind in Enum.GetValues(typeof(Forage))) session.Forage.Backpack.Add(kind, 888 - session.Forage.Backpack.Count(kind));
             var hud = Object.FindAnyObjectByType<HudView>();
             hud.Bind(LateGame(session, 4));
-            var field = Object.FindAnyObjectByType<FieldView>();
             foreach (var size in Captures.Sizes)
                 using (Resize(size.width, size.height))
-                    foreach (var key in Keys("campo_"))
+                    foreach (var key in Keys("campo_", "parque_"))
                     {
-                        field.SetPrompt(Filled(key));
-                        field.SetProgress(0.5f);
+                        hud.SetPrompt(Filled(key));
+                        hud.SetProgress(0.5f);
                         hud.ShowNotice(Filled("caja_sin_recinto"));
                         yield return Check($"Letrero {size.name}, {key}", "letrero-texto");
+                    }
+
+            Report();
+        }
+
+        [UnityTest]
+        public IEnumerator AnimalCard_EverySpeciesPersonalityAndNeed_ReadsWhole()
+        {
+            yield return LoadScene("PruebaDiaUno");
+            var session = LateGame(Object.FindAnyObjectByType<SanctuaryController>().Session, 5);
+            var card = Object.FindAnyObjectByType<AnimalCardView>();
+            HideHud();
+            foreach (var animal in session.Animals.Take(12)) (animal.enclosureId, animal.name) = (1, LongAnimalName);
+            var one = session.Animals[0];
+            var species = Keys("rasgo_").Select(k => k.Substring("rasgo_".Length)).ToList();
+            var (personalities, favorites) = (Enum.GetValues(typeof(Animals.Personality)), Enum.GetValues(typeof(Animals.FavoriteDecoration)));
+            foreach (var size in Captures.Sizes)
+                using (Resize(size.width, size.height))
+                    for (var i = 0; i < species.Count; i++)
+                    {
+                        (one.speciesId, one.weightKg, one.ageDays) = (species[i], 260f, i % 2 * 500);
+                        one.sex = i % 2 == 0 ? Animals.Sex.Female : Animals.Sex.Male;
+                        one.personality = (Animals.Personality)personalities.GetValue(i % personalities.Length);
+                        one.favoriteDecoration = (Animals.FavoriteDecoration)favorites.GetValue(i % favorites.Length);
+                        (one.isSick, one.food, one.water, one.fun) = (i % 5 == 0, i % 5 == 1 ? 0 : 100, i % 5 == 2 ? 0 : 100, i % 5 == 3 ? 0 : 100);
+                        card.Show(AnimalCardModel.From(one, session), null);
+                        yield return Check($"Ficha {size.name}, {species[i]}", "consejo");
+                    }
+
+            Report();
+        }
+
+        [UnityTest]
+        public IEnumerator Naming_EveryMessage_ReadsWhole()
+        {
+            yield return LoadScene("PruebaDiaUno");
+            var view = Object.FindAnyObjectByType<NameView>();
+            HideHud();
+            foreach (var size in Captures.Sizes)
+                using (Resize(size.width, size.height))
+                    foreach (var key in Keys("nombre_error_"))
+                    {
+                        view.Show(LongAnimalName, key == "nombre_error_Rude", null, AnimalNames.MaxLength);
+                        view.ShowIdeas(Enumerable.Repeat(LongAnimalName, 4));
+                        view.ShowMessage(_texts[key]);
+                        yield return Check($"Nombre {size.name}, {key}", "mensaje");
                     }
 
             Report();
@@ -236,6 +282,9 @@ namespace RescueRanch.Tests
             Report();
         }
 
+        // La ventana tapa el HUD a propósito.
+        private static void HideHud() => Object.FindAnyObjectByType<HudView>().GetComponent<UIDocument>().rootVisualElement.style.display = DisplayStyle.None;
+
         private PanelSize Resize(int width, int height)
         {
             var panel = new PanelSize(width, height);
@@ -285,7 +334,7 @@ namespace RescueRanch.Tests
             var text = _texts[key];
             if (key.StartsWith("rescate_encontrar", StringComparison.Ordinal) || key.StartsWith("rescate_soltar", StringComparison.Ordinal))
                 return string.Format(text, _texts["un_MonoCapuchino"], _texts["el_MonoCapuchino"], "El mono capuchino");
-            return string.Format(text, key.StartsWith("campo_", StringComparison.Ordinal) ? "8" : LongName, key == "caja_sin_recinto" ? _texts["objeto_AviarioMediano"] : "8");
+            return string.Format(text, key.StartsWith("campo_", StringComparison.Ordinal) ? "8" : key.StartsWith("parque_", StringComparison.Ordinal) ? LongAnimalName : LongName, key == "caja_sin_recinto" ? _texts["objeto_AviarioMediano"] : "8");
         }
 
         // shows: el texto que tiene que verse; sin él, una pantalla escondida pasaría.

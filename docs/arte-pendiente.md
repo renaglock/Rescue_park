@@ -18,7 +18,7 @@ Cada sprite y animación que el juego necesita según el GDD, con su tamaño, su
 | `animales/copito` | 16x16 | 10: frente_come, frente_feliz, frente_quieto, lado_salta |
 | `animales/erizo_tortuga` | 16x16 | erizo, tortuga |
 | `efectos/heces` | 8x8 | heces |
-| `efectos/iconos` | 16x16 | corazon, nota, gota, burbuja_corazon, zzz, moneda, sol, luna |
+| `efectos/iconos` | 16x16 | corazon, nota, gota, burbuja_corazon, zzz, moneda, sol, luna y las 5 burbujas de lo que necesita un animal (`dibujar/burbujas.py`) |
 | `efectos/polvo_brillo` | 8x8 | polvo0, polvo1, polvo2, brillo0, brillo1 |
 | `efectos/edicion` | 16x16 | 18: relleno, rejilla, rayas, borde_1 a borde_15 |
 | `efectos/sombra_chica` | 16x8 | sombra_chica |

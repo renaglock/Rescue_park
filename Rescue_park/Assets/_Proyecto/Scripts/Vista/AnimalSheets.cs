@@ -1,4 +1,7 @@
+using System;
 using System.Text;
+using RescueRanch.Animals;
+using UnityEngine;
 
 namespace RescueRanch.View
 {
@@ -16,6 +19,13 @@ namespace RescueRanch.View
                 _ => ToSnakeCase(speciesId)
             };
             return $"animales/{name}{(baby ? "_cria" : "")}";
+        }
+
+        /// El dibujo del animal para su ficha.
+        public static Sprite Portrait(ArtLibrary art, AnimalState animal, SpeciesData species)
+        {
+            if (art == null) throw new ArgumentNullException(nameof(art));
+            return art.Sequence(For(species.Id, !BreedingRules.IsAdult(animal, species)), "frente_quieto")[0];
         }
 
         private static string ToSnakeCase(string id)

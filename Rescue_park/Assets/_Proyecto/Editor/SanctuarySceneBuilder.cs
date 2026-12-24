@@ -106,6 +106,22 @@ namespace RescueRanch.EditorTools
             return gate;
         }
 
+        // La ficha de los animales y la ventana de su nombre.
+        private static UnityEngine.UIElements.UIDocument AddCard(Transform ui, UnityEngine.UIElements.PanelSettings panel, SanctuaryController controller, RescueRanch.UI.HudView hud,
+            ArtLibrary art, InputActionAsset controls, out UnityEngine.UIElements.UIDocument namingDocument)
+        {
+            var document = UiBuilder.Document(ui, panel, "Ficha.uxml", 12);
+            var card = document.gameObject.AddComponent<RescueRanch.UI.AnimalCardView>();
+            var inspector = document.gameObject.AddComponent<AnimalInspector>();
+            foreach (var (field, value) in new (string, Object)[]
+                     {
+                         ("_scene", controller), ("_animals", controller.GetComponent<AnimalsView>()), ("_card", card), ("_hud", hud), ("_art", art), ("_controls", controls),
+                         ("_naming", UiBuilder.Naming(ui, panel, controls, art, out namingDocument))
+                     }) SceneParts.Set(inspector, field, value);
+            SceneParts.Set(controller, "_inspector", inspector);
+            return document;
+        }
+
         // La UI del juego: el HUD, el panel del modo edición, el recuento del día y los diálogos.
         private static void AddUi(SanctuaryController controller, EditModeController editMode, ArtLibrary art, RescueRanch.Audio.SoundPlayer sounds, ForestGate gate,
             InputActionAsset controls)
@@ -126,7 +142,8 @@ namespace RescueRanch.EditorTools
             var summary = summaryDocument.gameObject.AddComponent<RescueRanch.UI.SummaryView>();
             var dialog = UiBuilder.Dialog(ui.transform, panel, controls, out var dialogDocument, hudDocument);
             SceneParts.Set(gate, "_dialog", dialog);
-            UiBuilder.Layout(ui, panel, sounds, hudDocument, editDocument, summaryDocument, dialogDocument);
+            var cardDocument = AddCard(ui.transform, panel, controller, gameHud, art, controls, out var namingDocument);
+            UiBuilder.Layout(ui, panel, sounds, hudDocument, editDocument, summaryDocument, dialogDocument, cardDocument, namingDocument);
             SceneParts.Set(controller, "_sounds", sounds);
             SceneParts.Set(controller, "_hud", gameHud);
             SceneParts.Set(controller, "_summary", summary);

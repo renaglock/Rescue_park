@@ -1335,6 +1335,394 @@ MonoBehaviour:
     m_Key: especie_MonoCapuchino
     m_Metadata:
       m_Items: []
+  - m_Id: 1148794409984000
+    m_Key: sexo_Female
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732736
+    m_Key: sexo_Male
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732737
+    m_Key: edad_adulto_Female
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732738
+    m_Key: edad_adulto_Male
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732739
+    m_Key: edad_cria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732740
+    m_Key: estado_Happy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732741
+    m_Key: estado_Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732742
+    m_Key: estado_Sad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732743
+    m_Key: estado_Sick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732744
+    m_Key: personalidad_Glutton_Female
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732745
+    m_Key: personalidad_Glutton_Male
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732746
+    m_Key: personalidad_Playful_Female
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732747
+    m_Key: personalidad_Playful_Male
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732748
+    m_Key: personalidad_Sleepy_Female
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732749
+    m_Key: personalidad_Sleepy_Male
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732750
+    m_Key: personalidad_Shy_Female
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732751
+    m_Key: personalidad_Shy_Male
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732752
+    m_Key: personalidad_Sociable_Female
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732753
+    m_Key: personalidad_Sociable_Male
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732754
+    m_Key: personalidad_Tidy_Female
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732755
+    m_Key: personalidad_Tidy_Male
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732756
+    m_Key: personalidad_Glutton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732757
+    m_Key: personalidad_Playful
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732758
+    m_Key: personalidad_Sleepy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732759
+    m_Key: personalidad_Shy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732760
+    m_Key: personalidad_Sociable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732761
+    m_Key: personalidad_Tidy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732762
+    m_Key: barra_comida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732763
+    m_Key: barra_agua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732764
+    m_Key: barra_diversion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732765
+    m_Key: barra_limpieza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732766
+    m_Key: ficha_necesidades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732767
+    m_Key: ficha_felicidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732768
+    m_Key: ficha_rasgo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732769
+    m_Key: ficha_gusta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732770
+    m_Key: ficha_vive_con
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732771
+    m_Key: ficha_solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732772
+    m_Key: ficha_y_mas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732773
+    m_Key: ficha_favorita_si
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732774
+    m_Key: ficha_favorita_no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732775
+    m_Key: ficha_falta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732776
+    m_Key: ficha_renombrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732777
+    m_Key: ficha_cerrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732778
+    m_Key: ficha_consejo_None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732779
+    m_Key: ficha_consejo_Sick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732780
+    m_Key: ficha_consejo_Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732781
+    m_Key: ficha_consejo_Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732782
+    m_Key: ficha_consejo_Clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732783
+    m_Key: ficha_consejo_Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732784
+    m_Key: ficha_cuidar_None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732785
+    m_Key: ficha_cuidar_Sick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732786
+    m_Key: ficha_cuidar_Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732787
+    m_Key: ficha_cuidar_Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732788
+    m_Key: ficha_cuidar_Clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732789
+    m_Key: ficha_cuidar_Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732790
+    m_Key: rasgo_Conejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732791
+    m_Key: rasgo_Erizo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732792
+    m_Key: rasgo_Ardilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732793
+    m_Key: rasgo_Tortuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732794
+    m_Key: rasgo_Mapache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732795
+    m_Key: rasgo_ZorroRojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732796
+    m_Key: rasgo_Ciervo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732797
+    m_Key: rasgo_PandaRojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732798
+    m_Key: rasgo_Tucan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732799
+    m_Key: rasgo_Capibara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732800
+    m_Key: rasgo_Coati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732801
+    m_Key: rasgo_Perezoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732802
+    m_Key: rasgo_Guacamayo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732803
+    m_Key: rasgo_MonoCapuchino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732804
+    m_Key: rasgo_Tapir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732805
+    m_Key: rasgo_Okapi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732806
+    m_Key: nombre_titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732807
+    m_Key: nombre_titulo_nuevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732808
+    m_Key: nombre_ideas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121344
+    m_Key: nombre_otras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121345
+    m_Key: nombre_nota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121346
+    m_Key: nombre_guardar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121347
+    m_Key: nombre_cancelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121348
+    m_Key: nombre_error_Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121349
+    m_Key: nombre_error_TooLong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121350
+    m_Key: nombre_error_Repeated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121351
+    m_Key: nombre_error_Rude
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121352
+    m_Key: parque_Sleep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121353
+    m_Key: parque_Sleep_temprano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121354
+    m_Key: parque_Gather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121355
+    m_Key: parque_Gather_vacio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121356
+    m_Key: parque_Care_None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121357
+    m_Key: parque_Care_Sick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121358
+    m_Key: parque_Care_Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121359
+    m_Key: parque_Care_Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121360
+    m_Key: parque_Care_Clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121361
+    m_Key: parque_Care_Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121362
+    m_Key: parque_Shovel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121363
+    m_Key: parque_Box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121364
+    m_Key: parque_Forest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121365
+    m_Key: nombres_prohibidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1154267754405888
+    m_Key: edad_cria_manana
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

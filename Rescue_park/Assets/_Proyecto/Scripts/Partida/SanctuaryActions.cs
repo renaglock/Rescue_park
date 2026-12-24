@@ -1,3 +1,5 @@
+using RescueRanch.Animals;
+
 namespace RescueRanch.Game
 {
     /// Qué hace el botón de interactuar cuando hay varias cosas cerca.
@@ -14,5 +16,18 @@ namespace RescueRanch.Game
             if (box <= reach) return SanctuaryAction.Box;
             return sign <= reach ? SanctuaryAction.Forest : SanctuaryAction.None;
         }
+
+        /// La clave de lo que dice el letrero para esa acción, o null si no hay nada que decir. ready: si ahora se puede (hay sueño, bayas o
+        /// algo que limpiar).
+        public static string PromptKey(SanctuaryAction action, AnimalNeed need, bool ready) =>
+            action switch
+            {
+                SanctuaryAction.None => null,
+                SanctuaryAction.Sleep => ready ? "parque_Sleep" : "parque_Sleep_temprano",
+                SanctuaryAction.Gather => ready ? "parque_Gather" : "parque_Gather_vacio",
+                SanctuaryAction.Shovel => ready ? "parque_Shovel" : null,
+                SanctuaryAction.Care => $"parque_Care_{need}",
+                _ => $"parque_{action}"
+            };
     }
 }

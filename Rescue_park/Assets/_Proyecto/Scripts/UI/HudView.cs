@@ -18,7 +18,8 @@ namespace RescueRanch.UI
         private SanctuarySession _session;
         private VisualElement _root;
         private Label _day, _season, _clock, _level, _levelShort, _nextLevel, _coins, _attractiveness, _noticeText;
-        private VisualElement _clockIcon, _goals, _levelFill, _notice;
+        private VisualElement _clockIcon, _goals, _levelFill, _notice, _prompt, _promptBar, _promptFill;
+        private Label _promptText;
         private float _refresh, _noticeLeft;
         private int _tooEarlyTries;
         private bool _sleepNoticeShown;
@@ -29,6 +30,8 @@ namespace RescueRanch.UI
         public bool IsBound => _session != null;
         public bool NoticeVisible => _noticeLeft > 0f;
         public string NoticeText => _noticeText?.text;
+        /// Lo que dice el letrero de abajo; vacío si no se ve.
+        public string Prompt { get; private set; } = "";
 
         public void Bind(SanctuarySession session)
         {
@@ -48,6 +51,10 @@ namespace RescueRanch.UI
             _attractiveness = _root.Q<Label>("atractivo");
             _notice = _root.Q("aviso");
             _noticeText = _root.Q<Label>("aviso-texto");
+            _prompt = _root.Q("letrero");
+            _promptText = _root.Q<Label>("letrero-texto");
+            _promptBar = _root.Q("letrero-barra");
+            _promptFill = _root.Q("letrero-relleno");
             _root.Q("icono-moneda").style.backgroundImage = new StyleBackground(_art.Get(Icons, "moneda"));
             _root.Q("icono-aviso").style.backgroundImage = new StyleBackground(_art.Get(Icons, "campana"));
             _root.Q<Button>("menu").clicked += () => MenuRequested?.Invoke();
@@ -64,6 +71,25 @@ namespace RescueRanch.UI
             _notice.RemoveFromClassList("oculto");
             _noticeLeft = NoticeSeconds;
         }
+
+        /// Lo que hace el botón de interactuar aquí; vacío lo esconde.
+        public void SetPrompt(string text)
+        {
+            Prompt = text ?? throw new System.ArgumentNullException(nameof(text));
+            _prompt.EnableInClassList("oculto", text.Length == 0);
+            _promptText.text = text;
+        }
+
+        /// Cuánto va, de 0 a 1; menos de 0 esconde la barra.
+        public void SetProgress(float progress)
+        {
+            _promptBar.EnableInClassList("oculto", progress < 0f);
+            _promptFill.style.width = Length.Percent(Mathf.Clamp01(progress) * 100f);
+        }
+
+        /// Si ese punto de la pantalla (en píxeles, desde abajo) cae sobre algo que se toca.
+        public bool Covers(Vector2 screen) =>
+            _root.panel.Pick(RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(screen.x, Screen.height - screen.y))) != null;
 
         /// La cama dijo que no: una frase distinta cada vez.
         public void ShowTooEarly() => ShowNotice(Texts.Get(HudModel.TooEarlyKey(_tooEarlyTries++)));

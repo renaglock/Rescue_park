@@ -103,7 +103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1371152401
-    m_Localized: "Todav\xEDa hay sol. Copito te mira como diciendo: \xBFy la pega?"
+    m_Localized: "Todav\xEDa hay sol. Bandida te mira como diciendo: \xBFy la pega?"
     m_Metadata:
       m_Items: []
   - m_Id: 1371152402
@@ -279,7 +279,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1371152445
-    m_Localized: "Rosa pasar\xE1 temprano a ver c\xF3mo amaneci\xF3 Copito."
+    m_Localized: "Rosa pasar\xE1 temprano a ver c\xF3mo amanecieron todos."
     m_Metadata:
       m_Items: []
   - m_Id: 1371152446
@@ -1214,7 +1214,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861440
-    m_Localized: "Le hace falta un nombre. Con ese pelo, yo dir\xEDa {0}. Le queda."
+    m_Localized: "Le hace falta un nombre. Con ese pelo, yo dir\xEDa {0}. Pero t\xFA
+      decides."
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861441
@@ -1233,7 +1234,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1122950341861444
     m_Localized: "Un animal feliz necesita cuatro cosas: comida, agua, juego y un
-      recinto limpio. Ac\xE9rcate y presiona E para cuidarlo."
+      recinto limpio. Su burbuja te dice qu\xE9 le falta: ac\xE9rcate y presiona
+      E."
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861445
@@ -1329,8 +1331,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861464
-    m_Localized: "{0} necesita un recinto mediano con \xE1rboles y una plataforma
-      alta para dormir."
+    m_Localized: "Necesita un recinto mediano con \xE1rboles y una plataforma alta
+      para dormir."
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861465
@@ -1376,6 +1378,397 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1141053243138051
     m_Localized: Mono capuchino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794409984000
+    m_Localized: Hembra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732736
+    m_Localized: Macho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732737
+    m_Localized: Adulta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732738
+    m_Localized: Adulto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732739
+    m_Localized: "Cr\xEDa: crece en {0} d\xEDas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732740
+    m_Localized: Feliz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732741
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732742
+    m_Localized: Triste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732743
+    m_Localized: Con malestar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732744
+    m_Localized: Glotona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732745
+    m_Localized: "Glot\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732746
+    m_Localized: Juguetona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732747
+    m_Localized: "Juguet\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732748
+    m_Localized: Dormilona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732749
+    m_Localized: "Dormil\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732750
+    m_Localized: "T\xEDmida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732751
+    m_Localized: "T\xEDmido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732752
+    m_Localized: Sociable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732753
+    m_Localized: Sociable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732754
+    m_Localized: Ordenada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732755
+    m_Localized: Ordenado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732756
+    m_Localized: "Le da hambre m\xE1s r\xE1pido que al resto. Y al resto tambi\xE9n
+      se lo dice."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732757
+    m_Localized: "Se aburre r\xE1pido, pero jugar le llena el doble."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732758
+    m_Localized: "Duerme m\xE1s horas, as\xED que gasta menos comida, agua y ganas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732759
+    m_Localized: Con visitas en la cerca se aburre antes. Un arbusto o una roca lo
+      arregla.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732760
+    m_Localized: "Con alguien de su especie se aburre menos. En soledad, m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732761
+    m_Localized: Ensucia la mitad. Rosa pide que Bandida tome nota.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732762
+    m_Localized: Comida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732763
+    m_Localized: Agua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732764
+    m_Localized: "Diversi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732765
+    m_Localized: Limpieza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732766
+    m_Localized: "C\xF3mo est\xE1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732767
+    m_Localized: 'Felicidad: {0} de 100'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732768
+    m_Localized: Su especie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732769
+    m_Localized: Le gusta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732770
+    m_Localized: Vive con
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732771
+    m_Localized: "Nadie m\xE1s, por ahora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732772
+    m_Localized: "{0} y {1} m\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732773
+    m_Localized: '{0}: ya hay en su recinto.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732774
+    m_Localized: "{0}: ponlo en su recinto y estar\xE1 m\xE1s feliz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732775
+    m_Localized: 'Le falta en su recinto: {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732776
+    m_Localized: Cambiar nombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732777
+    m_Localized: Cerrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732778
+    m_Localized: "Est\xE1 bien. Nada urgente que hacer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732779
+    m_Localized: "Se siente mal. Ana le ayuda en la cl\xEDnica."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732780
+    m_Localized: Tiene hambre. Dale de comer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732781
+    m_Localized: Tiene sed. Dale agua fresca.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732782
+    m_Localized: "Su recinto est\xE1 sucio. Hace falta la pala."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732783
+    m_Localized: Se aburre. Juega un rato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732784
+    m_Localized: Regalonear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732785
+    m_Localized: "Llevar a la cl\xEDnica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732786
+    m_Localized: Dar comida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732787
+    m_Localized: Dar agua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732788
+    m_Localized: Limpiar el recinto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732789
+    m_Localized: Jugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732790
+    m_Localized: 'Excava: necesita tierra blanda en su recinto.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732791
+    m_Localized: Sale de noche. En invierno hiberna y casi no come.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732792
+    m_Localized: Esconde nueces en el pasto. De algunas se olvida.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732793
+    m_Localized: Necesita un estanque y una roca al sol. En invierno hiberna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732794
+    m_Localized: Lava su comida antes de comerla. Dos veces, si puede.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732795
+    m_Localized: Es un gran cavador, sobre todo cuando se aburre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732796
+    m_Localized: Bota sus astas al final del invierno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732797
+    m_Localized: "Solo come bamb\xFA y duerme en una plataforma alta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732798
+    m_Localized: "Come fruta fresca todos los d\xEDas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732799
+    m_Localized: 'Se pone triste en soledad: necesita a otra de su especie.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732800
+    m_Localized: Curiosea todo, en especial los basureros.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732801
+    m_Localized: Le gusta la calma. Y repetirlo despacio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732802
+    m_Localized: "Cuando est\xE1 feliz conversa con los visitantes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732803
+    m_Localized: Tiene debilidad por los gorros ajenos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732804
+    m_Localized: Necesita un charco de barro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732805
+    m_Localized: "Necesita vegetaci\xF3n densa para esconderse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732806
+    m_Localized: Cambiar nombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732807
+    m_Localized: "\xBFC\xF3mo se va a llamar?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794447732808
+    m_Localized: Ideas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121344
+    m_Localized: Otras ideas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121345
+    m_Localized: De 1 a 12 letras, sin repetir el de otro animal. Lo puedes cambiar
+      cuando quieras, gratis.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121346
+    m_Localized: Guardar nombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121347
+    m_Localized: Cancelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121348
+    m_Localized: Escribe al menos una letra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121349
+    m_Localized: 'Es muy largo: caben 12 letras.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121350
+    m_Localized: Ya hay alguien con ese nombre en el santuario.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121351
+    m_Localized: Ese nombre no. Bandida lo aprueba, Rosa no.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121352
+    m_Localized: "E: dormir hasta ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121353
+    m_Localized: Tu cama. Se duerme desde las 20:00
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121354
+    m_Localized: 'E: recoger bayas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121355
+    m_Localized: "No quedan bayas hasta ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121356
+    m_Localized: "E: regalonear a {0} \xB7 F: su ficha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121357
+    m_Localized: "E: llevar a {0} a la cl\xEDnica \xB7 F: su ficha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121358
+    m_Localized: "E: dar comida a {0} \xB7 F: su ficha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121359
+    m_Localized: "E: dar agua a {0} \xB7 F: su ficha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121360
+    m_Localized: "E: limpiar el recinto de {0} \xB7 F: su ficha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121361
+    m_Localized: "E: jugar con {0} \xB7 F: su ficha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121362
+    m_Localized: 'E: limpiar el recinto'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121363
+    m_Localized: 'E: llevar a {0} a su recinto'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121364
+    m_Localized: 'E: ir al bosque'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148794456121365
+    m_Localized: "puta,puto,hijodeputa,mierda,culo,pene,verga,weon,hueon,maricon*,maraca,cabron,pendejo,co\xF1o,sexo,nazi,hitler,violad*,fuck*,shit,bitch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1154267754405888
+    m_Localized: "Cr\xEDa: crece ma\xF1ana"
     m_Metadata:
       m_Items: []
   references:

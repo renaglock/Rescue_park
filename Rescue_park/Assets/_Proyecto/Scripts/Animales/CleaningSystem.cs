@@ -24,6 +24,9 @@ namespace RescueRanch.Animals
 
         public bool IsDirty(int enclosureId) => PoopsIn(enclosureId) >= _settings.dirtyFromPoops;
 
+        /// Qué tan limpio está, de 100 a 0: 50 es justo cuando empieza a estar sucio.
+        public float Cleanliness(int enclosureId) => Math.Max(0f, 100f - 50f * PoopsIn(enclosureId) / Math.Max(1, _settings.dirtyFromPoops));
+
         public void Advance(IReadOnlyList<AnimalState> animals, float days)
         {
             // for y no foreach: se llama en cada cuadro, y el foreach sobre la interfaz crea un enumerador nuevo cada vez.

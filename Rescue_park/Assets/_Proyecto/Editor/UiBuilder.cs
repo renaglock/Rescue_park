@@ -59,6 +59,18 @@ namespace RescueRanch.EditorTools
             return dialog;
         }
 
+        /// La ventana del nombre, encima de la ficha y debajo de los diálogos.
+        public static RescueRanch.Game.AnimalNaming Naming(Transform parent, PanelSettings settings, UnityEngine.InputSystem.InputActionAsset controls, RescueRanch.View.ArtLibrary art,
+            out UIDocument document)
+        {
+            document = Document(parent, settings, "Nombre.uxml", 16);
+            var naming = document.gameObject.AddComponent<RescueRanch.Game.AnimalNaming>();
+            SceneParts.Set(naming, "_view", document.gameObject.AddComponent<NameView>());
+            SceneParts.Set(naming, "_controls", controls);
+            SceneParts.Set(naming, "_art", art);
+            return naming;
+        }
+
         /// El ScreenLayoutView que pasa los documentos a la versión de PC o de móvil, y el clic de sus botones.
         public static void Layout(GameObject host, PanelSettings settings, RescueRanch.Audio.SoundPlayer sounds, params UIDocument[] documents)
         {

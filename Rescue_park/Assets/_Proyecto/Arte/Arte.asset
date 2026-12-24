@@ -686,6 +686,11 @@ MonoBehaviour:
     - moneda
     - sol
     - luna
+    - burbuja_comida
+    - burbuja_agua
+    - burbuja_juego
+    - burbuja_limpieza
+    - burbuja_enfermo
     sprites:
     - {fileID: -1666580781, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
     - {fileID: -115001800, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
@@ -695,6 +700,11 @@ MonoBehaviour:
     - {fileID: 1702894632, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
     - {fileID: -752991829, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
     - {fileID: 1217556898, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: -324988864, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: -1354932017, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: -359233903, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: -702449997, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
+    - {fileID: -306953559, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
   - name: efectos/polvo_brillo
     frames:
     - polvo0

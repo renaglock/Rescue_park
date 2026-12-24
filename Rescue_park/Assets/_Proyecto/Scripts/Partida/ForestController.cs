@@ -31,6 +31,7 @@ namespace RescueRanch.Game
         [SerializeField] private HudView _hud;
         [SerializeField] private FieldView _field;
         [SerializeField] private DialogPlayer _dialog;
+        [SerializeField] private AnimalNaming _naming;
         [SerializeField] private float _interactDistance = 1.4f;
         [Tooltip("GDD: de 2 a 3 segundos para soltar la red sin asustarlo")]
         [SerializeField] private float _holdSeconds = 2.5f;
@@ -115,7 +116,7 @@ namespace RescueRanch.Game
         private void Update()
         {
             var root = GameRoot.Instance;
-            if (_dialog.IsOpen || (root != null && root.IsLoading)) return;
+            if (_dialog.IsOpen || _naming.IsOpen || (root != null && root.IsLoading)) return;
             Session.Tick(Time.deltaTime);
             if (_dayChanged) StartNewDay();
             if (_pause.WasPressedThisFrame())
@@ -176,13 +177,13 @@ namespace RescueRanch.Game
             {
                 ShowPrompt("campo_red");
                 var done = _hold.Advance(_interact.IsPressed(), Time.deltaTime);
-                _field.SetProgress(done ? 1f : _hold.Progress);
+                _hud.SetProgress(done ? 1f : _hold.Progress);
                 if (done) Help(player);
                 return;
             }
 
             ShowPrompt(site.type == RescueType.Storm ? "campo_tormenta" : "campo_basura", site.progress, site.goal);
-            _field.SetProgress((float)site.progress / site.goal);
+            _hud.SetProgress((float)site.progress / site.goal);
             if (_interact.WasPressedThisFrame()) Help(player);
         }
 
@@ -207,14 +208,15 @@ namespace RescueRanch.Game
                 _mapView.OpenPassage();
             }
 
-            if (view.Site.mission != 0) _dialog.Play(Session.Missions.Get(view.Site.mission).FreeStory, animal.name);
-            else _hud.ShowNotice(RescueTexts.Get("soltar", view.Site) + " " + Texts.Get("rescate_nombre", animal.name));
+            // GDD: al terminar se abre la ventana del nombre, con uno ya escrito que se acepta con un toque.
+            if (view.Site.mission != 0) _dialog.Play(Session.Missions.Get(view.Site.mission).FreeStory, animal.name, () => _naming.Open(animal, Session, true));
+            else _naming.Open(animal, Session, true, () => _hud.ShowNotice(RescueTexts.Get("soltar", view.Site) + " " + Texts.Get("rescate_nombre", animal.name)));
         }
 
         private void Explore(Vector2 player)
         {
             _hold.Reset();
-            _field.SetProgress(-1f);
+            _hud.SetProgress(-1f);
             var forage = _forage.Nearest(player, _interactDistance);
             if (forage != null)
             {
@@ -246,8 +248,8 @@ namespace RescueRanch.Game
         {
             if (_prompt == (key, a, b)) return;
             _prompt = (key, a, b);
-            _field.SetPrompt(key.Length == 0 ? "" : Texts.Get(key, a, b));
-            if (key.Length == 0) _field.SetProgress(-1f);
+            _hud.SetPrompt(key.Length == 0 ? "" : Texts.Get(key, a, b));
+            if (key.Length == 0) _hud.SetProgress(-1f);
         }
 
         private void BackToMenu()

@@ -1,12 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <!-- Lo que se agrega al HUD en el bosque y la selva: la mochila y el letrero de lo que se puede hacer. -->
+    <!-- Lo que se agrega al HUD en el bosque y la selva: la mochila. -->
     <ui:VisualElement name="raiz" class="pantalla" picking-mode="Ignore">
         <ui:VisualElement name="mochila" class="papel mochila fila" picking-mode="Ignore" />
-        <ui:VisualElement name="letrero" class="papel letrero oculto" picking-mode="Ignore">
-            <ui:Label name="letrero-texto" class="letrero-texto" />
-            <ui:VisualElement name="letrero-barra" class="barra letrero-barra oculto" picking-mode="Ignore">
-                <ui:VisualElement name="letrero-relleno" class="barra-relleno" picking-mode="Ignore" />
-            </ui:VisualElement>
-        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

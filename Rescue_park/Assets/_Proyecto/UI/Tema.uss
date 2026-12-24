@@ -945,3 +945,290 @@ Label {
 .movil .letrero-texto {
     font-size: 18px;
 }
+
+/* ---------- Ficha del animal y su nombre (Ficha y FichaMovil) ---------- */
+
+.ficha {
+    position: absolute;
+    left: 170px;
+    top: 44px;
+    right: 170px;
+    bottom: 44px;
+    padding: 20px 24px;
+}
+
+.ficha-cabeza {
+    flex-shrink: 0;
+    align-items: flex-start;
+}
+
+.retrato {
+    width: 150px;
+    height: 150px;
+    margin-right: 20px;
+    flex-shrink: 0;
+    background-color: #CFE0A0;
+    border-width: 3px;
+    border-color: #7A4E2E;
+    border-radius: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.retrato-chico {
+    width: 84px;
+    height: 84px;
+}
+
+.ficha-datos {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.ficha-datos > .fila {
+    margin-bottom: 8px;
+}
+
+.ficha-nombre {
+    margin-right: 14px;
+}
+
+.boton-chico {
+    height: 48px;
+    padding: 0 16px;
+    font-size: 20px;
+    -unity-text-align: middle-center;
+}
+
+.ficha-chip {
+    padding: 4px 10px;
+    margin-right: 8px;
+    background-color: #EFE2C4;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.ficha-Male {
+    background-color: #E3ECF7;
+    color: #244B78;
+}
+
+.ficha-Female {
+    background-color: #F5E3EC;
+    color: #7A2C55;
+}
+
+.ficha-Happy {
+    background-color: #DDEBC4;
+    color: #2B5627;
+}
+
+.ficha-Normal {
+    background-color: #F6DFA8;
+    color: #6E4510;
+}
+
+.ficha-Sad {
+    background-color: #E8E0EE;
+    color: #4A2F66;
+}
+
+.ficha-Sick {
+    background-color: #F6DCD3;
+    color: #A2462F;
+}
+
+.ficha-personalidad {
+    background-color: #E9DDF4;
+    color: #4A2F66;
+}
+
+.ficha-efecto {
+    flex-shrink: 1;
+}
+
+.ficha-cuerpo {
+    flex-grow: 1;
+    flex-direction: row;
+    margin: 12px -7px;
+}
+
+.ficha-col {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0 7px;
+}
+
+.ficha-seccion {
+    margin-top: 14px;
+}
+
+.ficha-barra {
+    margin-top: 6px;
+}
+
+.ficha-barra .barra {
+    height: 12px;
+}
+
+.ficha-barra-nombre {
+    width: 110px;
+}
+
+.ficha-barra-valor {
+    width: 44px;
+    -unity-text-align: middle-right;
+    -unity-font-style: bold;
+}
+
+.barra-baja {
+    background-color: #B0503C;
+}
+
+.ficha-consejo {
+    margin-top: auto;
+    padding: 8px 12px;
+    background-color: #FFF7E4;
+    border-width: 2px;
+    border-color: #C9902B;
+    border-radius: 6px;
+}
+
+.ficha-cuidar {
+    flex-shrink: 0;
+    align-self: flex-end;
+    -unity-text-align: middle-center;
+}
+
+.boton:focus {
+    border-color: #C9902B;
+}
+
+.ventana-nombre {
+    position: absolute;
+    left: 330px;
+    right: 330px;
+    top: 150px;
+    padding: 20px 24px;
+}
+
+.nombre-fila {
+    margin: 10px 0;
+    flex-wrap: wrap;
+}
+
+.nombre-campo {
+    flex-grow: 1;
+}
+
+.nombre-mensaje {
+    min-height: 24px;
+}
+
+.campo-texto {
+    width: 300px;
+    margin: 0 10px 0 0;
+    font-size: 29px;
+}
+
+.campo-texto > .unity-base-text-field__input {
+    height: 52px;
+    padding: 0 12px;
+    background-color: #FFFDF6;
+    border-width: 3px;
+    border-color: #3F7D3A;
+    border-radius: 6px;
+    color: #3B2A2E;
+}
+
+.idea {
+    height: 48px;
+    padding: 0 14px;
+    margin-right: 8px;
+    font-size: 18px;
+    -unity-text-align: middle-center;
+}
+
+.nombre-botones {
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.nombre-botones > .boton {
+    margin-left: 10px;
+}
+
+.movil .ficha {
+    left: 10px;
+    top: 6px;
+    right: 10px;
+    bottom: 6px;
+    padding: 8px 12px;
+    font-size: 15px;
+}
+
+.movil .ficha Label {
+    margin: 0 0 3px 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.movil .ficha .ficha-nombre {
+    margin-right: 14px;
+}
+
+.movil .ficha .ficha-chip {
+    margin: 0 5px 0 0;
+    padding: 2px 7px;
+}
+
+.movil .ficha-barra {
+    flex-shrink: 0;
+    min-height: 19px;
+}
+
+.movil .ficha-cuidar {
+    position: absolute;
+    top: 8px;
+    right: 116px;
+    height: 48px;
+    padding: 0 14px;
+    font-size: 20px;
+}
+
+.movil .ficha .retrato {
+    width: 84px;
+    height: 84px;
+    margin-right: 12px;
+}
+
+.movil .ficha-datos > .fila {
+    margin-bottom: 3px;
+}
+
+.movil .ficha-cuerpo {
+    margin: 4px -4px;
+}
+
+.movil .ficha-col {
+    margin: 0 4px;
+    padding: 5px 10px;
+}
+
+.movil .ficha-seccion {
+    margin-top: 4px;
+}
+
+.movil .ficha-consejo {
+    padding: 4px 8px;
+}
+
+.movil .ventana-nombre {
+    left: 90px;
+    right: 90px;
+    top: 14px;
+    padding: 10px 16px;
+}
+
+.movil .nombre-fila {
+    margin: 5px 0;
+}

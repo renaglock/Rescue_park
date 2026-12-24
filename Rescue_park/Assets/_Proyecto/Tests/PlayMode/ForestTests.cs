@@ -93,6 +93,13 @@ namespace RescueRanch.Tests
             yield return new WaitForSeconds(0.5f);
             yield return Captures.Take(Task, "05_copito_libre");
             yield return SkipDialog();
+            yield return new WaitForSeconds(0.3f);
+            yield return Captures.Take(Task, "05b_nombre");
+            time = root.Session.Clock.SecondsIntoDay;
+            yield return Name("");
+            Assert.IsTrue(Object.FindAnyObjectByType<AnimalNaming>().IsOpen, "Sin nombre no se cierra");
+            Assert.AreEqual(time, root.Session.Clock.SecondsIntoDay, "Mientras se elige, el día espera");
+            yield return Name("Copito");
 
             MovePlayer(Entrance(forest) + Vector2.right * 0.5f);
             yield return null;
@@ -133,7 +140,7 @@ namespace RescueRanch.Tests
             MovePlayer((Vector2)bush.transform.position + Vector2.down * 0.5f);
             yield return null;
             yield return null;
-            Assert.AreEqual(Texts.Get("campo_recoger_Berry"), Object.FindAnyObjectByType<FieldView>().Prompt);
+            Assert.AreEqual(Texts.Get("campo_recoger_Berry"), Object.FindAnyObjectByType<HudView>().Prompt);
             yield return new WaitForSeconds(0.8f);
             yield return Captures.Take(Task, "10_recolectar");
             yield return Tap();
@@ -145,6 +152,8 @@ namespace RescueRanch.Tests
             yield return FreeByTapping(forest, 2, 5);
             Assert.AreEqual("Placa", session.Rescues.Boxed.name);
             yield return SkipDialog();
+            yield return Name("Don Pan");
+            Assert.AreEqual("Don Pan", session.Rescues.Boxed.name);
 
             // Con la caja ocupada, el del día espera; en el Editor, la salida lo aloja ahí mismo.
             var daily = forest.Sites.FirstOrDefault(s => s.Site.mission == 0);
@@ -152,7 +161,7 @@ namespace RescueRanch.Tests
             {
                 MovePlayer(daily.transform.position);
                 yield return new WaitForSeconds(1f);
-                Assert.AreEqual(Texts.Get("campo_caja_ocupada"), Object.FindAnyObjectByType<FieldView>().Prompt);
+                Assert.AreEqual(Texts.Get("campo_caja_ocupada"), Object.FindAnyObjectByType<HudView>().Prompt);
                 yield return Captures.Take(Task, "12_caja_ocupada");
             }
 
@@ -166,6 +175,7 @@ namespace RescueRanch.Tests
             yield return FreeByTapping(forest, 3, 3);
             Assert.IsTrue(session.Rescues.PassageOpen(Zone.Forest));
             yield return SkipDialog();
+            yield return Name("Maqui");
             MovePlayer(new Vector2(greenhouse.x + 0.5f, greenhouse.y + 0.3f));
             yield return new WaitForSeconds(1f);
             yield return Captures.Take(Task, "14_invernadero");
@@ -250,6 +260,13 @@ namespace RescueRanch.Tests
             yield return null;
             yield return null;
             Assert.IsFalse(dialog.IsOpen);
+        }
+
+        // Escribe un nombre en la ventana y lo guarda.
+        private static IEnumerator Name(string name)
+        {
+            Object.FindAnyObjectByType<AnimalNaming>().Accept(name);
+            yield return null;
         }
 
         private IEnumerator Tap()

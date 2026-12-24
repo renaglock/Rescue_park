@@ -21,21 +21,36 @@ namespace RescueRanch.Game
         /// Alguno fue a la clínica o volvió de ella.
         public event Action ClinicChanged;
 
-        /// Cuida al animal llenando su barra más baja (comida, agua o juego); un animal enfermo necesita la clínica.
+        /// Lo que el animal pide ahora con su burbuja.
+        public AnimalNeed NeedOf(AnimalState animal)
+        {
+            if (animal == null) throw new ArgumentNullException(nameof(animal));
+            return NeedsRules.MostUrgent(animal, _cleaning.IsDirty(animal.enclosureId), _content.Animals);
+        }
+
+        /// Le da lo que pide; si no pide nada, llena su barra más baja. Un animal enfermo necesita la clínica.
         public CareKind Give(AnimalState animal, float amount)
         {
             if (animal == null) throw new ArgumentNullException(nameof(animal));
-            var kind = Next(animal);
+            var kind = Next(animal, NeedOf(animal));
             if (kind == CareKind.Food) NeedsRules.Feed(animal, amount);
             else if (kind == CareKind.Water) NeedsRules.GiveWater(animal, amount);
             else if (kind == CareKind.Play) NeedsRules.Play(animal, amount, _content.Animals);
+            else if (kind == CareKind.Clean) _cleaning.Shovel(animal.enclosureId);
             return kind;
         }
 
-        // Lo que le toca ahora: la clínica si está enfermo o, si no, su barra más baja.
-        private static CareKind Next(AnimalState animal)
+        private static CareKind Next(AnimalState animal, AnimalNeed need)
         {
-            if (animal.isSick) return CareKind.NeedsClinic;
+            switch (need)
+            {
+                case AnimalNeed.Sick: return CareKind.NeedsClinic;
+                case AnimalNeed.Food: return CareKind.Food;
+                case AnimalNeed.Water: return CareKind.Water;
+                case AnimalNeed.Clean: return CareKind.Clean;
+                case AnimalNeed.Play: return CareKind.Play;
+            }
+
             if (animal.food <= animal.water && animal.food <= animal.fun) return CareKind.Food;
             return animal.water <= animal.fun ? CareKind.Water : CareKind.Play;
         }
@@ -49,12 +64,14 @@ namespace RescueRanch.Game
             return true;
         }
 
-        /// La felicidad del animal con su recinto de ahora.
+        /// La felicidad del animal con su recinto y su compañía de ahora.
         public float Happiness(AnimalState animal)
         {
             if (animal == null) throw new ArgumentNullException(nameof(animal));
             var inside = _enclosures.Of(animal.enclosureId).Select(p => p.Item.Id);
-            return NeedsRules.Happiness(animal, _cleaning.IsDirty(animal.enclosureId), NeedsRules.HasFavoriteDecoration(animal, inside), _content.Animals);
+            var happiness = NeedsRules.Happiness(animal, _cleaning.IsDirty(animal.enclosureId), NeedsRules.HasFavoriteDecoration(animal, inside), _content.Animals);
+            var hasCompany = _animals.Any(a => a != animal && a.enclosureId == animal.enclosureId && a.speciesId == animal.speciesId);
+            return TraitRules.Happiness(_content.Species(animal.speciesId), happiness, hasCompany, _content.Animals);
         }
 
         /// Feliz, normal, triste o enfermo.

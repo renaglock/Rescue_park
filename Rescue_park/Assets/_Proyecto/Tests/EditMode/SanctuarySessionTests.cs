@@ -8,6 +8,7 @@ using RescueRanch.Missions;
 using RescueRanch.Neighbors;
 using RescueRanch.Sanctuary;
 using RescueRanch.Saving;
+using RescueRanch.UI;
 using UnityEngine;
 
 namespace RescueRanch.Tests
@@ -217,6 +218,62 @@ namespace RescueRanch.Tests
             copito.isSick = true;
             Assert.AreEqual(CareKind.NeedsClinic, session.Care.Give(copito, 40f));
         }
+
+        [Test]
+        public void Care_GivesWhatTheBubbleAsksFor()
+        {
+            var session = NewGame();
+            var copito = session.Animals[0];
+            (copito.food, copito.water, copito.fun) = (80f, 80f, 60f);
+            session.Cleaning.SetPoops(copito.enclosureId, _content.Animals.dirtyFromPoops);
+            Assert.AreEqual(AnimalNeed.Clean, session.Care.NeedOf(copito));
+            Assert.AreEqual(CareKind.Clean, session.Care.Give(copito, 40f));
+            Assert.AreEqual(_content.Animals.dirtyFromPoops - 1, session.Cleaning.PoopsIn(copito.enclosureId));
+            Assert.AreEqual(AnimalNeed.None, session.Care.NeedOf(copito));
+            Assert.AreEqual(CareKind.Play, session.Care.Give(copito, 40f), "Si no pide nada, su barra más baja");
+            copito.fun = 20f;
+            Assert.AreEqual(AnimalNeed.Play, session.Care.NeedOf(copito));
+        }
+
+        [Test]
+        public void AnimalCard_ShowsTheAnimalAsItIsNow()
+        {
+            var session = NewGame();
+            var copito = session.Animals[0];
+            (copito.food, copito.weightKg, copito.sex) = (10f, 1.84f, Sex.Male);
+            var card = AnimalCardModel.From(copito, session);
+            Assert.AreEqual((copito.name, "especie_Conejo", "1,8 kg"), (card.Name, card.SpeciesKey, card.Weight));
+            Assert.AreEqual(("ficha_consejo_Food", "ficha_cuidar_Food", "rasgo_Conejo"), (card.AdviceKey, card.CareKey, card.TraitKey));
+            CollectionAssert.AreEqual(new[] { "barra_comida", "barra_agua", "barra_diversion", "barra_limpieza" }, card.Bars.Select(b => b.Key));
+            Assert.AreEqual(10f, card.Bars[0].Value);
+            Assert.IsEmpty(card.Mates);
+        }
+
+        [Test]
+        public void AnimalCard_NamesFourMatesAndCountsTheRest()
+        {
+            var data = NewGame().Capture();
+            for (var i = 0; i < 6; i++) data.animals.Add(new AnimalState { id = 50 + i, name = "Amigo " + i, speciesId = "Conejo" });
+            var session = SanctuarySession.Load(_content, data);
+            foreach (var animal in session.Animals) animal.enclosureId = session.Animals[0].enclosureId;
+            var card = AnimalCardModel.From(session.Animals[0], session);
+            Assert.AreEqual((4, 2), (card.Mates.Count, card.OtherMates));
+            Assert.IsFalse(card.Mates.Contains(card.Name));
+        }
+
+        [Test]
+        public void AnimalCard_ACapybaraAlone_IsSad()
+        {
+            var session = NewGame();
+            var animal = session.Animals[0];
+            (animal.speciesId, animal.food, animal.water, animal.fun) = ("Capibara", 100f, 100f, 100f);
+            Assert.AreEqual(Mood.Sad, AnimalCardModel.From(animal, session).Mood, "Su rasgo dice que se pone triste en soledad");
+        }
+
+        [TestCase(0.29f, "0,29 kg")]
+        [TestCase(1.84f, "1,8 kg")]
+        [TestCase(260f, "260 kg")]
+        public void AnimalCard_WeightKeepsTheDecimalsThatMatter(float kg, string expected) => Assert.AreEqual(expected, AnimalCardModel.WeightText(kg));
 
         [Test]
         public void LoadAtMidday_KeepsTheVisitorsFixedWhenTheParkOpened()

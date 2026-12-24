@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- La ventana del nombre (maqueta Ficha, "Cambiar nombre"). -->
+    <ui:VisualElement name="raiz" class="pantalla velo">
+        <ui:VisualElement class="papel ventana-nombre">
+            <ui:Label name="titulo" class="titulo" />
+            <ui:VisualElement class="fila nombre-fila">
+                <ui:VisualElement name="retrato" class="retrato retrato-chico" />
+                <ui:VisualElement class="nombre-campo">
+                    <ui:VisualElement class="fila">
+                        <ui:TextField name="nombre" class="campo-texto" />
+                        <ui:Label name="cuenta" class="t-sec" />
+                    </ui:VisualElement>
+                    <ui:Label name="mensaje" class="gasto nombre-mensaje" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="@nombre_ideas" class="negrita" />
+            <ui:VisualElement class="fila nombre-fila">
+                <ui:VisualElement name="ideas" class="fila" />
+                <ui:Button name="otras" text="@nombre_otras" class="boton idea" />
+            </ui:VisualElement>
+            <ui:Label text="@nombre_nota" class="t-sec chica" />
+            <ui:VisualElement class="fila nombre-botones">
+                <ui:Button name="cancelar" text="@nombre_cancelar" class="boton boton-chico" />
+                <ui:Button name="guardar" text="@nombre_guardar" class="boton boton-verde boton-chico" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

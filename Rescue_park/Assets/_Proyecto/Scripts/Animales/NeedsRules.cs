@@ -60,6 +60,17 @@ namespace RescueRanch.Animals
             animal.fun = Math.Min(Max, animal.fun + amount);
         }
 
+        /// Lo más urgente que le falta: la salud, lo que enferma (comida y agua), la limpieza y al final el juego.
+        public static AnimalNeed MostUrgent(AnimalState animal, bool enclosureDirty, AnimalSettings s)
+        {
+            if (animal == null) throw new ArgumentNullException(nameof(animal));
+            if (s == null) throw new ArgumentNullException(nameof(s));
+            if (animal.isSick) return AnimalNeed.Sick;
+            if (Math.Min(animal.food, animal.water) < s.needsHelpBelow) return animal.food <= animal.water ? AnimalNeed.Food : AnimalNeed.Water;
+            if (enclosureDirty) return AnimalNeed.Clean;
+            return animal.fun < s.needsHelpBelow ? AnimalNeed.Play : AnimalNeed.None;
+        }
+
         // Promedio de las 3 barras, menos el castigo si el recinto está sucio y más el extra por su decoración favorita.
         public static float Happiness(AnimalState animal, bool enclosureDirty, bool hasFavoriteDecoration, AnimalSettings s)
         {

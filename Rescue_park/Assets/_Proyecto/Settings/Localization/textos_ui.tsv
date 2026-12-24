@@ -23,7 +23,7 @@ hud_atractivo	Atractivo
 hud_menu	Menú
 aviso_dormir	Ya puedes dormir. La cama te espera.
 aviso_no_guardo	No se pudo guardar la partida. Revisa que haya espacio y vuelve a intentarlo.
-cama_temprano_1	Todavía hay sol. Copito te mira como diciendo: ¿y la pega?
+cama_temprano_1	Todavía hay sol. Bandida te mira como diciendo: ¿y la pega?
 cama_temprano_2	Es muy temprano para dormir. Hasta Bandida sigue despierta.
 cama_temprano_3	La almohada dice que no. Vuelve cuando salga la luna.
 recuento_titulo	Recuento del día {0}
@@ -68,7 +68,7 @@ evento_tranquilo	Un día tranquilo en el santuario.
 recuento_dato	Dato del día
 dato_bandida	Almuerzos de Rosa robados por Bandida:
 recuento_manana	Mañana
-manana_rosa	Rosa pasará temprano a ver cómo amaneció Copito.
+manana_rosa	Rosa pasará temprano a ver cómo amanecieron todos.
 manana_nivel	El parque amanece más grande: hay terreno nuevo.
 recuento_guardado	Partida guardada. Bandida no puede robársela.
 recuento_empezar	Empezar el día {0}
@@ -300,11 +300,11 @@ mision_1_letter_6	El sendero parte aquí abajo, en el letrero. Acércate y presi
 mision_1_find_1	Ahí está. Tranquilo, pequeño, venimos a ayudar. …Les hablo como a personas. Funciona.
 mision_1_find_2	Si tiras de golpe, se asusta y se enreda más. Suelta la red despacito, sin apuro.
 mision_1_free_1	¡Eso! Mira cómo te huele. Te está tomando la medida.
-mision_1_free_2	Le hace falta un nombre. Con ese pelo, yo diría {0}. Le queda.
+mision_1_free_2	Le hace falta un nombre. Con ese pelo, yo diría {0}. Pero tú decides.
 mision_1_free_3	Ya va en la caja de transporte. Volvamos por donde vinimos, que este señor necesita un techo.
 mision_1_home_1	Te traje un recinto pequeño, un comedero y un bebedero. Regalo de bienvenida. No llores.
 mision_1_home_2	Bienvenido a casa, {0}. Ya está remodelando. Buena señal.
-mision_1_home_3	Un animal feliz necesita cuatro cosas: comida, agua, juego y un recinto limpio. Acércate y presiona E para cuidarlo.
+mision_1_home_3	Un animal feliz necesita cuatro cosas: comida, agua, juego y un recinto limpio. Su burbuja te dice qué le falta: acércate y presiona E.
 mision_1_home_4	Cuando lleguen los visitantes, la entrada paga la comida, las cercas y el próximo rescate.
 mision_1_home_5	Así funciona esto: animales felices, visitantes contentos y más animales rescatados.
 mision_2_letter_1	Anoche oí chapoteos en la laguna del bosque y no me gustó el ruido. Te espero en el sendero cuando puedas. Trae guantes. P.D.: Si ves una ardilla con migas, es culpable.
@@ -324,9 +324,107 @@ mision_3_free_1	…No pensé que todavía estuviera en pie. Es un invernadero vi
 mision_3_free_2	¡Ahí! Una panda roja. Está empapada y temblando de miedo.
 mision_3_free_3	Bambú, claro. Muéstraselo despacito y no la mires fijo. Es tímida, se nota.
 mision_3_free_4	Mírala, tiritando como una brasa apagada. Le falta calor. ¿Y si le decimos {0}?
-mision_3_free_5	{0} necesita un recinto mediano con árboles y una plataforma alta para dormir.
+mision_3_free_5	Necesita un recinto mediano con árboles y una plataforma alta para dormir.
 mision_3_home_1	¿Eso es un panda rojo? Aquí no hay pandas rojos. Solo había en… ¿En el invernadero? ¿Todavía existe?
 mision_3_home_2	Esta es Elena, mi esposa. Nuestra última foto en la reserva, frente al gran invernadero.
 mision_3_home_3	Adentro era verano todo el año. Bambú, plantas de selva, pájaros de colores…
 mision_3_home_4	Perdona. Uno se pone sentimental a cierta edad. Y a otras edades también.
 mision_3_home_5	Del fondo del invernadero sale vapor tibio. Mañana vamos a ver de dónde viene.
+# Ficha del animal, su nombre y los letreros del parque
+sexo_Female	Hembra
+sexo_Male	Macho
+edad_adulto_Female	Adulta
+edad_adulto_Male	Adulto
+edad_cria	Cría: crece en {0} días
+edad_cria_manana	Cría: crece mañana
+estado_Happy	Feliz
+estado_Normal	Normal
+estado_Sad	Triste
+estado_Sick	Con malestar
+personalidad_Glutton_Female	Glotona
+personalidad_Glutton_Male	Glotón
+personalidad_Playful_Female	Juguetona
+personalidad_Playful_Male	Juguetón
+personalidad_Sleepy_Female	Dormilona
+personalidad_Sleepy_Male	Dormilón
+personalidad_Shy_Female	Tímida
+personalidad_Shy_Male	Tímido
+personalidad_Sociable_Female	Sociable
+personalidad_Sociable_Male	Sociable
+personalidad_Tidy_Female	Ordenada
+personalidad_Tidy_Male	Ordenado
+personalidad_Glutton	Le da hambre más rápido que al resto. Y al resto también se lo dice.
+personalidad_Playful	Se aburre rápido, pero jugar le llena el doble.
+personalidad_Sleepy	Duerme más horas, así que gasta menos comida, agua y ganas.
+personalidad_Shy	Con visitas en la cerca se aburre antes. Un arbusto o una roca lo arregla.
+personalidad_Sociable	Con alguien de su especie se aburre menos. En soledad, más.
+personalidad_Tidy	Ensucia la mitad. Rosa pide que Bandida tome nota.
+barra_comida	Comida
+barra_agua	Agua
+barra_diversion	Diversión
+barra_limpieza	Limpieza
+ficha_necesidades	Cómo está
+ficha_felicidad	Felicidad: {0} de 100
+ficha_rasgo	Su especie
+ficha_gusta	Le gusta
+ficha_vive_con	Vive con
+ficha_solo	Nadie más, por ahora.
+ficha_y_mas	{0} y {1} más
+ficha_favorita_si	{0}: ya hay en su recinto.
+ficha_favorita_no	{0}: ponlo en su recinto y estará más feliz.
+ficha_falta	Le falta en su recinto: {0}.
+ficha_renombrar	Cambiar nombre
+ficha_cerrar	Cerrar
+ficha_consejo_None	Está bien. Nada urgente que hacer.
+ficha_consejo_Sick	Se siente mal. Ana le ayuda en la clínica.
+ficha_consejo_Food	Tiene hambre. Dale de comer.
+ficha_consejo_Water	Tiene sed. Dale agua fresca.
+ficha_consejo_Clean	Su recinto está sucio. Hace falta la pala.
+ficha_consejo_Play	Se aburre. Juega un rato.
+ficha_cuidar_None	Regalonear
+ficha_cuidar_Sick	Llevar a la clínica
+ficha_cuidar_Food	Dar comida
+ficha_cuidar_Water	Dar agua
+ficha_cuidar_Clean	Limpiar el recinto
+ficha_cuidar_Play	Jugar
+rasgo_Conejo	Excava: necesita tierra blanda en su recinto.
+rasgo_Erizo	Sale de noche. En invierno hiberna y casi no come.
+rasgo_Ardilla	Esconde nueces en el pasto. De algunas se olvida.
+rasgo_Tortuga	Necesita un estanque y una roca al sol. En invierno hiberna.
+rasgo_Mapache	Lava su comida antes de comerla. Dos veces, si puede.
+rasgo_ZorroRojo	Es un gran cavador, sobre todo cuando se aburre.
+rasgo_Ciervo	Bota sus astas al final del invierno.
+rasgo_PandaRojo	Solo come bambú y duerme en una plataforma alta.
+rasgo_Tucan	Come fruta fresca todos los días.
+rasgo_Capibara	Se pone triste en soledad: necesita a otra de su especie.
+rasgo_Coati	Curiosea todo, en especial los basureros.
+rasgo_Perezoso	Le gusta la calma. Y repetirlo despacio.
+rasgo_Guacamayo	Cuando está feliz conversa con los visitantes.
+rasgo_MonoCapuchino	Tiene debilidad por los gorros ajenos.
+rasgo_Tapir	Necesita un charco de barro.
+rasgo_Okapi	Necesita vegetación densa para esconderse.
+nombre_titulo	Cambiar nombre
+nombre_titulo_nuevo	¿Cómo se va a llamar?
+nombre_ideas	Ideas
+nombre_otras	Otras ideas
+nombre_nota	De 1 a 12 letras, sin repetir el de otro animal. Lo puedes cambiar cuando quieras, gratis.
+nombre_guardar	Guardar nombre
+nombre_cancelar	Cancelar
+nombre_error_Empty	Escribe al menos una letra.
+nombre_error_TooLong	Es muy largo: caben 12 letras.
+nombre_error_Repeated	Ya hay alguien con ese nombre en el santuario.
+nombre_error_Rude	Ese nombre no. Bandida lo aprueba, Rosa no.
+parque_Sleep	E: dormir hasta mañana
+parque_Sleep_temprano	Tu cama. Se duerme desde las 20:00
+parque_Gather	E: recoger bayas
+parque_Gather_vacio	No quedan bayas hasta mañana
+parque_Care_None	E: regalonear a {0} · F: su ficha
+parque_Care_Sick	E: llevar a {0} a la clínica · F: su ficha
+parque_Care_Food	E: dar comida a {0} · F: su ficha
+parque_Care_Water	E: dar agua a {0} · F: su ficha
+parque_Care_Clean	E: limpiar el recinto de {0} · F: su ficha
+parque_Care_Play	E: jugar con {0} · F: su ficha
+parque_Shovel	E: limpiar el recinto
+parque_Box	E: llevar a {0} a su recinto
+parque_Forest	E: ir al bosque
+nombres_prohibidos	puta,puto,hijodeputa,mierda,culo,pene,verga,weon,hueon,maricon*,maraca,cabron,pendejo,coño,sexo,nazi,hitler,violad*,fuck*,shit,bitch

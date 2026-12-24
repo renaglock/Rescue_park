@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RescueRanch.Animals;
 using RescueRanch.Game;
@@ -34,13 +35,22 @@ namespace RescueRanch.View
         /// La vista del animal, o null si no se ve.
         public AnimalView ViewOf(AnimalState animal) => animal != null && _views.TryGetValue(animal, out var entry) ? entry.view : null;
 
-        /// El animal más cercano a ese punto, a distance casillas o menos; null si no hay.
-        public AnimalState Nearest(Vector2 point, float distance)
+        /// El animal más cercano a ese punto, a distance casillas o menos; null si no hay. needyFirst: antes, los que piden algo.
+        public AnimalState Nearest(Vector2 point, float distance, bool needyFirst = false)
+        {
+            if (needyFirst && Nearest(distance, v => v.Need != AnimalNeed.None ? Vector2.Distance(point, v.transform.position) : float.PositiveInfinity) is { } needy) return needy;
+            return Nearest(distance, v => Vector2.Distance(point, v.transform.position));
+        }
+
+        /// El animal dibujado en ese punto, contando su burbuja y con ese margen; null si no hay.
+        public AnimalState Touched(Vector2 point, float margin) => Nearest(margin, v => v.DistanceTo(point));
+
+        private AnimalState Nearest(float distance, Func<AnimalView, float> distanceTo)
         {
             AnimalState nearest = null;
             foreach (var pair in _views)
             {
-                var d = Vector2.Distance(point, pair.Value.view.transform.position);
+                var d = distanceTo(pair.Value.view);
                 if (d > distance) continue;
                 (nearest, distance) = (pair.Key, d);
             }
@@ -119,7 +129,7 @@ namespace RescueRanch.View
             var go = new GameObject($"Animal {animal.name}");
             go.transform.SetParent(transform, false);
             var view = go.AddComponent<AnimalView>();
-            view.Init(animal, _art, sheet, _feel, _sounds);
+            view.Init(animal, _art, sheet, _feel, _sounds, _session.Care.NeedOf);
             return view;
         }
     }

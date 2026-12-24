@@ -30,11 +30,18 @@
                 <ui:VisualElement name="icono-moneda" class="icono" picking-mode="Ignore" />
                 <ui:Label name="monedas" class="negrita grande" />
             </ui:VisualElement>
-            <ui:Button name="menu" text="@hud_menu" class="boton boton-menu" />
+            <ui:Button name="menu" focusable="false" text="@hud_menu" class="boton boton-menu" />
         </ui:VisualElement>
         <ui:VisualElement name="aviso" class="aviso fila oculto" picking-mode="Ignore">
             <ui:VisualElement name="icono-aviso" class="icono" picking-mode="Ignore" />
             <ui:Label name="aviso-texto" style="flex-shrink: 1;" />
+        </ui:VisualElement>
+        <!-- Lo que hace el botón de interactuar donde está el jugador. -->
+        <ui:VisualElement name="letrero" class="papel letrero oculto" picking-mode="Ignore">
+            <ui:Label name="letrero-texto" class="letrero-texto" />
+            <ui:VisualElement name="letrero-barra" class="barra letrero-barra oculto" picking-mode="Ignore">
+                <ui:VisualElement name="letrero-relleno" class="barra-relleno" picking-mode="Ignore" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

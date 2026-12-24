@@ -7,11 +7,11 @@ using RescueRanch.Playtest;
 using RescueRanch.Sanctuary;
 using RescueRanch.UI;
 using RescueRanch.View;
-using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.InputSystem;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using UnityEngine;
 
 namespace RescueRanch.Tests
 {
@@ -40,6 +40,90 @@ namespace RescueRanch.Tests
             Object.FindAnyObjectByType<PlayerMover>().transform.position = new Vector3(x, y);
             yield return new WaitForSecondsRealtime(1f);
             yield return Captures.Take(Task, name);
+        }
+
+        [UnityTest]
+        public IEnumerator AnimalCard_OpensWithItsButton_CaresAndRenames()
+        {
+            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Prueba.unity");
+            for (var i = 0; i < 5; i++) yield return null;
+            var pad = InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                var scene = Object.FindAnyObjectByType<SanctuaryController>();
+                var inspector = Object.FindAnyObjectByType<AnimalInspector>();
+                var animal = scene.Session.Animals.First(a => !a.isSick && a.speciesId == "PandaRojo");
+                (animal.food, animal.water) = (20f, 90f);
+                var view = Object.FindAnyObjectByType<AnimalsView>().ViewOf(animal);
+                Object.FindAnyObjectByType<PlayerMover>().transform.position = view.transform.position;
+                yield return new WaitForSeconds(0.8f);
+                yield return Captures.Take("ficha", "01_burbujas");
+                foreach (var other in scene.Session.Animals.Where(a => a.enclosureId == animal.enclosureId && a != animal)) (other.food, other.water, other.fun) = (90f, 90f, 90f);
+                Object.FindAnyObjectByType<PlayerMover>().transform.position = view.transform.position;
+                yield return null;
+                yield return null;
+                Assert.AreEqual(Texts.Get("parque_Care_Food", animal.name), Object.FindAnyObjectByType<HudView>().Prompt, "Primero el que pide algo");
+                InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.RightShoulder));
+                yield return null;
+                yield return null;
+                InputSystem.QueueStateEvent(pad, new GamepadState());
+                Assert.IsTrue(inspector.IsOpen, "El botón de la ficha la abre");
+                yield return Press(pad, new GamepadState().WithButton(GamepadButton.East));
+                Assert.IsFalse(inspector.IsOpen, "B la cierra");
+                yield return Press(pad, new GamepadState());
+                yield return Touch(view.transform.position + Vector3.up * 1.2f);
+                Assert.IsTrue(inspector.IsOpen, "Tocar al animal también la abre");
+                var time = scene.Session.Clock.SecondsIntoDay;
+                yield return new WaitForSeconds(0.3f);
+                Assert.AreEqual(time, scene.Session.Clock.SecondsIntoDay, "Mientras se lee, el día espera");
+                yield return Captures.Take("ficha", "02_ficha");
+                Click("cuidar");
+                Assert.Greater(animal.food, 20f, "Se cuida desde la ficha");
+                Click("renombrar");
+                yield return null;
+                yield return Captures.Take("ficha", "03_nombre");
+                Object.FindAnyObjectByType<AnimalNaming>().Accept("Wenceslao");
+                yield return null;
+                Assert.AreEqual("Wenceslao", animal.name);
+                Assert.IsTrue(inspector.IsOpen, "Vuelve a la ficha");
+                Click("renombrar");
+                yield return null;
+                yield return Press(pad, new GamepadState().WithButton(GamepadButton.East));
+                Assert.IsTrue(inspector.IsOpen, "Un paso atrás por vez: del nombre a la ficha");
+                Assert.IsFalse(Object.FindAnyObjectByType<AnimalNaming>().IsOpen);
+                yield return Press(pad, new GamepadState());
+                Click("cerrar");
+                yield return null;
+                yield return new WaitForSeconds(0.2f);
+                Assert.IsFalse(inspector.IsOpen);
+                Assert.Greater(scene.Session.Clock.SecondsIntoDay, time, "El día sigue");
+                StringAssert.Contains("Wenceslao", Object.FindAnyObjectByType<HudView>().Prompt, "El letrero ya dice el nombre nuevo");
+                Assert.IsTrue(scene.Controls.FindActionMap("Jugador").enabled);
+                Assert.IsFalse(scene.Controls.FindActionMap("Historia").enabled);
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(pad);
+            }
+        }
+
+        private static IEnumerator Touch(Vector3 world)
+        {
+            using var anyFocus = new InputWithoutFocus();
+            var mouse = InputSystem.AddDevice<Mouse>();
+            var screen = (Vector2)Camera.main.WorldToScreenPoint(world);
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = screen }.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left));
+            yield return null;
+            yield return null;
+            InputSystem.RemoveDevice(mouse);
+        }
+
+        private static void Click(string button)
+        {
+            var target = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Select(d => d.rootVisualElement.Q<Button>(button)).First(b => b != null);
+            using var submit = NavigationSubmitEvent.GetPooled();
+            submit.target = target;
+            target.SendEvent(submit);
         }
 
         [UnityTest]

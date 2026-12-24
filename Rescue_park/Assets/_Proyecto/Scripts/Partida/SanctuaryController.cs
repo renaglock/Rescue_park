@@ -26,6 +26,7 @@ namespace RescueRanch.Game
         [SerializeField] private SummaryView _summary;
         [SerializeField] private DayLightView _dayLight;
         [SerializeField] private ForestGate _gate;
+        [SerializeField] private AnimalInspector _inspector;
         [SerializeField] private Audio.SoundPlayer _sounds;
         [Tooltip("Solo en la escena de prueba; en el juego la música viene de Boot")]
         [SerializeField] private GameMusic _music;
@@ -37,6 +38,8 @@ namespace RescueRanch.Game
 
         private InputAction _interact, _pause;
         private int _coins;
+        // Lo que dice el letrero, para no volver a armar el texto en cada cuadro.
+        private (SanctuaryAction action, string name, AnimalNeed need, bool ready) _prompt;
 
         /// La partida: todos los sistemas y lo que hace el jugador.
         public SanctuarySession Session { get; private set; }
@@ -59,7 +62,7 @@ namespace RescueRanch.Game
         private void Awake()
         {
             if (_controls == null || _player == null || _animals == null || _bed == null || _berryBush == null || _ground == null || _objects == null || _visitors == null
-                || _hud == null || _summary == null || _dayLight == null || _gate == null)
+                || _hud == null || _summary == null || _dayLight == null || _gate == null || _inspector == null)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escenas del juego");
             var root = GameRoot.Instance;
             Session = root != null && root.Session != null ? root.Session : NewSession();
@@ -106,10 +109,13 @@ namespace RescueRanch.Game
 
         private void Update()
         {
-            // Mientras alguien habla, el día espera.
-            if (_gate.IsTalking) return;
+            // Mientras alguien habla o se lee una ficha, el día espera.
+            if (_gate.IsTalking || _inspector.IsOpen) return;
             Session.Tick(Time.deltaTime * TimeScale);
-            if (_interact.WasPressedThisFrame()) Interact();
+            var action = Nearby(out var animal, out var enclosureId);
+            if (CanWalk && _inspector.TryOpen(animal)) return;
+            if (_interact.WasPressedThisFrame()) Interact(action, animal, enclosureId);
+            ShowPrompt(action, animal, enclosureId);
             // Escape o Start: la acción Pausa es del mapa Jugador, que se apaga en el modo edición (ahí Escape sale de editar).
             if (_pause.WasPressedThisFrame()) BackToMenu();
             // El recuento se abre al despertar y se cierra con su botón o con E.
@@ -144,6 +150,7 @@ namespace RescueRanch.Game
             else if (view != null && kind == CareKind.Food) view.React("corazon", true);
             else if (view != null && kind == CareKind.Play) view.React("nota", false);
             else if (view != null && kind == CareKind.Water) view.React("gota", false);
+            else if (kind == CareKind.Clean && _sounds != null) _sounds.Play(Audio.Sfx.Pop);
             LastCare = $"{animal.name}: {kind}";
             return kind;
         }
@@ -164,7 +171,34 @@ namespace RescueRanch.Game
             if (GameRoot.Instance != null && !Session.SummaryOpen && !GameRoot.Instance.BackToMenu()) _hud.ShowNotice(Texts.Get("aviso_no_guardo"));
         }
 
-        private void Interact()
+        // En el modo edición y con el recuento abierto no se camina: ahí no se toca a los animales.
+        private bool CanWalk => !Session.SummaryOpen && !Session.Clock.IsPaused;
+
+        // Lo que haría el botón de interactuar donde está el jugador.
+        private SanctuaryAction Nearby(out AnimalState animal, out int enclosureId)
+        {
+            Vector2 player = _player.position;
+            animal = _animals.Nearest(player, _interactDistance, true);
+            enclosureId = Session.Grid.EnclosureAt(player);
+            return SanctuaryActions.Choose(_interactDistance, Vector2.Distance(player, _bed.position), Vector2.Distance(player, _berryBush.position),
+                animal != null ? 0f : float.PositiveInfinity, enclosureId, _gate.DistanceToBox(player), _gate.DistanceToSign(player));
+        }
+
+        private void ShowPrompt(SanctuaryAction action, AnimalState animal, int enclosureId)
+        {
+            if (!_hud.IsBound) return;
+            var name = action == SanctuaryAction.Care ? animal.name : action == SanctuaryAction.Box ? Session.Rescues.Boxed.name : null;
+            var need = action == SanctuaryAction.Care ? Session.Care.NeedOf(animal) : AnimalNeed.None;
+            var ready = action == SanctuaryAction.Sleep ? Session.CanSleepNow
+                : action == SanctuaryAction.Gather ? Session.Forage.Forest.Available(Inventory.Forage.Berry) > 0
+                : action != SanctuaryAction.Shovel || Session.Cleaning.PoopsIn(enclosureId) > 0;
+            if (_prompt == (action, name, need, ready)) return;
+            _prompt = (action, name, need, ready);
+            var key = SanctuaryActions.PromptKey(action, need, ready);
+            _hud.SetPrompt(key == null ? "" : Texts.Get(key, name));
+        }
+
+        private void Interact(SanctuaryAction action, AnimalState animal, int enclosureId)
         {
             if (Session.SummaryOpen)
             {
@@ -172,11 +206,6 @@ namespace RescueRanch.Game
                 return;
             }
 
-            Vector2 player = _player.position;
-            var animal = _animals.Nearest(player, _interactDistance);
-            var enclosureId = Session.Grid.EnclosureAt(player);
-            var action = SanctuaryActions.Choose(_interactDistance, Vector2.Distance(player, _bed.position), Vector2.Distance(player, _berryBush.position),
-                animal != null ? 0f : float.PositiveInfinity, enclosureId, _gate.DistanceToBox(player), _gate.DistanceToSign(player));
             switch (action)
             {
                 case SanctuaryAction.Sleep: Sleep(); break;

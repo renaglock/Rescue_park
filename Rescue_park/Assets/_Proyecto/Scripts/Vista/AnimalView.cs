@@ -1,11 +1,13 @@
+using System;
 using RescueRanch.Animals;
 using RescueRanch.Audio;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace RescueRanch.View
 {
     /// Dibuja a un animal con su sombra, ordenado por su Y. Pasea por su recinto (el conejo, a saltos), a veces se para a comer, y
-    /// al cuidarlo le sale un corazón, una nota o una gota. Enfermo se queda quieto con una burbuja que pide ayuda. Los tiempos salen de FeelSettings.
+    /// al cuidarlo le sale un corazón, una nota o una gota. Lo que necesita lo pide con una burbuja. Enfermo se queda quieto. Los tiempos salen de FeelSettings.
     public class AnimalView : MonoBehaviour
     {
         private const string Icons = "efectos/iconos";
@@ -28,6 +30,7 @@ namespace RescueRanch.View
         }
 
         private AnimalState _animal;
+        private Func<AnimalState, AnimalNeed> _needOf;
         private Sprite[] _idle, _walk, _eat, _happy;
         private bool _hops;
         private float _iconHeight;
@@ -43,9 +46,21 @@ namespace RescueRanch.View
         public string StateName => _state.ToString();
         public bool IconVisible => _icon != null && _icon.enabled;
 
-        /// Para los que se crean por código (AnimalsView): el animal, su hoja y los ajustes.
-        public void Init(AnimalState animal, ArtLibrary art, string sheet, FeelSettings feel, SoundPlayer sounds)
+        /// Lo que pide su burbuja ahora.
+        public AnimalNeed Need => _needOf == null || _animal == null ? AnimalNeed.None : _needOf(_animal);
+
+        /// A cuántas casillas está ese punto del dibujo del animal, de los pies a la punta de su burbuja.
+        public float DistanceTo(Vector2 point)
         {
+            var feet = (Vector2)transform.position;
+            var top = feet.y + _iconHeight + (_icon.enabled ? _icon.bounds.size.y : 0f);
+            return Vector2.Distance(point, new Vector2(feet.x, Mathf.Clamp(point.y, feet.y, top)));
+        }
+
+        /// Para los que se crean por código (AnimalsView): el animal, su hoja, los ajustes y quién sabe lo que necesita (null: no pide nada).
+        public void Init(AnimalState animal, ArtLibrary art, string sheet, FeelSettings feel, SoundPlayer sounds, Func<AnimalState, AnimalNeed> needOf = null)
+        {
+            _needOf = needOf;
             (_animal, _art, _sheet, _feel, _sounds) = (animal, art, sheet, feel, sounds);
             Build();
         }
@@ -130,19 +145,30 @@ namespace RescueRanch.View
             ShowIcon();
         }
 
-        // La reacción al cuidado sube y se apaga; si no hay, la burbuja del enfermo se queda fija.
+        // La reacción al cuidado sube y se apaga; si no hay, la burbuja de lo que necesita se queda fija.
         private void ShowIcon()
         {
             _iconAge += Time.deltaTime;
             var reacting = _iconAge < _feel.reactionSeconds;
-            _icon.enabled = reacting || IsSick;
+            var need = reacting ? AnimalNeed.None : Need;
+            _icon.enabled = reacting || need != AnimalNeed.None;
             if (!_icon.enabled) return;
             var (rise, alpha) = reacting ? Feel.Reaction(_iconAge, _feel.reactionSeconds, _feel.reactionRise) : (0f, 1f);
-            if (!reacting) _icon.sprite = _art.Get(Icons, "burbuja_corazon");
+            if (!reacting) _icon.sprite = _art.Get(Icons, BubbleOf(need));
             _icon.transform.localPosition = new Vector3(0f, _iconHeight + rise, 0f);
             _icon.color = new Color(1f, 1f, 1f, alpha);
             _icon.sortingOrder = SpriteSort.Overlay;
         }
+
+        private static string BubbleOf(AnimalNeed need) =>
+            need switch
+            {
+                AnimalNeed.Sick => "burbuja_enfermo",
+                AnimalNeed.Food => "burbuja_comida",
+                AnimalNeed.Water => "burbuja_agua",
+                AnimalNeed.Clean => "burbuja_limpieza",
+                _ => "burbuja_juego"
+            };
 
         private bool IsSick => _animal != null && _animal.isSick;
 
