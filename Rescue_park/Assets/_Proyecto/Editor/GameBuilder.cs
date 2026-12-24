@@ -10,7 +10,7 @@ namespace RescueRanch.EditorTools
 {
     /// Arma las versiones de prueba fuera del repo, en la carpeta Builds junto a la del repo. Primero
     /// construye el contenido de Addressables, que Localization usa para las tablas. En modo batch:
-    /// -executeMethod RescueRanch.EditorTools.GameBuilder.BuildWindows (o BuildWeb)
+    /// -buildTarget Win64 -executeMethod RescueRanch.EditorTools.GameBuilder.BuildWindows (o -buildTarget WebGL y BuildWeb)
     public static class GameBuilder
     {
         /// La carpeta de las builds: hermana de la carpeta del repo.
@@ -23,9 +23,20 @@ namespace RescueRanch.EditorTools
         [MenuItem("Rescue Ranch/Builds/Web")]
         public static void BuildWeb() => Build(BuildTarget.WebGL, Path.Combine(Root, "Web"), BuildOptions.None);
 
+        // Addressables arma los textos para la plataforma activa: con otra, la build sale sin ningún texto.
+        private static void ActivatePlatform(BuildTarget target)
+        {
+            if (EditorUserBuildSettings.activeBuildTarget == target) return;
+            // Unity no deja cambiar de plataforma en modo batch
+            if (Application.isBatchMode) throw new InvalidOperationException($"Agrega -buildTarget {(target == BuildTarget.WebGL ? "WebGL" : "Win64")} al comando");
+            if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildPipeline.GetBuildTargetGroup(target), target))
+                throw new InvalidOperationException($"No se pudo cambiar a {target}: revisa que su módulo esté instalado en Unity Hub");
+        }
+
         private static void Build(BuildTarget target, string path, BuildOptions options)
         {
             var started = DateTime.Now;
+            ActivatePlatform(target);
             AddressableAssetSettings.BuildPlayerContent(out var content);
             if (!string.IsNullOrEmpty(content.Error)) throw new InvalidOperationException($"Addressables: {content.Error}");
             var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();

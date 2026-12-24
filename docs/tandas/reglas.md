@@ -42,6 +42,11 @@ Comandos (`<unity>` es la ruta `unity` de `herramientas/rutas.local.json` y `<re
 # (sin Scripts/Prueba ni los MonoBehaviour). El informe HTML queda en Logs/cobertura/Report/index.html.
 "<unity>" -batchmode -projectPath "<repo>/Rescue_park" -runTests -testPlatform EditMode -testResults "<repo>/Rescue_park/Logs/tests-cov.xml" -logFile "<repo>/Rescue_park/Logs/tests-cov.log" -enableCodeCoverage -coverageResultsPath "<repo>/Rescue_park/Logs/cobertura" -coverageOptions "generateHtmlReport;assemblyFilters:+RescueRanch;pathFilters:-**/Scripts/Prueba/**"
 python herramientas/cobertura.py Rescue_park/Logs/cobertura
+
+# La build Web (unos 11 a 20 minutos, con el navegador cerrado: usa mucha memoria).
+"<unity>" -batchmode -quit -buildTarget WebGL -projectPath "<repo>/Rescue_park" -executeMethod RescueRanch.EditorTools.GameBuilder.BuildWeb -logFile "<repo>/Rescue_park/Logs/exec.log"
+# Unity recuerda la última plataforma: después hay que volver a Windows, y devolver con git los .meta de la música y los ajustes que cambió.
+"<unity>" -batchmode -quit -buildTarget Win64 -projectPath "<repo>/Rescue_park" -logFile "<repo>/Rescue_park/Logs/exec.log"
 ```
 
 ## Qué se puede y qué no

@@ -98,7 +98,7 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (23 dic) Un dibujo de 32 px achicado a 16 pierde el contorno y los letreros. Los objetos simples salen bien achicados por código; los árboles y los edificios se dibujan de nuevo al tamaño del ícono.
 - (23 dic) Las plantas se miran sobre el suelo de su mapa, no sobre un fondo cualquiera: el helecho tenía hojas del mismo verde que el pasto del bosque y solo se notó en la lámina del mapa armado.
 - (23 dic) Que una build termine sin errores no dice que funcione: la Web salió «bien» y sin ningún texto. Addressables arma los textos para la plataforma activa del editor, así que en modo batch va `-buildTarget WebGL`. Toda build se abre y se mira antes de darla por buena.
-- (23 dic) Una build Web cambia sola los `.meta` de la música (pasa a AAC), los ajustes de URP y `ProjectSettings`. Se devuelven con git antes del commit; Unity los vuelve a hacer cuando los necesita.
+- (23 dic) Una build Web cambia sola los `.meta` de la música (pasa a AAC), los ajustes de URP y `ProjectSettings`. Además Unity se queda en esa plataforma: después se abre una vez con `-buildTarget Win64` y lo demás se devuelve con git antes del commit.
 - (23 dic) Este PC tiene 16 GB: una build Web junto con el navegador y el juego abierto en una pestaña lo deja sin memoria, y se corta. Se arma sola, con lo demás cerrado.
 
 ## Lo que funcionó (repetirlo)

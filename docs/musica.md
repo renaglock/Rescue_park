@@ -119,7 +119,7 @@ La capa nueva entra la mañana después de subir de nivel, con un fundido de 8 s
 - Cada capa es un AudioSource con un clip del mismo largo. Todas parten con **PlayScheduled** en el mismo instante, así que nunca se desfasan, y los cambios de pista se programan para el comienzo del compás siguiente.
 - Todas las capas van al grupo Música del **AudioMixer**, que es el que mueve el volumen de Opciones. El volumen de cada capa se cambia en su AudioSource.
 - **En la versión Web** el mezclador solo permite cambiar el volumen de los grupos, por eso el diseño no depende de filtros ni efectos: todo se logra subiendo y bajando capas. Además, en Web un loop puede sonar con un salto en el punto de unión, así que hay que probar cada loop en esa versión ([Unity: audio en Web](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/webgl/develop/audio)).
-- **Lo que se midió en la Web** (22 de diciembre, en Edge): el salto era silencio de relleno, de hasta 23 milésimas de segundo por vuelta, porque la Web comprime en bloques de 1.024 muestras. Por eso cada loop mide un número entero de bloques, lo que mueve su final a lo más 12 milésimas.
+- **Lo que se midió en la Web** (22 de diciembre, en Edge): el salto era silencio de relleno, de hasta 23 milésimas de segundo por vuelta, porque la Web comprime en bloques de 1.024 muestras. Por eso cada loop mide un número entero de bloques, lo que mueve su final a lo más 12 milésimas. Medido de nuevo el 23 de diciembre: el largo ya calza justo, pero la Web silencia los primeros 10 ms de cada clip y corta el ataque de la primera nota en cada vuelta. Para quitarlo (semana 12), cada vuelta tendría que partir con otra fuente de audio y un trozo previo de la pista.
 
 ## Momentos musicales de la historia
 
