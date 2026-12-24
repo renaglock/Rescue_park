@@ -12,6 +12,8 @@ namespace RescueRanch.View
         public class Sheet
         {
             public string name;
+            [Tooltip("Lo que ocupa el dibujo del primer cuadro, en píxeles")]
+            public Vector2Int drawn;
             public string[] frames;
             public Sprite[] sprites;
         }
@@ -74,6 +76,9 @@ namespace RescueRanch.View
 
         /// Si existe la hoja.
         public bool Has(string sheet) => Lookup().sheets.ContainsKey(sheet);
+
+        /// Lo que ocupa el dibujo en su cuadro, en casillas: el lienzo de 32×32 suele tener aire.
+        public Vector2 DrawnSize(string sheet) => (Vector2)SheetOf(sheet).drawn / 16f;
 
         /// Si la hoja tiene la animación (las crías no tienen todas).
         public bool HasSequence(string sheet, string prefix) => Array.IndexOf(SheetOf(sheet).frames, prefix + 0) >= 0;

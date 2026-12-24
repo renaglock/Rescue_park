@@ -9,7 +9,6 @@ namespace RescueRanch.View
     public sealed class RescueSiteView : MonoBehaviour
     {
         private const float GoodbyeSeconds = 1.1f;
-        private const float LargeFrom = 32f;
 
         // Alrededor del animal, en casillas.
         private static readonly Vector2[] Around =
@@ -42,7 +41,7 @@ namespace RescueRanch.View
                 return;
             }
 
-            var large = art.Sequence(sheet, "frente_quieto")[0].rect.width >= LargeFrom;
+            var large = art.DrawnSize(sheet).x >= AnimalView.LargeFrom;
             var net = map.Prop("Red", art.Get(large ? "objetos/red_32" : "objetos/rescate", "red"), center, false);
             net.sortingOrder++; // encima del animal
             _pieces.Add(net);

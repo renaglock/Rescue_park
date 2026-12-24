@@ -121,6 +121,7 @@ namespace RescueRanch.EditorTools
             return new ArtLibrary.Sheet
             {
                 name = sheet.Name,
+                drawn = sheet.DrawnSize(),
                 frames = sheet.Frames.ToArray(),
                 sprites = sheet.Frames.Select(f => sprites.TryGetValue($"{prefix}_{f}", out var s) ? s : null).ToArray()
             };

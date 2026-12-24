@@ -178,13 +178,37 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void DrawnSize_LeavesOutTheEmptyMargins()
+        {
+            var sheet = PixelSheet.Parse("# hoja: prueba\n# cuadro: 4x4\n# columnas: 1\n# pivote: abajo\n# cuadros: a\n....\n.x..\n.xx.\n....", new Dictionary<char, Color32> { ['x'] = Color.white });
+            // El alto se cuenta desde el suelo del cuadro.
+            Assert.AreEqual(new Vector2Int(2, 3), sheet.DrawnSize());
+        }
+
+        [Test]
+        public void Species_AreAsTallAsTheGuideSays()
+        {
+            // docs/arte.md, "Escala": la persona mide 16 px.
+            int Height(string sheet) => _sheets.First(s => s.Name == sheet).DrawnSize().y;
+            var person = Height("personajes/visitante_1");
+            Assert.AreEqual(16, person);
+            foreach (var smaller in new[] { "panda_rojo", "mono_capuchino", "zorro", "coati", "perezoso", "mapache" }) Assert.Less(Height("animales/" + smaller), person, smaller);
+            foreach (var species in _sheets.Where(s => s.Name.StartsWith("animales/") && s.Name.EndsWith("_cria")))
+                Assert.Less(species.DrawnSize().y, Height(species.Name.Replace("_cria", "")), species.Name);
+        }
+
+        [Test]
         public void Library_HasEveryFrameAndTheSeasons()
         {
             var library = AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
             Assume.That(library, Is.Not.Null, "Corre Rescue Ranch > Generar arte");
             foreach (var sheet in _sheets)
-                foreach (var frame in sheet.Frames.Where(f => f != "-"))
-                    Assert.IsNotNull(library.Get(sheet.Name, frame), $"{sheet.Name} {frame}");
+            {
+                foreach (var frame in sheet.Frames.Where(f => f != "-")) Assert.IsNotNull(library.Get(sheet.Name, frame), $"{sheet.Name} {frame}");
+                // De aquí salen la distancia entre animales, la altura de la burbuja y las sombras.
+                Assert.AreEqual((Vector2)sheet.DrawnSize() / 16f, library.DrawnSize(sheet.Name), sheet.Name);
+            }
+
             Assert.AreEqual("tiles/suelo_otono", library.ForSeason("tiles/suelo", Core.Season.Autumn));
             Assert.AreEqual("tiles/suelo", library.ForSeason("tiles/suelo", Core.Season.Spring));
             Assert.AreEqual(4, library.Sequence("personajes/jugador", "abajo_camina").Length);

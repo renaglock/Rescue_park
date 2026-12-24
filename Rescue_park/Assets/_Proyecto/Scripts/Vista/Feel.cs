@@ -53,13 +53,6 @@ namespace RescueRanch.View
             return (SnapToPixel(rise * (1f - (1f - phase) * (1f - phase))), phase < 0.6f ? 1f : 1f - (phase - 0.6f) / 0.4f);
         }
 
-        /// Un punto al azar dentro del recinto, dejando media casilla de margen con la cerca.
-        public static Vector2 WanderTarget(Rect area, float randomX, float randomY)
-        {
-            var inner = new Rect(area.x + 0.5f, area.y + 0.5f, Mathf.Max(0f, area.width - 1f), Mathf.Max(0f, area.height - 1f));
-            return new Vector2(inner.x + inner.width * Mathf.Clamp01(randomX), inner.y + inner.height * Mathf.Clamp01(randomY));
-        }
-
         /// Redondea a 1/16 de casilla: así lo que se mueve no queda entre dos píxeles.
         public static float SnapToPixel(float value) => Mathf.Round(value * 16f) / 16f;
     }

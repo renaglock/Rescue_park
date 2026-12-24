@@ -47,21 +47,11 @@ Las estaciones no son colores nuevos: cambian unos caracteres por otros (`herram
 
 ## Escala
 
-Una casilla mide 16×16 px. La persona es la medida: 16 px de alto. Los animales chicos se agrandan para que se lean, y los grandes no pasan del doble de una persona. De frente, los animales van sentados o con la cabeza grande, para que se les lea la cara: por eso miden más que de lado.
+Una casilla mide 16×16 px. La persona es la medida: 16 px de alto. Los animales chicos se agrandan para que se lean, y los grandes no pasan del doble de una persona (la tabla de abajo tiene el alto de cada especie). De frente, los animales van sentados o con la cabeza grande, para que se les lea la cara: por eso miden más que de lado.
 
 | Qué | Cuadro | Cuerpo dentro del cuadro | De dónde sale |
 | --- | --- | --- | --- |
 | Jugador y visitantes | 16×24 | 10×16 | Medido en `personajes/jugador` |
-| Conejo (Copito) | 16×16 | 11×11 | Medido en `animales/copito` |
-| Erizo | 16×16 | erizo 14×11 de frente y 15×8 de lado | Medido en `animales/` |
-| Tortuga | 16×16 | tortuga 14×10 de frente y 16×10 de lado | Medido en `animales/` |
-| Ardilla y mapache | 16×16 | ardilla 15×13 de frente y 16×12 de lado; mapache 15×13 de frente y 16×12 de lado | Medido en `animales/` |
-| Tucán y guacamayo | 16×16 | tucan 12×14 de frente y 16×13 de lado; guacamayo 12×15 de frente y 15×14 de lado | Medido en `animales/` |
-| Zorro, coatí y panda rojo | 32×32 | zorro 23×24 de frente y 30×20 de lado; coati 21×23 de frente y 30×27 de lado; panda rojo 25×23 de frente y 31×20 de lado | Medido en `animales/` |
-| Capibara | 32×32 | capibara 22×23 de frente y 31×21 de lado | Medido en `animales/` |
-| Mono capuchino y perezoso | 32×32 | mono capuchino 23×26 de frente y 24×24 de lado; perezoso 20×24 de frente y 26×18 de lado | Medido en `animales/` |
-| Ciervo, tapir y okapi | 32×32 | ciervo 24×28 de frente y 31×31 de lado; tapir 22×24 de frente y 31×23 de lado; okapi 22×29 de frente y 31×31 de lado | Medido en `animales/` |
-| Crías | 16×16 | La mitad del alto del adulto, con la cabeza más grande | `animales/*_cria` |
 | Árbol | 32×32 | 29×30 | Medido en `objetos/arbol` |
 | Farol | 16×32 | 8×26 | Medido en `objetos/farol` |
 | Banca | 32×16 | 28×11 | Medido en `objetos/banca` |
@@ -70,6 +60,29 @@ Una casilla mide 16×16 px. La persona es la medida: 16 px de alto. Los animales
 | Baño y puesto de comida | 32×32 | Todo el ancho de su huella | Medido en `objetos/grandes_32` |
 | Comedero | 16×16 | 14×9 | Medido en `objetos/objetos` |
 | Íconos de reacción | 16×16 | 5 a 7 de lado | Medido en `efectos/iconos` |
+
+**Cada especie al lado de una persona** (tanda del 24 de diciembre). El lienzo sigue como dice la decisión 19; lo que cambia es cuánto ocupa el dibujo. Medidas en píxeles, ancho × alto, tomadas de `animales/`; «Frente a la persona» compara el alto de frente con sus 16 px.
+
+| Especie | Cuadro | De frente | De lado | Frente a la persona | Cría, de frente |
+| --- | --- | --- | --- | --- | --- |
+| Tortuga | 16×16 | 14×10 | 16×10 | 6 px más bajo | 10×7 |
+| Erizo | 16×16 | 14×11 | 15×8 | 5 px más bajo | 10×7 |
+| Conejo | 16×16 | 11×11 | 13×11 | 5 px más bajo | 8×8 |
+| Ardilla | 16×16 | 15×13 | 16×12 | 3 px más bajo | 11×8 |
+| Mapache | 16×16 | 15×13 | 16×12 | 3 px más bajo | 10×10 |
+| Tucán | 16×16 | 12×14 | 16×13 | 2 px más bajo | 10×8 |
+| Mono capuchino | 32×32 | 20×14 | 22×15 | 2 px más bajo | 12×10 |
+| Guacamayo | 16×16 | 12×15 | 15×14 | 1 px más bajo | 10×9 |
+| Zorro rojo | 32×32 | 20×15 | 27×16 | 1 px más bajo | 12×10 |
+| Panda rojo | 32×32 | 20×15 | 27×14 | 1 px más bajo | 12×10 |
+| Coatí | 32×32 | 19×15 | 26×22 con la cola | 1 px más bajo | 11×9 |
+| Perezoso | 32×32 | 16×15 | 23×15 | 1 px más bajo | 12×10 |
+| Capibara | 32×32 | 22×16 | 27×17 | Igual | 12×9 |
+| Tapir | 32×32 | 18×19 | 29×19 | 3 px más alto | 12×11 |
+| Ciervo | 32×32 | 24×28 con las astas | 31×31 | 12 px más alto | 12×13 |
+| Okapi | 32×32 | 22×29 | 31×31 | 13 px más alto | 12×13 |
+
+Las crías van siempre en 16×16, entre la mitad y dos tercios del alto del adulto y con la cabeza más grande. `ArtLibrary.DrawnSize` guarda estas medidas al generar el arte: de ahí salen la distancia entre animales, la altura de la burbuja y el tamaño de la sombra.
 
 ## Animación
 
@@ -112,7 +125,7 @@ Proporciones y colores de cada animal real, llevados a la paleta. Lo que hace re
 | Perezoso | Brazos largos con garras curvas, antifaz en los ojos y sonrisa; cuelga de las ramas | Gris café `p` `a` `b`, cara `c` `d`, antifaz `f` |
 | Guacamayo | Cola tan larga como el cuerpo, cara blanca sin plumas y pico curvo | Rojo `w` `t`, alas `C` y `k` `l`, cara `A` |
 | Mono capuchino | Gorro oscuro en la coronilla, cara y hombros claros, cola larga enroscada en la punta | Cuerpo `y` `x`, cara y hombros `d` `G` |
-| Tapir | Cuerpo pesado, trompa corta y orejas con borde blanco; la cría con rayas y manchas blancas | Gris oscuro `o` `p`, borde `A`, cría con rayas `A` sobre `f` |
+| Tapir | Cuerpo redondo y pesado, patas cortas, trompa corta que cae y orejas con borde blanco; la cría con rayas y manchas blancas | Café oscuro `9` `f` `a`, contorno `y`, borde `A`, cría con rayas `A` sobre `f` |
 | Okapi | Patas traseras con rayas blancas de cebra, cuello largo, cabeza clara y orejas grandes | Café chocolate `e` `f`, rayas `A`, cabeza `c` `d` |
 
 Las proporciones y los colores salen de cómo es cada animal de verdad. Antes de dibujar una especie se miran fotos de referencia en la web: se miran, no se copian.

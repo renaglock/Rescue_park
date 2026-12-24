@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: RescueRanch::RescueRanch.View.ArtLibrary
   _sheets:
   - name: animales/ardilla
+    drawn: {x: 15, y: 13}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -37,6 +38,7 @@ MonoBehaviour:
     - {fileID: 1940839065, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
     - {fileID: -498938708, guid: 8c1ddc3a689d44243845e5f20d5bcef4, type: 3}
   - name: animales/ardilla_cria
+    drawn: {x: 11, y: 8}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -52,6 +54,7 @@ MonoBehaviour:
     - {fileID: 26114451, guid: 2f22b391fa378ba488e0bf394aaa935b, type: 3}
     - {fileID: -1433175616, guid: 2f22b391fa378ba488e0bf394aaa935b, type: 3}
   - name: animales/capibara
+    drawn: {x: 20, y: 16}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -75,6 +78,7 @@ MonoBehaviour:
     - {fileID: 712547058, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
     - {fileID: 1853073820, guid: 6b226e6ac8d9dfd4ca1ad90b40f5e7e3, type: 3}
   - name: animales/capibara_cria
+    drawn: {x: 12, y: 8}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -90,6 +94,7 @@ MonoBehaviour:
     - {fileID: 1668777684, guid: 12480aad9b9835c419310f6a88c25a0f, type: 3}
     - {fileID: -258598573, guid: 12480aad9b9835c419310f6a88c25a0f, type: 3}
   - name: animales/ciervo
+    drawn: {x: 24, y: 28}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -113,6 +118,7 @@ MonoBehaviour:
     - {fileID: 1593653356, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
     - {fileID: -1788432233, guid: b561afbdd5e922b4185190dbfb5dbb88, type: 3}
   - name: animales/ciervo_cria
+    drawn: {x: 12, y: 13}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -128,6 +134,7 @@ MonoBehaviour:
     - {fileID: -523663137, guid: 806a412600b6f4b478df58608a17e4d8, type: 3}
     - {fileID: 2015009286, guid: 806a412600b6f4b478df58608a17e4d8, type: 3}
   - name: animales/coati
+    drawn: {x: 21, y: 15}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -151,6 +158,7 @@ MonoBehaviour:
     - {fileID: -1700838049, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
     - {fileID: -907104500, guid: 5c71c97ecccaeb7419555923dd976ffb, type: 3}
   - name: animales/coati_cria
+    drawn: {x: 13, y: 9}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -166,6 +174,7 @@ MonoBehaviour:
     - {fileID: -583183243, guid: a0b1e1e3cf0601146822952131bc7e63, type: 3}
     - {fileID: 1331849004, guid: a0b1e1e3cf0601146822952131bc7e63, type: 3}
   - name: animales/copito
+    drawn: {x: 11, y: 11}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -193,6 +202,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - name: animales/copito_cria
+    drawn: {x: 8, y: 8}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -208,6 +218,7 @@ MonoBehaviour:
     - {fileID: 1081316015, guid: 36ba1615cd7cc9247a3c9fef024fea4c, type: 3}
     - {fileID: -918566468, guid: 36ba1615cd7cc9247a3c9fef024fea4c, type: 3}
   - name: animales/erizo
+    drawn: {x: 14, y: 11}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -231,6 +242,7 @@ MonoBehaviour:
     - {fileID: 482959238, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
     - {fileID: -262551511, guid: 08a925f4ffca7ee43aaa088443d7b11a, type: 3}
   - name: animales/erizo_cria
+    drawn: {x: 10, y: 7}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -246,6 +258,7 @@ MonoBehaviour:
     - {fileID: -1089023590, guid: 6a0c2263e5d5fbd418d070909fc5a23a, type: 3}
     - {fileID: -1480518490, guid: 6a0c2263e5d5fbd418d070909fc5a23a, type: 3}
   - name: animales/erizo_tortuga
+    drawn: {x: 14, y: 6}
     frames:
     - erizo
     - tortuga
@@ -253,6 +266,7 @@ MonoBehaviour:
     - {fileID: 608594107, guid: 4278e5a06ab806141aa2fd3751cc9544, type: 3}
     - {fileID: -263527339, guid: 4278e5a06ab806141aa2fd3751cc9544, type: 3}
   - name: animales/guacamayo
+    drawn: {x: 12, y: 15}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -276,6 +290,7 @@ MonoBehaviour:
     - {fileID: -1933241318, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
     - {fileID: 544998653, guid: adaff49939303dc4fb1e9a74fbd08029, type: 3}
   - name: animales/guacamayo_cria
+    drawn: {x: 10, y: 9}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -291,6 +306,7 @@ MonoBehaviour:
     - {fileID: 1269187834, guid: abeceded9c06fc54998f3ac21725f004, type: 3}
     - {fileID: 1799125134, guid: abeceded9c06fc54998f3ac21725f004, type: 3}
   - name: animales/mapache
+    drawn: {x: 15, y: 13}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -314,6 +330,7 @@ MonoBehaviour:
     - {fileID: 326673718, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
     - {fileID: 1303528866, guid: db2162f30758fa14c8b0986cdb4e5e6f, type: 3}
   - name: animales/mapache_cria
+    drawn: {x: 10, y: 10}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -329,6 +346,7 @@ MonoBehaviour:
     - {fileID: 494109142, guid: db426de7f23c2584aa5fbd4d6fce0c62, type: 3}
     - {fileID: 1505114379, guid: db426de7f23c2584aa5fbd4d6fce0c62, type: 3}
   - name: animales/mono_capuchino
+    drawn: {x: 23, y: 14}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -352,6 +370,7 @@ MonoBehaviour:
     - {fileID: -593465788, guid: d705c0333003e234bb431cfce4571666, type: 3}
     - {fileID: 2010059232, guid: d705c0333003e234bb431cfce4571666, type: 3}
   - name: animales/mono_capuchino_cria
+    drawn: {x: 13, y: 10}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -367,6 +386,7 @@ MonoBehaviour:
     - {fileID: 2054480731, guid: 539e93c9538a93c418b0259dadc75550, type: 3}
     - {fileID: 151420669, guid: 539e93c9538a93c418b0259dadc75550, type: 3}
   - name: animales/okapi
+    drawn: {x: 22, y: 29}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -390,6 +410,7 @@ MonoBehaviour:
     - {fileID: -1078467636, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
     - {fileID: -22319977, guid: 5964c73fcb1ad984d93d931e75dfe8f3, type: 3}
   - name: animales/okapi_cria
+    drawn: {x: 12, y: 13}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -405,6 +426,7 @@ MonoBehaviour:
     - {fileID: -1988927533, guid: 9ffd870bd90feea428adf49e3b226e2c, type: 3}
     - {fileID: 362024862, guid: 9ffd870bd90feea428adf49e3b226e2c, type: 3}
   - name: animales/panda_rojo
+    drawn: {x: 20, y: 15}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -428,6 +450,7 @@ MonoBehaviour:
     - {fileID: -93422875, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
     - {fileID: -1433993344, guid: 26dedc9fc85857c4c826303273094e28, type: 3}
   - name: animales/panda_rojo_cria
+    drawn: {x: 14, y: 10}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -443,6 +466,7 @@ MonoBehaviour:
     - {fileID: 217587346, guid: 20e634803ed1fa243830af8a136042d4, type: 3}
     - {fileID: -82114244, guid: 20e634803ed1fa243830af8a136042d4, type: 3}
   - name: animales/perezoso
+    drawn: {x: 16, y: 15}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -466,6 +490,7 @@ MonoBehaviour:
     - {fileID: -363035932, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
     - {fileID: 2004823478, guid: d29f0b7f240133643873d6c1cf7072e1, type: 3}
   - name: animales/perezoso_cria
+    drawn: {x: 12, y: 10}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -481,6 +506,7 @@ MonoBehaviour:
     - {fileID: 1085000959, guid: 7384b4e2ec7f6484a800abac03cf3a4f, type: 3}
     - {fileID: -1339363532, guid: 7384b4e2ec7f6484a800abac03cf3a4f, type: 3}
   - name: animales/tapir
+    drawn: {x: 18, y: 19}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -504,6 +530,7 @@ MonoBehaviour:
     - {fileID: -1609902622, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
     - {fileID: 521482551, guid: ba452af31dabd40468ba3f4ba169fa03, type: 3}
   - name: animales/tapir_cria
+    drawn: {x: 12, y: 11}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -519,6 +546,7 @@ MonoBehaviour:
     - {fileID: 310733438, guid: 5d438c46370a5c242be639591d3af6f4, type: 3}
     - {fileID: 473194937, guid: 5d438c46370a5c242be639591d3af6f4, type: 3}
   - name: animales/tortuga
+    drawn: {x: 14, y: 10}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -542,6 +570,7 @@ MonoBehaviour:
     - {fileID: -1220409033, guid: 4935659e46123594cbeae027a2928c04, type: 3}
     - {fileID: -303084485, guid: 4935659e46123594cbeae027a2928c04, type: 3}
   - name: animales/tortuga_cria
+    drawn: {x: 10, y: 7}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -557,6 +586,7 @@ MonoBehaviour:
     - {fileID: 931459056, guid: e9eee79e34749f84398840893e3085a2, type: 3}
     - {fileID: 494328793, guid: e9eee79e34749f84398840893e3085a2, type: 3}
   - name: animales/tucan
+    drawn: {x: 12, y: 14}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -580,6 +610,7 @@ MonoBehaviour:
     - {fileID: 1468257937, guid: fcab018578784904ca4141133d2d9155, type: 3}
     - {fileID: -576153277, guid: fcab018578784904ca4141133d2d9155, type: 3}
   - name: animales/tucan_cria
+    drawn: {x: 10, y: 8}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -595,6 +626,7 @@ MonoBehaviour:
     - {fileID: -2098047358, guid: a85d7be92a505c9478bc295409e0e9e8, type: 3}
     - {fileID: -1860111735, guid: a85d7be92a505c9478bc295409e0e9e8, type: 3}
   - name: animales/zorro
+    drawn: {x: 20, y: 15}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -618,6 +650,7 @@ MonoBehaviour:
     - {fileID: -1204618281, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
     - {fileID: 471304716, guid: 47f6b951675a5994f81330a55cd8c657, type: 3}
   - name: animales/zorro_cria
+    drawn: {x: 12, y: 11}
     frames:
     - frente_quieto0
     - frente_quieto1
@@ -633,6 +666,7 @@ MonoBehaviour:
     - {fileID: 696963263, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
     - {fileID: 332276203, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
   - name: efectos/edicion
+    drawn: {x: 16, y: 16}
     frames:
     - relleno
     - rejilla
@@ -672,11 +706,13 @@ MonoBehaviour:
     - {fileID: -1380697120, guid: e56174416567749449d6c45f343fc953, type: 3}
     - {fileID: 89599965, guid: e56174416567749449d6c45f343fc953, type: 3}
   - name: efectos/heces
+    drawn: {x: 6, y: 6}
     frames:
     - heces
     sprites:
     - {fileID: 1220221086, guid: c9ba7b7ce9e14f549bd7dcace588145d, type: 3}
   - name: efectos/iconos
+    drawn: {x: 7, y: 12}
     frames:
     - corazon
     - nota
@@ -706,6 +742,7 @@ MonoBehaviour:
     - {fileID: -702449997, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
     - {fileID: -306953559, guid: dbb6dc5c71470614098e8a31ea6c2e05, type: 3}
   - name: efectos/polvo_brillo
+    drawn: {x: 6, y: 5}
     frames:
     - polvo0
     - polvo1
@@ -719,56 +756,67 @@ MonoBehaviour:
     - {fileID: -44154288, guid: 038f6f24ecd568d46bef4a0dafe60160, type: 3}
     - {fileID: -1587254505, guid: 038f6f24ecd568d46bef4a0dafe60160, type: 3}
   - name: efectos/sombra_32
+    drawn: {x: 34, y: 25}
     frames:
     - sombra_32
     sprites:
     - {fileID: -1453215673, guid: 6de457e59383c8e4d90587e1c5d1fd0d, type: 3}
   - name: efectos/sombra_48
+    drawn: {x: 50, y: 35}
     frames:
     - sombra_48
     sprites:
     - {fileID: 1462435429, guid: 00d6c3c3d3eb5874fbd117772aaa9fe6, type: 3}
   - name: efectos/sombra_64
+    drawn: {x: 66, y: 46}
     frames:
     - sombra_64
     sprites:
     - {fileID: 1024900020, guid: b7c8badb59c063b4ba142afe06b0d021, type: 3}
   - name: efectos/sombra_chica
+    drawn: {x: 10, y: 6}
     frames:
     - sombra_chica
     sprites:
     - {fileID: -296026231, guid: 0af294ebfa1f4b84ab6ad57f300c24ec, type: 3}
   - name: efectos/sombra_entrada
+    drawn: {x: 55, y: 6}
     frames:
     - sombra_entrada
     sprites:
     - {fileID: -1015765445, guid: 85dd6f8e62a9c644d8fdd1c58f798d26, type: 3}
   - name: efectos/sombra_franja
+    drawn: {x: 30, y: 6}
     frames:
     - sombra_franja
     sprites:
     - {fileID: -196709906, guid: e47e74cba408442408477d380af6e70b, type: 3}
   - name: efectos/sombra_glorieta
+    drawn: {x: 47, y: 14}
     frames:
     - sombra_glorieta
     sprites:
     - {fileID: -79479190, guid: 5aa3d44d49cda1940a6a556af02f04db, type: 3}
   - name: efectos/sombra_grande
+    drawn: {x: 22, y: 7}
     frames:
     - sombra_grande
     sprites:
     - {fileID: -948244539, guid: 86570b09427f72f4c9288c08d2b04f83, type: 3}
   - name: efectos/sombra_postes
+    drawn: {x: 33, y: 6}
     frames:
     - sombra_postes
     sprites:
     - {fileID: -360130465, guid: 350d3062e412af940aea1123cb6f7bf4, type: 3}
   - name: efectos/sombra_redonda
+    drawn: {x: 31, y: 14}
     frames:
     - sombra_redonda
     sprites:
     - {fileID: -763271627, guid: 0cdb0fb7015a4fe41902ec575b09db7c, type: 3}
   - name: iconos/catalogo
+    drawn: {x: 10, y: 13}
     frames:
     - Arbol
     - ArbolGrande
@@ -904,6 +952,7 @@ MonoBehaviour:
     - {fileID: -661966603, guid: 999f95f49282851469842e808d552331, type: 3}
     - {fileID: 634602857, guid: 999f95f49282851469842e808d552331, type: 3}
   - name: iconos/categorias
+    drawn: {x: 16, y: 16}
     frames:
     - PathsAndWater
     - Nature
@@ -921,6 +970,7 @@ MonoBehaviour:
     - {fileID: 465337488, guid: 569ed8bc52bd1c9419e2688ad4223457, type: 3}
     - {fileID: -1766025848, guid: 569ed8bc52bd1c9419e2688ad4223457, type: 3}
   - name: iconos/hud
+    drawn: {x: 14, y: 15}
     frames:
     - sol
     - luna
@@ -932,6 +982,7 @@ MonoBehaviour:
     - {fileID: -1462441956, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
     - {fileID: 309845759, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
   - name: iconos/inventario
+    drawn: {x: 13, y: 14}
     frames:
     - baya
     - hierba
@@ -945,6 +996,7 @@ MonoBehaviour:
     - {fileID: 576590980, guid: bf673bd10bc18e842a1c33f431e6b99e, type: 3}
     - {fileID: 31708082, guid: bf673bd10bc18e842a1c33f431e6b99e, type: 3}
   - name: objetos/altos
+    drawn: {x: 14, y: 24}
     frames:
     - pajarera
     - plataforma_alta
@@ -960,6 +1012,7 @@ MonoBehaviour:
     - {fileID: 1407919017, guid: d0e7bfc0feba716499a3529f890a428c, type: 3}
     - {fileID: -137451021, guid: d0e7bfc0feba716499a3529f890a428c, type: 3}
   - name: objetos/arbol
+    drawn: {x: 29, y: 31}
     frames:
     - arbol
     - arbol_frutal
@@ -967,21 +1020,25 @@ MonoBehaviour:
     - {fileID: -68416411, guid: 1e5fc67bf06b9b2418bee3b2f3834a4e, type: 3}
     - {fileID: 1149989025, guid: 1e5fc67bf06b9b2418bee3b2f3834a4e, type: 3}
   - name: objetos/bambu
+    drawn: {x: 14, y: 31}
     frames:
     - bambu
     sprites:
     - {fileID: -2094261590, guid: d036874c263c06244bc57bedc63f3092, type: 3}
   - name: objetos/banca
+    drawn: {x: 28, y: 11}
     frames:
     - banca
     sprites:
     - {fileID: 513078646, guid: 85407dc516be8e848be2da70107e85e7, type: 3}
   - name: objetos/banca_tallada
+    drawn: {x: 30, y: 18}
     frames:
     - banca_tallada
     sprites:
     - {fileID: 930689267, guid: e93fd4b63f241b841b429889e1859ef9, type: 3}
   - name: objetos/bosque_altos
+    drawn: {x: 30, y: 48}
     frames:
     - pino
     - araucaria
@@ -989,6 +1046,7 @@ MonoBehaviour:
     - {fileID: 1924068469, guid: dc4aa667f2a4bad48b8d4050f20d83bc, type: 3}
     - {fileID: -763404669, guid: dc4aa667f2a4bad48b8d4050f20d83bc, type: 3}
   - name: objetos/bosque_chicos
+    drawn: {x: 16, y: 12}
     frames:
     - helecho
     - hierba_medicinal
@@ -1002,11 +1060,13 @@ MonoBehaviour:
     - {fileID: 406198072, guid: a15a2b2371cb002468668785fd2033d5, type: 3}
     - {fileID: -1641658186, guid: a15a2b2371cb002468668785fd2033d5, type: 3}
   - name: objetos/cama
+    drawn: {x: 12, y: 15}
     frames:
     - cama
     sprites:
     - {fileID: -626994188, guid: daaa68a714acb08459acbe0e8c367d0f, type: 3}
   - name: objetos/chicos
+    drawn: {x: 16, y: 14}
     frames:
     - hongos
     - reloj_de_sol
@@ -1054,11 +1114,13 @@ MonoBehaviour:
     - {fileID: 58292880, guid: 0a161f4f4d0243f44be3617d4fcd1afd, type: 3}
     - {fileID: -1784672109, guid: 0a161f4f4d0243f44be3617d4fcd1afd, type: 3}
   - name: objetos/clinica
+    drawn: {x: 48, y: 45}
     frames:
     - clinica
     sprites:
     - {fileID: 1463595928, guid: 048b3cd9d6ad3e7479e4fb74c97a1dac, type: 3}
   - name: objetos/entrada_decorada
+    drawn: {x: 56, y: 43}
     frames:
     - entrada_decorada
     - entrada_con_sol
@@ -1066,6 +1128,7 @@ MonoBehaviour:
     - {fileID: -1456861911, guid: b52e49e6db820444c91dffa991abe75f, type: 3}
     - {fileID: 2119747721, guid: b52e49e6db820444c91dffa991abe75f, type: 3}
   - name: objetos/farol
+    drawn: {x: 8, y: 26}
     frames:
     - apagado
     - encendido
@@ -1073,11 +1136,13 @@ MonoBehaviour:
     - {fileID: 1317292904, guid: b066a01c07d003c419165547d51e1d63, type: 3}
     - {fileID: 524500021, guid: b066a01c07d003c419165547d51e1d63, type: 3}
   - name: objetos/glorieta
+    drawn: {x: 46, y: 48}
     frames:
     - glorieta
     sprites:
     - {fileID: -1729548529, guid: 7e33ea0e0c410f84f9f181a91353bb3f, type: 3}
   - name: objetos/grandes_32
+    drawn: {x: 32, y: 30}
     frames:
     - puesto_de_comida
     - bano
@@ -1097,21 +1162,25 @@ MonoBehaviour:
     - {fileID: -432157678, guid: 97c06c6727042284eb5f174e01d36b07, type: 3}
     - {fileID: 591643220, guid: 97c06c6727042284eb5f174e01d36b07, type: 3}
   - name: objetos/invernadero
+    drawn: {x: 96, y: 71}
     frames:
     - invernadero
     sprites:
     - {fileID: 1412033854, guid: 1e55ad8bd01fd65428ce08eae3826f9f, type: 3}
   - name: objetos/jardin_de_flores
+    drawn: {x: 32, y: 23}
     frames:
     - jardin_de_flores
     sprites:
     - {fileID: 1020142938, guid: c341db25c3678094f8cc362b9969d1b8, type: 3}
   - name: objetos/mirador
+    drawn: {x: 30, y: 47}
     frames:
     - mirador
     sprites:
     - {fileID: -1113524093, guid: 23374cf470abe7941afdad1d35c6c001, type: 3}
   - name: objetos/objetos
+    drawn: {x: 14, y: 11}
     frames:
     - comedero_lleno
     - comedero_vacio
@@ -1153,11 +1222,13 @@ MonoBehaviour:
     - {fileID: 491687920, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
     - {fileID: 1843611075, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
   - name: objetos/red_32
+    drawn: {x: 31, y: 24}
     frames:
     - red
     sprites:
     - {fileID: 569735658, guid: 9b04137f497e6464fb64b6cda01c7849, type: 3}
   - name: objetos/rescate
+    drawn: {x: 12, y: 12}
     frames:
     - bolsa
     - botellas
@@ -1173,6 +1244,7 @@ MonoBehaviour:
     - {fileID: 1562559962, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
     - {fileID: -1100191535, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
   - name: objetos/selva_altos
+    drawn: {x: 30, y: 48}
     frames:
     - palmera
     - ceiba
@@ -1180,6 +1252,7 @@ MonoBehaviour:
     - {fileID: 1099864060, guid: 6e5c9ce931954e140a135c13e7c8fa0b, type: 3}
     - {fileID: -1832461526, guid: 6e5c9ce931954e140a135c13e7c8fa0b, type: 3}
   - name: objetos/selva_chicos
+    drawn: {x: 16, y: 14}
     frames:
     - monstera
     - flor_tropical
@@ -1189,16 +1262,19 @@ MonoBehaviour:
     - {fileID: -569201231, guid: 41fa06eae54606b4582cf53ea96088bd, type: 3}
     - {fileID: -629166775, guid: 41fa06eae54606b4582cf53ea96088bd, type: 3}
   - name: objetos/tienda
+    drawn: {x: 64, y: 59}
     frames:
     - tienda
     sprites:
     - {fileID: 2128024235, guid: 6724eb5ff928ced46aaffa2018e9b45f, type: 3}
   - name: objetos/tronco_caido
+    drawn: {x: 32, y: 14}
     frames:
     - tronco_caido
     sprites:
     - {fileID: 836256261, guid: 4053919f9fb48674b878776ad0f243a4, type: 3}
   - name: personajes/ana
+    drawn: {x: 10, y: 19}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1238,6 +1314,7 @@ MonoBehaviour:
     - {fileID: 1855460471, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
     - {fileID: -1073889444, guid: 77586ee97a5ba8f418c77afdefc7f191, type: 3}
   - name: personajes/jugador
+    drawn: {x: 10, y: 16}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1277,6 +1354,7 @@ MonoBehaviour:
     - {fileID: 837244226, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
     - {fileID: -1571321832, guid: c8cdc176edfc30a448226b656d7a9d91, type: 3}
   - name: personajes/jugador_cuerpo
+    drawn: {x: 10, y: 13}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1316,6 +1394,7 @@ MonoBehaviour:
     - {fileID: -769451735, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
     - {fileID: 381780049, guid: cbf96596f11a2cc4e8ea427e86e1f606, type: 3}
   - name: personajes/jugador_pelo
+    drawn: {x: 8, y: 16}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1355,6 +1434,7 @@ MonoBehaviour:
     - {fileID: 1265791237, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
     - {fileID: -1296522227, guid: 91484e430127f6544991f91bfbe99f93, type: 3}
   - name: personajes/jugador_ropa
+    drawn: {x: 8, y: 10}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1394,6 +1474,7 @@ MonoBehaviour:
     - {fileID: 1915308211, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
     - {fileID: -1167634462, guid: 4fb8545243caae641b4c2b7fe4cd60e7, type: 3}
   - name: personajes/rosa
+    drawn: {x: 10, y: 17}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1433,6 +1514,7 @@ MonoBehaviour:
     - {fileID: -996917654, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
     - {fileID: -730653210, guid: e6f8a8e4fe7fd484381af2cfa54b7479, type: 3}
   - name: personajes/tito
+    drawn: {x: 10, y: 17}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1472,6 +1554,7 @@ MonoBehaviour:
     - {fileID: 89397366, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
     - {fileID: -680035550, guid: 3189b837fbca8c04394d247ac2bd4dbc, type: 3}
   - name: personajes/visitante_1
+    drawn: {x: 10, y: 16}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1511,6 +1594,7 @@ MonoBehaviour:
     - {fileID: 2136019174, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
     - {fileID: 1005286618, guid: e051362d1b0a5d94bb3bd981f71c0376, type: 3}
   - name: personajes/visitante_2
+    drawn: {x: 10, y: 16}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1550,6 +1634,7 @@ MonoBehaviour:
     - {fileID: -585190336, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
     - {fileID: -461680620, guid: ad7233b73da3ccb4698565a44b2b7bf1, type: 3}
   - name: personajes/visitante_3
+    drawn: {x: 10, y: 16}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1589,6 +1674,7 @@ MonoBehaviour:
     - {fileID: 489540708, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
     - {fileID: 1482763780, guid: 2be4c55ea52d33242bbbf856c49df131, type: 3}
   - name: personajes/visitante_4
+    drawn: {x: 10, y: 16}
     frames:
     - abajo_quieto0
     - abajo_quieto1
@@ -1628,6 +1714,7 @@ MonoBehaviour:
     - {fileID: -346512321, guid: e0d64445415d04242881b6161f477da5, type: 3}
     - {fileID: -1662136623, guid: e0d64445415d04242881b6161f477da5, type: 3}
   - name: prologo/camion
+    drawn: {x: 132, y: 60}
     frames:
     - rueda0
     - rueda1
@@ -1635,31 +1722,37 @@ MonoBehaviour:
     - {fileID: 546164794, guid: 971ff8ca1864f514aba458bf500a2bea, type: 3}
     - {fileID: -1731346468, guid: 971ff8ca1864f514aba458bf500a2bea, type: 3}
   - name: prologo/camion_fondo
+    drawn: {x: 480, y: 320}
     frames:
     - 0
     sprites:
     - {fileID: 5500117643266864942, guid: 0fba3b44d3cd1a54b8ac05f13cb6e7bb, type: 3}
   - name: prologo/camion_suelo
+    drawn: {x: 480, y: 218}
     frames:
     - 0
     sprites:
     - {fileID: 5260521987661029545, guid: 30df5d9c7c80abb4281e70924853e895, type: 3}
   - name: prologo/candado_barras
+    drawn: {x: 480, y: 320}
     frames:
     - 0
     sprites:
     - {fileID: 705841887914771315, guid: e86f9a7cbfe6cbb4084b085f609c1081, type: 3}
   - name: prologo/candado_cadena
+    drawn: {x: 235, y: 206}
     frames:
     - 0
     sprites:
     - {fileID: 6493229572458942680, guid: 90d1670026becc241879a89581e97391, type: 3}
   - name: prologo/candado_fondo
+    drawn: {x: 480, y: 320}
     frames:
     - 0
     sprites:
     - {fileID: -7831108963835006658, guid: 718f5c73053a11945a30c92cf53853d4, type: 3}
   - name: prologo/joven
+    drawn: {x: 28, y: 72}
     frames:
     - viento0
     - viento1
@@ -1667,6 +1760,7 @@ MonoBehaviour:
     - {fileID: 284822017, guid: 862c9492072365c498c60871cbbe7dda, type: 3}
     - {fileID: -1079444745, guid: 862c9492072365c498c60871cbbe7dda, type: 3}
   - name: prologo/llave
+    drawn: {x: 71, y: 160}
     frames:
     - mece0
     - mece1
@@ -1694,26 +1788,31 @@ MonoBehaviour:
     - {fileID: -1433000297, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
     - {fileID: -1599020570, guid: 7579ef6d05eed804aba90125d627c649, type: 3}
   - name: prologo/llave_fondo
+    drawn: {x: 480, y: 320}
     frames:
     - 0
     sprites:
     - {fileID: -3102280859504907702, guid: 6a4c811bf13b36740bd7f9e209be2089, type: 3}
   - name: prologo/llave_joven
+    drawn: {x: 357, y: 320}
     frames:
     - 0
     sprites:
     - {fileID: 1047865467182668589, guid: 907ad1cbd177ff644a34435dcd060efc, type: 3}
   - name: prologo/mano_derecha
+    drawn: {x: 277, y: 161}
     frames:
     - 0
     sprites:
     - {fileID: -808127207374789341, guid: 478491214ad48e2418d8595e901a362e, type: 3}
   - name: prologo/mano_izquierda
+    drawn: {x: 204, y: 208}
     frames:
     - 0
     sprites:
     - {fileID: 2779368877843638771, guid: dc7c8b27dd6967943b6274353f5fddc7, type: 3}
   - name: prologo/mayor
+    drawn: {x: 32, y: 70}
     frames:
     - viento0
     - viento1
@@ -1721,11 +1820,13 @@ MonoBehaviour:
     - {fileID: -1203324507, guid: 24ff2831fb87d564fb17ad7f4dd4e7c0, type: 3}
     - {fileID: -1651563771, guid: 24ff2831fb87d564fb17ad7f4dd4e7c0, type: 3}
   - name: prologo/ocaso_fondo
+    drawn: {x: 480, y: 320}
     frames:
     - 0
     sprites:
     - {fileID: 3556036669512851843, guid: a8086c674fbb9ea4992c980d09f9470f, type: 3}
   - name: prologo/ocaso_reflejo
+    drawn: {x: 24, y: 20}
     frames:
     - baja0
     - baja1
@@ -1745,16 +1846,19 @@ MonoBehaviour:
     - {fileID: 1979993024, guid: 22c148fabd4d6664f8cc8d2a66f86b0e, type: 3}
     - {fileID: -1126148991, guid: 22c148fabd4d6664f8cc8d2a66f86b0e, type: 3}
   - name: prologo/ocaso_siluetas
+    drawn: {x: 49, y: 30}
     frames:
     - 0
     sprites:
     - {fileID: 1159455141919561008, guid: 4331a0bd002b6804ba3c8200c9a62f5b, type: 3}
   - name: prologo/ocaso_volcan
+    drawn: {x: 480, y: 218}
     frames:
     - 0
     sprites:
     - {fileID: 3978771581424040107, guid: c0bd43965da1e8447b8385c7e3466269, type: 3}
   - name: prologo/polvo
+    drawn: {x: 42, y: 15}
     frames:
     - polvo0
     - polvo1
@@ -1762,6 +1866,7 @@ MonoBehaviour:
     - {fileID: 472161206, guid: 75ad1cc89bd499945a239e9184c1e708, type: 3}
     - {fileID: 720851540, guid: 75ad1cc89bd499945a239e9184c1e708, type: 3}
   - name: prologo/reja
+    drawn: {x: 74, y: 82}
     frames:
     - cerrada
     - sin_candado
@@ -1769,21 +1874,25 @@ MonoBehaviour:
     - {fileID: 721355098, guid: a70736e2cb8093442b3fa283b61dea23, type: 3}
     - {fileID: -1148194863, guid: a70736e2cb8093442b3fa283b61dea23, type: 3}
   - name: prologo/reja_fondo
+    drawn: {x: 480, y: 320}
     frames:
     - 0
     sprites:
     - {fileID: -1562551233514222776, guid: 6326abc803f1f0a459178fb46c9c357f, type: 3}
   - name: prologo/reja_suelo
+    drawn: {x: 480, y: 147}
     frames:
     - 0
     sprites:
     - {fileID: -585529268674842103, guid: 8d64295fdf0262d4fa4691ac27b47824, type: 3}
   - name: prologo/sol
+    drawn: {x: 50, y: 57}
     frames:
     - 0
     sprites:
     - {fileID: 70364811865627504, guid: 5c26e642295f3fd4abc3bdd8c55791e0, type: 3}
   - name: tiles/agua_0
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -1881,6 +1990,7 @@ MonoBehaviour:
     - {fileID: -374061005, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
     - {fileID: 2078794138, guid: b2d44863e79e2c2469b2f2c93821f010, type: 3}
   - name: tiles/agua_1
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -1978,6 +2088,7 @@ MonoBehaviour:
     - {fileID: 1744411909, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
     - {fileID: 393375488, guid: 792328524fb365e4eb777abb5f214da8, type: 3}
   - name: tiles/agua_2
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -2075,6 +2186,7 @@ MonoBehaviour:
     - {fileID: 2053245901, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
     - {fileID: 1710466649, guid: 127310f0ba84a834bb952cf2d5ba40c3, type: 3}
   - name: tiles/agua_centro_0
+    drawn: {x: 16, y: 16}
     frames:
     - variante1
     - variante2
@@ -2086,6 +2198,7 @@ MonoBehaviour:
     - {fileID: 751912183, guid: d8ff58644d179004ca46ac661025faa6, type: 3}
     - {fileID: -343011602, guid: d8ff58644d179004ca46ac661025faa6, type: 3}
   - name: tiles/agua_centro_1
+    drawn: {x: 16, y: 16}
     frames:
     - variante1
     - variante2
@@ -2097,6 +2210,7 @@ MonoBehaviour:
     - {fileID: -440318283, guid: 619956bfd77828348b53924c76e341f1, type: 3}
     - {fileID: 1756559910, guid: 619956bfd77828348b53924c76e341f1, type: 3}
   - name: tiles/agua_centro_2
+    drawn: {x: 16, y: 16}
     frames:
     - variante1
     - variante2
@@ -2108,6 +2222,7 @@ MonoBehaviour:
     - {fileID: -790223889, guid: 9f97d8c0a64655c418c669527d1aae6c, type: 3}
     - {fileID: -542893563, guid: 9f97d8c0a64655c418c669527d1aae6c, type: 3}
   - name: tiles/camino
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -2205,6 +2320,7 @@ MonoBehaviour:
     - {fileID: 1032294664, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
     - {fileID: 1963734284, guid: e473d7a709585fb49a748a459a3a0aea, type: 3}
   - name: tiles/camino_centro
+    drawn: {x: 16, y: 16}
     frames:
     - variante1
     - variante2
@@ -2214,6 +2330,7 @@ MonoBehaviour:
     - {fileID: -1863330043, guid: b0b5e8a8b9726b640b830beaf71e7309, type: 3}
     - {fileID: -1723017595, guid: b0b5e8a8b9726b640b830beaf71e7309, type: 3}
   - name: tiles/camino_de_piedra
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -2311,6 +2428,7 @@ MonoBehaviour:
     - {fileID: -39613043, guid: 3788361941e381e4ca666fddcf3782c6, type: 3}
     - {fileID: -636537181, guid: 3788361941e381e4ca666fddcf3782c6, type: 3}
   - name: tiles/camino_de_piedra_centro
+    drawn: {x: 16, y: 16}
     frames:
     - variante1
     - variante2
@@ -2320,6 +2438,7 @@ MonoBehaviour:
     - {fileID: 129896835, guid: 4403512935a5c7047b5a36556b096732, type: 3}
     - {fileID: 866773611, guid: 4403512935a5c7047b5a36556b096732, type: 3}
   - name: tiles/cerca
+    drawn: {x: 3, y: 11}
     frames:
     - conexiones_0
     - conexiones_1
@@ -2355,6 +2474,7 @@ MonoBehaviour:
     - {fileID: 1797374146, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
     - {fileID: 1097182743, guid: b12c987ab94521d40aa0c0e94d84da39, type: 3}
   - name: tiles/cerca_de_piedra
+    drawn: {x: 10, y: 15}
     frames:
     - conexiones_0
     - conexiones_1
@@ -2390,11 +2510,13 @@ MonoBehaviour:
     - {fileID: 1459440528, guid: 63384d4b422ce5a40ba879b54db80eee, type: 3}
     - {fileID: -622992365, guid: 63384d4b422ce5a40ba879b54db80eee, type: 3}
   - name: tiles/puente
+    drawn: {x: 16, y: 32}
     frames:
     - puente
     sprites:
     - {fileID: 1968065426, guid: c747c38a1837f2846a65daa590274963, type: 3}
   - name: tiles/seto
+    drawn: {x: 14, y: 14}
     frames:
     - conexiones_0
     - conexiones_1
@@ -2430,6 +2552,7 @@ MonoBehaviour:
     - {fileID: -1726515415, guid: 8cbfd6f686fae144881deedc3df5a2bb, type: 3}
     - {fileID: -804629865, guid: 8cbfd6f686fae144881deedc3df5a2bb, type: 3}
   - name: tiles/suelo
+    drawn: {x: 16, y: 16}
     frames:
     - pasto0
     - pasto1
@@ -2449,6 +2572,7 @@ MonoBehaviour:
     - {fileID: -182413008, guid: c7aa860af0d0e7049bd9c42aaa5fddc1, type: 3}
     - {fileID: 1033381157, guid: c7aa860af0d0e7049bd9c42aaa5fddc1, type: 3}
   - name: tiles/suelo_verano
+    drawn: {x: 16, y: 16}
     frames:
     - pasto0
     - pasto1
@@ -2468,6 +2592,7 @@ MonoBehaviour:
     - {fileID: -400547754, guid: 8414dee13f94cd744a1e1a52428dfedc, type: 3}
     - {fileID: -380113177, guid: 8414dee13f94cd744a1e1a52428dfedc, type: 3}
   - name: tiles/suelo_otono
+    drawn: {x: 16, y: 16}
     frames:
     - pasto0
     - pasto1
@@ -2487,6 +2612,7 @@ MonoBehaviour:
     - {fileID: -1147755919, guid: b148858878d768543aea7aee1443d055, type: 3}
     - {fileID: -1206268381, guid: b148858878d768543aea7aee1443d055, type: 3}
   - name: tiles/suelo_invierno
+    drawn: {x: 16, y: 16}
     frames:
     - pasto0
     - pasto1
@@ -2506,6 +2632,7 @@ MonoBehaviour:
     - {fileID: -1848852868, guid: b2d21ee12638e29419e62ad7637b64f9, type: 3}
     - {fileID: -1748858684, guid: b2d21ee12638e29419e62ad7637b64f9, type: 3}
   - name: tiles/camino_verano
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -2603,6 +2730,7 @@ MonoBehaviour:
     - {fileID: -17604059, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
     - {fileID: 1292397968, guid: c070e2c53a41a49418ae0b519a7bef06, type: 3}
   - name: tiles/camino_otono
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -2700,6 +2828,7 @@ MonoBehaviour:
     - {fileID: 746345850, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
     - {fileID: -366285525, guid: bca6b2a12e7b24d42816630106b01aa5, type: 3}
   - name: tiles/camino_invierno
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -2797,6 +2926,7 @@ MonoBehaviour:
     - {fileID: -2055750359, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
     - {fileID: -1023751132, guid: 33936a8b91234d644bcda3c4c061dd40, type: 3}
   - name: tiles/camino_de_piedra_verano
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -2894,6 +3024,7 @@ MonoBehaviour:
     - {fileID: 1843600954, guid: 9e4b62d819abfff40b6ed2fd7beb7f0c, type: 3}
     - {fileID: 2116176884, guid: 9e4b62d819abfff40b6ed2fd7beb7f0c, type: 3}
   - name: tiles/camino_de_piedra_otono
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -2991,6 +3122,7 @@ MonoBehaviour:
     - {fileID: -416594684, guid: 8b4d92ea662e16745b44238056ac13d4, type: 3}
     - {fileID: -584992334, guid: 8b4d92ea662e16745b44238056ac13d4, type: 3}
   - name: tiles/camino_de_piedra_invierno
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -3088,6 +3220,7 @@ MonoBehaviour:
     - {fileID: 14202784, guid: 9c438d1b80df8da41b64cbe70a23375b, type: 3}
     - {fileID: 1832573887, guid: 9c438d1b80df8da41b64cbe70a23375b, type: 3}
   - name: tiles/seto_otono
+    drawn: {x: 14, y: 14}
     frames:
     - conexiones_0
     - conexiones_1
@@ -3123,6 +3256,7 @@ MonoBehaviour:
     - {fileID: -1889125159, guid: 3020bada717387e469b38f14d88ef433, type: 3}
     - {fileID: -944909384, guid: 3020bada717387e469b38f14d88ef433, type: 3}
   - name: tiles/seto_invierno
+    drawn: {x: 14, y: 14}
     frames:
     - conexiones_0
     - conexiones_1
@@ -3158,6 +3292,7 @@ MonoBehaviour:
     - {fileID: -1392780047, guid: 5a4963613deca564b95a6065a813b1be, type: 3}
     - {fileID: -1278950656, guid: 5a4963613deca564b95a6065a813b1be, type: 3}
   - name: objetos/arbol_otono
+    drawn: {x: 29, y: 31}
     frames:
     - arbol
     - arbol_frutal
@@ -3165,6 +3300,7 @@ MonoBehaviour:
     - {fileID: 1807893971, guid: d35d244e8ad773e4a81f1f34de361b4d, type: 3}
     - {fileID: 1298955709, guid: d35d244e8ad773e4a81f1f34de361b4d, type: 3}
   - name: objetos/arbol_invierno
+    drawn: {x: 29, y: 31}
     frames:
     - arbol
     - arbol_frutal
@@ -3172,21 +3308,25 @@ MonoBehaviour:
     - {fileID: 1047376564, guid: ebfb8a00f6535a843a42b96529cca729, type: 3}
     - {fileID: 1003374770, guid: ebfb8a00f6535a843a42b96529cca729, type: 3}
   - name: objetos/jardin_de_flores_verano
+    drawn: {x: 32, y: 23}
     frames:
     - jardin_de_flores
     sprites:
     - {fileID: -2077335219, guid: 845c693e10c5dd945953819af1f1956d, type: 3}
   - name: objetos/jardin_de_flores_otono
+    drawn: {x: 32, y: 23}
     frames:
     - jardin_de_flores
     sprites:
     - {fileID: -622954638, guid: 46681af5060078b49bbfee2306a71a3c, type: 3}
   - name: objetos/jardin_de_flores_invierno
+    drawn: {x: 32, y: 23}
     frames:
     - jardin_de_flores
     sprites:
     - {fileID: -451571376, guid: e503f1553a6ae8543ba2a775cd0ad9cc, type: 3}
   - name: tiles/agua_0_invierno
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -3284,6 +3424,7 @@ MonoBehaviour:
     - {fileID: 581379951, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
     - {fileID: 2085152895, guid: cc66d5df8819252488f06859cfa35e14, type: 3}
   - name: tiles/agua_centro_0_invierno
+    drawn: {x: 16, y: 16}
     frames:
     - variante1
     - variante2
@@ -3295,6 +3436,7 @@ MonoBehaviour:
     - {fileID: 1138665591, guid: 6ec94a6b920fa34439b8abe42a72d571, type: 3}
     - {fileID: 537397698, guid: 6ec94a6b920fa34439b8abe42a72d571, type: 3}
   - name: tiles/suelo_bosque
+    drawn: {x: 16, y: 16}
     frames:
     - pasto0
     - pasto1
@@ -3314,6 +3456,7 @@ MonoBehaviour:
     - {fileID: -1457285767, guid: 933f92f1764c8a741a5f1dc79ff3f8ec, type: 3}
     - {fileID: 1606783163, guid: 933f92f1764c8a741a5f1dc79ff3f8ec, type: 3}
   - name: tiles/camino_bosque
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -3411,6 +3554,7 @@ MonoBehaviour:
     - {fileID: 51843501, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
     - {fileID: -955798149, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
   - name: tiles/camino_centro_bosque
+    drawn: {x: 16, y: 16}
     frames:
     - variante1
     - variante2
@@ -3420,6 +3564,7 @@ MonoBehaviour:
     - {fileID: 203720878, guid: 5451d27838c0a374fbfecb30a3864d4b, type: 3}
     - {fileID: 271797258, guid: 5451d27838c0a374fbfecb30a3864d4b, type: 3}
   - name: tiles/agua_0_bosque
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -3517,6 +3662,7 @@ MonoBehaviour:
     - {fileID: -1468632252, guid: 045dc5271a3c29a4aba491c1eaf7ab8a, type: 3}
     - {fileID: -826062491, guid: 045dc5271a3c29a4aba491c1eaf7ab8a, type: 3}
   - name: tiles/agua_1_bosque
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -3614,6 +3760,7 @@ MonoBehaviour:
     - {fileID: -345468095, guid: 339dd46c5412d584c8a97237e481e4d3, type: 3}
     - {fileID: -1193810634, guid: 339dd46c5412d584c8a97237e481e4d3, type: 3}
   - name: tiles/agua_2_bosque
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -3711,6 +3858,7 @@ MonoBehaviour:
     - {fileID: -2113689475, guid: a77a87235eb115843b5497603c20ec4f, type: 3}
     - {fileID: 932273448, guid: a77a87235eb115843b5497603c20ec4f, type: 3}
   - name: tiles/suelo_selva
+    drawn: {x: 16, y: 16}
     frames:
     - pasto0
     - pasto1
@@ -3730,6 +3878,7 @@ MonoBehaviour:
     - {fileID: 2064761546, guid: 77e20dbf77d687540b6b8193b4d27ec3, type: 3}
     - {fileID: -532267038, guid: 77e20dbf77d687540b6b8193b4d27ec3, type: 3}
   - name: tiles/camino_selva
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -3827,6 +3976,7 @@ MonoBehaviour:
     - {fileID: -316205361, guid: 67f358955922ca441adabe9133ce1198, type: 3}
     - {fileID: -830978784, guid: 67f358955922ca441adabe9133ce1198, type: 3}
   - name: tiles/camino_centro_selva
+    drawn: {x: 16, y: 16}
     frames:
     - variante1
     - variante2
@@ -3836,6 +3986,7 @@ MonoBehaviour:
     - {fileID: 1487049777, guid: cb88f1bbd2a7f4048bfd18af59dcaea7, type: 3}
     - {fileID: -1509745717, guid: cb88f1bbd2a7f4048bfd18af59dcaea7, type: 3}
   - name: tiles/agua_0_selva
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -3933,6 +4084,7 @@ MonoBehaviour:
     - {fileID: 2011999684, guid: 7fb941baf5c5ed14db4f77485acf983a, type: 3}
     - {fileID: 1184230880, guid: 7fb941baf5c5ed14db4f77485acf983a, type: 3}
   - name: tiles/agua_1_selva
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1
@@ -4030,6 +4182,7 @@ MonoBehaviour:
     - {fileID: 1336975139, guid: 2721f446e86653d43a09bde36a0f2cdb, type: 3}
     - {fileID: 1128640820, guid: 2721f446e86653d43a09bde36a0f2cdb, type: 3}
   - name: tiles/agua_2_selva
+    drawn: {x: 16, y: 16}
     frames:
     - mascara_0
     - mascara_1

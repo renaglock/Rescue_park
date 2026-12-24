@@ -110,7 +110,11 @@ namespace RescueRanch.Tests
                 copy.SetActive(true);
                 var x = 1f + i % 10 * (scene.Session.Grid.OpenWidth - 3) / 10f;
                 var y = 1f + i / 10 * (scene.Session.Grid.OpenHeight - 3) / 10f;
-                copy.GetComponent<AnimalView>().SetHome(new Rect(x, y, 2f, 2f));
+                // Como en un recinto lleno: elige lugar mirando a sus vecinos y a los objetos.
+                var home = new Rect(x, y, 3f, 3f);
+                var others = Enumerable.Range(0, 5).Select(n => (home.min + new Vector2(n % 3 + 0.5f, n / 3 + 0.5f), Vector2.one)).ToList();
+                var items = Enumerable.Range(0, 5).Select(n => Vector2Int.FloorToInt(home.min) + new Vector2Int(n % 3, 2 - n / 3)).ToList();
+                copy.GetComponent<AnimalView>().SetHome(home.center, v => RestingSpots.Pick(home, v.Size, others, items, () => Random.value, v.Spot));
             }
 
             rabbit.gameObject.SetActive(true);

@@ -124,7 +124,8 @@ def side_of(species, step):
     leg(c, back + 3, top, stride, species["legs"], far), leg(c, front + 2, top, -stride, species["legs"], far)
     if species["side_tail"]:
         x, y, tail = species["side_tail"]
-        c.stamp(x, y - bob, "\n".join(tail))
+        # La cola llega un cuadro tarde: baja cuando el cuerpo sube
+        c.stamp(x, y - (0 if bob or species.get("slow") else 1), "\n".join(tail))
     mask = c.ell(cx, cy - bob, rx + 0.4, ry + 0.4)
     mask |= c.ell(cx - rx * 0.35, cy - bob, rx * 0.65, ry + 0.4)
     if "neck" in species:
@@ -147,7 +148,7 @@ def side_of(species, step):
         hind = ((c.xx < back + 4) & (c.yy > cy - 1 - bob) & mask & (c.px != outline)) | near_leg
         c.fill(hind, "f"), c.fill(hind & ((c.yy + bob) % 3 == 0), "A")
         # La pata delantera lleva franjas arriba y la media blanca abajo
-        fore = (c.px == "A") & (c.xx >= back + 7) & (c.yy < 26)
+        fore = (c.px == "A") & (c.xx >= back + 7) & (c.yy + bob < 27)
         c.fill(fore & ((c.yy + bob) % 3 == 2), "f")
     x, y, head = species["head"]
     c.stamp(x, y - bob, "\n".join(eyes(head, "y")))
@@ -193,7 +194,7 @@ def cub(name):
         c = Canvas(16, 16)
         bob = 0 if height == 1 or len(side) + height >= 16 else bob
         for x in (back + a, front + b):
-            c.rect(margin + x, 14 - height, margin + x + (2 if core else 1), 15, outline)
+            c.rect(margin + x, (14 if core else 15) - height, margin + x + (2 if core else 1), 15, outline)
             if core:
                 c.rect(margin + x + 1, 14 - height, margin + x + 1, 14, core)
         c.stamp(margin, 16 - height - bob - len(side), "\n".join(side))

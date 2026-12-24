@@ -74,6 +74,9 @@ namespace RescueRanch.Game
             return TraitRules.Happiness(_content.Species(animal.speciesId), happiness, hasCompany, _content.Animals);
         }
 
+        /// Los objetos que hay dentro del recinto.
+        public IReadOnlyList<PlacedItem> ItemsIn(int enclosureId) => _enclosures.Of(enclosureId);
+
         /// Feliz, normal, triste o enfermo.
         public Mood MoodOf(AnimalState animal) => NeedsRules.MoodFor(Happiness(animal), animal.isSick, _content.Animals);
 

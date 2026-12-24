@@ -76,6 +76,16 @@ namespace RescueRanch.EditorTools
             return sheet;
         }
 
+        /// Cuánto ocupa de verdad el primer cuadro, en píxeles: su ancho pintado y su alto desde el suelo del cuadro.
+        public Vector2Int DrawnSize()
+        {
+            var (left, right, top) = (FrameWidth, -1, FrameHeight);
+            for (var y = 0; y < FrameHeight; y++)
+                for (var x = 0; x < FrameWidth; x++)
+                    if (At(x, y) != Transparent) (left, right, top) = (Math.Min(left, x), Math.Max(right, x), Math.Min(top, y));
+            return right < 0 ? Vector2Int.zero : new Vector2Int(right - left + 1, FrameHeight - top);
+        }
+
         /// La misma hoja con otros colores (por ejemplo, el pasto de otra estación).
         public PixelSheet Recolor(string name, IReadOnlyDictionary<char, char> swap) =>
             new PixelSheet(name, FrameWidth, FrameHeight, Columns, PivotBottom, Frames.ToArray(),

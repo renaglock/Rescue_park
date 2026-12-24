@@ -118,3 +118,5 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - **Una fuente se prueba dibujada, no por su lista de letras** (24 dic): Departure Mono (`.otf`) importa sin errores y sale en blanco en UI Toolkit. Las `.ttf` funcionan.
 - **El mouse y los toques simulados tampoco llegan en modo batch** (24 dic), igual que el teclado. `Tests/PlayMode/InputWithoutFocus` los deja pasar mientras dura la prueba.
 - **Una ventana que usa `Focus()` deja que el mando llegue a los botones de atrás** (24 dic): los botones del HUD van con `focusable="false"`, y la ventana que se esconde suelta el foco.
+- **Una regla que evita algo malo necesita una prueba de que lo bueno sigue pasando** (24 dic): los animales no se amontonaban porque casi no se movían.
+- **Un arreglo de un píxel en un dibujo se prueba en todos sus cuadros** (24 dic): borrar un píxel en uno solo hace temblar la animación. Se corrige en el script que dibuja, no en la hoja.

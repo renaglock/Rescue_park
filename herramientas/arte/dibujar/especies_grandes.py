@@ -16,45 +16,34 @@ LEAVES = [[".78.7", "77877", ".565."], ["78.", "565"]]
 
 SPECIES = {
     "zorro": dict(half=rows("""
-        .e........
-        eue.......
-        euue......
-        eyuuee....
-        eyuuuueeee
-        euuuuuuuuu
-        euvvuuuuuu
-        euvvvuuuvv
-        euv@@vvvvv
-        eAv@@vvvvA
-        eAAAAAAAAA
-        .eAAAAAAyy
-        ..eeAAAAAy
-        ....eeAAAA
-        .....euAAA
-        ....euuAAA
-        ...euuvAAA
-        ...euuvvAA
-        ...euuvvAA
-        ...euuvvvA
-        ...eyuuvue
-        ...eyyuuye
-        ...eyyyyye
-        ....eeeee."""), shade={"u": "t", "v": "u"},
-        tail=(22, 14, rows("...eee. ..euuue ..euvue .euuvue euuuuue euuuuAe euuAAAe .eAAAe. ..eee..")),
-        body=(14, 23, 8, 5), tones="tuuv", belly="A", legs=(9, 19, 2, "y", "x", "y"),
-        head=(17, 12, rows("""
-        ..ee.........
-        .eyue..ee....
-        .eyuueeeue...
-        .euuuuuuuue..
-        .euuuuuuuuue.
-        .euuvv@@vvue.
-        .eAvvv@@vvvee
-        ..eAAAAvvvvyy
-        ..eAAAAAAAAye
-        ...eeAAAAee..
-        .....eeee....""")), side_tail=(0, 18, rows("..eeee.... .eAAuuee.. eAAAuuuuee eAAuuvuuuu .eAuuuuuuu ..eeuuuuee ....eeee..")),
-        outline="e", cut=16, mouth=(14, 13), food=BERRY),
+        .e......
+        eue.....
+        eyue....
+        eyuueeee
+        euuuuuuu
+        euvvuuuu
+        euv@@uvv
+        eAv@@vvv
+        eAAAAAAA
+        .eAAAAAy
+        ..eeAAAA
+        .euueAAA
+        .euuuAAA
+        .euuuyyA
+        ..eeeeee"""), shade={"u": "t", "v": "u"},
+        tail=(22, 6, rows("..eee. .eAAAe eAAAAe euAAue euuuue euuue. eeee..")),
+        body=(13, 25, 6, 3), tones="tuuv", belly="A", legs=(8, 16, 2, "u", "t", "y"),
+        head=(15, 16, rows("""
+        ..e...e.....
+        .eue.eue....
+        .euueeuue...
+        .euuuuuuue..
+        .euuv@@vue..
+        .eAvv@@vvvee
+        ..eAAAAvvvyy
+        ..eeAAAAAee.
+        ....eeeee...""")), side_tail=(0, 21, rows("..eeee... eeAAuuee. eAAAuuuuu .eeuuuuuu ...eeeeee")),
+        outline="e", cut=11, mouth=(14, 10), food=BERRY),
 
     "ciervo": dict(half=rows("""
         ..e...e.....
@@ -103,242 +92,184 @@ SPECIES = {
         outline="e", cut=19, mouth=(14, 16), food=LEAVES),
 
     "panda_rojo": dict(half=rows("""
-        .eee.......
-        eAAAe......
-        eAuuAe.....
-        eAuuuueeeee
-        eAuuuuuuuuu
-        euuuuuuuuuu
-        euAAuuuuuuu
-        euuAAAuuuuA
-        eAAu@@AuuAA
-        eAAu@@AAAAA
-        eAAAuuAAAAA
+        .ee.....
+        eAAe.eee
+        eAuueuuu
+        .euuuuuu
+        euuAAuuu
+        eAu@@uuA
+        eAu@@AAA
+        eAuuAAAy
+        .eAuAAAA
+        ..eeeeee
+        .euuyyyy
+        .euxyyyy
+        .exxeyyy
+        .exxxeyy
+        ..eeeeee"""), shade={"u": "t"},
+        tail=(22, 5, rows(".eeee. ehhhhe etttte ehhhhe etttte ehhhhe .ettte ..eee.")),
+        body=(14, 25, 6, 3), tones="ttuu", belly="y", legs=(9, 17, 2, "y", "x", "y"),
+        head=(16, 18, rows("""
+        ..ee..ee...
+        .eAAeeAAe..
+        .eAuuuuue..
+        eAuAAuuuue.
+        euuu@@uAue.
+        eAAu@@AAAee
         .eAAuuAAAyy
-        ..eeAAAAAAy
-        ...eeeAAAAA
-        ..euuueeeee
-        ..euuuyyyyy
-        .euuuyyyyyy
-        .euuuyyyyyy
-        .euuyyyyyyy
-        .eyyyeyyyyy
-        .eyyyeyyyyy
-        ..eyyyeeyyy
-        ...eeee.eee"""), shade={"u": "t"},
-        tail=(23, 13, rows("...eee. ..ehhhe ..ettte ..ettte .ehhhhe .ettte. ettttte ehhhhe. etttte. eeeee..")),
-        body=(15, 23, 8, 5), tones="ttuu", belly="y", legs=(9, 19, 3, "y", "x", "y"),
-        head=(18, 12, rows("""
-        .eee..ee.....
-        eAAAeeAAe....
-        eAuuuuuAAe...
-        eAuuuuuuuue..
-        euuuAAAuuuue.
-        euuAu@@uAuue.
-        eAAAu@@uAAAee
-        .eAAuuAAAAAyy
-        ..eAuuAAAAAye
-        ...eeAAAAAee.
-        .....eeeee...""")), side_tail=(0, 19, rows("..eeeeeeeee. .ehttthhttthh ehhttthhttthh ehhttthhttthh .ehttthhttee. ..eeeeeeee...")),
-        outline="e", cut=17, mouth=(14, 13), food=LEAVES),
+        ..eeAAAAAe.
+        ....eeeee..""")), side_tail=(0, 21, rows("..eeeeeeee ehhtthhtth ehhtthhtth ..eeeeeeee")),
+        outline="e", cut=11, mouth=(14, 8), food=LEAVES),
 
     "capibara": dict(half=rows("""
-        .ee........
-        egfeeeeeeee
-        efhhhhhhggg
-        .ehhhgggggg
-        .eg@@gggggg
-        .eg@@gggggg
-        .egggggfaaa
-        .eggggfaaaa
-        .egggfaayya
-        .efggfaaaaa
-        .eefggfaaaa
-        ..eefggfyyy
-        .eggeffffff
-        eggggeeeeee
-        ehhhggggggg
-        eggggggaaaa
-        egggggaaaaa
-        efggggaaaaa
-        effgggggaaa
-        .effffggggg
-        .efffeeeeee
-        .eyyye.....
-        .eeeee....."""), shade={"g": "f"}, tail=None,
-        body=(12, 22, 11, 7), tones="fggh", belly="a", legs=(6, 18, 4, "g", "f", "y"),
-        head=(17, 11, rows("""
-        ..ee...........
-        .egfeeeeee.....
-        .efgggggggee...
-        eggg@@ggggggee.
-        eggg@@ggggggaae
-        eggggggggfaayye
-        egggggggffaaaye
-        egggggggffaaaae
-        .eggggggfffyyye
-        ..eeggggffffee.
-        ....eeeeeeee...""")), side_tail=None,
-        outline="e", cut=15, mouth=(14, 11), food=LEAVES),
+        ....ee.....
+        ...efheeeee
+        ...ehhhhhhh
+        ...ehhggggg
+        ...eg@@gggg
+        ...eg@@gggg
+        ...eggggggg
+        ..eeggggfff
+        .eheggggfyf
+        .ehheggaaff
+        .egggegaaaa
+        .egggffffff
+        .eggegggaaa
+        .effeggaaaa
+        .eyyeffffff
+        .eeeeeeeeee"""), shade={"g": "f", "h": "g"}, tail=None,
+        body=(12, 24, 9, 5), tones="fggh", belly="a", legs=(6, 16, 3, "g", "f", "y"),
+        head=(17, 15, rows("""
+        ..ee.........
+        .egfeeeee....
+        .efgggggee...
+        eggg@@ggggee.
+        eggg@@gggfaae
+        eggggggggfaye
+        .egggggfaaaye
+        ..eegggfffye.
+        ....eeeeeee..""")), side_tail=None,
+        outline="e", cut=13, mouth=(14, 10), food=LEAVES),
 
     "coati": dict(half=rows("""
-        .ee......
-        eAAe.....
-        efgeeeeee
-        .egffffff
-        .egAAffff
-        .ef@@Affg
-        .ef@@Affg
-        .efAAfggd
-        ..effggdd
-        ...effgdd
-        ....efddd
-        ....eecyy
-        .....eeyy
-        ...eeeeee
-        ..eggfddd
-        .eggfdddd
-        .eggfdddd
-        .egffdddd
-        .egfffddd
-        .eyffffff
-        .eyyeffff
-        .eyyeeeee
-        .eeee...."""), shade={"g": "f"},
-        tail=(23, 6, rows(".eeee ehhhe effe. effe. ehhe. effe. effe. ehhe. effe. .effe .ehhe .effe .effe .ehhe .effe effe. effe. eee..")),
-        body=(12, 24, 8, 4), tones="fggg", belly="d", legs=(7, 16, 2, "f", "e", "y"),
-        head=(15, 15, rows("""
-        ..ee............
-        .eAAe...........
-        .efgeeee........
-        .egggffgee......
-        .egffA@@Ageee...
-        .eggff@@ggdddee.
-        ..egffAAggddddyy
-        ...eegggggdddeye
-        .....eeeeeeeee..""")), side_tail=(1, 5, rows(".eeee. ehhhhe effee. effe.. ehhe.. effe.. effe.. ehhe.. effe.. .effe. .ehhe. .effe. .effe. ..ehhe ..effe ..effe ...effe ...ehhe")),
-        outline="e", cut=16, mouth=(14, 14), food=BERRY),
+        .ee.....
+        eAAe....
+        eAffeeee
+        .efggggg
+        .egAAggg
+        .ef@@fgd
+        .ef@@fdd
+        .eggfgdd
+        ..eefgdd
+        .egeefdd
+        .egggedy
+        .eggdeee
+        .effggdd
+        .effeedd
+        ..eeeeee"""), shade={"g": "f"},
+        tail=(22, 2, rows("...ee.. ..ehhe. ..effe. ...ehhe ...effe ...ehhe ...effe ...ehhe ..effe. .ehhe.. effe... ehe.... ee.....")),
+        body=(13, 26, 6, 3), tones="fggg", belly="d", legs=(8, 16, 2, "g", "f", "y"),
+        head=(15, 18, rows("""
+        ..ee..........
+        .eAAe.........
+        .efgeeee......
+        .egffAAgee....
+        .egff@@fdgee..
+        .egff@@dddddyy
+        ..egfAAddddeye
+        ...eeeeeeeee..""")), side_tail=(3, 10, rows(".eee. ehhhe effe. ehhe. effe. .ehhe .effe .ehhe .effe .ehhe .efffe ..effff ...efff ...efff ...efff")),
+        outline="e", cut=12, mouth=(14, 11), food=BERRY),
 
     "perezoso": dict(half=rows("""
-        ....eeeeee
-        ..eeaaaaaa
-        .eaabbbbbb
-        .eabcccccc
-        eabccccccc
-        eabfffcccc
-        eabf@@fccc
-        eabff@@cyy
-        eabcccccyy
-        eaabcccccc
-        .eabcfcccc
-        .eaabcffff
-        ..eeaabbbb
-        .eabeaabbb
-        eaabeabbbb
-        eaabeabbbc
-        eaabeabbcc
-        eaabeabbcc
-        eaabeabbbc
-        eaabeaabbb
-        eaabeaaaab
-        eaaeaaaaaa
-        eiaieaaeee
-        .e.eeeee.."""), shade={"b": "a", "c": "b"}, tail=None,
-        body=(12, 23, 9, 5), tones="aabb", belly="b", legs=(5, 18, 4, "b", "a", "i"),
-        head=(17, 14, rows("""
-        ...eeeeee...
-        .eeaabbbbee.
-        .eabcccccce.
-        eabcfffcccce
-        eabcf@@fccye
-        eabccf@@ccye
-        eabcccccccce
-        .eabccffffe.
-        ..eeaabbbe..
-        ....eeeeee..""")), side_tail=None,
-        outline="e", cut=16, mouth=(14, 13), food=LEAVES, slow=True),
+        ...eeeee
+        ..eabbbb
+        .eabcccc
+        ebbcffcc
+        ebbf@@cc
+        ebbf@@cy
+        ebbccccc
+        .eabcfcc
+        .eeabcff
+        eabeabbb
+        eabeabbc
+        eabeabcc
+        eabeaabb
+        eiieaaee
+        .eeeeee."""), shade={"b": "a", "c": "b"}, tail=None,
+        body=(13, 26, 7, 4), tones="aabb", belly="b", legs=(7, 17, 3, "b", "a", "i"),
+        head=(18, 17, rows("""
+        ..eeeeee..
+        .eabbbbbe.
+        eabccccce.
+        eabcffcce.
+        eabcf@@cce
+        eabff@@cye
+        eabfccccce
+        .eabccffe.
+        ..eeeeee..""")), side_tail=None,
+        outline="e", cut=11, mouth=(14, 7), food=LEAVES, slow=True),
 
     "mono_capuchino": dict(half=rows("""
-        .....yyyyy
-        ...yyxxxxx
-        ..yxxxxxxx
-        ..yxxxxxxx
-        ..yxddxxxx
-        .yyddddxxd
-        ydyd@@dddd
-        ydyd@@dddd
-        .yyddddddd
-        ..yddddGzz
-        ..yyddGGGG
-        ...yydGHHH
-        ....yyyddd
-        ..yydddddd
-        .yxxdddddd
-        .yxxyddddx
-        .yxxyxddxx
-        .yxxyxxxxx
-        .yxxyxxxxx
-        .yxxyxxxxx
-        .yddyxxxxx
-        ..yyxxxxxx
-        ...yxxxyyy
-        ...yxxxy..
-        ...ydddy..
-        ...yyyyy.."""), shade={"d": "c"},
-        tail=(22, 12, rows("..yyyy. .yxxxxy .yxyyxy .yxxyxy ..yy.xy ....yxy ....yxy ....yxy ...yxxy ..yxxy. yyxxy.. xxxy... yyy....")),
-        body=(12, 22, 8, 4), tones="xxxz", belly=None, chest="d", legs=(6, 17, 3, "x", "y", "d"),
-        head=(15, 11, rows("""
-        ...yyyyyy....
-        .yyxxxxxxy...
-        .yxxxxxxxxy..
-        yxxxxxxddddy.
-        yxxdxdd@@ddy.
-        yxdGddd@@dddy
-        yxxddddddGGzy
-        .yxxdddddGGGy
-        ..yyxdddddHy.
-        ....yyyyyyy..""")), side_tail=(3, 8, rows("..yyyy.. .yxxxxy. .yxyyxy. .yxxyxy. ..yyyxy. ....yxy. ....yxy. ....yxy. ....yxxy .....yxxy .....yxxy ......yxxy ......yxxxx .......yyxx")),
-        outline="y", cut=18, mouth=(14, 13), food=BERRY),
+        ...yyyyy
+        ..yzzxxx
+        .yzxxxxx
+        .yxdddxx
+        yyd@@ddd
+        ydd@@ddd
+        yyddddGz
+        .yyddGGG
+        ...yyyyy
+        ..yxdddd
+        .yxxxddd
+        .ydyxyyy
+        ..yddy..
+        ..yyyy.."""), shade={"d": "c", "z": "x"},
+        tail=(22, 4, rows("....yyyy. ...yxxxxy ...yxyyxy ....y.yxy ......yxy .....yxxy yyyyyxxy. xxxxxxy.. yyyyyy...")),
+        body=(13, 25, 6, 3), tones="xxxzz", belly=None, chest="d", legs=(8, 16, 2, "x", "y", "d"),
+        head=(15, 18, rows("""
+        ...yyyyy...
+        ..yxxxxxy..
+        .yxxxxdddy.
+        .yxxd@@ddy.
+        .ydxd@@dddy
+        .yxxddddGzy
+        ..yxxddGGy.
+        ...yyyyyy..""")), side_tail=(3, 17, rows("..yyyy. .yxxxxy .yxyyxy ..yy.xy ....yxy ....yxy ...yxxy ...yxxy ....yxxy .....yxx")),
+        outline="y", cut=10, mouth=(14, 7), food=BERRY),
 
     "tapir": dict(half=rows("""
-        .yyy.......
-        yAAAy......
-        yAopyyyyyyy
-        .ypoppppppp
-        .yoppppppqq
-        .yop@@ppppq
-        .yop@@ppppq
-        ..yopppppqq
-        ..yopppppqq
-        ...yoppppqq
-        ....yopppqq
-        .....yopqqq
-        ..yyyyyoqqq
-        .yoppppyoqx
-        .yoppppyooq
-        yoppppppyyy
-        yoppppppppp
-        yoppppppppp
-        yoopppppppp
-        yoooppppppp
-        .yoooyooooo
-        .yoooyyyyyy
-        .yxxxy.....
-        .yyyyy....."""), shade={"p": "o", "q": "p"}, tail=None,
-        body=(12, 18, 11, 7), tones="oopp", belly="o", legs=(6, 18, 4, "p", "o", "x"),
-        head=(15, 9, rows("""
-        ..yy.............
-        .yAAy............
-        .yopyyyyy........
-        .yopppppppyy.....
-        yopppp@@ppppyy...
-        yopppp@@ppppppyy.
-        yooppppppppppqqpy
-        .yoppppppppppyqpy
-        .yooppppppyyyyopy
-        ..yyooooyy...yyy.
-        ....yyyy.........""")), side_tail=None,
-        outline="y", cut=17, mouth=(14, 15), food=LEAVES),
+        ....yy....
+        ...yAAy...
+        ...yA9yyyy
+        ....y99999
+        ....y9999a
+        ....y9@@9a
+        ....y9@@9a
+        ...yy999aa
+        ..yayb99aa
+        .yaaybb9aa
+        .ya99yyfaa
+        .y99999yaa
+        .y99999yya
+        .y999999yy
+        .yf9999999
+        .yff999999
+        ..yfffffff
+        ..yxxxyyyy
+        ..yyyyy..."""), shade={"9": "f", "a": "9"}, tail=None,
+        body=(12, 23, 10, 6), tones="f99a", belly="f", legs=(5, 16, 3, "9", "f", "x"),
+        head=(17, 13, rows("""
+        ..yy..........
+        .yAAy.........
+        .yA9yyyy......
+        .y999999yy....
+        y9999@@999yy..
+        y9999@@99999y.
+        y9b9999999aa9y
+        .ybbb99999yyay
+        .yybbbyyyy.yy.
+        ...yyyy.......""")), side_tail=None,
+        outline="y", cut=14, mouth=(14, 12), food=LEAVES),
 
     "okapi": dict(half=rows("""
         ......ee...
@@ -370,7 +301,7 @@ SPECIES = {
         ....eAAAe..
         ....exxxe..
         ....eeeee.."""), shade={"d": "c", "c": "b"}, tail=None,
-        body=(11, 18, 9, 5), tones="ffgg", belly="f", neck=((17, 17), (20, 8), 6), legs=(5, 17, 3, "A", "f", "x"), stripes=True,
+        body=(11, 18, 9, 5), tones="ffgg", belly="f", neck=((17, 17), (20, 8), 6), legs=(4, 17, 3, "A", "f", "x"), stripes=True,
         head=(16, 1, rows("""
         ....e..........
         ...efe.........

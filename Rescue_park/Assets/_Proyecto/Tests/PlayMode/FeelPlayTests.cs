@@ -53,6 +53,8 @@ namespace RescueRanch.Tests
                 Object.Destroy(walk);
             }
 
+            // Si va paseando, come al llegar.
+            yield return new WaitWhile(() => rabbit.StateName == "Hopping");
             scene.Session.Animals[0].food = 0f;
             Assert.AreEqual(CareKind.Food, scene.CareFor(scene.Session.Animals[0]));
             yield return null;

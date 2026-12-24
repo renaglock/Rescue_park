@@ -104,14 +104,5 @@ namespace RescueRanch.Tests
             Assert.AreEqual(0.75f, rise, 1e-5f);
             Assert.AreEqual(0f, alpha, 1e-5f);
         }
-
-        [Test]
-        public void WanderTarget_StaysInsideTheFence()
-        {
-            var area = new Rect(2f, 4f, 3f, 3f);
-            Assert.AreEqual(new Vector2(2.5f, 4.5f), Feel.WanderTarget(area, 0f, 0f));
-            Assert.AreEqual(new Vector2(4.5f, 6.5f), Feel.WanderTarget(area, 1f, 1f));
-            Assert.AreEqual(new Vector2(4.5f, 6.5f), Feel.WanderTarget(area, 2f, 3f), "Se recorta");
-        }
     }
 }

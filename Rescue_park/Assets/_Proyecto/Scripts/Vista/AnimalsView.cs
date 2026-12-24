@@ -18,6 +18,9 @@ namespace RescueRanch.View
         private readonly Dictionary<AnimalState, (AnimalView view, string sheet, Rect home)> _views =
             new Dictionary<AnimalState, (AnimalView view, string sheet, Rect home)>();
         private readonly List<AnimalState> _gone = new List<AnimalState>();
+        private readonly List<(Vector2 spot, Vector2 size)> _others = new List<(Vector2 spot, Vector2 size)>();
+        private readonly List<Vector2Int> _items = new List<Vector2Int>();
+        private readonly Func<float> _random = () => UnityEngine.Random.value;
         private SanctuarySession _session;
         private bool _subscribed;
 
@@ -72,6 +75,7 @@ namespace RescueRanch.View
             _subscribed = true;
             _session.AnimalsChanged += Sync;
             _session.Editor.ItemMoved += OnItemMoved;
+            _session.Editor.ItemPlaced += MakeRoom;
             Sync();
         }
 
@@ -81,12 +85,25 @@ namespace RescueRanch.View
             _subscribed = false;
             _session.AnimalsChanged -= Sync;
             _session.Editor.ItemMoved -= OnItemMoved;
+            _session.Editor.ItemPlaced -= MakeRoom;
         }
 
         private void OnItemMoved(PlacedItem from, PlacedItem to)
         {
             if (to.Item.Kind == ItemKind.Enclosure) Sync();
+            else MakeRoom(to);
         }
+
+        // Al que le pusieron algo encima, o en el lugar adonde va, se corre: el enfermo no pasea y se quedaría ahí.
+        private void MakeRoom(PlacedItem placed)
+        {
+            var area = new Rect(placed.X, placed.Y, placed.Item.Width, placed.Item.Height);
+            foreach (var pair in _views)
+                if (placed.Item.Kind != ItemKind.Enclosure && area.Contains(pair.Value.view.Spot)) Settle(pair.Key, pair.Value.view);
+        }
+
+        // Aparece en un lugar libre de su recinto y desde ahí pasea.
+        private void Settle(AnimalState animal, AnimalView view) => view.SetHome(SpotFor(animal, view, null), v => SpotFor(animal, v, v.Spot));
 
         private void Sync()
         {
@@ -120,8 +137,22 @@ namespace RescueRanch.View
             }
 
             var view = known ? entry.view : Create(animal, sheet);
-            view.SetHome(home);
             _views[animal] = (view, sheet, home);
+            Settle(animal, view);
+        }
+
+        // Un lugar libre de su recinto, mirando dónde están o van los demás.
+        private Vector2 SpotFor(AnimalState animal, AnimalView view, Vector2? from)
+        {
+            _others.Clear();
+            foreach (var pair in _views)
+                if (pair.Key != animal && pair.Key.enclosureId == animal.enclosureId) _others.Add((pair.Value.view.Spot, pair.Value.view.Size));
+            _items.Clear();
+            var placed = _session.Care.ItemsIn(animal.enclosureId);
+            for (var i = 0; i < placed.Count; i++)
+                for (var x = 0; x < placed[i].Item.Width; x++)
+                    for (var y = 0; y < placed[i].Item.Height; y++) _items.Add(new Vector2Int(placed[i].X + x, placed[i].Y + y));
+            return RestingSpots.Pick(_views[animal].home, view.Size, _others, _items, _random, from);
         }
 
         private AnimalView Create(AnimalState animal, string sheet)
