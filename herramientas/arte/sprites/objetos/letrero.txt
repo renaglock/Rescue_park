@@ -1,0 +1,22 @@
+# hoja: objetos/letrero
+# cuadro: 16x16
+# columnas: 1
+# pivote: abajo
+# cuadros: letrero
+# nota: lo dibuja dibujar/rescate.py
+..eeeeeeeeeeeee.
+.eihhhhhhhhhhhge
+.ehgggggdgggggge
+.ehggggdddggggge
+.ehgggdddddgggge
+.ehggggdddggggge
+.ehggdddddddggge
+.ehgggggeggggfge
+.egffffffffffffe
+..eeeeehfeeeeee.
+......ehfe......
+......ehfe......
+......ehfe......
+.....4ehfe4.....
+....464hf464....
+....44444444....

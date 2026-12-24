@@ -119,7 +119,7 @@ namespace RescueRanch.Tests
             backpack.Add(Forage.Herb, 2);
             var forest = new ForageZone(Zone.Forest);
             forest.Replenish(_settings);
-            forest.Gather(Forage.Branch, backpack);
+            forest.Gather(Forage.Branch, backpack, new UnityEngine.Vector2Int(12, 7));
             var jungle = new ForageZone(Zone.Jungle);
             var settings = new AnimalSettings();
             var data = SaveGame.Capture(new Wallet(100), new GameClock(), new ParkGrid(4, 4), new CleaningSystem(settings), new List<AnimalState>(),
@@ -129,16 +129,22 @@ namespace RescueRanch.Tests
             CollectionAssert.AreEqual(backpack.ToArray(), loaded.Backpack.ToArray());
             CollectionAssert.AreEqual(forest.ToArray(), loaded.Forest.ToArray());
             Assert.AreEqual(7, loaded.Forest.Available(Forage.Branch));
+            CollectionAssert.AreEqual(new[] { new UnityEngine.Vector2Int(12, 7) }, loaded.Forest.Taken);
+            Assert.IsEmpty(loaded.Jungle.Taken);
 
             // Una partida de la versión 3 no tiene mochila: carga vacía y sin reparaciones.
             data.version = 3;
             data.backpack = null;
             data.forest = null;
             data.jungle = null;
+            data.forestTaken = null;
             var old = SaveGame.Restore(data, _ => null, settings, TestData.Levels);
             Assert.IsEmpty(old.Repairs);
             Assert.AreEqual(0, old.Backpack.Count(Forage.Berry));
 
+            data.forest = forest.ToArray();
+            data.forestTaken = new[] { 12, 7, 3 };
+            Assert.Contains("Bosque con valores inválidos", SaveGame.Restore(data, _ => null, settings, TestData.Levels).Repairs);
             data.backpack = new[] { -3, 0, 0, 0, 0, 9 };
             Assert.Contains("Mochila con valores inválidos", SaveGame.Restore(data, _ => null, settings, TestData.Levels).Repairs);
         }

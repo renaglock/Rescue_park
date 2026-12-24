@@ -2,52 +2,64 @@ using System.Collections.Generic;
 using RescueRanch.Core;
 using RescueRanch.Exploration;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 namespace RescueRanch.View
 {
-    /// Dibuja el mapa fijo del bosque: suelo, sendero y laguna en un Tilemap, y encima los árboles, las plantas y las ruinas.
-    /// Alrededor sigue el bosque cerrado, para que la cámara nunca vea el borde. En invierno se cubre de nieve.
+    /// Dibuja el mapa fijo del bosque: el pasto, el sendero y la laguna (dibujados enteros por herramientas/arte/dibujar/bosque.py), y
+    /// encima los árboles, las plantas y las ruinas. Alrededor sigue el bosque cerrado, para que la cámara nunca vea el borde. En
+    /// invierno se cubre de nieve.
     public sealed class FieldMapView : MonoBehaviour
     {
-        private const string Small = "objetos/bosque_chicos";
-        private const string Tall = "objetos/bosque_altos";
+        /// Casillas de sendero dibujadas a la izquierda del mapa (LEAD en bosque.py).
+        public const int PathLead = 14;
+        private const string Small = "objetos/bosque_chicos", Tall = "objetos/bosque_altos", Undergrowth = "tiles/sotobosque";
         private const int PassageLogs = 2;
+        private const string Thicket = "objetos/matorral";
+        // Las casillas de bosque alrededor del mapa: hasta donde llega el sendero dibujado.
+        private const int Margin = PathLead;
 
         [SerializeField] private ArtLibrary _art;
-        [Tooltip("Casillas de bosque alrededor del mapa")]
-        [SerializeField] private int _margin = 14;
+        [SerializeField] private FeelSettings _feel;
+        [SerializeField] private Transform _player;
         [SerializeField] private float _waterFrameSeconds = 0.35f;
 
-        private readonly Dictionary<Sprite, Tile> _tiles = new Dictionary<Sprite, Tile>();
         private readonly List<GameObject> _passage = new List<GameObject>();
-        private Vector3Int[] _waterCells;
-        private TileBase[][] _waterFrames;
-        private ZoneMap _map;
-        private Vector2Int _entrance;
+        private SpriteRenderer _water;
+        private Sprite[] _waterFrames;
         private Season _season;
-        private Tilemap _tilemap;
         private float _time;
         private int _frame;
+
+        /// Lo que deja ver a través de los árboles.
+        public SeeThrough SeeThrough { get; private set; }
+
+        /// Las casillas de la laguna con una de orilla alrededor: lo que ocupa su dibujo. Vacío si no hay agua.
+        public static RectInt PondBox(ZoneMap map)
+        {
+            var box = new RectInt();
+            foreach (var cell in map.Cells(ZoneMap.Water))
+            {
+                if (box.width == 0) box = new RectInt(cell.x - 1, cell.y - 1, 3, 3);
+                box.SetMinMax(Vector2Int.Min(box.min, cell - Vector2Int.one), Vector2Int.Max(box.max, cell + 2 * Vector2Int.one));
+            }
+
+            return box;
+        }
 
         /// Pinta el mapa en esa estación, en lugar de lo que hubiera. passageOpen: el árbol caído ya no está.
         public void Show(ZoneMap map, Season season, bool passageOpen)
         {
             foreach (Transform child in transform) Destroy(child.gameObject);
             _passage.Clear();
-            (_map, _season, _entrance) = (map, season, map.Cells(ZoneMap.Entrance)[0]);
-            var grid = new GameObject("Suelo").AddComponent<Grid>();
-            grid.transform.SetParent(transform, false);
-            var ground = new GameObject("Tilemap");
-            ground.transform.SetParent(grid.transform, false);
-            _tilemap = ground.AddComponent<Tilemap>();
-            grid.gameObject.AddComponent<GrassCarpet>().Lay(_art.Get(Sheet("tiles/pasto"), "pasto"), new RectInt(-_margin, -_margin, map.Width + 2 * _margin, map.Height + 2 * _margin));
-            ground.AddComponent<TilemapRenderer>().sortingOrder = SpriteSort.Ground;
-            PaintGround();
-            PaintWater();
-            for (var x = -_margin; x < map.Width + _margin; x++)
-                for (var y = -_margin; y < map.Height + _margin; y++)
-                    DrawCell(x, y, passageOpen);
+            _season = season;
+            if (SeeThrough == null) SeeThrough = gameObject.AddComponent<SeeThrough>();
+            SeeThrough.Clear();
+            (SeeThrough.Feel, SeeThrough.Player) = (_feel, _player);
+            PaintGround(map);
+            foreach (var (cell, kind) in ForestLayout.Plant(map, Margin)) DrawTree(cell, kind);
+            for (var x = 0; x < map.Width; x++)
+                for (var y = 0; y < map.Height; y++)
+                    DrawCell(map[x, y], x, y, passageOpen);
         }
 
         /// Se despejó el árbol caído.
@@ -60,104 +72,92 @@ namespace RescueRanch.View
         /// Un objeto del mapa con su sombra, ordenado por su Y; position es donde toca el suelo.
         public SpriteRenderer Prop(string name, Sprite sprite, Vector2 position, bool shadow = true)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(transform, false);
-            go.transform.localPosition = position;
-            if (shadow) SpriteSort.AddShadow(go.transform, _art, sprite.rect.width >= 32f);
-            var renderer = go.AddComponent<SpriteRenderer>();
-            renderer.sprite = sprite;
-            renderer.sortingOrder = SpriteSort.ForY(position.y);
+            var renderer = Draw(name, sprite, position, SpriteSort.ForY(position.y));
+            if (shadow) SpriteSort.AddShadow(renderer.transform, _art, sprite.rect.width >= 32f);
+            return renderer;
+        }
+
+        /// Prop de algo que se recoge o se usa: ningún árbol lo tapa.
+        public SpriteRenderer UsefulProp(string name, Sprite sprite, Vector2 position, bool shadow = true)
+        {
+            var renderer = Prop(name, sprite, position, shadow);
+            SeeThrough.Watch(renderer);
             return renderer;
         }
 
         private void Update()
         {
-            if (_waterCells == null || _season == Season.Winter) return;
+            if (_water == null || _season == Season.Winter) return;
             _time += Time.deltaTime;
             if (_time < _waterFrameSeconds) return;
             _time = 0f;
             _frame = (_frame + 1) % _waterFrames.Length;
-            _tilemap.SetTiles(_waterCells, _waterFrames[_frame]);
+            _water.sprite = _waterFrames[_frame];
         }
 
-        // La luz del bosque es otra paleta de las mismas hojas; la nieve la tapa.
-        private string Sheet(string name)
+        private void PaintGround(ZoneMap map)
         {
-            if (_season == Season.Winter) return _art.ForSeason(name, _season);
-            return _art.Has(name + "_bosque") ? name + "_bosque" : name;
+            var ground = new GameObject("Suelo").AddComponent<GrassCarpet>();
+            ground.transform.SetParent(transform, false);
+            // La luz del bosque es otra paleta del mismo pasto; la nieve la tapa.
+            var grass = _season == Season.Winter ? _art.ForSeason("tiles/pasto", _season) : "tiles/pasto_bosque";
+            ground.Lay(_art.Get(grass, "pasto"), new RectInt(-Margin, -Margin, map.Width + 2 * Margin, map.Height + 2 * Margin));
+            Draw("Sendero", _art.Get(_art.ForSeason("tiles/bosque_sendero", _season), "sendero"), new Vector2((map.Width - PathLead) / 2f, map.Height / 2f), SpriteSort.Trail);
+            var box = PondBox(map);
+            _water = null;
+            if (box.width == 0) return;
+            _waterFrames = _art.Sequence(_art.ForSeason("tiles/bosque_laguna", _season), "agua");
+            _water = Draw("Laguna", _waterFrames[0], box.center, SpriteSort.Trail);
         }
 
-        private bool IsPath(int x, int y) => _map[x, y] == ZoneMap.Path || _map[x, y] == ZoneMap.Entrance || (y == _entrance.y && x < _entrance.x);
-
-        private bool IsWater(int x, int y) => _map[x, y] == ZoneMap.Water;
-
-        private void PaintGround()
+        private void DrawTree(Vector2Int cell, TreeKind kind)
         {
-            var (edges, centers) = (Sheet("tiles/camino"), Sheet("tiles/camino_centro"));
-            for (var x = -_margin; x < _map.Width + _margin; x++)
-                for (var y = -_margin; y < _map.Height + _margin; y++)
-                {
-                    if (!IsPath(x, y)) continue;
-                    var mask = BlobTiles.Mask(IsPath, x, y);
-                    var sprite = mask == BlobTiles.Full ? _art.At(centers, ParkGroundView.Hash(x, y) % _art.Count(centers)) : _art.At(edges, BlobTiles.Index(mask));
-                    _tilemap.SetTile(new Vector3Int(x, y, 0), TileFor(sprite));
-                }
-        }
-
-        private void PaintWater()
-        {
-            var cells = _map.Cells(ZoneMap.Water);
-            if (cells.Count == 0) return;
-            _waterCells = cells.ConvertAll(c => new Vector3Int(c.x, c.y, 0)).ToArray();
-            _waterFrames = new TileBase[_season == Season.Winter ? 1 : 3][];
-            for (var f = 0; f < _waterFrames.Length; f++)
+            var roll = ForestLayout.Scramble(cell);
+            var foot = new Vector2(cell.x + 0.5f + (roll % 7 - 3) * SpriteSort.Pixel, cell.y + 0.05f + roll / 7 % 5 * SpriteSort.Pixel);
+            var shade = _art.ForSeason(Undergrowth, _season);
+            Draw("Suelo del bosque", _art.At(shade, roll % _art.Count(shade)), foot + Vector2.up * 0.4f, SpriteSort.Ground);
+            var sprite = kind switch
             {
-                var sheet = Sheet($"tiles/agua_{f}");
-                _waterFrames[f] = cells.ConvertAll<TileBase>(c => TileFor(_art.At(sheet, BlobTiles.Index(BlobTiles.Mask(IsWater, c.x, c.y))))).ToArray();
-            }
-
-            _tilemap.SetTiles(_waterCells, _waterFrames[0]);
+                TreeKind.Thicket => Seasonal(Thicket, "matorral"),
+                TreeKind.Leafy => _art.ForItem("Arbol", _season),
+                TreeKind.TallPine => Seasonal(Tall, "pino_alto"),
+                TreeKind.YoungPine => Seasonal(Tall, "pino_joven"),
+                TreeKind.Araucaria => Seasonal(Tall, "araucaria"),
+                _ => Seasonal(Tall, "pino")
+            };
+            var tree = Prop("Árbol", sprite, foot);
+            SeeThrough.Add(tree, kind == TreeKind.Thicket ? _art.DrawnSize(Thicket).y : sprite.bounds.size.y);
         }
 
-        private void DrawCell(int x, int y, bool passageOpen)
+        private void DrawCell(char kind, int x, int y, bool passageOpen)
         {
             var center = new Vector2(x + 0.5f, y + 0.2f);
-            switch (_map[x, y])
+            switch (kind)
             {
-                case ZoneMap.Tree:
-                    if (!IsPath(x, y)) DrawTree(x, y);
-                    break;
-                case ZoneMap.Araucaria: Prop("Araucaria", _art.Get(Tall, "araucaria"), center); break;
-                case ZoneMap.Fern: Prop("Helecho", _art.Get(Small, "helecho"), center); break;
-                case ZoneMap.Mushrooms: Prop("Hongos", _art.Get(Small, "hongos_del_bosque"), center); break;
-                case ZoneMap.Bamboo: Prop("Bambú", _art.Get("objetos/bambu", "bambu"), center); break;
-                case ZoneMap.RuinsCorner: Prop("Invernadero", _art.Get("objetos/invernadero", "invernadero"), new Vector2(x + 3f, y), false); break;
+                case ZoneMap.Araucaria: CanCover(Prop("Araucaria", Seasonal(Tall, "araucaria"), center)); break;
+                case ZoneMap.Fern: Prop("Helecho", Seasonal(Small, "helecho"), center); break;
+                case ZoneMap.Mushrooms: Prop("Hongos", Seasonal(Small, "hongos_del_bosque"), center); break;
+                case ZoneMap.Bamboo: CanCover(Prop("Bambú", Seasonal("objetos/bambu", "bambu"), center)); break;
+                case ZoneMap.RuinsCorner: CanCover(Prop("Invernadero", Seasonal("objetos/invernadero", "invernadero"), new Vector2(x + 3f, y), false)); break;
                 // Un tronco por cada par de casillas.
                 case ZoneMap.Debris when !passageOpen && x % PassageLogs == 1:
-                    _passage.Add(Prop("Árbol caído", _art.Get("objetos/tronco_caido", "tronco_caido"), new Vector2(x + 1f, y + 0.1f)).gameObject);
+                    _passage.Add(UsefulProp("Árbol caído", Seasonal("objetos/tronco_caido", "tronco_caido"), new Vector2(x + 1f, y + 0.1f)).gameObject);
                     break;
             }
         }
 
-        // Un pino cada dos casillas, corrido hasta media: el bosque se ve cerrado sin quedar en filas. En la orilla van todos, para
-        // que se vea dónde no se pasa.
-        private void DrawTree(int x, int y)
-        {
-            var edge = _map.IsWalkable(x, y - 1, true) || _map.IsWalkable(x, y + 1, true) || _map.IsWalkable(x - 1, y, true) || _map.IsWalkable(x + 1, y, true);
-            // Que los de adelante no tapen el sendero por donde se entra.
-            if (x < 2 && (IsPath(x, y + 1) || IsPath(x, y + 2) || IsPath(x, y + 3))) return;
-            if ((x + y) % 2 != 0 || (!edge && y % 2 != 0)) return;
-            var hash = ParkGroundView.Hash(x, y);
-            var sprite = hash % 5 == 0 ? _art.ForItem("Arbol", _season) : _art.Get(Tall, "pino");
-            Prop("Árbol", sprite, new Vector2(x + 0.35f + hash % 3 * 0.15f, y + 0.05f + hash % 4 * 0.1f));
-        }
+        private void CanCover(SpriteRenderer prop) => SeeThrough.Add(prop, prop.sprite.bounds.size.y);
 
-        private Tile TileFor(Sprite sprite)
+        private Sprite Seasonal(string sheet, string frame) => _art.Get(_art.ForSeason(sheet, _season), frame);
+
+        private SpriteRenderer Draw(string name, Sprite sprite, Vector2 position, int order)
         {
-            if (_tiles.TryGetValue(sprite, out var tile)) return tile;
-            tile = ScriptableObject.CreateInstance<Tile>();
-            tile.sprite = sprite;
-            return _tiles[sprite] = tile;
+            var renderer = new GameObject(name).AddComponent<SpriteRenderer>();
+            renderer.transform.SetParent(transform, false);
+            renderer.transform.localPosition = position;
+            renderer.sprite = sprite;
+            renderer.sortingOrder = order;
+            return renderer;
         }
     }
 }

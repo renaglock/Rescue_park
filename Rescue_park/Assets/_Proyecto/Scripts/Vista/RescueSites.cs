@@ -85,6 +85,7 @@ namespace RescueRanch.View
             _rosa.transform.position = spot.Value;
             _rosa.gameObject.SetActive(true);
             _rosa.Teleport();
+            _view.SeeThrough.Watch(_rosa.Body);
         }
     }
 }

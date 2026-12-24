@@ -10,7 +10,7 @@ namespace RescueRanch.Saving
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 11;
+        public const int CurrentVersion = 12;
 
         // Empieza en 0 para que un JSON sin versión se rechace; Capture pone CurrentVersion.
         public int version;
@@ -49,5 +49,8 @@ namespace RescueRanch.Saving
         // Versión 11: los rescates del día rescueDay, hechos o no. En una partida vieja se sortean al cargar.
         public int rescueDay;
         public List<RescueSite> rescues = new List<RescueSite>();
+        // Versión 12: las casillas del bosque y de la selva donde ya se recogió algo hoy (ForageZone.TakenToArray).
+        public int[] forestTaken = System.Array.Empty<int>();
+        public int[] jungleTaken = System.Array.Empty<int>();
     }
 }

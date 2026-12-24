@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using RescueRanch.Core;
 using RescueRanch.Exploration;
 using RescueRanch.Inventory;
 using UnityEngine;
@@ -15,9 +16,12 @@ namespace RescueRanch.View
 
         private readonly Dictionary<ForageSpot, GameObject> _drawn = new Dictionary<ForageSpot, GameObject>();
 
-        /// Dibuja todos los lugares otra vez.
-        public void Show(ForageLayout layout)
+        private Season _season;
+
+        /// Dibuja todos los lugares otra vez, con el dibujo de esa estación.
+        public void Show(ForageLayout layout, Season season)
         {
+            _season = season;
             foreach (var drawn in _drawn.Values) Destroy(drawn);
             _drawn.Clear();
             foreach (var spot in layout.Spots) Refresh(spot);
@@ -29,7 +33,9 @@ namespace RescueRanch.View
             if (_drawn.TryGetValue(spot, out var old)) Destroy(old);
             _drawn.Remove(spot);
             var (sheet, frame) = Drawing(spot);
-            if (frame != null) _drawn[spot] = _map.Prop(frame, _art.Get(sheet, frame), spot.Position).gameObject;
+            if (frame == null) return;
+            var sprite = _art.Get(_art.ForSeason(sheet, _season), frame);
+            _drawn[spot] = (spot.IsReady ? _map.UsefulProp(frame, sprite, spot.Position) : _map.Prop(frame, sprite, spot.Position)).gameObject;
         }
 
         private static (string sheet, string frame) Drawing(ForageSpot spot) => spot.Forage switch

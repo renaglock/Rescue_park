@@ -1067,10 +1067,26 @@ MonoBehaviour:
     drawn: {x: 30, y: 48}
     frames:
     - pino
+    - pino_alto
+    - pino_joven
     - araucaria
     sprites:
     - {fileID: 1924068469, guid: dc4aa667f2a4bad48b8d4050f20d83bc, type: 3}
+    - {fileID: -1724351555, guid: dc4aa667f2a4bad48b8d4050f20d83bc, type: 3}
+    - {fileID: 137491072, guid: dc4aa667f2a4bad48b8d4050f20d83bc, type: 3}
     - {fileID: -763404669, guid: dc4aa667f2a4bad48b8d4050f20d83bc, type: 3}
+  - name: objetos/bosque_altos_invierno
+    drawn: {x: 30, y: 48}
+    frames:
+    - pino
+    - pino_alto
+    - pino_joven
+    - araucaria
+    sprites:
+    - {fileID: -1636542854, guid: c82f7cebb11dc464b914536c581013d7, type: 3}
+    - {fileID: 1067693717, guid: c82f7cebb11dc464b914536c581013d7, type: 3}
+    - {fileID: 937010441, guid: c82f7cebb11dc464b914536c581013d7, type: 3}
+    - {fileID: -1156614446, guid: c82f7cebb11dc464b914536c581013d7, type: 3}
   - name: objetos/bosque_chicos
     drawn: {x: 16, y: 12}
     frames:
@@ -1205,12 +1221,30 @@ MonoBehaviour:
     - invernadero
     sprites:
     - {fileID: 1412033854, guid: 1e55ad8bd01fd65428ce08eae3826f9f, type: 3}
+  - name: objetos/invernadero_invierno
+    drawn: {x: 96, y: 71}
+    frames:
+    - invernadero
+    sprites:
+    - {fileID: -312185810, guid: d924c7e21b6f690489c48eb3358bf5a2, type: 3}
   - name: objetos/jardin_de_flores
     drawn: {x: 32, y: 23}
     frames:
     - jardin_de_flores
     sprites:
     - {fileID: 1020142938, guid: c341db25c3678094f8cc362b9969d1b8, type: 3}
+  - name: objetos/letrero
+    drawn: {x: 15, y: 16}
+    frames:
+    - letrero
+    sprites:
+    - {fileID: -1782567166, guid: e232d1fbfbcb6884ba5c3c9301ded23e, type: 3}
+  - name: objetos/matorral
+    drawn: {x: 29, y: 15}
+    frames:
+    - matorral
+    sprites:
+    - {fileID: -968248535, guid: 50a26f73e93817e42ae4ca30d1bba2c9, type: 3}
   - name: objetos/mirador
     drawn: {x: 30, y: 47}
     frames:
@@ -1260,7 +1294,7 @@ MonoBehaviour:
     - {fileID: 491687920, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
     - {fileID: 1843611075, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
   - name: objetos/red_32
-    drawn: {x: 31, y: 24}
+    drawn: {x: 32, y: 25}
     frames:
     - red
     sprites:
@@ -1272,19 +1306,17 @@ MonoBehaviour:
     sprites:
     - {fileID: 422112999, guid: a1a135a003fdbb5449fcd98eae0e37f1, type: 3}
   - name: objetos/rescate
-    drawn: {x: 12, y: 12}
+    drawn: {x: 14, y: 14}
     frames:
     - bolsa
     - botellas
     - ramas_caidas
-    - letrero
     - caja
     - red
     sprites:
     - {fileID: -1416671834, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
     - {fileID: 266368052, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
     - {fileID: 807722805, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
-    - {fileID: -1743685648, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
     - {fileID: 1562559962, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
     - {fileID: -1100191535, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
   - name: objetos/selva_altos
@@ -2265,6 +2297,28 @@ MonoBehaviour:
     - {fileID: -1430389065, guid: 9f97d8c0a64655c418c669527d1aae6c, type: 3}
     - {fileID: -790223889, guid: 9f97d8c0a64655c418c669527d1aae6c, type: 3}
     - {fileID: -542893563, guid: 9f97d8c0a64655c418c669527d1aae6c, type: 3}
+  - name: tiles/bosque_laguna
+    drawn: {x: 151, y: 116}
+    frames:
+    - agua0
+    - agua1
+    - agua2
+    sprites:
+    - {fileID: -1418611177, guid: 2147313e5bc69c24098dabce54575cf5, type: 3}
+    - {fileID: -1083548223, guid: 2147313e5bc69c24098dabce54575cf5, type: 3}
+    - {fileID: 1250926378, guid: 2147313e5bc69c24098dabce54575cf5, type: 3}
+  - name: tiles/bosque_sendero
+    drawn: {x: 961, y: 447}
+    frames:
+    - sendero
+    sprites:
+    - {fileID: -373802500, guid: 0dfccae453d0d8340a029c3b4a9e19b2, type: 3}
+  - name: tiles/bosque_sendero_invierno
+    drawn: {x: 961, y: 447}
+    frames:
+    - sendero
+    sprites:
+    - {fileID: 2068752374, guid: 6188a8f2942e4c94ea1ae7d7426c69a9, type: 3}
   - name: tiles/camino
     drawn: {x: 16, y: 16}
     frames:
@@ -2621,6 +2675,16 @@ MonoBehaviour:
     - {fileID: -146708302, guid: 8cbfd6f686fae144881deedc3df5a2bb, type: 3}
     - {fileID: -1726515415, guid: 8cbfd6f686fae144881deedc3df5a2bb, type: 3}
     - {fileID: -804629865, guid: 8cbfd6f686fae144881deedc3df5a2bb, type: 3}
+  - name: tiles/sotobosque
+    drawn: {x: 43, y: 30}
+    frames:
+    - suelo0
+    - suelo1
+    - suelo2
+    sprites:
+    - {fileID: 1186327575, guid: 92b2be3a957aa334fac2c32f57774f2a, type: 3}
+    - {fileID: -39263808, guid: 92b2be3a957aa334fac2c32f57774f2a, type: 3}
+    - {fileID: -1051136412, guid: 92b2be3a957aa334fac2c32f57774f2a, type: 3}
   - name: tiles/pasto_verano
     drawn: {x: 512, y: 512}
     frames:
@@ -3243,114 +3307,6 @@ MonoBehaviour:
     - pasto
     sprites:
     - {fileID: -398751980, guid: fb44505bda2cd7a4bb4a7ec3c749ee08, type: 3}
-  - name: tiles/camino_bosque
-    drawn: {x: 16, y: 16}
-    frames:
-    - mascara_0
-    - mascara_1
-    - mascara_4
-    - mascara_5
-    - mascara_7
-    - mascara_16
-    - mascara_17
-    - mascara_20
-    - mascara_21
-    - mascara_23
-    - mascara_28
-    - mascara_29
-    - mascara_31
-    - mascara_64
-    - mascara_65
-    - mascara_68
-    - mascara_69
-    - mascara_71
-    - mascara_80
-    - mascara_81
-    - mascara_84
-    - mascara_85
-    - mascara_87
-    - mascara_92
-    - mascara_93
-    - mascara_95
-    - mascara_112
-    - mascara_113
-    - mascara_116
-    - mascara_117
-    - mascara_119
-    - mascara_124
-    - mascara_125
-    - mascara_127
-    - mascara_193
-    - mascara_197
-    - mascara_199
-    - mascara_209
-    - mascara_213
-    - mascara_215
-    - mascara_221
-    - mascara_223
-    - mascara_241
-    - mascara_245
-    - mascara_247
-    - mascara_253
-    - mascara_255
-    sprites:
-    - {fileID: -1718684027, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1104292047, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 2137038143, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1962785866, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1627743385, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1965211328, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 492049539, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1813806129, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1936162391, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1972331767, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1448882137, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -2067783486, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1267143496, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -810847691, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 716692185, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1829872821, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1966029830, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1747786197, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 602791385, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1974467462, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 2111666245, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1786961586, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1848627006, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1668868167, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1785893568, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -779637689, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -997666934, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -887610964, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1611410428, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1860352600, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -200110299, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1788612445, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 196590101, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 2141490578, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -539771938, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1633209918, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 889835172, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1165914425, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -510516643, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 398753745, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -972191169, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -1384217323, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 497610237, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 900045559, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 1657287942, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: 51843501, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-    - {fileID: -955798149, guid: fb9cce13a521ae6439e0123e9309fcbe, type: 3}
-  - name: tiles/camino_centro_bosque
-    drawn: {x: 16, y: 16}
-    frames:
-    - variante1
-    - variante2
-    - variante3
-    sprites:
-    - {fileID: 1021537889, guid: 5451d27838c0a374fbfecb30a3864d4b, type: 3}
-    - {fileID: 203720878, guid: 5451d27838c0a374fbfecb30a3864d4b, type: 3}
-    - {fileID: 271797258, guid: 5451d27838c0a374fbfecb30a3864d4b, type: 3}
   - name: tiles/pasto_selva
     drawn: {x: 512, y: 512}
     frames:
@@ -3759,6 +3715,58 @@ MonoBehaviour:
     - {fileID: 1438288158, guid: 2ffa39a6e5faa304db5d304fd7fa0f54, type: 3}
     - {fileID: 513873475, guid: 2ffa39a6e5faa304db5d304fd7fa0f54, type: 3}
     - {fileID: -567049379, guid: 2ffa39a6e5faa304db5d304fd7fa0f54, type: 3}
+  - name: tiles/bosque_laguna_invierno
+    drawn: {x: 151, y: 116}
+    frames:
+    - agua0
+    - agua1
+    - agua2
+    sprites:
+    - {fileID: -588460864, guid: 5b293745da760a04bbd72527de9f27a7, type: 3}
+    - {fileID: 180624455, guid: 5b293745da760a04bbd72527de9f27a7, type: 3}
+    - {fileID: -1406754440, guid: 5b293745da760a04bbd72527de9f27a7, type: 3}
+  - name: tiles/sotobosque_invierno
+    drawn: {x: 43, y: 30}
+    frames:
+    - suelo0
+    - suelo1
+    - suelo2
+    sprites:
+    - {fileID: 1824051014, guid: fe1bd110984cb3e47a7b4295bbaeb793, type: 3}
+    - {fileID: 1616740334, guid: fe1bd110984cb3e47a7b4295bbaeb793, type: 3}
+    - {fileID: -541501192, guid: fe1bd110984cb3e47a7b4295bbaeb793, type: 3}
+  - name: objetos/matorral_invierno
+    drawn: {x: 29, y: 15}
+    frames:
+    - matorral
+    sprites:
+    - {fileID: -1255952383, guid: 6789f236351778841b42352351bc5330, type: 3}
+  - name: objetos/bosque_chicos_invierno
+    drawn: {x: 16, y: 12}
+    frames:
+    - helecho
+    - hierba_medicinal
+    - rama
+    - piedra
+    - hongos_del_bosque
+    sprites:
+    - {fileID: 29829624, guid: c60622bccfb1fdf4f877a3dfbdce4a9c, type: 3}
+    - {fileID: 497414861, guid: c60622bccfb1fdf4f877a3dfbdce4a9c, type: 3}
+    - {fileID: 1120321109, guid: c60622bccfb1fdf4f877a3dfbdce4a9c, type: 3}
+    - {fileID: -447397446, guid: c60622bccfb1fdf4f877a3dfbdce4a9c, type: 3}
+    - {fileID: 968079714, guid: c60622bccfb1fdf4f877a3dfbdce4a9c, type: 3}
+  - name: objetos/tronco_caido_invierno
+    drawn: {x: 32, y: 14}
+    frames:
+    - tronco_caido
+    sprites:
+    - {fileID: -1038928381, guid: d78ad0c16df49be47bc0fd2b5ba66413, type: 3}
+  - name: objetos/letrero_invierno
+    drawn: {x: 15, y: 16}
+    frames:
+    - letrero
+    sprites:
+    - {fileID: 852014641, guid: d5e39a560d3dad6408c61590f73f5f6b, type: 3}
   _items:
   - itemId: ArcoDeFlores
     sheet: objetos/grandes_32

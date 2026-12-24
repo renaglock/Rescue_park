@@ -15,8 +15,10 @@ namespace RescueRanch.Exploration
         // Medio ancho de los pies: el personaje no se mete de lado en un árbol.
         private const float FootHalfWidth = 0.25f;
         private const string Blocked = "#AgGB";
+        private const string InUse = "bhlpxT123456789";
 
         private readonly string[] _rows;
+        private Vector2Int _entrance;
 
         private ZoneMap(string[] rows) => _rows = rows;
 
@@ -37,9 +39,17 @@ namespace RescueRanch.Exploration
             var uneven = Array.FindIndex(rows, r => r.Length != rows[0].Length);
             if (uneven >= 0) throw new FormatException($"La fila {uneven + 1} del mapa mide {rows[uneven].Length} y la primera, {rows[0].Length}");
             var map = new ZoneMap(rows);
-            if (map.Cells(Entrance).Count != 1) throw new FormatException("El mapa necesita una entrada (I)");
+            var entrances = map.Cells(Entrance);
+            if (entrances.Count != 1) throw new FormatException("El mapa necesita una entrada (I)");
+            map._entrance = entrances[0];
             return map;
         }
+
+        /// Si por ahí va el sendero, contando el tramo que sale del mapa por la entrada.
+        public bool IsPath(int x, int y) => this[x, y] == Path || (y == _entrance.y && x <= _entrance.x);
+
+        /// Si ahí puede haber algo que se recoge, un animal que rescatar o el árbol caído.
+        public bool IsInUse(int x, int y) => InUse.IndexOf(this[x, y]) >= 0;
 
         /// Las casillas con ese carácter, de abajo hacia arriba.
         public List<Vector2Int> Cells(char kind)

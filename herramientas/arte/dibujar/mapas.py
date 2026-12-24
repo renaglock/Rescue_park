@@ -24,19 +24,33 @@ def trunk(c, x0, x1, top, bottom, roots=True):
         c.rect(x0 - 2, bottom - 1, x1 + 2, bottom, "e"), c.rect(x0 - 1, bottom - 1, x1, bottom - 1, "g")
 
 
-def pine():
-    """Pisos de ramas que se ensanchan hacia abajo, con el borde en dientes de 2 px."""
+PINE = ((24, 18, 15), (15, 17, 12), (7, 15, 9), (0, 13, 6))
+SLIM_PINE = ((29, 14, 11), (21, 14, 9.5), (13, 14, 8), (6, 13, 6), (0, 11, 4))
+YOUNG_PINE = ((34, 11, 10), (26, 12, 7.5), (19, 11, 5))
+
+
+def pine(tiers=PINE, snow=False):
+    """Pisos de ramas (arriba, alto y medio ancho) que se ensanchan hacia abajo, con el borde en dientes de 2 px."""
     c = Canvas(32, 48)
     trunk(c, 14, 17, 38, 47)
-    for top, height, half in ((24, 18, 15), (15, 17, 12), (7, 15, 9), (0, 13, 6)):
+    for top, height, half in tiers:
         rows = np.clip((c.yy - top) / (height - 1), 0, 1)
         teeth = np.where((c.xx // 2) % 2 == 0, 0, 2)
         tier = (np.abs(c.xx - 15.5) <= rows * half + 0.5) & (c.yy >= top) & (c.yy < top + height - teeth)
         c.fill(tier, "5")
-        c.fill(tier & (c.xx - 15.5 < -rows * half * 0.1), "6")
+        # El corte entre la luz y la sombra baja en diagonal, distinto en cada piso
+        c.fill(tier & (c.xx - 15.5 < 1.5 + top % 2 - rows * half * 0.42), "6")
         c.fill(tier & (c.xx - 15.5 < -rows * half * 0.55) & (c.yy < top + height - 4), "7")
         c.fill(tier & (c.xx - 15.5 > rows * half * 0.55), "4")
         c.fill(c.edge(tier), "4")
+        if snow:
+            # La nieve se junta en la pendiente de cada piso, más gruesa del lado de la luz, y cuelga en puntas.
+            down = c.yy - top - np.maximum(np.abs(c.xx - 15.5) - 0.5, 0) / half * (height - 1)
+            deep = np.where(c.xx < 16, 6, 3) + np.array([0, 1, 1, 0, -1, -1])[c.xx % 6]
+            cap = tier & (down < deep) & (c.yy < top + height - 3)
+            c.fill(cap, "0"), c.fill(cap & (c.xx < 15) & (down < deep - 2), "A"), c.fill(cap & (down >= deep - 1), "1")
+            c.fill(cap & (c.xx > 17), "1"), c.fill(cap & (c.xx > 17) & (down < 2), "0"), c.fill(cap & c.edge(tier), "p")
+            c.fill(cap & (c.yy < top + 2) & (np.abs(c.xx - 15.5) < 1), "A" if top == tiers[-1][0] else "0")
     # Los dientes dejan píxeles sin ningún vecino
     full = np.pad(c.px != ".", 1)
     near = sum(np.roll(full, (dy, dx), (0, 1)) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx)
@@ -44,7 +58,7 @@ def pine():
     return c
 
 
-def araucaria():
+def araucaria(snow=False):
     """El árbol del sur: tronco recto y una sola copa de paraguas, con ramas que suben en la punta."""
     c = Canvas(32, 48)
     trunk(c, 14, 17, 14, 47)
@@ -59,8 +73,41 @@ def araucaria():
     for drop, half in ((4, 0.8), (8, 0.6)):
         fold = crown & (np.abs(c.yy - top - drop - 2 * (1 - u / half)) < 0.55) & (u < half)
         c.fill(fold, "4"), c.fill(np.roll(fold, 1, 0) & crown & (c.xx < 17), "7")
+    # Las ramas que se ven dentro de la copa
+    for x0, dx in ((8, -1), (13, -1), (19, 1), (24, 1)):
+        for k in range(4):
+            x = x0 + dx * (k // 2)
+            if crown[9 - k + 1, x]:
+                c.put(x, 9 - k + 1, "4")
+                if x < 16:
+                    c.put(x - 1, 9 - k + 1, "7")
     c.fill(c.edge(crown), "4")
+    if snow:
+        # Sobre la copa, más gruesa del lado de la luz
+        down = c.yy - np.where(crown.any(0), crown.argmax(0), 99)[None, :]
+        cap = crown & (down < 4 + np.array([0, 1, 1, 0, -1])[c.xx // 2 % 5]) & (c.yy < base - 1)
+        c.fill(cap, "0"), c.fill(cap & (c.xx < 18), "A"), c.fill(cap & ~np.roll(cap, -1, 0), "1"), c.fill(cap & (down == 0), "p")
     return c
+
+
+def thicket():
+    """Un matorral bajo que cierra el paso sin tapar lo que hay detrás: mide poco más que una casilla."""
+    c = Canvas(32, 24)
+    for cx, cy, rx, ry in ((22, 15.5, 7.5, 6.5), (9, 16, 8, 6), (15.5, 17, 9, 6)):
+        mass = c.ell(cx, cy, rx, ry) & (c.yy < 23)
+        c.blob(mass, ["4", "5", "6", "6", "7"], None)
+        c.fill(c.edge(mass) & (c.xx - cx + c.yy - cy > -2), "4")
+        # La luz junta en lo alto de cada lomo, y dos hojas en la sombra
+        x, y = round(cx - rx * 0.45), round(cy - ry * 0.55)
+        c.stamp(x, y, ".88.\n8877\n877.\n.7..")
+        c.stamp(round(cx + rx * 0.2), round(cy), "66.\n.66")
+    c.fill(c.edge(c.px != ".") & (c.yy > 9), "4"), c.fill(c.edge(c.px != ".") & (c.yy <= 11) & (c.xx < 24), "5")
+    c.rect(5, 22, 26, 22, "4")
+    return c
+
+
+def forest_trees(snow=False):
+    return {"pino": pine(PINE, snow), "pino_alto": pine(SLIM_PINE, snow), "pino_joven": pine(YOUNG_PINE, snow), "araucaria": araucaria(snow)}
 
 
 def palm():
@@ -266,7 +313,9 @@ def centered(c):
 def sheets():
     group = lambda *names: {name: small(SMALL[name]) for name in names}
     return {
-        "objetos/bosque_altos": {"pino": pine(), "araucaria": araucaria()},
+        "objetos/bosque_altos": forest_trees(),
+        "objetos/bosque_altos_invierno": forest_trees(True),
+        "objetos/matorral": {"matorral": thicket()},
         "objetos/selva_altos": {"palmera": palm(), "ceiba": ceiba()},
         "objetos/bosque_chicos": group("helecho", "hierba_medicinal", "rama", "piedra", "hongos_del_bosque"),
         "objetos/selva_chicos": group("monstera", "flor_tropical", "fruta_tropical"),

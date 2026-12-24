@@ -142,7 +142,14 @@ namespace RescueRanch.EditorTools
             SceneParts.Set(gate, "_scene", controller);
             SceneParts.Set(gate, "_editMode", editMode);
             SceneParts.Set(gate, "_art", art);
-            SceneParts.Set(gate, "_sign", SceneParts.Prop("Letrero del bosque", art, art.Get("objetos/rescate", "letrero"), new Vector3(1.8f, -2.9f)));
+            var sign = SceneParts.Seasonal("Letrero del bosque", art, "objetos/letrero", "letrero", new Vector3(1.8f, -2.9f));
+            SceneParts.Set(gate, "_sign", sign.transform);
+            // El patio le cambia el dibujo con la estación, como a la reja y al arbusto.
+            var yard = new SerializedObject(Object.FindAnyObjectByType<YardView>());
+            var props = yard.FindProperty("_props");
+            props.arraySize++;
+            props.GetArrayElementAtIndex(props.arraySize - 1).objectReferenceValue = sign;
+            yard.ApplyModifiedPropertiesWithoutUndo();
             SceneParts.Set(gate, "_box", SceneParts.Prop("Caja de transporte", art, art.Get("objetos/rescate", "caja"), new Vector3(2.9f, -1.1f)));
             SceneParts.Set(controller, "_gate", gate);
             return gate;

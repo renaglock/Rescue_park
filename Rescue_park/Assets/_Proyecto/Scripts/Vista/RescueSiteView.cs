@@ -10,8 +10,8 @@ namespace RescueRanch.View
     {
         private const float GoodbyeSeconds = 1.1f;
 
-        // Alrededor del animal, en casillas.
-        private static readonly Vector2[] Around =
+        /// Dónde va la basura o las ramas alrededor del animal, en casillas.
+        public static readonly IReadOnlyList<Vector2> Around = new[]
         {
             new Vector2(1.1f, 0.2f), new Vector2(-1.1f, 0.3f), new Vector2(0.6f, -0.7f), new Vector2(-0.6f, -0.8f), new Vector2(0.1f, 1f)
         };
@@ -29,13 +29,14 @@ namespace RescueRanch.View
             _animal = new GameObject(site.speciesId).AddComponent<AnimalView>();
             _animal.transform.SetParent(transform, false);
             _animal.Init(null, art, sheet, feel, sounds);
+            map.SeeThrough.Watch(_animal.Body);
             Vector2 center = transform.position;
             if (site.type == RescueType.Litter || site.type == RescueType.Storm)
             {
                 for (var i = 0; i < site.Left; i++)
                 {
                     var frame = site.type == RescueType.Storm ? "ramas_caidas" : i % 2 == 0 ? "bolsa" : "botellas";
-                    _pieces.Add(map.Prop(frame, art.Get("objetos/rescate", frame), pieceCells != null ? pieceCells[i % pieceCells.Count] : center + Around[i]));
+                    _pieces.Add(map.UsefulProp(frame, art.Get("objetos/rescate", frame), pieceCells != null ? pieceCells[i % pieceCells.Count] : center + Around[i]));
                 }
 
                 return;

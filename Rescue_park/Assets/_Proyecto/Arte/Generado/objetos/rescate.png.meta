@@ -201,32 +201,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rescate_letrero
-      rect:
-        serializedVersion: 2
-        x: 48
-        y: 0
-        width: 16
-        height: 16
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e30b96a50c1ce104098e91026d20c9cd
-      internalID: -1743685648
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: rescate_caja
       rect:
         serializedVersion: 2
-        x: 64
+        x: 48
         y: 0
         width: 16
         height: 16
@@ -248,7 +226,7 @@ TextureImporter:
       name: rescate_red
       rect:
         serializedVersion: 2
-        x: 80
+        x: 64
         y: 0
         width: 16
         height: 16
@@ -283,7 +261,6 @@ TextureImporter:
       rescate_bolsa: -1416671834
       rescate_botellas: 266368052
       rescate_caja: 1562559962
-      rescate_letrero: -1743685648
       rescate_ramas_caidas: 807722805
       rescate_red: -1100191535
   mipmapLimitGroupName: 

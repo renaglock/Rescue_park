@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
+using RescueRanch.Core;
 using RescueRanch.Exploration;
 using RescueRanch.Sanctuary;
+using RescueRanch.View;
 using UnityEngine;
 
 namespace RescueRanch.Tests
@@ -35,6 +37,29 @@ namespace RescueRanch.Tests
             var reachable = Reachable(map, false);
             foreach (var kind in new[] { ZoneMap.Berry, ZoneMap.Herb, ZoneMap.Branch, ZoneMap.Stone, ZoneMap.Daily, '1', '2' })
                 CollectionAssert.IsSubsetOf(map.Cells(kind), reachable, $"No se llega a {kind}");
+        }
+
+        [Test]
+        public void Forest_TheLitterAroundAnAnimalFallsOnOpenGround()
+        {
+            // Si cayera dentro del bosque cerrado, un matorral la taparía.
+            var map = Forest();
+            foreach (var cell in map.Cells(ZoneMap.Daily).Append(map.MissionCell(2)))
+                foreach (var offset in RescueSiteView.Around)
+                {
+                    var spot = Cells.At(new Vector2(cell.x + 0.5f, cell.y + 0.2f) + offset);
+                    Assert.AreNotEqual(ZoneMap.Tree, map[spot.x, spot.y], $"Rescate en {cell}, pieza en {spot}");
+                }
+        }
+
+        [Test]
+        public void Forest_NoRescueWaitsNextToForage()
+        {
+            // El botón hace una sola cosa: al lado de un rescate no se podría recoger.
+            var map = Forest();
+            foreach (var cell in map.Cells(ZoneMap.Daily).Append(map.MissionCell(2)))
+                foreach (var forage in "bhlp".SelectMany(c => map.Cells(c)))
+                    Assert.GreaterOrEqual(Vector2.Distance(cell, forage), 2f, $"Rescate en {cell}, recolección en {forage}");
         }
 
         [Test]

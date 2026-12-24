@@ -73,7 +73,7 @@ namespace RescueRanch.Game
             _player.Limit = (from, to) => _map.Slide(from, to, _passageOpen);
             _dayLight.Clock = Session.Clock;
             _forage = new ForageLayout(_map, Session.Forage.Forest, Session.Clock.Day);
-            _forageView.Show(_forage);
+            _forageView.Show(_forage, _season);
             _sites.Show(Session, _map);
             _hold = new HoldTimer(_holdSeconds);
             _player.GetComponent<SnowTrail>().IsSnow = IsSnow;
@@ -84,7 +84,7 @@ namespace RescueRanch.Game
         private bool IsSnow(Vector2 point)
         {
             var cell = Cells.At(point);
-            return _season == Season.Winter && _map[cell.x, cell.y] != ZoneMap.Path && _map[cell.x, cell.y] != ZoneMap.Entrance && _map[cell.x, cell.y] != ZoneMap.Water;
+            return _season == Season.Winter && !_map.IsPath(cell.x, cell.y) && _map[cell.x, cell.y] != ZoneMap.Debris && _map[cell.x, cell.y] != ZoneMap.Water;
         }
 
         private SanctuarySession NewSession()
@@ -145,7 +145,9 @@ namespace RescueRanch.Game
             _near = _sites.Closest(player, out var distance);
             if (_near != null && distance <= FindDistance && Find(_near.Site)) return;
             if (root != null) root.Music.SetRescue(_near != null && _near.Site.found && distance <= LeaveDistance);
-            if (_near != null && distance <= _interactDistance) Rescue(player);
+            // Con la caja ocupada no se puede rescatar: que no impida recoger lo que hay al lado.
+            var canGather = Session.Rescues.Boxed != null && _forage.Nearest(player, _interactDistance) != null;
+            if (_near != null && distance <= _interactDistance && !canGather) Rescue(player);
             else Explore(player);
         }
 
@@ -172,7 +174,7 @@ namespace RescueRanch.Game
             }
 
             _forage.Refill(Session.Clock.Day);
-            _forageView.Show(_forage);
+            _forageView.Show(_forage, _season);
             _sites.Show(Session, _map);
         }
 

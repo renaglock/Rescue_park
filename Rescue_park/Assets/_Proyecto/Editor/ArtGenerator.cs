@@ -19,6 +19,7 @@ namespace RescueRanch.EditorTools
         public const string LibraryPath = "Assets/_Proyecto/Arte/Arte.asset";
         public const int PixelsPerUnit = 16;
         private const string SnowKey = "nieve=";
+        private const int LargestContact = 512;
 
         /// herramientas/arte, fuera del proyecto de Unity.
         public static string ArtFolder => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "herramientas", "arte"));
@@ -40,6 +41,8 @@ namespace RescueRanch.EditorTools
                 texture.Apply();
                 Write(Path.Combine(GeneratedFolder, sheet.Name + ".png"), texture.EncodeToPNG());
                 Object.DestroyImmediate(texture);
+                // Un suelo entero a ×8 pesa cientos de megas y se mira mejor en las capturas.
+                if (sheet.FrameWidth >= LargestContact) continue;
                 var contact = ContactSheet.Build(sheet, palette, grass, path);
                 Write(Path.Combine(Application.dataPath, "..", "Logs", "arte", sheet.Name + ".png"), contact.EncodeToPNG());
                 Object.DestroyImmediate(contact);

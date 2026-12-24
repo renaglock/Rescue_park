@@ -32,6 +32,12 @@ namespace RescueRanch.View
         [Tooltip("Segundos entre una cosa que dice Rosa y la siguiente")]
         public float rosaPause = 2.5f;
 
+        [Header("Bosque")]
+        [Tooltip("Cuánto se ve un árbol que tapa al jugador o algo que se usa (0 = nada)")]
+        [Range(0f, 1f)] public float treeFadeAlpha = 0.35f;
+        [Tooltip("Cuánto demora en ponerse transparente")]
+        public float treeFadeSeconds = 0.15f;
+
         [Header("Cámara")]
         [Tooltip("Qué tan rápido alcanza al jugador; 0 = pegada")]
         public float cameraSmooth = 0.12f;

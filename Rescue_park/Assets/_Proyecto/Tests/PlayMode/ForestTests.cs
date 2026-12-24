@@ -247,6 +247,51 @@ namespace RescueRanch.Tests
             yield return Captures.Take(Task, "20_invierno");
         }
 
+        [UnityTest]
+        public IEnumerator Forest_NothingUsefulIsHiddenByATree()
+        {
+            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Bosque.unity");
+            yield return null;
+            var forest = Object.FindAnyObjectByType<ForestController>();
+            var see = Object.FindAnyObjectByType<SeeThrough>();
+            using var cover = new TreeCover();
+            var seen = 0;
+            for (var day = 0; day < 5; day++)
+            {
+                see.Settle();
+                foreach (var thing in Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).Where(IsUseful))
+                {
+                    seen++;
+                    Assert.LessOrEqual(cover.Hidden(thing.sprite, thing.transform.position), MaxHidden, $"{thing.name} en {thing.transform.position}, día {forest.Session.Clock.Day}");
+                }
+
+                // El último salto llega al invierno: la nieve agranda los matorrales.
+                forest.Session.Tick((day == 3 ? 16 : 1) * GameClock.SecondsPerDay);
+                yield return null;
+                yield return null;
+            }
+
+            Assert.Greater(seen, 100);
+            Assert.AreEqual(Season.Winter, forest.Session.Clock.Season);
+            // Y el jugador se ve desde cualquier lugar donde se pare.
+            var body = Object.FindAnyObjectByType<PlayerMover>().GetComponent<CharacterView>().Body;
+            for (var x = 0; x < forest.Map.Width; x++)
+                for (var y = 0; y < forest.Map.Height; y++)
+                {
+                    if (!forest.Map.IsWalkable(x, y, true)) continue;
+                    MovePlayer(new Vector2(x + 0.5f, y + 0.4f));
+                    see.Settle();
+                    Assert.LessOrEqual(cover.Hidden(body.sprite, body.transform.position), MaxHidden, $"El jugador en ({x}, {y})");
+                }
+        }
+
+        // Cuánto de algo puede quedar detrás de un árbol o de un matorral bajo sin que se deje de entender.
+        private const float MaxHidden = 0.2f;
+
+        private static bool IsUseful(SpriteRenderer r) =>
+            r.enabled && (r.name is "rama" or "piedra" or "hierba_medicinal" or "arbusto_bayas" or "bolsa" or "botellas" or "ramas_caidas" or "Red" or "Árbol caído"
+                || (r.name == "Cuerpo" && r.GetComponentInParent<AnimalView>() != null));
+
         // Llega junto al animal de la misión, salta lo que dice Rosa y mira.
         private static IEnumerator Visit(ForestController forest, int mission, string capture)
         {

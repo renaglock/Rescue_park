@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using RescueRanch.EditorTools;
+using RescueRanch.Exploration;
 using RescueRanch.View;
 using UnityEditor;
 using UnityEngine;
@@ -18,7 +19,7 @@ namespace RescueRanch.Tests
         {
             ["personajes"] = new[] { (16, 24) },
             ["animales"] = new[] { (16, 16), (32, 32) },
-            ["tiles"] = new[] { (16, 16), (16, 32), (512, 512) },
+            ["tiles"] = new[] { (16, 16), (16, 32), (512, 512), (48, 32), (1024, 448), (176, 128) },
             // Los edificios miden su huella (48×48 y 64×64) y lo que es más alto que ella crece hacia arriba.
             ["objetos"] = new[] { (16, 16), (16, 24), (16, 32), (32, 16), (32, 24), (32, 32), (32, 48), (48, 32), (48, 48), (64, 48), (64, 64), (96, 72) },
             ["efectos"] = new[] { (16, 16), (8, 8), (16, 8), (32, 8), (48, 8), (64, 8), (80, 8), (48, 17), (64, 17), (48, 35), (64, 51), (80, 67) },
@@ -218,9 +219,36 @@ namespace RescueRanch.Tests
             // La nieve es blanco azulado con sombras frías, no gris: el pasto de invierno usa solo su rampa.
             var winter = _sheets.First(s => s.Name == "tiles/pasto_invierno").Frame(0).Cast<char>().Distinct();
             CollectionAssert.AreEquivalent(new[] { '1', '0', 'A' }, winter);
-            foreach (var sheet in new[] { "objetos/tienda", "objetos/clinica", "objetos/arbol", "objetos/cabana", "objetos/reja_vieja", "tiles/cerca" })
+            foreach (var sheet in new[] { "objetos/tienda", "objetos/clinica", "objetos/arbol", "objetos/cabana", "objetos/reja_vieja", "tiles/cerca", "objetos/bosque_altos", "objetos/invernadero", "objetos/letrero" })
                 Assert.IsTrue(_sheets.Any(s => s.Name == sheet + "_invierno"), sheet);
         }
+
+        [Test]
+        public void ForestGround_MatchesTheMap()
+        {
+            // El sendero y la laguna salen de Bosque.txt: si cambia el mapa, hay que correr herramientas/arte/dibujar/bosque.py.
+            var map = ZoneMap.Parse(File.ReadAllText(Path.Combine(Application.dataPath, "_Proyecto", "Datos", "Mapas", "Bosque.txt")));
+            var trail = _sheets.First(s => s.Name == "tiles/bosque_sendero");
+            var pond = _sheets.First(s => s.Name == "tiles/bosque_laguna");
+            var box = FieldMapView.PondBox(map);
+            Assert.AreEqual((map.Width + FieldMapView.PathLead, map.Height), (trail.FrameWidth / 16, trail.FrameHeight / 16));
+            Assert.AreEqual((box.width, box.height), (pond.FrameWidth / 16, pond.FrameHeight / 16));
+            for (var x = 0; x < map.Width; x++)
+                for (var y = 0; y < map.Height; y++)
+                {
+                    var row = (map.Height - 1 - y) * 16 + 8;
+                    var painted = trail.At((x + FieldMapView.PathLead) * 16 + 8, row) != PixelSheet.Transparent;
+                    if (map.IsPath(x, y)) Assert.IsTrue(painted, $"Falta sendero en ({x}, {y})");
+                    // Lejos del sendero no hay sendero: en las curvas puede asomarse un poco a la casilla de al lado.
+                    else if (!Near(map, x, y, map.IsPath)) Assert.IsFalse(painted, $"Sobra sendero en ({x}, {y})");
+                    if (map[x, y] != ZoneMap.Water) continue;
+                    var wet = pond.At((x - box.x) * 16 + 8, (box.yMax - 1 - y) * 16 + 8);
+                    Assert.That(wet, Is.Not.EqualTo(PixelSheet.Transparent), $"Falta agua en ({x}, {y})");
+                }
+        }
+
+        private static bool Near(ZoneMap map, int x, int y, System.Func<int, int, bool> kind) =>
+            Enumerable.Range(-1, 3).Any(dx => Enumerable.Range(-1, 3).Any(dy => kind(x + dx, y + dy)));
 
         [Test]
         public void Grass_RepeatsWithoutASeam()

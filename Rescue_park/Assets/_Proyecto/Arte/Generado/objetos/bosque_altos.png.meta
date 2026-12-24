@@ -154,7 +154,7 @@ TextureImporter:
       name: bosque_altos_araucaria
       rect:
         serializedVersion: 2
-        x: 32
+        x: 96
         y: 0
         width: 32
         height: 48
@@ -168,6 +168,50 @@ TextureImporter:
       bones: []
       spriteID: 3b6daa455ddeea649891c5a34b66870f
       internalID: -763404669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bosque_altos_pino_alto
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cccfe7c3d1dc2a64b8406ec533224fb3
+      internalID: -1724351555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bosque_altos_pino_joven
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb2476071919e6b4bad59f2eaa20d723
+      internalID: 137491072
       vertices: []
       indices: 
       edges: []
@@ -188,6 +232,8 @@ TextureImporter:
     nameFileIdTable:
       bosque_altos_araucaria: -763404669
       bosque_altos_pino: 1924068469
+      bosque_altos_pino_alto: -1724351555
+      bosque_altos_pino_joven: 137491072
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

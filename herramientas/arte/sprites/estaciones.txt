@@ -35,12 +35,18 @@ objetos/reja_vieja invierno nieve=2
 tiles/agua_0 invierno j>m k>m l>n m>A n>A a>1 b>0 c>A
 tiles/agua_centro_0 invierno j>m m>A n>A
 # Los otros mapas: el mismo suelo con otra luz. El bosque es sombrío y la selva, de un verde más húmedo.
-tiles/pasto bosque 5>4 6>5 2>6 3>2 8>3
-tiles/camino bosque b>a c>b d>c
-tiles/camino_centro bosque b>a c>b d>c
+tiles/pasto bosque 5>4 2>6 3>2 8>3
 tiles/pasto selva 5>4 6>4 2>5 3>6 8>7
 tiles/camino selva b>a c>b d>c
 tiles/camino_centro selva b>a c>b d>c
 tiles/agua_0 selva a>9 b>a c>b
 tiles/agua_1 selva a>9 b>a c>b
 tiles/agua_2 selva a>9 b>a c>b
+# El bosque: sus senderos y su laguna se dibujan enteros (dibujar/bosque.py), ya con su luz. Los pinos y las araucarias nevados los
+# dibuja mapas.py, porque juntan nieve en cada piso y no solo en la punta.
+tiles/bosque_laguna invierno j>m k>m l>n m>A n>A a>1 b>0 c>A 9>1 6>n 7>A 4>1 E>A
+tiles/sotobosque invierno 5>1 6>0 4>1 f>0
+objetos/matorral invierno nieve=4
+objetos/bosque_chicos invierno 8>A 7>0 nieve=3
+objetos/tronco_caido invierno nieve=2
+objetos/letrero invierno nieve=2

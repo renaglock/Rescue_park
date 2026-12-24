@@ -33,7 +33,7 @@ namespace RescueRanch.EditorTools
 
             var forest = new GameObject("Bosque");
             var view = forest.AddComponent<FieldMapView>();
-            SceneParts.Set(view, "_art", art);
+            foreach (var (field, value) in new (string, Object)[] { ("_art", art), ("_feel", feel), ("_player", player) }) SceneParts.Set(view, field, value);
             var forage = forest.AddComponent<ForageView>();
             SceneParts.Set(forage, "_map", view);
             SceneParts.Set(forage, "_art", art);

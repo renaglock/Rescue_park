@@ -125,3 +125,6 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - **Si algo que pasaba siempre ahora puede pasar tarde, se revisa el reparto del día** (24 dic): al abrir el parque a media tarde, los visitantes «ya habían venido».
 - **Al cambiar qué significa un color de la paleta, se buscan sus usos también en los scripts que dibujan** (24 dic): las hojas estaban corregidas, pero al volver a generar la tortuga regresaba el color viejo.
 - **Las pruebas con animales que pasean apartan a los demás** (24 dic): elegir «el más cercano» dependía del azar y la prueba fallaba de vez en cuando.
+- **Si una prueba depende del sorteo del día, se prueban todos los lugares posibles** (24 dic): un matorral tapaba la basura de un rescate y la prueba solo lo veía si ese día tocaba ahí.
+- **Un límite que falla no se sube: se busca qué lo pasa** (24 dic): lo que tapaba al jugador eran los matorrales, que no se transparentaban.
+- **Una mancha grande se dibuja entera desde el mapa, no con piezas de 16 px** (24 dic): así la laguna y el sendero tienen orillas curvas (`dibujar/bosque.py`).

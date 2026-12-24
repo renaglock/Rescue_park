@@ -97,7 +97,7 @@ La partida vive en `GameRoot` y dura más que las escenas: toda vista que se sus
 
 ## Salir al bosque
 
-`SanctuarySession.Rescues` (`FieldRescues`) sabe quién espera afuera: los rescates del día, que se sortean cada mañana con el día como semilla, y los de las misiones abiertas. No sabe de mapas. `Datos/Mapas/Bosque.txt` es el mapa, un carácter por casilla, y `ZoneMap` lo lee y dice dónde se camina.
+`SanctuarySession.Rescues` (`FieldRescues`) sabe quién espera afuera: los rescates del día, que se sortean cada mañana con el día como semilla, y los de las misiones abiertas. No sabe de mapas. `Datos/Mapas/Bosque.txt` es el mapa, un carácter por casilla, y `ZoneMap` lo lee y dice dónde se camina. `ForestLayout` reparte los árboles, con matorrales bajos delante de lo que se usa, y `SeeThrough` vuelve transparente lo que tapa al jugador o a algo útil. El sendero y la laguna son un solo dibujo hecho desde el mapa: **si cambia el mapa, corre `herramientas/arte/dibujar/bosque.py` y Generar arte** (`ArtTests` falla si no calzan).
 
 1. En Santuario, `ForestGate` lleva el letrero, a Rosa y la caja de transporte. Con E junto al letrero, `GameRoot.EnterForest` carga la escena Bosque; la partida es la misma.
 2. `ForestController` reparte a los animales en el mapa (`RescueSiteView`) y a lo que se recolecta (`ForageLayout` decide dónde y `ForageView` lo dibuja). Cada ayuda llama a `FieldRescues.Work`; con la última, el animal pasa a la caja de transporte: un animal de la partida sin recinto.

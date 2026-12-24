@@ -8,6 +8,8 @@ namespace RescueRanch.View
     {
         public const int Grass = -30001;
         public const int Ground = -30000;
+        /// El sendero y la laguna, sobre el suelo sombrío del bosque.
+        public const int Trail = -29500;
         /// Lo que va pegado al suelo y se pisa: el puente y la rejilla del modo edición.
         public const int OnGround = -29000;
         /// Las huellas en la nieve.
@@ -18,7 +20,7 @@ namespace RescueRanch.View
         /// Cuánto asoma la sombra propia de un objeto bajo su base, en píxeles (HANG en herramientas/arte/dibujar/suelo.py).
         public const int ShadowHang = 3;
         // La luz viene de arriba a la izquierda: la sombra ovalada se corre a la derecha, 1 píxel la chica y 2 la grande.
-        private const float Pixel = 1f / 16f;
+        internal const float Pixel = 1f / 16f;
         /// Transparencia de las sombras (semilla/LEEME.md).
         public const float ShadowAlpha = 0.35f;
 

@@ -94,6 +94,22 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void Forage_ComingBackTheSameDay_KeepsTheSamePlacesEmpty()
+        {
+            var zone = FullZone();
+            var layout = new ForageLayout(Forest(), zone, 1);
+            foreach (var kind in new[] { Forage.Branch, Forage.Berry })
+                Assert.IsTrue(layout.Gather(layout.Spots.Last(s => s.IsReady && s.Forage == kind), new Backpack()));
+            var left = layout.Spots.Where(s => s.IsReady).Select(s => s.Position).ToList();
+            CollectionAssert.AreEquivalent(left, new ForageLayout(Forest(), zone, 1).Spots.Where(s => s.IsReady).Select(s => s.Position));
+            // Y las bayas del arbusto del parque salen del mismo total.
+            zone.Gather(Forage.Berry, new Backpack());
+            Assert.AreEqual(zone.Available(Forage.Berry), new ForageLayout(Forest(), zone, 1).Spots.Count(s => s.IsReady && s.Forage == Forage.Berry));
+            zone.Replenish(new EconomySettings());
+            Assert.IsEmpty(zone.Taken, "En la mañana vuelve a crecer todo");
+        }
+
+        [Test]
         public void Forage_AnotherDay_GrowsInOtherPlaces()
         {
             var layout = new ForageLayout(Forest(), FullZone(), 1);

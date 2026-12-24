@@ -53,6 +53,8 @@ namespace RescueRanch.Saving
                 backpack = backpack.ToArray(),
                 forest = forest.ToArray(),
                 jungle = jungle.ToArray(),
+                forestTaken = forest.TakenToArray(),
+                jungleTaken = jungle.TakenToArray(),
                 missions = missions.ToArray(),
                 neighbors = neighbors.ToArray(),
                 extraAreas = grid.ExtraAreas.SelectMany(a => new[] { a.x, a.y, a.width, a.height }).ToArray(),
@@ -225,8 +227,8 @@ namespace RescueRanch.Saving
             result.Forest = new ForageZone(Zone.Forest);
             result.Jungle = new ForageZone(Zone.Jungle);
             if (result.Backpack.Load(data.backpack) > 0) result.Repairs.Add("Mochila con valores inválidos");
-            if (result.Forest.Load(data.forest) > 0) result.Repairs.Add("Bosque con valores inválidos");
-            if (result.Jungle.Load(data.jungle) > 0) result.Repairs.Add("Selva con valores inválidos");
+            if (result.Forest.Load(data.forest, data.forestTaken) > 0) result.Repairs.Add("Bosque con valores inválidos");
+            if (result.Jungle.Load(data.jungle, data.jungleTaken) > 0) result.Repairs.Add("Selva con valores inválidos");
         }
 
         private static LevelProgress RestoreProgress(SaveData data, LevelTable levels, List<string> repairs)

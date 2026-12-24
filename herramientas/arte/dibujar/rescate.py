@@ -1,7 +1,7 @@
 """Lo de los rescates en el bosque: la red, la basura, las ramas de la tormenta, la caja de transporte y las ruinas del invernadero.
 
     python rescate.py lamina.png   mira los dibujos sin tocar las hojas
-    python rescate.py              escribe sprites/objetos/{rescate,red_32,invernadero}.txt
+    python rescate.py              escribe sprites/objetos/{rescate,letrero,red_32,invernadero}.txt
 """
 import sys
 
@@ -11,98 +11,117 @@ from lienzo import Canvas, preview, write_sheet
 from mapas import small
 
 SMALL = {
+    # Una bolsa negra de basura, amarrada, con una lata y un papel que se salieron
     "bolsa": """
-        .....oo..oo.....
-        .....oqooqo.....
-        ......oqqo......
-        .....opAqpo.....
-        ....oqArrqpo....
-        ...oqArrrqqpo...
-        ..oqArrqqrqqpo..
-        ..oqrrqqrrqppo..
-        ..oqrqqrrqqppo..
-        ..opqqrrqqpppo..
-        ...oppqqpppoo...
-        ....ooooooo.....""",
+        ......oo.oo.....
+        ......oqoqo.....
+        .......oxo......
+        ......oqpo......
+        ....ooqqqpoo....
+        ...oqrqpqppppo..
+        ..oqrrqqpqpppo..
+        ..oqrqqpppqppo..
+        .oqqrqppqpppppo.
+        .oqqqpppppqpppo.
+        .oqqppqpppppppo.
+        .opqpppqpppppoo.
+        ..oppppppppppo..
+        ...oooooooooo...""",
+    # Una botella de vidrio parada, otra tirada y una lata
     "botellas": """
-        ................
-        ......jj........
-        .....jttj.......
-        .....jmkj.......
-        ....jmmlkj......
-        ....jAmlkj......
-        ....jAwwkj......
-        ....jmwwkj..oo..
-        ....jmmlkj.orqo.
-        ....jmllkjorttqo
-        ....jllkkjoqttpo
-        .....jjjj..oooo.""",
+        ....jj..........
+        ....jj..........
+        ....kk..........
+        ...jmlj.........
+        ..jmmllj........
+        ..jnmllj........
+        ..jAAAAj........
+        ..jAuuBj...ooo..
+        ..jAAABj..orrqo.
+        ..jmmlkj..oqqpo.
+        ..jmllkj..twutt.
+        ..jmllkj..twutt.
+        ..jllkkj..oqqpo.
+        ...jjjj....ooo..""",
+    # Un montón de ramas quebradas con hojas, sobre una piedra
     "ramas_caidas": """
-        ............44..
-        ..ee.......4764.
-        .ehge.ee..47664.
-        .eghgehge.4664e.
-        ..eeghhgee.44ehe
-        .44.eeghhge.ehge
-        4774.ehgghgehge.
-        46764ehgeghhge..
-        .4664hge.eghhge.
-        ..eehge.ooeeghhe
-        .ehhge.orqpo.ege
-        .egge.orqqppo.ee
-        ..ee..oqqpppo...
+        ...44........ee.
+        ..4764......eie.
+        ..46654....ehhe.
+        ...4ee4..eehhe..
+        ....egfe.ehhe.44
+        .ee..egfehhe.476
+        eihee.eghhfe4766
+        .eghhheehhgfe44.
+        ..eeghhhhgeggfe.
+        ....eehhgge.eggf
+        .44.ehheegghe.ee
+        4764ehe.ooeghge.
+        46654e.orrqoege.
+        .444..orrqqpoe..
+        ......oqqqppo...
         .......ooooo....""",
     "letrero": """
         ................
-        ....44...44.....
-        ...4764.4764....
         ..eeeeeeeeeeeee.
         .eihhhhhhhhhhhge
-        .ehggg5gggggggge
-        .ehgg565gg55ggge
-        .ehg56665g555gge
-        .ehgg5g5ggggggge
+        .ehgggggdgggggge
+        .ehggggdddggggge
+        .ehgggdddddgggge
+        .ehggggdddggggge
+        .ehggdddddddggge
+        .ehgggggeggggfge
         .egffffffffffffe
-        ..eeeeegfeeeeee.
+        ..eeeeehfeeeeee.
         ......ehfe......
         ......ehfe......
         ......ehfe......
-        .5....ehfe..5...
-        565.4eehfee565..
-        .4...eeeeee.4...""",
+        .....4ehfe4.....
+        ....464hf464....
+        ....44444444....""",
+    # La caja de transporte: tapa de madera con manilla, reja al frente y paja adentro
     "caja": """
-        ................
-        ....eeeeeeee....
-        ....ehhhhhhe....
-        .eeeeeeeeeeeeee.
-        eihhhhhhhhhhhhge
-        ehggggggggggggge
+        .....eeeeee.....
+        ....eihhhhge....
+        ....ee....ee....
+        ..eeeeeeeeeeee..
+        .eiiiiiiihhhhge.
+        eihhhhhhhhhhggge
         eeeeeeeeeeeeeeee
-        ehexxexxexxexxhe
-        ehexxexxexxexxge
-        ehexxexxexxexxge
-        ehexxexxexxexxge
+        ehgyryyryyqyyqge
+        ehgyryyryyqyyqge
+        ehgyryyryyqyyqge
+        ehgdrsdrdsqsdqge
+        ehgsrssrssqssqge
         eeeeeeeeeeeeeeee
-        ehhhggggggggggge
-        eeeeeeeeeeeeeeee""",
+        ehhhhhhhhhhhhgge
+        eeeeeeeeeeeeeeee
+        .ee..........ee.""",
 }
 
 
 def net(size):
-    """Una malla en rombos con el borde caído; deja ver al animal por los hoyos."""
+    """Una red de pesca tirada encima: pocas cuerdas finas y oscuras, para que se vea la cara del animal, el borde caído y flotadores."""
     c = Canvas(size, size)
-    step = 5 if size == 16 else 7
-    dome = c.ell(size / 2 - 0.5, size - 1, size / 2 - 0.5, size * 0.74) & (c.yy < size)
-    c.fill(dome & (((c.xx + c.yy) % step == 0) | ((c.xx - c.yy) % step == 0)), "c")
-    c.fill(c.edge(dome) & (c.yy < size - 1), "f")
-    knots = dome & ((c.xx + c.yy) % step == 0) & ((c.xx - c.yy) % step == 0)
-    c.fill(knots, "f")
-    for x in range(1, size - 1, 4):
-        c.put(x, size - 1, "f"), c.put(x + 1, size - 1, "g")
+    big = size > 16
+    step = 8 if big else 6
+    # Dos bultos, uno más bajo: un paño que cayó, no una campana
+    dome = c.ell(size * 0.45, size - 2, size * 0.45, size * (0.72 if big else 0.86)) | c.ell(size * 0.68, size - 2, size * 0.32, size * (0.52 if big else 0.62))
+    dome &= c.yy <= size - 2
+    ropes = dome & (((c.xx + c.yy) % step == 1) | ((c.xx - c.yy) % step == 1))
+    if not big:
+        # Sobre un animal chico, la malla deja libre la cara: si no, no se entiende quién es
+        ropes &= ~c.ell(7.5, 10, 4.6, 3.6)
+    c.fill(ropes, "g"), c.fill(ropes & (c.xx < size * 0.4), "h")
+    c.fill(c.edge(dome), "f")
+    # La cuerda del borde, con sus flotadores
+    c.fill(dome & (c.yy == size - 2), "e")
+    for x in range(1, size - 2, 6 if big else 4):
+        c.rect(x, size - 2, x + 1, size - 1, "u"), c.put(x, size - 2, "v"), c.put(x + 1, size - 1, "t")
     return c
 
 
-def greenhouse():
+def greenhouse(snow=False):
     """Un invernadero grande de fierro oxidado: techo a dos aguas con vidrios rotos, tomado por el bambú y la enredadera."""
     w, h = 96, 72
     c = Canvas(w, h)
@@ -114,14 +133,17 @@ def greenhouse():
         for y0, y1, part in ((35, 50, wall), (52, 67, wall), (8, 32, roof)):
             n = (x0 * 7 + y0 * 3) % 10
             pane = part & (c.xx >= x0) & (c.xx < x0 + 11) & (c.yy >= y0) & (c.yy <= y1)
-            if n < 3:
+            if n < 4:
                 # Roto: quedan puntas pegadas al marco
                 shard = pane & (((c.xx - x0) + (c.yy - y0) < 7) | ((x0 + 10 - c.xx) + (y1 - c.yy) < 5))
                 c.fill(pane, "4"), c.fill(shard, "m")
                 continue
             c.fill(pane, "l" if n < 7 else "m")
-            c.fill(pane & ((c.xx + c.yy) % 23 < 3), "n")
-            c.fill(pane & ((c.xx + c.yy) % 23 == 6), "n")
+            c.fill(pane & ((c.xx + c.yy) % 23 < 2), "n")
+            # La mugre de los años, abajo de cada vidrio
+            if n % 3:
+                grime = y1 - 2 - np.array([0, 0, 1, 2, 2, 1, 0, 1, 1, 3, 2])[(c.xx - x0 + n) % 11]
+                c.fill(pane & (c.yy > grime), "k" if n < 7 else "l")
     # El fierro
     for x in range(4, 92, 11):
         for y in range(6, 70):
@@ -137,9 +159,12 @@ def greenhouse():
     # La puerta, abierta y oscura
     c.rect(38, 44, 57, 71, "e"), c.rect(40, 46, 55, 71, "y"), c.rect(41, 47, 46, 71, "4")
     c.rect(38, 44, 57, 44, "h")
-    # El sello de la reserva sobre la puerta: un sol que nace
-    sun = c.ell(47.5, 41, 6, 6) & (c.yy <= 41)
-    c.fill(sun, "C"), c.fill(c.edge(sun), "D")
+    # El sello de la reserva sobre la puerta, en su tablero: un sol que nace
+    c.rect(36, 34, 59, 43, "e"), c.rect(37, 35, 58, 42, "f"), c.rect(37, 35, 58, 35, "g")
+    sun = c.ell(47.5, 42, 5, 5) & (c.yy <= 41)
+    c.fill(sun, "C")
+    for x0, y0, dx, dy in ((41, 41, -1, 0), (42, 38, -1, -1), (47, 35, 0, 0), (53, 38, 1, -1), (54, 41, 1, 0)):
+        c.put(x0, y0, "C"), c.put(x0 + dx, y0 + dy, "D"), c.put(x0 + 2 * dx, y0 + 2 * dy, "D")
     # Bambú que sale por el techo
     for x, top, bottom in ((14, 6, 33), (19, 1, 31), (76, 3, 32), (82, 9, 35)):
         c.rect(x - 1, top, x + 2, bottom, "4"), c.rect(x, top, x + 1, bottom, "6"), c.rect(x, top, x, bottom, "8")
@@ -155,14 +180,25 @@ def greenhouse():
             x = cx + int(rng.integers(-2, 3))
             leaf = c.ell(x, y, 3.2, 2.4)
             c.fill(leaf, "5"), c.fill(leaf & (c.xx + c.yy < x + y), "6"), c.put(x - 1, y - 1, "7"), c.fill(c.edge(leaf) & (c.yy > y), "4")
+    if snow:
+        # En el techo, los travesaños y el cartel
+        for y, x0, x1 in ((34, 14, 35), (34, 60, 82), (51, 14, 37), (51, 58, 82)):
+            c.rect(x0, y - 1, x1, y - 1, "A"), c.rect(x0, y, x1, y, "0")
+        c.rect(35, 32, 60, 32, "p"), c.rect(35, 33, 60, 33, "A"), c.rect(36, 34, 59, 34, "0"), c.rect(37, 43, 58, 43, "0")
+        for x in range(0, 96):
+            y = int(4 + abs(x - 47.5) * 0.52)
+            c.put(x, y - 3, "p"), c.rect(x, y - 2, x, y, "A" if x < 48 else "0"), c.put(x, y + 1, "1")
     return c
 
 
 def sheets():
     return {
-        "objetos/rescate": {**{name: small(text) for name, text in SMALL.items()}, "red": net(16)},
+        "objetos/rescate": {**{name: small(text) for name, text in SMALL.items() if name != "letrero"}, "red": net(16)},
+        # Aparte, porque es lo único de aquí que está siempre afuera y se nieva
+        "objetos/letrero": {"letrero": small(SMALL["letrero"])},
         "objetos/red_32": {"red": net(32)},
         "objetos/invernadero": {"invernadero": greenhouse()},
+        "objetos/invernadero_invierno": {"invernadero": greenhouse(True)},
     }
 
 

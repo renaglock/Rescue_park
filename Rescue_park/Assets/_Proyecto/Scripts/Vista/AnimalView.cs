@@ -45,6 +45,8 @@ namespace RescueRanch.View
 
         /// Si está paseando, comiendo o feliz (para las pruebas).
         public string StateName => _state.ToString();
+        /// El renderer del cuerpo.
+        public SpriteRenderer Body => _body;
         public bool IconVisible => _icon != null && _icon.enabled;
 
         /// Lo que ocupa su dibujo, en casillas.
@@ -89,6 +91,7 @@ namespace RescueRanch.View
             SpriteSort.AddShadow(transform, _art, Size.x >= LargeFrom);
             _body = new GameObject("Cuerpo").AddComponent<SpriteRenderer>();
             _body.transform.SetParent(transform, false);
+            _body.sprite = _idle[0];
             _icon = new GameObject("Ícono").AddComponent<SpriteRenderer>();
             _icon.transform.SetParent(transform, false);
             _icon.enabled = false;
