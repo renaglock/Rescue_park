@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9586e86b47baa9408dc36da52cdabf1, type: 3}
+  m_Name: Mision2_letter
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Story.StoryData
+  music: 
+  ambience: {fileID: 0}
+  fadeSeconds: 0
+  lettersPerSecond: 32
+  panels:
+  - layers: []
+    lines:
+    - speakerKey: persona_carta
+      textKey: mision_2_letter_1
+    seconds: 0
+    linesAfter: 0
+    cameraFrom: {x: 0, y: 0}
+    cameraTo: {x: 0, y: 0}
+    panSeconds: 0
+    captionKey: 
+    sound: {fileID: 0}
+    cueAt: 0
+    cutsMusic: 0

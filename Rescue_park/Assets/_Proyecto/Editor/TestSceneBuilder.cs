@@ -46,8 +46,8 @@ namespace RescueRanch.EditorTools
             var sounds = Sounds();
             var bush = Prop("Arbusto de bayas", art, art.Get("objetos/objetos", "arbusto_bayas"), new Vector3(9.5f, 5.2f));
             var bed = Prop("Cama", art, art.Get("objetos/cama", "cama"), new Vector3(9.5f, 2.2f));
-            var player = CreatePlayer(art, feel, sounds);
-            var camera = CreateCamera(player, feel);
+            var player = SceneParts.Player(art, feel, sounds);
+            var camera = SceneParts.FollowCamera(player, feel);
 
             var park = new GameObject("Parque");
             var controller = park.AddComponent<TestSceneController>();
@@ -55,14 +55,14 @@ namespace RescueRanch.EditorTools
             AddParkViews(park, controller, art, feel, sounds);
 
             var dayLight = light.gameObject.AddComponent<DayLightView>();
-            Set(dayLight, "_scene", controller);
             Set(dayLight, "_light", light);
+            Set(controller, "_dayLight", dayLight);
             var editMode = AddEditMode(park, controller, camera, art);
             if (debug) AddDebug(park, controller, editMode);
             var mover = player.gameObject.AddComponent<PlayerMover>();
-            Set(mover, "_scene", controller);
+            Set(mover, "_controls", controls);
             Set(mover, "_feel", feel);
-            AddUi(controller, editMode, art, sounds);
+            AddUi(controller, editMode, art, sounds, AddGate(controller, editMode, art), controls);
             EditorSceneManager.SaveScene(scene, path);
             Debug.Log($"[TestSceneBuilder] Escena guardada en {path}");
         }
@@ -107,44 +107,16 @@ namespace RescueRanch.EditorTools
             return AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
         }
 
-        private static Transform CreatePlayer(ArtLibrary art, FeelSettings feel, RescueRanch.Audio.SoundPlayer sounds)
-        {
-            var player = new GameObject("Jugador").transform;
-            player.position = new Vector3(6f, 3f);
-            Set(player.gameObject.AddComponent<CharacterView>(), "_art", art);
-            var playerFeel = player.gameObject.AddComponent<PlayerFeel>();
-            Set(playerFeel, "_art", art);
-            Set(playerFeel, "_feel", feel);
-            Set(playerFeel, "_sounds", sounds);
-            return player;
-        }
-
-        private static Camera CreateCamera(Transform player, FeelSettings feel)
-        {
-            var camera = SceneParts.PixelCamera(player.position);
-            var follow = camera.gameObject.AddComponent<CameraFollow>();
-            Set(follow, "_target", player);
-            Set(follow, "_feel", feel);
-            return camera;
-        }
-
         private static void ConnectController(TestSceneController controller, InputActionAsset controls, Transform player, Transform bed,
             Transform bush, bool samplePark)
         {
-            var settings = AssetDatabase.LoadAssetAtPath<AnimalSettingsAsset>(AnimalSettingsAssetCreator.AssetPath);
             var so = new SerializedObject(controller);
             so.FindProperty("_controls").objectReferenceValue = controls;
             so.FindProperty("_samplePark").boolValue = samplePark;
-            SetArray(so.FindProperty("_species"), Species());
-            so.FindProperty("_animalSettings").objectReferenceValue = settings;
-            so.FindProperty("_economySettings").objectReferenceValue = AssetDatabase.LoadAssetAtPath<EconomySettingsAsset>(EconomySettingsAssetCreator.AssetPath);
-            so.FindProperty("_levels").objectReferenceValue = AssetDatabase.LoadAssetAtPath<LevelTable>(LevelTableCreator.AssetPath);
+            SceneParts.Content(so.FindProperty("_content"));
             so.FindProperty("_player").objectReferenceValue = player;
             so.FindProperty("_bed").objectReferenceValue = bed;
             so.FindProperty("_berryBush").objectReferenceValue = bush;
-            SetArray(so.FindProperty("_missions"), Missions());
-            SetArray(so.FindProperty("_neighbors"), Neighbors());
-            so.FindProperty("_catalog").objectReferenceValue = Catalog();
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -167,8 +139,23 @@ namespace RescueRanch.EditorTools
             Set(controller, "_visitors", visitors);
         }
 
-        // La UI del juego: el HUD, el panel del modo edición y el recuento del día.
-        private static void AddUi(TestSceneController controller, EditModeController editMode, ArtLibrary art, RescueRanch.Audio.SoundPlayer sounds)
+        // La salida al bosque, abajo junto a la entrada: el letrero, la caja de transporte y Rosa.
+        private static ForestGate AddGate(TestSceneController controller, EditModeController editMode, ArtLibrary art)
+        {
+            var gate = new GameObject("Salida al bosque").AddComponent<ForestGate>();
+            Set(gate, "_scene", controller);
+            Set(gate, "_editMode", editMode);
+            Set(gate, "_art", art);
+            Set(gate, "_sign", Prop("Letrero del bosque", art, art.Get("objetos/rescate", "letrero"), new Vector3(1.5f, -0.7f)));
+            Set(gate, "_box", Prop("Caja de transporte", art, art.Get("objetos/rescate", "caja"), new Vector3(3.6f, -0.5f)));
+            Set(gate, "_rosa", SceneParts.Person("Rosa", art, "personajes/rosa", new Vector3(0.4f, 0.7f)));
+            Set(controller, "_gate", gate);
+            return gate;
+        }
+
+        // La UI del juego: el HUD, el panel del modo edición, el recuento del día y los diálogos.
+        private static void AddUi(TestSceneController controller, EditModeController editMode, ArtLibrary art, RescueRanch.Audio.SoundPlayer sounds, ForestGate gate,
+            InputActionAsset controls)
         {
             var ui = new GameObject("UI");
             var panel = UiBuilder.Panel();
@@ -184,14 +171,16 @@ namespace RescueRanch.EditorTools
             Set(editPanel, "_view", editView);
             var summaryDocument = UiBuilder.Document(ui.transform, panel, "Recuento.uxml", 10);
             var summary = summaryDocument.gameObject.AddComponent<RescueRanch.UI.SummaryView>();
-            UiBuilder.Layout(ui, panel, sounds, hudDocument, editDocument, summaryDocument);
+            var dialog = UiBuilder.Dialog(ui.transform, panel, controls, out var dialogDocument, hudDocument);
+            Set(gate, "_dialog", dialog);
+            UiBuilder.Layout(ui, panel, sounds, hudDocument, editDocument, summaryDocument, dialogDocument);
             Set(controller, "_sounds", sounds);
             Set(controller, "_hud", gameHud);
             Set(controller, "_summary", summary);
         }
 
         // Un objeto fijo de la escena (la cama, el arbusto de bayas) con su sombra, ordenado por su Y.
-        private static Transform Prop(string name, ArtLibrary art, Sprite sprite, Vector3 position)
+        public static Transform Prop(string name, ArtLibrary art, Sprite sprite, Vector3 position)
         {
             var go = new GameObject(name);
             go.transform.position = position;

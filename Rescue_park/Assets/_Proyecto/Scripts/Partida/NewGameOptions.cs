@@ -20,5 +20,7 @@ namespace RescueRanch.Game
         /// El primer animal: Copito, el conejo de la misión 1 (guion.md).
         public string FirstAnimalName = "Copito";
         public string FirstAnimalSpecies = "Conejo";
+        /// El juego de verdad: Copito espera en el bosque y hay que rescatarlo (misión 1). Si no, parte en su recinto.
+        public bool RescueFirstAnimal;
     }
 }

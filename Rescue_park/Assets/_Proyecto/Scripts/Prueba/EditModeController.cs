@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using RescueRanch.Game;
 using RescueRanch.Sanctuary;
 using RescueRanch.View;
 using UnityEngine;
@@ -193,7 +194,8 @@ namespace RescueRanch.Playtest
         public void SetEditing(bool editing)
         {
             // El recuento también detiene el reloj, y al cerrarse lo soltaría con el modo edición abierto.
-            if (IsEditing == editing || (editing && _scene.SummaryOpen)) return;
+            // Camino al bosque tampoco se abre: la partida seguiría allá con el reloj detenido.
+            if (IsEditing == editing || (editing && (_scene.SummaryOpen || (GameRoot.Instance != null && GameRoot.Instance.IsLoading)))) return;
             IsEditing = editing;
             _scene.Clock.IsPaused = editing;
             if (_scene.Music != null) _scene.Music.SetEditing(editing);

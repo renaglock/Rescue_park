@@ -1,7 +1,5 @@
 using System.Linq;
-using RescueRanch.Animals;
 using RescueRanch.Game;
-using RescueRanch.Sanctuary;
 using RescueRanch.UI;
 using RescueRanch.View;
 using UnityEditor;
@@ -12,8 +10,8 @@ using UnityEngine.UIElements;
 
 namespace RescueRanch.EditorTools
 {
-    /// Arma las escenas del juego y las pone en Build Settings, en orden: Boot (GameRoot y el fundido), MenuPrincipal, Prologo y
-    /// Santuario (el parque de la escena de prueba, sin el panel de depuración). En modo batch:
+    /// Arma las escenas del juego y las pone en Build Settings, en orden: Boot (GameRoot y el fundido), MenuPrincipal, Prologo,
+    /// Santuario (el parque de la escena de prueba, sin el panel de depuración) y Bosque. En modo batch:
     /// -executeMethod RescueRanch.EditorTools.GameScenesBuilder.Build
     public static class GameScenesBuilder
     {
@@ -31,9 +29,10 @@ namespace RescueRanch.EditorTools
             BuildMenu();
             BuildPrologue();
             TestSceneBuilder.BuildScene(SanctuaryPath, false);
-            EditorBuildSettings.scenes = new[] { BootPath, MenuPath, ProloguePath, SanctuaryPath }.Select(p => new EditorBuildSettingsScene(p, true)).ToArray();
+            ForestSceneBuilder.Build();
+            EditorBuildSettings.scenes = new[] { BootPath, MenuPath, ProloguePath, SanctuaryPath, ForestSceneBuilder.ScenePath }.Select(p => new EditorBuildSettingsScene(p, true)).ToArray();
             AssetDatabase.SaveAssets();
-            Debug.Log("[GameScenesBuilder] Boot, MenuPrincipal, Prologo y Santuario armadas y en Build Settings");
+            Debug.Log("[GameScenesBuilder] Boot, MenuPrincipal, Prologo, Santuario y Bosque armadas y en Build Settings");
         }
 
         // Cada escena carga el PanelSettings después de NewScene: abrir una escena descarga los assets que nada usa, y una
@@ -46,13 +45,7 @@ namespace RescueRanch.EditorTools
             var go = new GameObject("GameRoot");
             var root = go.AddComponent<GameRoot>();
             var so = new SerializedObject(root);
-            so.FindProperty("_catalog").objectReferenceValue = TestSceneBuilder.Catalog();
-            TestSceneBuilder.SetArray(so.FindProperty("_species"), TestSceneBuilder.Species());
-            so.FindProperty("_animalSettings").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AnimalSettingsAsset>(AnimalSettingsAssetCreator.AssetPath);
-            so.FindProperty("_economySettings").objectReferenceValue = AssetDatabase.LoadAssetAtPath<EconomySettingsAsset>(EconomySettingsAssetCreator.AssetPath);
-            so.FindProperty("_levels").objectReferenceValue = AssetDatabase.LoadAssetAtPath<LevelTable>(LevelTableCreator.AssetPath);
-            TestSceneBuilder.SetArray(so.FindProperty("_missions"), TestSceneBuilder.Missions());
-            TestSceneBuilder.SetArray(so.FindProperty("_neighbors"), TestSceneBuilder.Neighbors());
+            SceneParts.Content(so.FindProperty("_content"));
             so.FindProperty("_mixer").objectReferenceValue = SoundGenerator.Mixer();
             // El que escucha va aquí y no en las cámaras: así no se corta el sonido entre una escena y otra.
             go.AddComponent<AudioListener>();

@@ -1,11 +1,6 @@
 using System;
 using System.Collections;
 using System.IO;
-using System.Linq;
-using RescueRanch.Animals;
-using RescueRanch.Missions;
-using RescueRanch.Neighbors;
-using RescueRanch.Sanctuary;
 using RescueRanch.Saving;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
@@ -21,14 +16,9 @@ namespace RescueRanch.Game
         public const string MenuScene = "MenuPrincipal";
         public const string PrologueScene = "Prologo";
         public const string SanctuaryScene = "Santuario";
+        public const string ForestScene = "Bosque";
 
-        [SerializeField] private ItemCatalog _catalog;
-        [SerializeField] private SpeciesData[] _species;
-        [SerializeField] private AnimalSettingsAsset _animalSettings;
-        [SerializeField] private EconomySettingsAsset _economySettings;
-        [SerializeField] private LevelTable _levels;
-        [SerializeField] private MissionData[] _missions;
-        [SerializeField] private NeighborData[] _neighbors;
+        [SerializeField] private GameContentAssets _content;
         [SerializeField] private SceneFader _fader;
         [SerializeField] private UnityEngine.Audio.AudioMixer _mixer;
         [SerializeField] private GameMusic _music;
@@ -41,6 +31,8 @@ namespace RescueRanch.Game
         public GameMusic Music => _music;
         /// La partida en juego; null en el menú.
         public SanctuarySession Session { get; private set; }
+        /// El jugador viene del bosque: aparece junto al letrero y no en medio del parque.
+        public bool ReturnedFromField { get; private set; }
         /// Dónde se guarda. Las pruebas lo cambian para no tocar la partida del jugador.
         public string SavePath { get; set; }
         /// Si hay un cambio de escena en curso.
@@ -57,8 +49,7 @@ namespace RescueRanch.Game
             Instance = this;
             DontDestroyOnLoad(gameObject);
             SavePath = SaveGame.DefaultPath;
-            Content = new GameContent(_catalog.Items.Select(i => i.Definition), _species, _animalSettings.Settings, _economySettings.Settings, _levels,
-                _missions, _neighbors);
+            Content = _content.Build();
         }
 
         private IEnumerator Start()
@@ -93,12 +84,19 @@ namespace RescueRanch.Game
         public void NewGame()
         {
             if (IsLoading) return;
-            Session = SanctuarySession.NewGame(Content, new NewGameOptions());
+            Session = SanctuarySession.NewGame(Content, new NewGameOptions { RescueFirstAnimal = true });
             Save();
             StartCoroutine(Go(PrologueScene));
         }
 
-        /// Entra al parque con la partida en curso, al terminar el prólogo.
+        /// Sale del parque al bosque.
+        public void EnterForest()
+        {
+            if (IsLoading || Session == null) return;
+            StartCoroutine(Go(ForestScene));
+        }
+
+        /// Entra al parque con la partida en curso, al terminar el prólogo o al volver del bosque.
         public void EnterSanctuary()
         {
             if (IsLoading || Session == null) return;
@@ -149,6 +147,7 @@ namespace RescueRanch.Game
         {
             IsLoading = true;
             yield return _fader.FadeOut();
+            ReturnedFromField = SceneManager.GetActiveScene().name == ForestScene;
             yield return SceneManager.LoadSceneAsync(scene);
             if (scene == MenuScene) _music.EnterMenu();
             yield return _fader.FadeIn();

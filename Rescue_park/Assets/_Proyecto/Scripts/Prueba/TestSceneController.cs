@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Linq;
 using RescueRanch.Animals;
 using RescueRanch.Core;
 using RescueRanch.Game;
@@ -21,23 +19,19 @@ namespace RescueRanch.Playtest
     public class TestSceneController : MonoBehaviour
     {
         [SerializeField] private InputActionAsset _controls;
-        [SerializeField] private SpeciesData[] _species;
-        [SerializeField] private AnimalSettingsAsset _animalSettings;
-        [SerializeField] private EconomySettingsAsset _economySettings;
-        [SerializeField] private LevelTable _levels;
-        [SerializeField] private ItemCatalog _catalog;
+        [SerializeField] private GameContentAssets _content;
         [SerializeField] private Transform _player;
         [SerializeField] private Transform _bed;
         [Tooltip("Arbusto de bayas: con E se recoge una del bosque (los mapas de afuera llegan con el arte)")]
         [SerializeField] private Transform _berryBush;
-        [SerializeField] private MissionData[] _missions;
-        [SerializeField] private NeighborData[] _neighbors;
         [SerializeField] private ParkGroundView _ground;
         [SerializeField] private ParkObjectsView _objects;
         [SerializeField] private AnimalsView _animals;
         [SerializeField] private VisitorCrowdView _visitors;
         [SerializeField] private HudView _hud;
         [SerializeField] private SummaryView _summary;
+        [SerializeField] private DayLightView _dayLight;
+        [SerializeField] private ForestGate _gate;
         [SerializeField] private RescueRanch.Audio.SoundPlayer _sounds;
         [Tooltip("Solo en la escena de prueba; en el juego la música viene de Boot")]
         [SerializeField] private GameMusic _music;
@@ -51,16 +45,18 @@ namespace RescueRanch.Playtest
         private InputAction _pause;
         private int _coins;
 
+        /// La salida al bosque y la caja de transporte.
+        public ForestGate Gate => _gate;
         /// La partida: todos los sistemas y lo que hace el jugador.
         public SanctuarySession Session { get; private set; }
         public InputActionAsset Controls => _controls;
-        public EconomySettings EconomySettings => _economySettings.Settings;
+        public EconomySettings EconomySettings => _content.Economy;
         public ParkGrid Grid => Session.Grid;
         public Wallet Wallet => Session.Wallet;
         public GameClock Clock => Session.Clock;
         public ParkEditor Editor => Session.Editor;
         public CleaningSystem Cleaning => Session.Cleaning;
-        public AnimalSettings Settings => _animalSettings.Settings;
+        public AnimalSettings Settings => _content.Animals;
         public LevelProgress Level => Session.Level;
         /// La mochila y lo que hay para recolectar en el bosque y la selva.
         public ForageSystem Forage => Session.Forage;
@@ -81,11 +77,12 @@ namespace RescueRanch.Playtest
         public DaySummary Today => Session.Today;
         /// Los visitantes caminando por el parque.
         public VisitorCrowd Crowd => Session.Crowd;
-        public AnimalState Rabbit { get; private set; }
+        /// Copito, el primero en llegar; null mientras espera en el bosque.
+        public AnimalState Rabbit => Session.Animals.Count > 0 ? Session.Animals[0] : null;
         /// Id del recinto del conejo.
         public int RabbitEnclosureId => Rabbit.enclosureId;
         /// Los objetos del catálogo como datos: categoría, nivel y si se pintan por casilla.
-        public ItemCatalog Catalog => _catalog;
+        public ItemCatalog Catalog => _content.Catalog;
         /// Si es el parque de muestra y no una partida de verdad.
         public bool IsSamplePark => _samplePark;
         /// Lo último que pasó al interactuar (texto de depuración).
@@ -101,16 +98,16 @@ namespace RescueRanch.Playtest
 
         private void Awake()
         {
-            if (_controls == null || _catalog == null || _species == null || _species.Length == 0 || _animalSettings == null || _economySettings == null || _levels == null
-                || _player == null || _animals == null || _bed == null || _berryBush == null || _missions == null || _missions.Length == 0
-                || _neighbors == null || _neighbors.Length == 0 || _ground == null || _objects == null || _visitors == null
-                || _hud == null || _summary == null)
+            if (_controls == null || _player == null || _animals == null || _bed == null || _berryBush == null || _ground == null || _objects == null || _visitors == null
+                || _hud == null || _summary == null || _dayLight == null || _gate == null)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escena de prueba");
             var root = GameRoot.Instance;
             Session = root != null && root.Session != null ? root.Session : NewSession();
             // En el juego el que escucha está en GameRoot, para que la música no se corte al cambiar de escena.
             if (root == null) gameObject.AddComponent<AudioListener>();
-            Rabbit = Session.Animals.Count > 0 ? Session.Animals[0] : null;
+            _dayLight.Clock = Session.Clock;
+            _player.GetComponent<PlayerMover>().Limit = InsideTheOpenLand;
+            if (root != null && root.ReturnedFromField) _player.position = _gate.ArrivalPoint;
             _ground.Bind(Session);
             _objects.Bind(Session);
             _animals.Bind(Session);
@@ -121,8 +118,7 @@ namespace RescueRanch.Playtest
 
         private SanctuarySession NewSession()
         {
-            var content = new GameContent(_catalog.Items.Select(i => i.Definition), _species, _animalSettings.Settings, _economySettings.Settings, _levels,
-                _missions, _neighbors);
+            var content = _content.Build();
             return _samplePark ? SanctuarySession.Load(content, SampleParkData.Build(content)) : SanctuarySession.NewGame(content, new NewGameOptions());
         }
 
@@ -150,6 +146,8 @@ namespace RescueRanch.Playtest
 
         private void Update()
         {
+            // Mientras alguien habla, el día espera.
+            if (_gate.IsTalking) return;
             Session.Tick(Time.deltaTime * TimeScale);
             if (_interact.WasPressedThisFrame()) Interact();
             // Escape o Start: la acción Pausa es del mapa Jugador, que se apaga en el modo edición (ahí Escape sale de editar).
@@ -162,6 +160,12 @@ namespace RescueRanch.Playtest
                 _hud.SetVisible(!Session.SummaryOpen);
             }
         }
+
+        private Vector2 InsideTheOpenLand(Vector2 from, Vector2 to) =>
+            new Vector2(Mathf.Clamp(to.x, 0.5f, Grid.OpenWidth - 0.5f), Mathf.Clamp(to.y, 0.5f, Grid.OpenHeight - 0.5f));
+
+        /// Un aviso arriba por unos segundos.
+        public void ShowNotice(string text) => _hud.ShowNotice(text);
 
         /// El objeto del catálogo con ese id; falla si no existe.
         public ItemDefinition FindItem(string id) => Session.Content.Item(id);
@@ -253,6 +257,7 @@ namespace RescueRanch.Playtest
             var cell = CellAt(_player.position);
             // La pala limpia el recinto donde está el jugador.
             var enclosureId = Grid.IsInside(cell.x, cell.y) ? Grid.GetCell(cell.x, cell.y).EnclosureId : 0;
+            if (enclosureId == 0 && _gate.TryInteract(_player.position, _interactDistance)) return;
             if (enclosureId != 0) LastCare = Cleaning.Shovel(enclosureId) ? "Pala" : "No hay nada que limpiar";
         }
     }

@@ -235,3 +235,98 @@ objeto_EntradaDecorada	Entrada decorada
 objeto_BancaTallada	Banca tallada
 objeto_FuenteParaAves	Fuente para aves
 objeto_CarritoDeHelados	Carrito de helados
+un_Conejo	un conejo
+el_Conejo	el conejo
+un_Erizo	un erizo
+el_Erizo	el erizo
+un_Ardilla	una ardilla
+el_Ardilla	la ardilla
+un_Tortuga	una tortuga
+el_Tortuga	la tortuga
+un_Mapache	un mapache
+el_Mapache	el mapache
+un_ZorroRojo	un zorro rojo
+el_ZorroRojo	el zorro rojo
+un_Ciervo	un ciervo
+el_Ciervo	el ciervo
+un_PandaRojo	un panda rojo
+el_PandaRojo	el panda rojo
+un_Tucan	un tucán
+el_Tucan	el tucán
+un_Capibara	una capibara
+el_Capibara	la capibara
+un_Coati	un coatí
+el_Coati	el coatí
+un_Perezoso	un perezoso
+el_Perezoso	el perezoso
+un_Guacamayo	un guacamayo
+el_Guacamayo	el guacamayo
+un_MonoCapuchino	un mono capuchino
+el_MonoCapuchino	el mono capuchino
+un_Tapir	un tapir
+el_Tapir	el tapir
+un_Okapi	un okapi
+el_Okapi	el okapi
+nombres_Female	Canela, Miel, Luna, Nube, Avellana, Frambuesa, Menta, Lenga, Murta, Chispa, Pelusa, Almendra, Greda, Lluvia, Mora, Quila, Sopaipilla, Tetera, Brisa, Castaña, Violeta, Araucaria, Mermelada, Bufanda
+nombres_Male	Maqui, Piñón, Trueno, Pan, Notro, Coihue, Musgo, Bombón, Merkén, Roble, Pastel, Botón, Tizón, Queltehue, Turrón, Mate, Barro, Calcetín, Boldo, Hongo, Carbón, Kuchen, Zapallo, Gorrión
+campo_caja_ocupada	La caja ya tiene un pasajero. Primero hazle un hogar.
+campo_red	Mantén E para soltar la red, despacito
+campo_basura	E: recoger la basura ({0} de {1})
+campo_tormenta	E: mover ramas y piedras ({0} de {1})
+campo_recoger_Berry	E: recoger bayas
+campo_recoger_Herb	E: recoger una hierba medicinal
+campo_recoger_Branch	E: recoger una rama
+campo_recoger_Stone	E: recoger una piedra
+campo_volver	E: volver al santuario
+rescate_encontrar_NetOrFence	Hay {0} con una pata enredada en una red vieja.
+rescate_soltar_NetOrFence	¡Libre! {2} te mira un momento… y se queda a tu lado.
+rescate_encontrar_Litter	Hay {0} entre bolsas y botellas. Recoge la basura para llegar a su lado.
+rescate_soltar_Litter	Sin basura alrededor, {1} por fin puede respirar.
+rescate_encontrar_Storm	La tormenta botó ramas y piedras. Del otro lado se oye a {0}.
+rescate_soltar_Storm	El paso está libre. {2} cruza despacio hacia ti.
+rescate_nombre	Su nombre: {0}. Va en la caja: vuelvan juntos al santuario.
+caja_en_casa	{0} ya está en su recinto. Bienvenida la compañía.
+caja_sin_recinto	{0} espera en la caja. Le falta un hogar con espacio: {1}. Constrúyelo con B y vuelve por la caja.
+persona_rosa	Rosa
+persona_carta	Carta de Rosa
+persona_ana	Ana
+persona_tito	Tito
+mision_1_letter_1	¿Tú respondiste el aviso? Pensé que nadie iba a venir.
+mision_1_letter_2	Soy Rosa, la guardaparques. El terreno es… Bueno, es largo de contar. Úsalo, que para eso está.
+mision_1_letter_3	El bosque está lleno de redes y cercas viejas. Los animales se enredan y yo no doy abasto.
+mision_1_letter_4	No te voy a preguntar por qué viniste. Aquí todos llegamos por algo.
+mision_1_letter_5	Lo que sí te pregunto: ¿me acompañas al bosque? Hay alguien que nos necesita.
+mision_1_letter_6	El sendero parte aquí abajo, en el letrero. Acércate y presiona E.
+mision_1_find_1	Ahí está. Tranquilo, pequeño, venimos a ayudar. …Les hablo como a personas. Funciona.
+mision_1_find_2	Si tiras de golpe, se asusta y se enreda más. Suelta la red despacito, sin apuro.
+mision_1_free_1	¡Eso! Mira cómo te huele. Te está tomando la medida.
+mision_1_free_2	Le hace falta un nombre. Con ese pelo, yo diría {0}. Le queda.
+mision_1_free_3	Ya va en la caja de transporte. Volvamos por donde vinimos, que este señor necesita un techo.
+mision_1_home_1	Te traje un recinto pequeño, un comedero y un bebedero. Regalo de bienvenida. No llores.
+mision_1_home_2	Bienvenido a casa, {0}. Ya está remodelando. Buena señal.
+mision_1_home_3	Un animal feliz necesita cuatro cosas: comida, agua, juego y un recinto limpio. Acércate y presiona E para cuidarlo.
+mision_1_home_4	Cuando lleguen los visitantes, la entrada paga la comida, las cercas y el próximo rescate.
+mision_1_home_5	Así funciona esto: animales felices, visitantes contentos y más animales rescatados.
+mision_2_letter_1	Anoche oí chapoteos en la laguna del bosque y no me gustó el ruido. Te espero en el sendero cuando puedas. Trae guantes. P.D.: Si ves una ardilla con migas, es culpable.
+mision_2_find_1	Antes aquí venían los patos a bañarse. Ahora vienen las bolsas.
+mision_2_find_2	Algo se mueve en la orilla. Saca la basura para llegar hasta el agua.
+mision_2_free_1	¡Una tortuga! Y mira ese caparazón: tiene sus años. Despacio, señora, que nadie la apura.
+mision_2_free_2	¿Se durmió? ¿En pleno rescate? Esta señora tiene más calma que yo.
+mision_2_free_3	…Tiene una placa de metal: «R. A.». Que la vea Ana, ella sabe de estas cosas.
+mision_2_free_4	Necesita un recinto con estanque y una roca al sol. Llévala en la caja y ármale su casa.
+mision_2_home_1	Está sana. Un poco deshidratada y muy, muy dormilona.
+mision_2_home_2	¿Le ponemos {0}? Por la placa. Soy veterinaria, no poeta.
+mision_2_home_3	Hola, {0}. …Bostezó. Lo voy a tomar como un sí.
+mision_2_home_4	Lo raro es la placa. «R. A.»… Yo he visto esas letras en alguna parte. Déjame pensar.
+mision_3_letter_1	La tormenta botó un árbol en el fondo del bosque, donde nunca va nadie. Detrás se oye algo chillando. Ven con ropa vieja.
+mision_3_find_1	El árbol tapó el sendero. Mueve esas ramas y piedras para abrir paso. Yo te dirijo.
+mision_3_free_1	…No pensé que todavía estuviera en pie. Es un invernadero viejo. Muy viejo. Cuidado con los vidrios.
+mision_3_free_2	¡Ahí! Una panda roja. Está empapada y temblando de miedo.
+mision_3_free_3	Bambú, claro. Muéstraselo despacito y no la mires fijo. Es tímida, se nota.
+mision_3_free_4	Mírala, tiritando como una brasa apagada. Le falta calor. ¿Y si le decimos {0}?
+mision_3_free_5	{0} necesita un recinto mediano con árboles y una plataforma alta para dormir.
+mision_3_home_1	¿Eso es un panda rojo? Aquí no hay pandas rojos. Solo había en… ¿En el invernadero? ¿Todavía existe?
+mision_3_home_2	Esta es Elena, mi esposa. Nuestra última foto en la reserva, frente al gran invernadero.
+mision_3_home_3	Adentro era verano todo el año. Bambú, plantas de selva, pájaros de colores…
+mision_3_home_4	Perdona. Uno se pone sentimental a cierta edad. Y a otras edades también.
+mision_3_home_5	Del fondo del invernadero sale vapor tibio. Mañana vamos a ver de dónde viene.

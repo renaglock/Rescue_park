@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RescueRanch.Animals;
+using RescueRanch.Missions;
 
 namespace RescueRanch.Saving
 {
@@ -9,7 +10,7 @@ namespace RescueRanch.Saving
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 10;
+        public const int CurrentVersion = 11;
 
         // Empieza en 0 para que un JSON sin versión se rechace; Capture pone CurrentVersion.
         public int version;
@@ -45,5 +46,8 @@ namespace RescueRanch.Saving
         // no los vuelva a contar con el parque cambiado. Una partida vieja tiene 0: el día se abre de nuevo al cargar.
         public int openedDay;
         public int openedVisitors;
+        // Versión 11: los rescates del día rescueDay, hechos o no. En una partida vieja se sortean al cargar.
+        public int rescueDay;
+        public List<RescueSite> rescues = new List<RescueSite>();
     }
 }

@@ -3,24 +3,26 @@ using UnityEngine.InputSystem;
 
 namespace RescueRanch.Playtest
 {
-    /// Camina en 8 direcciones con la acción Jugador/Mover, sin salir del terreno abierto del nivel.
+    /// Camina en 8 direcciones con la acción Jugador/Mover. Hasta dónde llega lo decide la escena (Limit).
     public class PlayerMover : MonoBehaviour
     {
-        [SerializeField] private TestSceneController _scene;
+        [SerializeField] private InputActionAsset _controls;
         [SerializeField] private RescueRanch.View.FeelSettings _feel;
 
         private InputAction _move;
 
-        private void Start() => _move = _scene.Controls.FindAction("Jugador/Mover", true);
+        /// De dónde a dónde quiere ir, y a dónde llega: el borde del terreno en el parque, los árboles en el bosque.
+        public System.Func<Vector2, Vector2, Vector2> Limit { get; set; }
+
+        private void Start() => _move = _controls.FindAction("Jugador/Mover", true);
 
         private void Update()
         {
             // El mapa Jugador se apaga en el modo edición, y entonces Mover lee cero.
             var input = Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f);
-            var p = transform.position + (Vector3)(input * (_feel.walkSpeed * Time.deltaTime));
-            p.x = Mathf.Clamp(p.x, 0.5f, _scene.Grid.OpenWidth - 0.5f);
-            p.y = Mathf.Clamp(p.y, 0.5f, _scene.Grid.OpenHeight - 0.5f);
-            transform.position = p;
+            Vector2 from = transform.position;
+            var to = from + input * (_feel.walkSpeed * Time.deltaTime);
+            transform.position = Limit != null ? Limit(from, to) : to;
         }
     }
 }

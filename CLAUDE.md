@@ -67,10 +67,10 @@ Resumen de "Arquitectura y estructura del proyecto" en el GDD:
 Assets/_Proyecto/
   Arte/       sprites, tiles y archivos .aseprite
   Audio/
-  Datos/      Especies, Items, Misiones, Recintos (ScriptableObjects)
+  Datos/      Especies, Items, Misiones, Recintos (ScriptableObjects), Mapas (texto)
   Prefabs/
   Escenas/    Boot, MenuPrincipal, Santuario, Bosque, Selva
-  Scripts/    Core, Animales, Santuario, Misiones, Inventario, Guardado, Partida, Vista, UI
+  Scripts/    Core, Animales, Santuario, Misiones, Inventario, Exploracion, Guardado, Partida, Vista, UI
   Editor/     scripts de editor
   Settings/   Input Actions y Localization
   Tests/EditMode/
@@ -163,3 +163,4 @@ Actualiza esta lista al cerrar cada tarea grande.
 - 22 dic (rama `desarrollo`): tareas 1 a 11 de la tanda del 21. Los 63 objetos del catálogo dibujados, retoque en Pixelorama, y la música completa: 26 partituras en texto que toca LMMS (`Rescue Ranch/Renderizar música en LMMS`) o el sintetizador propio, `Sonido/MusicManager` y `Partida/GameMusic` (viven en Boot), y la sala de música en el panel F3. Quedan la 12 (prólogo), la 13 (arte en lote) y la 14 (cierre), y volver a probar los loops en la Web.
 - 23 dic (rama `desarrollo`): tareas 12 y 13 de la tanda del 21. El prólogo (`Escenas/Prologo.unity`, `Historia/`, `Partida/PrologueController`); los vecinos, las 15 especies y las 16 crías; el agua congelada; los íconos del catálogo y del inventario; y los árboles, plantas y suelos del bosque y la selva, todo dibujado por `herramientas/arte/dibujar/`. Los animales, los vecinos y las plantas nuevas todavía no aparecen en el juego: se conectan con el bosque jugable (tarea 5 de `docs/tandas/2026-12-20.md`). Decisión 24: en el teléfono, solo en horizontal. 807 pruebas EditMode y 43 PlayMode. La 14 (cierre) también: la build Web en modo batch va con `-buildTarget WebGL`, y ahí cada loop pierde sus primeros 10 ms (pendiente para la semana 12). Sigue el bosque jugable.
 - 23 dic, después (rama `desarrollo`): para probar antes del bosque, `Prueba.unity` es un parque de muestra con las 16 especies y monedas ilimitadas, y `PruebaDiaUno.unity`, una partida nueva que se puede jugar sola (`Prueba/Autopilot`). También en el juego: todos los animales se ven (`Vista/AnimalsView`), la clínica viene colocada y cura, y el modo edición tiene su panel con el catálogo (`UI/Edicion.uxml`). Detalle en `docs/reportes/2026-12-23.md`.
+- 23 dic, el bosque (rama `desarrollo`): tarea 5 de `docs/tandas/2026-12-20.md`. La partida nueva empieza sin Copito: se rescata en `Escenas/Bosque.unity` (`Prueba/ForestController`), que sale del mapa en texto `Datos/Mapas/Bosque.txt` (`Exploracion/ZoneMap`). Rescates del día y misiones 1 a 3 en `Partida/FieldRescues`, caja de transporte, recolección y diálogos (`Partida/DialogPlayer`, `Datos/Historia/Mision*`). Guardado versión 11. `Bosque.unity` se puede abrir sola en el Editor. 832 pruebas EditMode y 54 PlayMode. Sigue la selva (tarea 6).

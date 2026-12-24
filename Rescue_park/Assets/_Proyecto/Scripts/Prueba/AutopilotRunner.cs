@@ -16,7 +16,11 @@ namespace RescueRanch.Playtest
         public bool IsOn => _pilot != null;
 
         /// Enciende o apaga.
-        public void Toggle() => _pilot = IsOn ? null : new Autopilot(_scene.Session);
+        public void Toggle()
+        {
+            _pilot = IsOn ? null : new Autopilot(_scene.Session);
+            _scene.Gate.Muted = IsOn;
+        }
 
         private void Update()
         {

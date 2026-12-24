@@ -1,10 +1,10 @@
 # Arquitectura de Rescue Ranch
 
-Cómo está armado el código hoy (22 de diciembre de 2026, rama `desarrollo`). Se actualiza en cada tanda que cambie la estructura. Las reglas de fondo están en `CLAUDE.md` ("Arquitectura") y en `docs/calidad.md`.
+Cómo está armado el código hoy (23 de diciembre de 2026, rama `desarrollo`). Se actualiza en cada tanda que cambie la estructura. Las reglas de fondo están en `CLAUDE.md` ("Arquitectura") y en `docs/calidad.md`.
 
 ## Las tres capas
 
-1. **Lógica en C# puro** (`Core`, `Animales`, `Santuario`, `Misiones`, `Inventario`, `Guardado`, `Vecinos`, `Historia`). No conoce escenas, `MonoBehaviour`, UI ni `UnityEditor`. Usa de Unity solo tipos de valor (`Vector2Int`, `Mathf`, `RectInt`) y los `ScriptableObject` de datos. Toda regla tiene su prueba EditMode.
+1. **Lógica en C# puro** (`Core`, `Animales`, `Santuario`, `Misiones`, `Inventario`, `Guardado`, `Vecinos`, `Historia`, `Exploracion`). No conoce escenas, `MonoBehaviour`, UI ni `UnityEditor`. Usa de Unity solo tipos de valor (`Vector2Int`, `Mathf`, `RectInt`) y los `ScriptableObject` de datos. Toda regla tiene su prueba EditMode.
 2. **La partida** (`Partida`). `SanctuarySession` arma los sistemas de una partida y los conecta con eventos. En la escena vive `GameRoot`, que dura todo el juego: lleva la partida, guarda y carga, y cambia de escena. En su mismo objeto van `GameMusic` y `MusicManager`, para que la música no se corte al viajar, y el único `AudioListener`.
 3. **Lo que se ve y se oye** (`Vista`, `UI`, `Sonido`, `Prueba`). `MonoBehaviour` que leen la partida y escuchan sus eventos. Lo que deciden (qué texto, qué barra, qué curva) va en clases puras con pruebas: `HudModel`, `SummaryModel`, `MenuModel`, `LevelGoals`, `TextFormat`, `Feel`, `BlobTiles`, `EnclosureFence`, `PixelFit`.
 
@@ -29,9 +29,10 @@ flowchart TD
         Inventario["Inventario<br/>Backpack, ForageSystem, GiftInventory"]
         Vecinos["Vecinos<br/>NeighborSystem"]
         Historia["Historia<br/>StoryPlayer, StoryData"]
+        Exploracion["Exploración<br/>ZoneMap"]
         Guardado["Guardado<br/>SaveGame, PlacementRestore, SaveData"]
     end
-    Partida["Partida<br/>SanctuarySession, GameRoot, GameMusic"]
+    Partida["Partida<br/>SanctuarySession, FieldRescues, GameRoot,<br/>GameMusic, DialogPlayer"]
     subgraph Escena["Lo que se ve y se oye"]
         Vista["Vista<br/>parque, personajes, sensaciones"]
         UI["UI<br/>HUD, recuento, menú, opciones"]
@@ -53,7 +54,10 @@ flowchart TD
     Partida --> Santuario
     Partida --> Sonido
     Partida --> Historia
+    Misiones --> Historia
     Vista --> Historia
+    Vista --> Exploracion
+    Prueba --> Exploracion
     Vista --> Partida
     UI --> Partida
     Prueba --> Vista
@@ -76,14 +80,26 @@ Ninguna flecha sube: la lógica no sabe que existe una escena. `Tests/EditMode/A
 | `DayCycle` | `DayClosed(resumen)` | `SanctuarySession` |
 | `MissionSystem` | `MissionOpened`, `StepAdvanced`, `MissionCompleted` | `SanctuarySession` (paga el premio), `GameMusic` (el jingle) |
 | `NeighborSystem` | `HeartsChanged`, `ErrandArrived`, `RewardArrived`, `GiftArrived` | `SanctuarySession` (guarda el regalo en `GiftInventory`) |
-| `Backpack`, `GiftInventory` | `Changed` | (todavía nadie: llegan con su UI) |
+| `Backpack` | `Changed` | `FieldView` (la mochila en el bosque) |
+| `GiftInventory` | `Changed` | (todavía nadie: llega con su UI) |
+| `FieldRescues` | `Changed` (otro día o se abrió una misión) | `ForestController` (pone a los animales que esperan) |
 | `SanctuarySession` | `SleepTimeArrived`, `Slept`, `DayClosed(resumen)` | `GameMusic` (los jingles de dormir y de una cría). `HudView` la lee cada 0,25 s en vez de escucharla |
 | `StoryPlayer` | `CueReached(imagen)`, `PanelLeft` | `PrologueController` (el sonido de cada imagen y el corte de la música). La vista y el cuadro de diálogo leen su estado en cada cuadro |
 | Vistas de UI | `MenuView.NewGame/Continue/Options/Quit`, `OptionsView.VolumeChanged/Back`, `SummaryView.Closed`, `HudView.MenuRequested` | `MainMenuController`, `TestSceneController` |
 
-El prólogo usa `GameMusic.EnterScene` y `Silence`. `GameMusic` ya tiene listos además el rescate, la vista de gestión y los remates de comedia (`MusicManager.PlayStinger`), pero todavía nadie los llama: se conectan cuando lleguen esas pantallas. Hoy se escuchan en la sala de música (F3).
+El prólogo usa `GameMusic.EnterScene` y `Silence`. `GameMusic` ya tiene listos además la vista de gestión y los remates de comedia (`MusicManager.PlayStinger`), pero todavía nadie los llama: se conectan cuando lleguen esas pantallas. Hoy se escuchan en la sala de música (F3).
 
 La partida vive en `GameRoot` y dura más que las escenas: toda vista que se suscribe a un evento de la partida se desuscribe en su `OnDestroy`.
+
+## Salir al bosque
+
+`SanctuarySession.Rescues` (`FieldRescues`) sabe quién espera afuera: los rescates del día, que se sortean cada mañana con el día como semilla, y los de las misiones abiertas. No sabe de mapas. `Datos/Mapas/Bosque.txt` es el mapa, un carácter por casilla, y `ZoneMap` lo lee y dice dónde se camina.
+
+1. En Santuario, `ForestGate` lleva el letrero, a Rosa y la caja de transporte. Con E junto al letrero, `GameRoot.EnterForest` carga la escena Bosque; la partida es la misma.
+2. `ForestController` reparte a los animales en el mapa (`RescueSiteView`) y a lo que se recolecta (`ForageSpots`). Cada ayuda llama a `FieldRescues.Work`; con la última, el animal pasa a la caja de transporte: un animal de la partida sin recinto.
+3. Al volver, `ForestGate` llama a `FieldRescues.House`: el animal va a un recinto con lugar y ahí termina su misión. Si no hay, espera en la caja junto a la entrada, y no se puede rescatar a otro.
+
+Los diálogos son `StoryData` sin imágenes, puestos en cada `MissionData`, y los muestra `DialogPlayer`, que apaga los controles y esconde el HUD mientras dura.
 
 ## El flujo de un día
 

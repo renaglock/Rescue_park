@@ -60,7 +60,7 @@ namespace RescueRanch.Tests
                 Assert.AreEqual(EditError.None, scene.Editor.Move(bushId, 14, 8));
                 yield return null;
                 Assert.AreEqual(placements + 1, view.PlacementViewCount);
-                Assert.AreEqual(EditError.EnclosureHasAnimals, scene.Editor.Remove(scene.RabbitEnclosureId), "El recinto del conejo no se quita");
+                Assert.AreEqual(EditError.EnclosureNotEmpty, scene.Editor.Remove(scene.RabbitEnclosureId), "El recinto del conejo no se quita");
 
                 Assert.AreEqual(EditError.None, scene.Editor.RemoveAt(14, 8));
                 yield return null;

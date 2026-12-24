@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &1428931404
+--- !u!1 &1237083388
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,13 +127,13 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1428931411}
-  - component: {fileID: 1428931410}
-  - component: {fileID: 1428931409}
-  - component: {fileID: 1428931408}
-  - component: {fileID: 1428931407}
-  - component: {fileID: 1428931406}
-  - component: {fileID: 1428931405}
+  - component: {fileID: 1237083395}
+  - component: {fileID: 1237083394}
+  - component: {fileID: 1237083393}
+  - component: {fileID: 1237083392}
+  - component: {fileID: 1237083391}
+  - component: {fileID: 1237083390}
+  - component: {fileID: 1237083389}
   m_Layer: 0
   m_Name: GameRoot
   m_TagString: Untagged
@@ -141,26 +141,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1428931405
+--- !u!114 &1237083389
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1428931404}
+  m_GameObject: {fileID: 1237083388}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0c29366b6fb1fb24c9c3edda997263a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RescueRanch::RescueRanch.Game.SceneFader
   _seconds: 0.35
---- !u!114 &1428931406
+--- !u!114 &1237083390
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1428931404}
+  m_GameObject: {fileID: 1237083388}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
@@ -177,25 +177,25 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &1428931407
+--- !u!114 &1237083391
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1428931404}
+  m_GameObject: {fileID: 1237083388}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8335a534e781f4f4aaf45d32d53789f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RescueRanch::RescueRanch.Game.GameMusic
---- !u!114 &1428931408
+--- !u!114 &1237083392
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1428931404}
+  m_GameObject: {fileID: 1237083388}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 65006685c7680e64caedb1ec14ba12c6, type: 3}
@@ -203,68 +203,69 @@ MonoBehaviour:
   m_EditorClassIdentifier: RescueRanch::RescueRanch.Audio.MusicManager
   _library: {fileID: 11400000, guid: 1841b93a9c5933844a525fd2def9d81a, type: 2}
   _group: {fileID: -5257493296464921801, guid: a26eb4f991b74f64a91bdb5803cfd4d1, type: 2}
---- !u!81 &1428931409
+--- !u!81 &1237083393
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1428931404}
+  m_GameObject: {fileID: 1237083388}
   m_Enabled: 1
---- !u!114 &1428931410
+--- !u!114 &1237083394
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1428931404}
+  m_GameObject: {fileID: 1237083388}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8508d29eb0276644aad6404a003755d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RescueRanch::RescueRanch.Game.GameRoot
-  _catalog: {fileID: 11400000, guid: c8cd7146c7305a9439a93ab05559049a, type: 2}
-  _species:
-  - {fileID: 11400000, guid: 8f2eb67eb3a4e624eb3575353c9735d4, type: 2}
-  - {fileID: 11400000, guid: fa26a5448506fb8408cb521e6601b457, type: 2}
-  - {fileID: 11400000, guid: 6d9c7591247f4034695e4d98dc4a0e38, type: 2}
-  - {fileID: 11400000, guid: d6ba3514a9586e541a3a056e139d63e8, type: 2}
-  - {fileID: 11400000, guid: cd8d613161557ae40b927a49af843644, type: 2}
-  - {fileID: 11400000, guid: 3a01d330f61040444b972b8bb6beab05, type: 2}
-  - {fileID: 11400000, guid: 5591d9c0ccf806842b7358271b09c1d4, type: 2}
-  - {fileID: 11400000, guid: 22245cc2b082d1d4dba8056d4679ed82, type: 2}
-  - {fileID: 11400000, guid: 8f186602bafbe6644bf14d9ba20e8213, type: 2}
-  - {fileID: 11400000, guid: cf51a5c8869332c489371005364ae0a0, type: 2}
-  - {fileID: 11400000, guid: f1b8f4b6072c69f46a55bae2c3e9c895, type: 2}
-  - {fileID: 11400000, guid: 2b916d041cbd00842acc5fbbdea84cad, type: 2}
-  - {fileID: 11400000, guid: bc4571f1994434d418d5111d637107ad, type: 2}
-  - {fileID: 11400000, guid: 34c34c39a73819347b044af9b7d54c0d, type: 2}
-  - {fileID: 11400000, guid: e1e6998cb1b6c0c468deee4e100a235e, type: 2}
-  - {fileID: 11400000, guid: ede09532741588a458428175cbaeaff0, type: 2}
-  _animalSettings: {fileID: 11400000, guid: 7f3de79adbf49c44893bec5a2da9525b, type: 2}
-  _economySettings: {fileID: 11400000, guid: c3cca9fa6c0c34d41a7ef97cdcac6cb3, type: 2}
-  _levels: {fileID: 11400000, guid: dd5e8146cef4207459f4ae308376152e, type: 2}
-  _missions:
-  - {fileID: 11400000, guid: b27220e7d424e594b9dc03f62f3fa80d, type: 2}
-  - {fileID: 11400000, guid: 16443806ebcb22b43886c04e763359de, type: 2}
-  - {fileID: 11400000, guid: 4cba0cef69015c548b6971f58aa083c8, type: 2}
-  - {fileID: 11400000, guid: 351fb628a0df4c74fb129fc844b73e20, type: 2}
-  - {fileID: 11400000, guid: 15c6e3db9f1b1cd45959be28f0b03d09, type: 2}
-  - {fileID: 11400000, guid: 7653edf71a5b3ff409bc3c1ec64ffe69, type: 2}
-  _neighbors:
-  - {fileID: 11400000, guid: f62b17fbf5eb20b4a99c3305f3ce952f, type: 2}
-  - {fileID: 11400000, guid: cf29be2b68be36b4b97114a577a80c68, type: 2}
-  - {fileID: 11400000, guid: 509216bbda0b31f458a3467241990bb2, type: 2}
-  _fader: {fileID: 1428931405}
+  _content:
+    _catalog: {fileID: 11400000, guid: c8cd7146c7305a9439a93ab05559049a, type: 2}
+    _species:
+    - {fileID: 11400000, guid: 8f2eb67eb3a4e624eb3575353c9735d4, type: 2}
+    - {fileID: 11400000, guid: fa26a5448506fb8408cb521e6601b457, type: 2}
+    - {fileID: 11400000, guid: 6d9c7591247f4034695e4d98dc4a0e38, type: 2}
+    - {fileID: 11400000, guid: d6ba3514a9586e541a3a056e139d63e8, type: 2}
+    - {fileID: 11400000, guid: cd8d613161557ae40b927a49af843644, type: 2}
+    - {fileID: 11400000, guid: 3a01d330f61040444b972b8bb6beab05, type: 2}
+    - {fileID: 11400000, guid: 5591d9c0ccf806842b7358271b09c1d4, type: 2}
+    - {fileID: 11400000, guid: 22245cc2b082d1d4dba8056d4679ed82, type: 2}
+    - {fileID: 11400000, guid: 8f186602bafbe6644bf14d9ba20e8213, type: 2}
+    - {fileID: 11400000, guid: cf51a5c8869332c489371005364ae0a0, type: 2}
+    - {fileID: 11400000, guid: f1b8f4b6072c69f46a55bae2c3e9c895, type: 2}
+    - {fileID: 11400000, guid: 2b916d041cbd00842acc5fbbdea84cad, type: 2}
+    - {fileID: 11400000, guid: bc4571f1994434d418d5111d637107ad, type: 2}
+    - {fileID: 11400000, guid: 34c34c39a73819347b044af9b7d54c0d, type: 2}
+    - {fileID: 11400000, guid: e1e6998cb1b6c0c468deee4e100a235e, type: 2}
+    - {fileID: 11400000, guid: ede09532741588a458428175cbaeaff0, type: 2}
+    _animalSettings: {fileID: 11400000, guid: 7f3de79adbf49c44893bec5a2da9525b, type: 2}
+    _economySettings: {fileID: 11400000, guid: c3cca9fa6c0c34d41a7ef97cdcac6cb3, type: 2}
+    _levels: {fileID: 11400000, guid: dd5e8146cef4207459f4ae308376152e, type: 2}
+    _missions:
+    - {fileID: 11400000, guid: b27220e7d424e594b9dc03f62f3fa80d, type: 2}
+    - {fileID: 11400000, guid: 16443806ebcb22b43886c04e763359de, type: 2}
+    - {fileID: 11400000, guid: 4cba0cef69015c548b6971f58aa083c8, type: 2}
+    - {fileID: 11400000, guid: 351fb628a0df4c74fb129fc844b73e20, type: 2}
+    - {fileID: 11400000, guid: 15c6e3db9f1b1cd45959be28f0b03d09, type: 2}
+    - {fileID: 11400000, guid: 7653edf71a5b3ff409bc3c1ec64ffe69, type: 2}
+    _neighbors:
+    - {fileID: 11400000, guid: f62b17fbf5eb20b4a99c3305f3ce952f, type: 2}
+    - {fileID: 11400000, guid: cf29be2b68be36b4b97114a577a80c68, type: 2}
+    - {fileID: 11400000, guid: 509216bbda0b31f458a3467241990bb2, type: 2}
+  _fader: {fileID: 1237083389}
   _mixer: {fileID: 24100000, guid: a26eb4f991b74f64a91bdb5803cfd4d1, type: 2}
-  _music: {fileID: 1428931407}
---- !u!4 &1428931411
+  _music: {fileID: 1237083391}
+--- !u!4 &1237083395
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1428931404}
+  m_GameObject: {fileID: 1237083388}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -273,7 +274,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1780985668
+--- !u!1 &1265424362
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -281,8 +282,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1780985670}
-  - component: {fileID: 1780985669}
+  - component: {fileID: 1265424364}
+  - component: {fileID: 1265424363}
   m_Layer: 0
   m_Name: "C\xE1mara de Boot"
   m_TagString: Untagged
@@ -290,13 +291,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!20 &1780985669
+--- !u!20 &1265424363
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1780985668}
+  m_GameObject: {fileID: 1265424362}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -341,13 +342,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &1780985670
+--- !u!4 &1265424364
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1780985668}
+  m_GameObject: {fileID: 1265424362}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -360,5 +361,5 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1780985670}
-  - {fileID: 1428931411}
+  - {fileID: 1265424364}
+  - {fileID: 1237083395}

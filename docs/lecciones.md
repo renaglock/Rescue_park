@@ -101,6 +101,9 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - (23 dic) Una build Web cambia sola los `.meta` de la música (pasa a AAC), los ajustes de URP y `ProjectSettings`. Además Unity se queda en esa plataforma: después se abre una vez con `-buildTarget Win64` y lo demás se devuelve con git antes del commit.
 - (23 dic) Este PC tiene 16 GB: una build Web junto con el navegador y el juego abierto en una pestaña lo deja sin memoria, y se corta. Se arma sola, con lo demás cerrado.
 
+- (23 dic) Cuando la partida empieza a vivir en más de una escena, todo lo que detiene el reloj tiene que soltarlo al salir: el modo edición abierto en pleno fundido lo dejaba parado en el bosque.
+- (23 dic) Al agregar un `ArtLibrary.Get` de una hoja nueva, primero `Generar arte` y después armar las escenas: al revés, el armador falla porque la hoja no existe.
+
 ## Lo que funcionó (repetirlo)
 
 - (19 dic) Pruebas primero, código después, y un commit por tarea con todo en verde. Ninguna tarea de la primera tanda se trabó.

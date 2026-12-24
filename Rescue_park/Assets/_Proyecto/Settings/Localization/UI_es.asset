@@ -960,6 +960,424 @@ MonoBehaviour:
     m_Localized: "Llega con una misi\xF3n"
     m_Metadata:
       m_Items: []
+  - m_Id: 1122950304112640
+    m_Localized: un conejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861376
+    m_Localized: el conejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861377
+    m_Localized: un erizo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861378
+    m_Localized: el erizo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861379
+    m_Localized: una ardilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861380
+    m_Localized: la ardilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861381
+    m_Localized: una tortuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861382
+    m_Localized: la tortuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861383
+    m_Localized: un mapache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861384
+    m_Localized: el mapache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861385
+    m_Localized: un zorro rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861386
+    m_Localized: el zorro rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861387
+    m_Localized: un ciervo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861388
+    m_Localized: el ciervo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861389
+    m_Localized: un panda rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861390
+    m_Localized: el panda rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861391
+    m_Localized: "un tuc\xE1n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861392
+    m_Localized: "el tuc\xE1n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861393
+    m_Localized: una capibara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861394
+    m_Localized: la capibara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861395
+    m_Localized: "un coat\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861396
+    m_Localized: "el coat\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861397
+    m_Localized: un perezoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861398
+    m_Localized: el perezoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861399
+    m_Localized: un guacamayo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861400
+    m_Localized: el guacamayo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861401
+    m_Localized: un mono capuchino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861402
+    m_Localized: el mono capuchino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861403
+    m_Localized: un tapir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861404
+    m_Localized: el tapir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861405
+    m_Localized: un okapi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861406
+    m_Localized: el okapi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861407
+    m_Localized: "Canela, Miel, Luna, Nube, Avellana, Frambuesa, Menta, Lenga, Murta,
+      Chispa, Pelusa, Almendra, Greda, Lluvia, Mora, Quila, Sopaipilla, Tetera, Brisa,
+      Casta\xF1a, Violeta, Araucaria, Mermelada, Bufanda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861408
+    m_Localized: "Maqui, Pi\xF1\xF3n, Trueno, Pan, Notro, Coihue, Musgo, Bomb\xF3n,
+      Merk\xE9n, Roble, Pastel, Bot\xF3n, Tiz\xF3n, Queltehue, Turr\xF3n, Mate, Barro,
+      Calcet\xEDn, Boldo, Hongo, Carb\xF3n, Kuchen, Zapallo, Gorri\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861409
+    m_Localized: La caja ya tiene un pasajero. Primero hazle un hogar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861410
+    m_Localized: "Mant\xE9n E para soltar la red, despacito"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861411
+    m_Localized: 'E: recoger la basura ({0} de {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861412
+    m_Localized: 'E: mover ramas y piedras ({0} de {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861413
+    m_Localized: 'E: recoger bayas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861414
+    m_Localized: 'E: recoger una hierba medicinal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861415
+    m_Localized: 'E: recoger una rama'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861416
+    m_Localized: 'E: recoger una piedra'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861417
+    m_Localized: 'E: volver al santuario'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861418
+    m_Localized: Hay {0} con una pata enredada en una red vieja.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861419
+    m_Localized: "\xA1Libre! {2} te mira un momento\u2026 y se queda a tu lado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861420
+    m_Localized: Hay {0} entre bolsas y botellas. Recoge la basura para llegar a
+      su lado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861421
+    m_Localized: Sin basura alrededor, {1} por fin puede respirar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861422
+    m_Localized: "La tormenta bot\xF3 ramas y piedras. Del otro lado se oye a {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861423
+    m_Localized: "El paso est\xE1 libre. {2} cruza despacio hacia ti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861424
+    m_Localized: 'Su nombre: {0}. Va en la caja: vuelvan juntos al santuario.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861425
+    m_Localized: "{0} ya est\xE1 en su recinto. Bienvenida la compa\xF1\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861426
+    m_Localized: "{0} espera en la caja. Le falta un hogar con espacio: {1}. Constr\xFAyelo
+      con B y vuelve por la caja."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861427
+    m_Localized: Rosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861428
+    m_Localized: Carta de Rosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861429
+    m_Localized: Ana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861430
+    m_Localized: Tito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861431
+    m_Localized: "\xBFT\xFA respondiste el aviso? Pens\xE9 que nadie iba a venir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861432
+    m_Localized: "Soy Rosa, la guardaparques. El terreno es\u2026 Bueno, es largo
+      de contar. \xDAsalo, que para eso est\xE1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861433
+    m_Localized: "El bosque est\xE1 lleno de redes y cercas viejas. Los animales
+      se enredan y yo no doy abasto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861434
+    m_Localized: "No te voy a preguntar por qu\xE9 viniste. Aqu\xED todos llegamos
+      por algo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861435
+    m_Localized: "Lo que s\xED te pregunto: \xBFme acompa\xF1as al bosque? Hay alguien
+      que nos necesita."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861436
+    m_Localized: "El sendero parte aqu\xED abajo, en el letrero. Ac\xE9rcate y presiona
+      E."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861437
+    m_Localized: "Ah\xED est\xE1. Tranquilo, peque\xF1o, venimos a ayudar. \u2026Les
+      hablo como a personas. Funciona."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861438
+    m_Localized: "Si tiras de golpe, se asusta y se enreda m\xE1s. Suelta la red
+      despacito, sin apuro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861439
+    m_Localized: "\xA1Eso! Mira c\xF3mo te huele. Te est\xE1 tomando la medida."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861440
+    m_Localized: "Le hace falta un nombre. Con ese pelo, yo dir\xEDa {0}. Le queda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861441
+    m_Localized: "Ya va en la caja de transporte. Volvamos por donde vinimos, que
+      este se\xF1or necesita un techo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861442
+    m_Localized: "Te traje un recinto peque\xF1o, un comedero y un bebedero. Regalo
+      de bienvenida. No llores."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861443
+    m_Localized: "Bienvenido a casa, {0}. Ya est\xE1 remodelando. Buena se\xF1al."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861444
+    m_Localized: "Un animal feliz necesita cuatro cosas: comida, agua, juego y un
+      recinto limpio. Ac\xE9rcate y presiona E para cuidarlo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861445
+    m_Localized: "Cuando lleguen los visitantes, la entrada paga la comida, las cercas
+      y el pr\xF3ximo rescate."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861446
+    m_Localized: "As\xED funciona esto: animales felices, visitantes contentos y
+      m\xE1s animales rescatados."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861447
+    m_Localized: "Anoche o\xED chapoteos en la laguna del bosque y no me gust\xF3
+      el ruido. Te espero en el sendero cuando puedas. Trae guantes. P.D.: Si ves
+      una ardilla con migas, es culpable."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861448
+    m_Localized: "Antes aqu\xED ven\xEDan los patos a ba\xF1arse. Ahora vienen las
+      bolsas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861449
+    m_Localized: Algo se mueve en la orilla. Saca la basura para llegar hasta el
+      agua.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861450
+    m_Localized: "\xA1Una tortuga! Y mira ese caparaz\xF3n: tiene sus a\xF1os. Despacio,
+      se\xF1ora, que nadie la apura."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861451
+    m_Localized: "\xBFSe durmi\xF3? \xBFEn pleno rescate? Esta se\xF1ora tiene m\xE1s
+      calma que yo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861452
+    m_Localized: "\u2026Tiene una placa de metal: \xABR. A.\xBB. Que la vea Ana,
+      ella sabe de estas cosas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861453
+    m_Localized: "Necesita un recinto con estanque y una roca al sol. Ll\xE9vala
+      en la caja y \xE1rmale su casa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861454
+    m_Localized: "Est\xE1 sana. Un poco deshidratada y muy, muy dormilona."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861455
+    m_Localized: "\xBFLe ponemos {0}? Por la placa. Soy veterinaria, no poeta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861456
+    m_Localized: "Hola, {0}. \u2026Bostez\xF3. Lo voy a tomar como un s\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861457
+    m_Localized: "Lo raro es la placa. \xABR. A.\xBB\u2026 Yo he visto esas letras
+      en alguna parte. D\xE9jame pensar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861458
+    m_Localized: "La tormenta bot\xF3 un \xE1rbol en el fondo del bosque, donde nunca
+      va nadie. Detr\xE1s se oye algo chillando. Ven con ropa vieja."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861459
+    m_Localized: "El \xE1rbol tap\xF3 el sendero. Mueve esas ramas y piedras para
+      abrir paso. Yo te dirijo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861460
+    m_Localized: "\u2026No pens\xE9 que todav\xEDa estuviera en pie. Es un invernadero
+      viejo. Muy viejo. Cuidado con los vidrios."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861461
+    m_Localized: "\xA1Ah\xED! Una panda roja. Est\xE1 empapada y temblando de miedo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861462
+    m_Localized: "Bamb\xFA, claro. Mu\xE9straselo despacito y no la mires fijo. Es
+      t\xEDmida, se nota."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861463
+    m_Localized: "M\xEDrala, tiritando como una brasa apagada. Le falta calor. \xBFY
+      si le decimos {0}?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861464
+    m_Localized: "{0} necesita un recinto mediano con \xE1rboles y una plataforma
+      alta para dormir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861465
+    m_Localized: "\xBFEso es un panda rojo? Aqu\xED no hay pandas rojos. Solo hab\xEDa
+      en\u2026 \xBFEn el invernadero? \xBFTodav\xEDa existe?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861466
+    m_Localized: "Esta es Elena, mi esposa. Nuestra \xFAltima foto en la reserva,
+      frente al gran invernadero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861467
+    m_Localized: "Adentro era verano todo el a\xF1o. Bamb\xFA, plantas de selva,
+      p\xE1jaros de colores\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861468
+    m_Localized: "Perdona. Uno se pone sentimental a cierta edad. Y a otras edades
+      tambi\xE9n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861469
+    m_Localized: "Del fondo del invernadero sale vapor tibio. Ma\xF1ana vamos a ver
+      de d\xF3nde viene."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

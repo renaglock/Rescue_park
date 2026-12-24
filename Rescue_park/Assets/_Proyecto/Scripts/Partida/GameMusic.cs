@@ -92,6 +92,14 @@ namespace RescueRanch.Game
         /// Entra o sale del modo edición.
         public void SetEditing(bool editing) => Manager.State.Editing = editing;
 
+        /// Empieza o termina un rescate: su pista tapa la del bosque.
+        public void SetRescue(bool rescuing)
+        {
+            if (Manager.State.Rescue == rescuing) return;
+            Manager.State.Rescue = rescuing;
+            Manager.Refresh();
+        }
+
         // Lo que quedó a medias en el lugar anterior (el modo edición, un rescate, una escena, los jingles) no sigue en el nuevo. No
         // se llama Reset porque Unity corre sola la función con ese nombre al agregar el componente en el Editor.
         private void LeavePlace()

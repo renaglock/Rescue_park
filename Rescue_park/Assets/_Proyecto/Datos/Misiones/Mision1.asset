@@ -17,6 +17,8 @@ MonoBehaviour:
   _condition: 0
   _conditionValue: 0
   _speciesId: Conejo
+  _animalName: Copito
+  _animalSex: 0
   _rescueType: 1
   _steps:
   - kind: 0
@@ -37,3 +39,7 @@ MonoBehaviour:
   _unlockSpecies: []
   _unlockItems: []
   _opensJungle: 0
+  _letterStory: {fileID: 11400000, guid: 2a40fe725b90b0d48ae1d9915e490e7b, type: 2}
+  _findStory: {fileID: 11400000, guid: 8dde8f7a24930de47a383b7148fbfa8e, type: 2}
+  _freeStory: {fileID: 11400000, guid: 96420c6d76f11c24398e98d2e8378e47, type: 2}
+  _homeStory: {fileID: 11400000, guid: 164d96664471d694aa8318dcf70dfac3, type: 2}

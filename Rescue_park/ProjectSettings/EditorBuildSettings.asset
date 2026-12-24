@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Proyecto/Escenas/Santuario.unity
     guid: b33b04fb3a5b2b247a02c23ca87ec3e7
+  - enabled: 1
+    path: Assets/_Proyecto/Escenas/Bosque.unity
+    guid: cbfae96e2a429d146b85105dda57c32d
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 1e80e5b0d46828649981d10623969330, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

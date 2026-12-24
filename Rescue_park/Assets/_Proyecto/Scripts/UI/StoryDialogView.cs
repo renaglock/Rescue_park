@@ -9,7 +9,7 @@ namespace RescueRanch.UI
     [RequireComponent(typeof(UIDocument))]
     public sealed class StoryDialogView : MonoBehaviour
     {
-        private VisualElement _box, _curtain, _hint;
+        private VisualElement _root, _box, _curtain, _hint;
         private Label _speaker, _text, _caption;
         private string _shownText;
         private int _shownLetters;
@@ -19,7 +19,7 @@ namespace RescueRanch.UI
 
         private void Awake()
         {
-            var root = GetComponent<UIDocument>().rootVisualElement;
+            var root = _root = GetComponent<UIDocument>().rootVisualElement;
             Texts.Localize(root);
             _box = root.Q("cuadro");
             _curtain = root.Q("cortina");
@@ -34,6 +34,9 @@ namespace RescueRanch.UI
                 if (e.target is VisualElement target && target != skip && !skip.Contains(target)) Advanced?.Invoke();
             });
         }
+
+        /// Escondido no tapa nada ni recibe toques.
+        public void SetVisible(bool visible) => _root.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
 
         /// Cuánto tapa el negro a la imagen, de 0 a 1. El título y el cuadro de diálogo se apagan con ella.
         public void SetDarkness(float darkness)

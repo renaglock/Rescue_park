@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using RescueRanch.Game;
 using RescueRanch.Playtest;
@@ -48,6 +49,17 @@ namespace RescueRanch.Tests
             yield return WaitForScene(GameRoot.SanctuaryScene);
         }
 
+        /// Deja a Copito en su recinto sin pasar por el bosque (eso lo juega ForestTests).
+        public static IEnumerator RescueCopito()
+        {
+            yield return null;
+            yield return ForestTests.SkipDialog();
+            var rescues = GameRoot.Instance.Session.Rescues;
+            rescues.Work(rescues.In(Animals.Zone.Forest).Single(s => s.mission == 1));
+            Assert.IsTrue(rescues.House());
+            yield return null;
+        }
+
         [UnityTest]
         public IEnumerator NewGame_SleepSaves_ContinueLoadsTheSameDay()
         {
@@ -60,6 +72,7 @@ namespace RescueRanch.Tests
             root.NewGame();
             yield return SkipPrologue();
             var scene = Object.FindAnyObjectByType<TestSceneController>();
+            yield return RescueCopito();
             Assert.AreSame(root.Session, scene.Session, "La escena usa la partida de GameRoot");
             Assert.AreEqual(SleepResult.TooEarly, scene.Sleep());
             scene.Session.Tick(scene.Clock.SecondsUntil(scene.EconomySettings.sleepFromHour));

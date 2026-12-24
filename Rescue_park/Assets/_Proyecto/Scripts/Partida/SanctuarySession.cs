@@ -43,14 +43,11 @@ namespace RescueRanch.Game
             Days = new DayCycle(Grid, Wallet, Forage.Backpack, Neighbors, Level, Cleaning, _animals, content.Species, content.Animals, content.Economy, DaySeed);
             Crowd = new VisitorCrowd(Grid, content.Economy);
             Missions.Refresh(Level.Level, JungleAnimals);
-            if (newGame)
-            {
-                Forage.ReplenishZones();
-                // El rescate de Copito es la misión 1: sus regalos ya están colocados, así que se cierra sin volver a pagarlos.
-                while (Missions.IsOpen(1)) Missions.Advance(1);
-            }
-
+            if (newGame) Forage.ReplenishZones();
+            // Con Copito ya en su recinto, su rescate (la misión 1) está hecho: al empezar así, o en una partida sin misiones guardadas.
+            while ((newGame || loaded.Missions.Length == 0) && _animals.Count > 0 && Missions.IsOpen(1)) Missions.Advance(1);
             ConnectSystems();
+            Rescues = new FieldRescues(this, loaded.RescueDay, loaded.Rescues);
             OnParkChanged(null);
             if (loaded.OpenedDay == Clock.Day || IsOpenHour(Clock.Hour)) OpenToday(loaded.OpenedDay == Clock.Day ? loaded.OpenedVisitors : (int?)null);
         }
@@ -96,6 +93,8 @@ namespace RescueRanch.Game
         public GiftInventory Gifts { get; }
         public ForageSystem Forage { get; }
         public MissionSystem Missions { get; }
+        /// Los animales que esperan ayuda en el bosque y la selva, y el que va en la caja de transporte.
+        public FieldRescues Rescues { get; }
         public NeighborSystem Neighbors { get; }
         public EmployeeSystem Employees { get; }
         public DayCycle Days { get; }
@@ -137,6 +136,7 @@ namespace RescueRanch.Game
         {
             var data = SaveGame.Capture(Wallet, Clock, Grid, Cleaning, _animals, Level, Forage.Backpack, Forage.Forest, Forage.Jungle, Missions,
                 Neighbors, Employees, Gifts);
+            (data.rescueDay, data.rescues) = (Clock.Day, Rescues.Daily);
             if (Days.OpenedDay == Clock.Day) (data.openedDay, data.openedVisitors) = (Days.OpenedDay, Days.OpenedVisitors);
             return data;
         }
@@ -198,6 +198,13 @@ namespace RescueRanch.Game
             UpdateToday();
             AnimalsChanged?.Invoke();
             return outcome;
+        }
+
+        /// El animal recién liberado viaja en la caja de transporte, sin recinto, hasta Welcome.
+        internal void PutInBox(AnimalState animal)
+        {
+            _animals.Add(animal);
+            AnimalsChanged?.Invoke();
         }
 
         /// Lleva a la clínica a un animal enfermo; vuelve solo a su recinto cuando se cura. false si no está enfermo o ya está ahí.
@@ -286,7 +293,6 @@ namespace RescueRanch.Game
             }
 
             if (cured) AnimalsChanged?.Invoke();
-
             Cleaning.Advance(_animals, days);
             Crowd.Advance((float)(Clock.SecondsIntoDay / GameClock.SecondsPerHour), days * 24f);
         }

@@ -1086,6 +1086,11 @@ MonoBehaviour:
     - {fileID: -39706665, guid: 97c06c6727042284eb5f174e01d36b07, type: 3}
     - {fileID: -432157678, guid: 97c06c6727042284eb5f174e01d36b07, type: 3}
     - {fileID: 591643220, guid: 97c06c6727042284eb5f174e01d36b07, type: 3}
+  - name: objetos/invernadero
+    frames:
+    - invernadero
+    sprites:
+    - {fileID: 1412033854, guid: 1e55ad8bd01fd65428ce08eae3826f9f, type: 3}
   - name: objetos/jardin_de_flores
     frames:
     - jardin_de_flores
@@ -1137,6 +1142,26 @@ MonoBehaviour:
     - {fileID: -766183015, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
     - {fileID: 491687920, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
     - {fileID: 1843611075, guid: cb3dcb37dfcac5f41952cfd6049a8179, type: 3}
+  - name: objetos/red_32
+    frames:
+    - red
+    sprites:
+    - {fileID: 569735658, guid: 9b04137f497e6464fb64b6cda01c7849, type: 3}
+  - name: objetos/rescate
+    frames:
+    - bolsa
+    - botellas
+    - ramas_caidas
+    - letrero
+    - caja
+    - red
+    sprites:
+    - {fileID: -1416671834, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
+    - {fileID: 266368052, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
+    - {fileID: 807722805, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
+    - {fileID: -1743685648, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
+    - {fileID: 1562559962, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
+    - {fileID: -1100191535, guid: 1d03826c2ce4ea44ea11177ac300f751, type: 3}
   - name: objetos/selva_altos
     frames:
     - palmera

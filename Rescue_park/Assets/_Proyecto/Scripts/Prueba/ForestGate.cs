@@ -1,0 +1,110 @@
+using RescueRanch.Animals;
+using RescueRanch.Game;
+using RescueRanch.UI;
+using RescueRanch.View;
+using UnityEngine;
+
+namespace RescueRanch.Playtest
+{
+    /// La salida del parque al bosque: el letrero del sendero, Rosa esperando cuando hay una misión, y la caja de transporte con
+    /// el animal que todavía no tiene recinto.
+    public sealed class ForestGate : MonoBehaviour
+    {
+        [SerializeField] private TestSceneController _scene;
+        [SerializeField] private EditModeController _editMode;
+        [SerializeField] private DialogPlayer _dialog;
+        [SerializeField] private ArtLibrary _art;
+        [SerializeField] private Transform _sign;
+        [SerializeField] private Transform _box;
+        [SerializeField] private CharacterView _rosa;
+
+        private SpriteRenderer _passenger;
+        private AnimalState _shown;
+        private bool _arrived;
+
+        /// Si hay una conversación abierta: el reloj espera.
+        public bool IsTalking => _dialog.IsOpen;
+        /// Dónde aparece quien vuelve del bosque.
+        public Vector2 ArrivalPoint => (Vector2)_sign.position + new Vector2(0f, 1.3f);
+        /// El piloto automático no lee cartas.
+        public bool Muted { get; set; }
+
+        private FieldRescues Rescues => _scene.Session.Rescues;
+
+        private void Start()
+        {
+            _passenger = new GameObject("Pasajero").AddComponent<SpriteRenderer>();
+            _passenger.transform.SetParent(_box, false);
+            _passenger.transform.localPosition = new Vector3(0f, 0.7f);
+            _passenger.sortingOrder = SpriteSort.ForY(_box.position.y) - 1;
+            ShowBox();
+        }
+
+        private void Update()
+        {
+            ShowBox();
+            _rosa.gameObject.SetActive(IsRosaWaiting());
+            var root = GameRoot.Instance;
+            if (Muted || IsTalking || _scene.SummaryOpen || _editMode.IsEditing || (root != null && root.IsLoading)) return;
+            // Al volver con alguien, se va derecho a su recinto si ya tiene uno.
+            if (!_arrived)
+            {
+                _arrived = true;
+                if (Rescues.Boxed != null)
+                {
+                    House();
+                    return;
+                }
+            }
+
+            var mission = Rescues.TakeLetter();
+            if (mission != null) _dialog.Play(mission.LetterStory, mission.AnimalName);
+        }
+
+        /// Con E junto a la caja o al letrero. Devuelve si había algo que hacer ahí.
+        public bool TryInteract(Vector2 player, float distance)
+        {
+            if (Rescues.Boxed != null && Vector2.Distance(player, _box.position) <= distance)
+            {
+                House();
+                return true;
+            }
+
+            if (Vector2.Distance(player, _sign.position) > distance) return false;
+            if (GameRoot.Instance != null) GameRoot.Instance.EnterForest();
+            else _scene.ShowNotice("Escena de prueba: para ver el bosque, abre Bosque.unity o juega desde Boot.unity");
+            return true;
+        }
+
+        private void House()
+        {
+            var animal = Rescues.Boxed;
+            if (Rescues.House(out var finished))
+            {
+                if (finished != null && finished.HomeStory != null) _dialog.Play(finished.HomeStory, animal.name);
+                else _scene.ShowNotice(Texts.Get("caja_en_casa", animal.name));
+                return;
+            }
+
+            var enclosure = EnclosureKit.EnclosureItem(_scene.Session.Content.Species(animal.speciesId).MinEnclosure);
+            _scene.ShowNotice(Texts.Get("caja_sin_recinto", animal.name, Texts.Get("objeto_" + enclosure)));
+        }
+
+        private void ShowBox()
+        {
+            var animal = Rescues.Boxed;
+            _box.gameObject.SetActive(animal != null);
+            if (animal == _shown) return;
+            _shown = animal;
+            if (animal != null) _passenger.sprite = _art.Sequence(AnimalSheets.For(animal.speciesId, false), "frente_quieto")[0];
+        }
+
+        private bool IsRosaWaiting()
+        {
+            var missions = _scene.Missions.Missions;
+            for (var i = 0; i < missions.Count; i++)
+                if (missions[i].Zone == Zone.Forest && Rescues.IsWaiting(missions[i])) return true;
+            return false;
+        }
+    }
+}

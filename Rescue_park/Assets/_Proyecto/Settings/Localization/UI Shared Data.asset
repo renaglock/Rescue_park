@@ -955,6 +955,386 @@ MonoBehaviour:
     m_Key: edicion_con_mision
     m_Metadata:
       m_Items: []
+  - m_Id: 1122950304112640
+    m_Key: un_Conejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861376
+    m_Key: el_Conejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861377
+    m_Key: un_Erizo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861378
+    m_Key: el_Erizo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861379
+    m_Key: un_Ardilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861380
+    m_Key: el_Ardilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861381
+    m_Key: un_Tortuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861382
+    m_Key: el_Tortuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861383
+    m_Key: un_Mapache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861384
+    m_Key: el_Mapache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861385
+    m_Key: un_ZorroRojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861386
+    m_Key: el_ZorroRojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861387
+    m_Key: un_Ciervo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861388
+    m_Key: el_Ciervo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861389
+    m_Key: un_PandaRojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861390
+    m_Key: el_PandaRojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861391
+    m_Key: un_Tucan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861392
+    m_Key: el_Tucan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861393
+    m_Key: un_Capibara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861394
+    m_Key: el_Capibara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861395
+    m_Key: un_Coati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861396
+    m_Key: el_Coati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861397
+    m_Key: un_Perezoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861398
+    m_Key: el_Perezoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861399
+    m_Key: un_Guacamayo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861400
+    m_Key: el_Guacamayo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861401
+    m_Key: un_MonoCapuchino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861402
+    m_Key: el_MonoCapuchino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861403
+    m_Key: un_Tapir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861404
+    m_Key: el_Tapir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861405
+    m_Key: un_Okapi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861406
+    m_Key: el_Okapi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861407
+    m_Key: nombres_Female
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861408
+    m_Key: nombres_Male
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861409
+    m_Key: campo_caja_ocupada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861410
+    m_Key: campo_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861411
+    m_Key: campo_basura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861412
+    m_Key: campo_tormenta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861413
+    m_Key: campo_recoger_Berry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861414
+    m_Key: campo_recoger_Herb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861415
+    m_Key: campo_recoger_Branch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861416
+    m_Key: campo_recoger_Stone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861417
+    m_Key: campo_volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861418
+    m_Key: rescate_encontrar_NetOrFence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861419
+    m_Key: rescate_soltar_NetOrFence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861420
+    m_Key: rescate_encontrar_Litter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861421
+    m_Key: rescate_soltar_Litter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861422
+    m_Key: rescate_encontrar_Storm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861423
+    m_Key: rescate_soltar_Storm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861424
+    m_Key: rescate_nombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861425
+    m_Key: caja_en_casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861426
+    m_Key: caja_sin_recinto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861427
+    m_Key: persona_rosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861428
+    m_Key: persona_carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861429
+    m_Key: persona_ana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861430
+    m_Key: persona_tito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861431
+    m_Key: mision_1_letter_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861432
+    m_Key: mision_1_letter_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861433
+    m_Key: mision_1_letter_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861434
+    m_Key: mision_1_letter_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861435
+    m_Key: mision_1_letter_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861436
+    m_Key: mision_1_letter_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861437
+    m_Key: mision_1_find_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861438
+    m_Key: mision_1_find_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861439
+    m_Key: mision_1_free_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861440
+    m_Key: mision_1_free_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861441
+    m_Key: mision_1_free_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861442
+    m_Key: mision_1_home_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861443
+    m_Key: mision_1_home_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861444
+    m_Key: mision_1_home_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861445
+    m_Key: mision_1_home_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861446
+    m_Key: mision_1_home_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861447
+    m_Key: mision_2_letter_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861448
+    m_Key: mision_2_find_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861449
+    m_Key: mision_2_find_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861450
+    m_Key: mision_2_free_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861451
+    m_Key: mision_2_free_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861452
+    m_Key: mision_2_free_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861453
+    m_Key: mision_2_free_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861454
+    m_Key: mision_2_home_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861455
+    m_Key: mision_2_home_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861456
+    m_Key: mision_2_home_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861457
+    m_Key: mision_2_home_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861458
+    m_Key: mision_3_letter_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861459
+    m_Key: mision_3_find_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861460
+    m_Key: mision_3_free_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861461
+    m_Key: mision_3_free_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861462
+    m_Key: mision_3_free_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861463
+    m_Key: mision_3_free_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861464
+    m_Key: mision_3_free_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861465
+    m_Key: mision_3_home_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861466
+    m_Key: mision_3_home_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861467
+    m_Key: mision_3_home_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861468
+    m_Key: mision_3_home_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861469
+    m_Key: mision_3_home_5
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

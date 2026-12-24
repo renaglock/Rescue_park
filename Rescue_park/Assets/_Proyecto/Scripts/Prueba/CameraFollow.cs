@@ -17,7 +17,8 @@ namespace RescueRanch.Playtest
         private Vector3 _velocity;
         private Vector3 _position;
 
-        private void Start() => _position = transform.position;
+        // Parte ya sobre el personaje: al volver del bosque no cruza el parque para alcanzarlo.
+        private void Start() => _position = _target != null ? new Vector3(_target.position.x, _target.position.y, transform.position.z) : transform.position;
 
         private void LateUpdate()
         {

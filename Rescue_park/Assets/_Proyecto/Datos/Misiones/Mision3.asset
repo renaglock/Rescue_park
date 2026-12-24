@@ -17,13 +17,15 @@ MonoBehaviour:
   _condition: 1
   _conditionValue: 4
   _speciesId: PandaRojo
+  _animalName: Brasa
+  _animalSex: 1
   _rescueType: 3
   _steps:
   - kind: 0
     amount: 1
     textKey: mision.3.encontrar
   - kind: 1
-    amount: 1
+    amount: 3
     textKey: mision.3.liberar
   - kind: 2
     amount: 1
@@ -36,3 +38,7 @@ MonoBehaviour:
   _unlockItems:
   - PlataformaAlta
   _opensJungle: 1
+  _letterStory: {fileID: 11400000, guid: da8f96d7deb82d24493d499eb09e7947, type: 2}
+  _findStory: {fileID: 11400000, guid: f2043bb0deaf0b04f8bb83362c2bf78a, type: 2}
+  _freeStory: {fileID: 11400000, guid: ba207deca73dbb5498ebb5884cf23eb7, type: 2}
+  _homeStory: {fileID: 11400000, guid: 069581d0e6e6b8645a028b4bc78020e5, type: 2}

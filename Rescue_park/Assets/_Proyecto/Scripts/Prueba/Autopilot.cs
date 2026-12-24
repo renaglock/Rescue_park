@@ -11,8 +11,8 @@ using Random = System.Random;
 namespace RescueRanch.Playtest
 {
     /// Juega la partida solo, con las reglas y las monedas de verdad: cada hora cuida, limpia y lleva enfermos a la clínica; cada
-    /// mañana rescata, compra recintos y servicios, decora con lo que sobra, y a las 20:00 duerme. Mientras no exista el bosque,
-    /// las misiones y los rescates se dan por hechos: el animal llega y cobra su premio.
+    /// mañana hace los rescates del día y de las misiones (sin caminar hasta el bosque), compra recintos y servicios, decora con lo
+    /// que sobra, y a las 20:00 duerme.
     public sealed class Autopilot
     {
         // Las calles van cada 8 filas: entre dos quedan 7, justo para un recinto grande arriba y decoraciones delante.
@@ -67,15 +67,13 @@ namespace RescueRanch.Playtest
         private void PlayMorning(int day)
         {
             Pave();
-            var mission = _session.Missions.Missions.FirstOrDefault(m => _session.Missions.IsOpen(m.Number));
-            if (mission != null)
+            House();
+            foreach (var site in _session.Rescues.In(Zone.Forest).Concat(_session.Rescues.In(Zone.Jungle)).ToList())
             {
-                while (_session.Missions.IsOpen(mission.Number)) _session.Missions.Advance(mission.Number);
-                Bring(_session.Content.Species(mission.SpeciesId));
+                while (!site.done && _session.Rescues.Work(site) != RescueWork.BoxFull) { }
+                House();
             }
 
-            foreach (var boxed in _session.Animals.Where(a => a.enclosureId == 0).ToList()) House(boxed);
-            for (var i = RescueRules.RescuesToday(day, _random, _session.Content.Economy); i > 0; i--) Rescue();
             FurnishEmpty();
             BuyServices();
             Decorate();
@@ -96,32 +94,15 @@ namespace RescueRanch.Playtest
 
         private IEnumerable<PlacedItem> Enclosures() => Grid.Placements.Where(p => p.Item.Kind == ItemKind.Enclosure);
 
-        private void Rescue()
+        // Si ningún recinto compatible tiene lugar para el de la caja, compra uno con todo lo que la especie necesita.
+        private void House()
         {
-            var unlocked = _session.Content.AllSpecies.Where(s => _session.Level.IsSpeciesUnlocked(s.Id));
-            var inPark = new HashSet<string>(_session.Animals.Select(a => a.speciesId));
-            var levels = _session.Content.Levels;
-            var species = RescueRules.PickSpecies(unlocked, inPark, _session.JungleAnimals, levels.Get(levels.MaxLevel).RequiredJungleAnimals,
-                _session.Clock.Season, _random, _session.Content.Economy);
-            if (species != null) Bring(species);
-        }
-
-        private void Bring(SpeciesData species)
-        {
-            var id = _session.Animals.Select(a => a.id).DefaultIfEmpty(0).Max() + 1;
-            var animal = RescueRules.NewAnimal(id, species, _random);
-            animal.name = $"{species.Id} {id}";
-            House(animal);
-        }
-
-        // Si ningún recinto compatible tiene lugar, compra uno con todo lo que la especie necesita.
-        private void House(AnimalState animal)
-        {
-            var species = _session.Content.Species(animal.speciesId);
-            var hasPlace = Enclosures().Any(p => EnclosureRules.CanHouse(species, p,
-                _session.Animals.Where(a => a != animal && a.enclosureId == p.Id).ToList(), Array.Empty<PlacedItem>()) == HousingError.None);
-            if (!hasPlace) BuyEnclosure(species);
-            _session.Welcome(animal);
+            var animal = _session.Rescues.Boxed;
+            if (animal == null) return;
+            if (string.IsNullOrEmpty(animal.name)) animal.name = $"{animal.speciesId} {animal.id}";
+            if (_session.Rescues.House()) return;
+            BuyEnclosure(_session.Content.Species(animal.speciesId));
+            _session.Rescues.House();
         }
 
         private void BuyEnclosure(SpeciesData species)

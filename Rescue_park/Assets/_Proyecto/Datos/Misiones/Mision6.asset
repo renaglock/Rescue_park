@@ -17,6 +17,8 @@ MonoBehaviour:
   _condition: 3
   _conditionValue: 6
   _speciesId: Okapi
+  _animalName: Niebla
+  _animalSex: 1
   _rescueType: 5
   _steps:
   - kind: 0
@@ -38,3 +40,7 @@ MonoBehaviour:
   - CharcoDeBarro
   - VegetacionDensa
   _opensJungle: 0
+  _letterStory: {fileID: 0}
+  _findStory: {fileID: 0}
+  _freeStory: {fileID: 0}
+  _homeStory: {fileID: 0}

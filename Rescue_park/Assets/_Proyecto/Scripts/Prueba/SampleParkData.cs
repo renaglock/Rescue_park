@@ -20,6 +20,16 @@ namespace RescueRanch.Playtest
         private const float StartHour = 10f;
         private const float NeedsAtStart = 75f;
 
+        /// El parque de muestra con el bosque por hacer: las misiones 2 y 3 abiertas (el nivel ya alcanza) y todo por recolectar.
+        public static SanctuarySession ForForest(GameContent content)
+        {
+            var data = Build(content);
+            for (var i = 2; i < data.missions.Length; i += 2) data.missions[i] = MissionSystem.Closed;
+            var session = SanctuarySession.Load(content, data);
+            session.Forage.ReplenishZones();
+            return session;
+        }
+
         // Cada recinto con su especie, la casilla de su esquina, cuántos adultos y si hay una cría. Todos tocan una calle.
         private static readonly (string species, int x, int y, int adults, bool baby)[] Enclosures =
         {

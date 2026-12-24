@@ -11,24 +11,45 @@ namespace RescueRanch.EditorTools
         /// Dónde viven las misiones.
         public const string Folder = "Assets/_Proyecto/Datos/Misiones";
 
-        /// Crea las que faltan; las que existen no se tocan (sus valores se editan en el Inspector).
+        /// Crea las que faltan. A las que existen solo les llena el nombre del animal y los diálogos que estén vacíos: lo demás se
+        /// edita en el Inspector.
         [MenuItem("Rescue Ranch/Crear misiones")]
         public static void Create()
         {
             foreach (var mission in MissionData.CreateDefaults())
             {
                 var path = $"{Folder}/{mission.name}.asset";
-                if (AssetDatabase.LoadAssetAtPath<MissionData>(path) != null)
+                var existing = AssetDatabase.LoadAssetAtPath<MissionData>(path);
+                if (existing == null)
                 {
-                    Object.DestroyImmediate(mission);
-                    continue;
+                    AssetDatabase.CreateAsset(mission, path);
+                    Debug.Log($"[MissionAssetCreator] Creada {path}");
+                    existing = mission;
                 }
 
-                AssetDatabase.CreateAsset(mission, path);
-                Debug.Log($"[MissionAssetCreator] Creada {path}");
+                Complete(existing, mission);
+                if (existing != mission) Object.DestroyImmediate(mission);
             }
 
             AssetDatabase.SaveAssets();
+        }
+
+        private static void Complete(MissionData asset, MissionData defaults)
+        {
+            var so = new SerializedObject(asset);
+            if (string.IsNullOrEmpty(asset.AnimalName))
+            {
+                so.FindProperty("_animalName").stringValue = defaults.AnimalName;
+                so.FindProperty("_animalSex").intValue = (int)defaults.AnimalSex;
+            }
+
+            foreach (var moment in new[] { "letter", "find", "free", "home" })
+            {
+                var story = so.FindProperty($"_{moment}Story");
+                if (story.objectReferenceValue == null) story.objectReferenceValue = StoryAssetCreator.Mission(asset.Number, moment);
+            }
+
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
     }
 }

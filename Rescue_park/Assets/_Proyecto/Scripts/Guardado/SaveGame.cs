@@ -138,6 +138,7 @@ namespace RescueRanch.Saving
             result.Missions = data.missions ?? System.Array.Empty<int>();
             result.Neighbors = data.neighbors ?? System.Array.Empty<int>();
             result.Employees = data.employees ?? System.Array.Empty<int>();
+            (result.RescueDay, result.Rescues) = (data.rescueDay, data.rescues ?? new List<RescueSite>());
             result.Gifts = RestoreGifts(data.gifts, returnedGifts, findItem, result);
             return result;
         }

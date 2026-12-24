@@ -51,6 +51,7 @@ namespace RescueRanch.Tests
 
             root.NewGame();
             yield return GameFlowTests.SkipPrologue();
+            yield return GameFlowTests.RescueCopito();
             yield return Captures.Take(Task, "02_santuario");
             var scene = Object.FindAnyObjectByType<TestSceneController>();
 

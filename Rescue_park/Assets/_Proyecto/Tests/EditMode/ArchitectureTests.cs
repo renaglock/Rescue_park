@@ -20,7 +20,7 @@ namespace RescueRanch.Tests
 
         // La lógica en C# puro: no conoce escenas, componentes, la UI, las vistas ni el Editor, y no lee el reloj ni la entrada de
         // Unity (es determinista: el tiempo le llega como argumento).
-        private static readonly string[] LogicFolders = { "Core", "Animales", "Santuario", "Misiones", "Inventario", "Guardado", "Vecinos", "Historia" };
+        private static readonly string[] LogicFolders = { "Core", "Animales", "Santuario", "Misiones", "Inventario", "Guardado", "Vecinos", "Historia", "Exploracion" };
         private static readonly string[] ForbiddenInLogic =
         {
             "MonoBehaviour", "Component", "GameObject", "Transform", "Camera", "SpriteRenderer", "SceneManager", "UnityEngine.SceneManagement",
@@ -32,7 +32,7 @@ namespace RescueRanch.Tests
         private static readonly Dictionary<string, string> Namespaces = new Dictionary<string, string>
         {
             { "Scripts/Animales", "RescueRanch.Animals" }, { "Scripts/Core", "RescueRanch.Core" }, { "Scripts/Guardado", "RescueRanch.Saving" },
-            { "Scripts/Historia", "RescueRanch.Story" }, { "Scripts/Inventario", "RescueRanch.Inventory" }, { "Scripts/Misiones", "RescueRanch.Missions" }, { "Scripts/Partida", "RescueRanch.Game" },
+            { "Scripts/Historia", "RescueRanch.Story" }, { "Scripts/Exploracion", "RescueRanch.Exploration" }, { "Scripts/Inventario", "RescueRanch.Inventory" }, { "Scripts/Misiones", "RescueRanch.Missions" }, { "Scripts/Partida", "RescueRanch.Game" },
             { "Scripts/Prueba", "RescueRanch.Playtest" }, { "Scripts/Santuario", "RescueRanch.Sanctuary" }, { "Scripts/Sonido", "RescueRanch.Audio" },
             { "Scripts/UI", "RescueRanch.UI" }, { "Scripts/Vecinos", "RescueRanch.Neighbors" }, { "Scripts/Vista", "RescueRanch.View" },
             { "Editor", "RescueRanch.EditorTools" }, { "Tests/EditMode", "RescueRanch.Tests" }, { "Tests/PlayMode", "RescueRanch.Tests" }

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using RescueRanch.Animals;
 using RescueRanch.Core;
 using RescueRanch.Inventory;
+using RescueRanch.Missions;
 using RescueRanch.Sanctuary;
 
 namespace RescueRanch.Saving
@@ -31,6 +32,9 @@ namespace RescueRanch.Saving
         public int OpenedDay;
         /// Los visitantes que fijó ese día al abrir, entre 0 y la capacidad del nivel.
         public int OpenedVisitors;
+        /// Los rescates guardados y su día; FieldRescues los valida (necesita las especies).
+        public int RescueDay;
+        public List<RescueSite> Rescues;
         // Lo que no cuadraba y se reparó al cargar (texto de depuración, no para el jugador).
         public List<string> Repairs = new List<string>();
     }

@@ -17,6 +17,8 @@ MonoBehaviour:
   _condition: 1
   _conditionValue: 2
   _speciesId: Tortuga
+  _animalName: Placa
+  _animalSex: 1
   _rescueType: 2
   _steps:
   - kind: 0
@@ -35,3 +37,7 @@ MonoBehaviour:
   - Tortuga
   _unlockItems: []
   _opensJungle: 0
+  _letterStory: {fileID: 11400000, guid: 615d62bfcd17a2f4ebfa35daeeb7eb1b, type: 2}
+  _findStory: {fileID: 11400000, guid: 600be14b8234a634e939b917681ebb90, type: 2}
+  _freeStory: {fileID: 11400000, guid: 37d0b7dcd542ea240a98c4817d1fd027, type: 2}
+  _homeStory: {fileID: 11400000, guid: 2d8c996fe47972a458539b02663eefa8, type: 2}

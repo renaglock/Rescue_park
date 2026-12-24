@@ -17,6 +17,8 @@ MonoBehaviour:
   _condition: 2
   _conditionValue: 3
   _speciesId: Coati
+  _animalName: Tarro
+  _animalSex: 0
   _rescueType: 0
   _steps:
   - kind: 0
@@ -38,3 +40,7 @@ MonoBehaviour:
   _unlockItems:
   - AviarioMediano
   _opensJungle: 0
+  _letterStory: {fileID: 0}
+  _findStory: {fileID: 0}
+  _freeStory: {fileID: 0}
+  _homeStory: {fileID: 0}

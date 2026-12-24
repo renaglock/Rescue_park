@@ -66,6 +66,7 @@ Una casilla mide 16×16 px. La persona es la medida: 16 px de alto. Los animales
 | Farol | 16×32 | 8×26 | Medido en `objetos/farol` |
 | Banca | 32×16 | 28×11 | Medido en `objetos/banca` |
 | Clínica y tienda | 48×48 y 64×64 | Todo el ancho de su huella; una puerta mide 8 a 10 de ancho y 14 a 16 de alto | Medido en `objetos/clinica` y `objetos/tienda` |
+| Ruinas del invernadero | 96×72 | Solo en el bosque: ocupan 6×3 casillas del mapa | `objetos/invernadero` |
 | Baño y puesto de comida | 32×32 | Todo el ancho de su huella | Medido en `objetos/grandes_32` |
 | Comedero | 16×16 | 14×9 | Medido en `objetos/objetos` |
 | Íconos de reacción | 16×16 | 5 a 7 de lado | Medido en `efectos/iconos` |

@@ -145,11 +145,11 @@ namespace RescueRanch.Tests
             Assert.AreEqual(0, other.Load(System.Array.Empty<int>()), "Partida vieja: todo cerrado y se abre con Refresh");
             Assert.IsFalse(other.IsOpen(1));
             // Misión 1 con paso 9 (pasa a terminada), misión 2 cerrada con progreso 4 (se descarta) y misión 3 en el paso 1
-            // con progreso 99 (el paso pide 1).
+            // con progreso 99 (el paso pide 3 ramas: queda en 2).
             Assert.AreEqual(3, other.Load(new[] { 9, 0, -1, 4, 1, 99 }));
             Assert.IsTrue(other.IsCompleted(1));
             Assert.AreEqual(MissionSystem.Closed, other.Step(2));
-            Assert.AreEqual(0, other.StepProgress(3));
+            Assert.AreEqual(2, other.StepProgress(3));
             Assert.AreEqual(MissionSystem.Closed, other.Step(4), "Lo que no estaba en la partida queda cerrado");
             Assert.AreEqual(2, other.Load(new[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 }), "Una misión de más y un valor suelto");
         }

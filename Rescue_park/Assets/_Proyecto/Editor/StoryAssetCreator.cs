@@ -1,10 +1,12 @@
+using System.Collections.Generic;
+using System.Linq;
 using RescueRanch.Story;
 using UnityEditor;
 using UnityEngine;
 
 namespace RescueRanch.EditorTools
 {
-    /// Crea Datos/Historia/Prologo.asset, la escena «Veinte años antes» de docs/guion.md (decisión 22), si no existe. Las capas
+    /// Crea los diálogos de las misiones del bosque (Datos/Historia/Mision*.asset) y Datos/Historia/Prologo.asset, la escena «Veinte años antes» de docs/guion.md (decisión 22), si no existe. Las capas
     /// son las hojas prologo/* que dibuja herramientas/arte/dibujar/prologo.py, y PANELS de ese archivo es la misma composición.
     public static class StoryAssetCreator
     {
@@ -28,6 +30,40 @@ namespace RescueRanch.EditorTools
             AssetDatabase.SaveAssets();
             return story;
         }
+
+        // Quién dice cada globo de las misiones, en orden: r Rosa, c la carta de Rosa, a Ana, t Tito. Los textos son
+        // mision_<número>_<momento>_<globo>.
+        private static readonly Dictionary<string, string> MissionLines = new Dictionary<string, string>
+        {
+            { "1_letter", "rrrrrr" }, { "1_find", "rr" }, { "1_free", "rrr" }, { "1_home", "rrrrr" },
+            { "2_letter", "c" }, { "2_find", "rr" }, { "2_free", "rrrr" }, { "2_home", "aaaa" },
+            { "3_letter", "c" }, { "3_find", "r" }, { "3_free", "rrrrr" }, { "3_home", "ttttr" }
+        };
+
+        /// La conversación de una misión en ese momento (letter, find, free o home); la crea si falta. null si no tiene.
+        public static StoryData Mission(int number, string moment)
+        {
+            if (!MissionLines.TryGetValue($"{number}_{moment}", out var speakers)) return null;
+            var path = $"{Folder}/Mision{number}_{moment}.asset";
+            var story = AssetDatabase.LoadAssetAtPath<StoryData>(path);
+            if (story != null) return story;
+            story = ScriptableObject.CreateInstance<StoryData>();
+            story.fadeSeconds = 0f;
+            story.panels = new[]
+            {
+                new StoryPanel { lines = speakers.Select((who, i) => new StoryLine { speakerKey = Speaker(who), textKey = $"mision_{number}_{moment}_{i + 1}" }).ToArray() }
+            };
+            AssetDatabase.CreateAsset(story, path);
+            return story;
+        }
+
+        private static string Speaker(char who) => who switch
+        {
+            'c' => "persona_carta",
+            'a' => "persona_ana",
+            't' => "persona_tito",
+            _ => "persona_rosa"
+        };
 
         // 1. El camión con jaulas se aleja por el camino de tierra.
         private static StoryPanel Truck() => new StoryPanel

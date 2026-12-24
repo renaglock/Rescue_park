@@ -860,3 +860,53 @@ Label {
 .movil .objeto {
     width: 113px;
 }
+
+/* ---------- Bosque y selva (Campo) ---------- */
+
+.mochila {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    padding: 6px 12px;
+}
+
+.mochila-cuenta {
+    margin-left: 4px;
+    margin-right: 12px;
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.letrero {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    bottom: 76px;
+    max-width: 620px;
+    padding: 8px 16px;
+}
+
+.letrero-texto {
+    font-size: 18px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.letrero-barra {
+    flex-grow: 0;
+    height: 10px;
+    margin-top: 6px;
+}
+
+.movil .mochila {
+    left: 12px;
+    bottom: 10px;
+}
+
+.movil .letrero {
+    bottom: 58px;
+}
+
+.movil .letrero-texto {
+    font-size: 15px;
+}
