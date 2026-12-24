@@ -205,7 +205,7 @@ Los 63 objetos tienen su dibujo, y también los 3 regalos de amistad (banca tall
 | Qué | Tamaño | Semana | Estado |
 | --- | --- | --- | --- |
 | Íconos del HUD (sol, luna, moneda y campana) | 16×16 | 1 | Hecho (`iconos/hud`) |
-| Fuente pixel con licencia libre | — | 1 | Hecho: Pixelify Sans (`UI/Fuentes`) |
+| Fuente pixel con licencia libre | — | 1 | Hecho: Jersey 10 para leer y Pixelify Sans para el logo (`UI/Fuentes`) |
 | Íconos de las 7 categorías y de los 66 objetos del modo edición | 16×16 | 3 | Hecho: iconos/categorias e iconos/catalogo (`dibujar/iconos.py`); falta la pantalla que los use |
 | Necesidades del animal: comida, agua y diversión | 16×16 | 2 | Falta |
 | Inventario: baya, hierba, rama, piedra y fruta | 16×16 | 5 | Hecho: iconos/inventario; falta la pantalla que los use |

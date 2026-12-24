@@ -31,6 +31,7 @@ namespace RescueRanch.EditorTools
             if (collection == null) collection = LocalizationEditorSettings.CreateStringTableCollection(TableName, Folder);
             var table = collection.GetTable(locale.Identifier) as UnityEngine.Localization.Tables.StringTable;
             if (table == null) table = collection.AddNewTable(locale.Identifier) as UnityEngine.Localization.Tables.StringTable;
+            RemoveOld(collection);
             var count = Fill(table);
 
             collection.SetPreloadTableFlag(true);
@@ -65,6 +66,13 @@ namespace RescueRanch.EditorTools
             AssetDatabase.CreateAsset(locale, $"{Folder}/Español ({LocaleCode}).asset");
             LocalizationEditorSettings.AddLocale(locale);
             return locale;
+        }
+
+        // Una clave que ya no está en el TSV se va de la tabla.
+        private static void RemoveOld(StringTableCollection collection)
+        {
+            var keys = File.ReadAllLines(SourcePath).Select(l => l.Split('\t')[0]).ToHashSet();
+            foreach (var key in collection.SharedData.Entries.Select(e => e.Key).Where(k => !keys.Contains(k)).ToList()) collection.RemoveEntry(key);
         }
 
         // Copia textos_ui.tsv a la tabla (clave<TAB>texto; # comenta). Devuelve cuántos textos tiene.

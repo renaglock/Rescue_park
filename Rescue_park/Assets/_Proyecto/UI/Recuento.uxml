@@ -2,7 +2,7 @@
     <!-- Recuento del día (RF-14, maquetas Recuento y RecuentoMovil). Las filas variables se arman en SummaryView. -->
     <ui:VisualElement name="raiz" class="pantalla noche">
         <ui:VisualElement class="papel recuento">
-            <ui:VisualElement class="fila entre">
+            <ui:VisualElement class="fila entre" style="flex-shrink: 0;">
                 <ui:VisualElement>
                     <ui:Label name="titulo" class="titulo" />
                     <ui:Label name="subtitulo" class="t-sec" style="margin-top: 4px;" />
@@ -11,7 +11,7 @@
                     <ui:Label name="nivel" class="negrita" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:ScrollView name="cuerpo" mode="Vertical" horizontal-scroller-visibility="Hidden" style="flex-grow: 1;">
+            <ui:ScrollView name="cuerpo" mode="Vertical" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; flex-basis: 0;">
                 <ui:VisualElement class="columnas">
                     <ui:VisualElement class="col">
                         <ui:VisualElement class="tarjeta" style="flex-grow: 1;">
@@ -26,8 +26,8 @@
                                 <ui:Label name="total" class="negrita grande ingreso" />
                             </ui:VisualElement>
                             <ui:VisualElement class="fila entre" style="margin-top: 4px;">
-                                <ui:Label text="@recuento_saldo" style="font-size: 16px;" />
-                                <ui:Label name="saldo" class="negrita" style="font-size: 16px;" />
+                                <ui:Label text="@recuento_saldo" class="mediana" />
+                                <ui:Label name="saldo" class="negrita mediana" />
                             </ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>
@@ -63,20 +63,20 @@
                             <ui:VisualElement class="dato-imagen" style="background-image: url(&quot;Imagenes/retrato_ardilla.png&quot;);" />
                             <ui:VisualElement style="flex-shrink: 1;">
                                 <ui:Label text="@recuento_dato" class="chica negrita" style="color: #8A5E1A;" />
-                                <ui:Label text="@dato_bandida" style="font-size: 16px;" />
-                                <ui:Label name="dato" class="negrita" style="font-size: 22px;" />
+                                <ui:Label text="@dato_bandida" class="mediana" />
+                                <ui:Label name="dato" class="negrita dato-numero" />
                             </ui:VisualElement>
                         </ui:VisualElement>
                         <ui:VisualElement class="tarjeta" style="flex-grow: 1;">
-                            <ui:Label text="@recuento_manana" class="h2" style="font-size: 17px;" />
+                            <ui:Label text="@recuento_manana" class="h2" />
                             <ui:VisualElement name="manana" />
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:ScrollView>
-            <ui:VisualElement class="fila">
+            <ui:VisualElement class="fila" style="flex-shrink: 0; margin-top: 6px;">
                 <ui:Label text="@recuento_guardado" class="chip-guardado" />
-                <ui:Button name="empezar" class="boton boton-verde" style="margin-left: auto; height: 48px; font-size: 18px;" />
+                <ui:Button name="empezar" class="boton boton-verde" style="margin-left: auto; height: 48px; font-size: 22px;" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

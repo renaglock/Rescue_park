@@ -10,8 +10,8 @@
             </ui:VisualElement>
             <ui:VisualElement class="separador solo-pc" picking-mode="Ignore" />
             <ui:VisualElement class="fila entre solo-pc" picking-mode="Ignore">
-                <ui:Label name="nivel" class="negrita" style="font-size: 16px;" />
-                <ui:Label name="para-nivel" class="t-sec chica" />
+                <ui:Label name="nivel" class="negrita" style="flex-shrink: 1; font-size: 19px;" />
+                <ui:Label name="para-nivel" class="t-sec chica" style="margin-left: 8px; white-space: nowrap;" />
             </ui:VisualElement>
             <ui:VisualElement name="metas" class="solo-pc" picking-mode="Ignore" />
             <ui:VisualElement class="fila solo-movil" style="margin-top: 6px;" picking-mode="Ignore">
@@ -23,7 +23,7 @@
         </ui:VisualElement>
         <ui:VisualElement class="hud-derecha fila" picking-mode="Ignore">
             <ui:VisualElement class="papel chip solo-pc" picking-mode="Ignore">
-                <ui:Label text="@hud_atractivo" style="font-size: 16px; margin-right: 8px;" />
+                <ui:Label text="@hud_atractivo" style="font-size: 19px; margin-right: 8px;" />
                 <ui:Label name="atractivo" class="negrita grande" />
             </ui:VisualElement>
             <ui:VisualElement class="papel chip" picking-mode="Ignore">

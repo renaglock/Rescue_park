@@ -10,7 +10,7 @@
         </ui:VisualElement>
         <ui:VisualElement class="menu-botones">
             <ui:Button name="continuar" class="boton boton-verde boton-doble">
-                <ui:Label text="@menu_continuar" style="font-size: 22px;" />
+                <ui:Label text="@menu_continuar" class="continuar" />
                 <ui:Label name="continuar-detalle" class="detalle" />
             </ui:Button>
             <ui:Button name="nueva" class="boton">

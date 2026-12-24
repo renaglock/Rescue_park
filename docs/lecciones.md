@@ -114,3 +114,5 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 ## Tamaño de una tanda
 
 - (19 dic) Primera tanda: 9 tareas de lógica en unos 30 minutos, con el 34 % del uso del plan.
+- **Una prueba de pantalla tiene que exigir que la pantalla se vea** (24 dic): la de lectura pasaba con el documento escondido y con un solo animal. Pide un texto que tiene que aparecer y usa los datos más largos de verdad.
+- **Una fuente se prueba dibujada, no por su lista de letras** (24 dic): Departure Mono (`.otf`) importa sin errores y sale en blanco en UI Toolkit. Las `.ttf` funcionan.

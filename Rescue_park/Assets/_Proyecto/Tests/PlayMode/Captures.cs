@@ -1,8 +1,6 @@
 using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace RescueRanch.Tests
 {
@@ -18,7 +16,8 @@ namespace RescueRanch.Tests
         private const int ZoomWidth = 160;
         private const int ZoomHeight = 90;
         private const int ZoomScale = 4;
-        private const int FramesToSettle = 4;
+        /// Cuadros que tarda una pantalla en acomodarse a su tamaño.
+        public const int FramesToSettle = 4;
 
         /// La carpeta de una tarea: Rescue_park/Logs/capturas/<tarea>.
         public static string Folder(string task) => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Logs", "capturas", task));
@@ -46,24 +45,16 @@ namespace RescueRanch.Tests
             if (camera == null) throw new System.InvalidOperationException("Falta la Main Camera");
             var world = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             var oldTarget = camera.targetTexture;
-            var panels = new List<PanelTarget>();
+            var panels = new PanelSize(width, height);
             try
             {
                 camera.targetTexture = world;
-                foreach (var document in Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
-                {
-                    var settings = document.panelSettings;
-                    if (settings == null || panels.Exists(p => p.Settings == settings)) continue;
-                    panels.Add(new PanelTarget(settings, new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)));
-                }
-
-                panels.Sort((a, b) => a.Settings.sortingOrder.CompareTo(b.Settings.sortingOrder));
                 for (var i = 0; i < FramesToSettle; i++) yield return null;
 
                 var result = Read(world);
-                foreach (var panel in panels)
+                foreach (var texture in panels.Textures)
                 {
-                    var ui = Read(panel.Texture);
+                    var ui = Read(texture);
                     Blend(result, ui);
                     Object.Destroy(ui);
                 }
@@ -73,10 +64,10 @@ namespace RescueRanch.Tests
             }
             finally
             {
-                // PanelSettings es un asset: se devuelve como estaba aunque la prueba se corte a la mitad.
+                // PanelSettings es un asset: se devuelve como estaba.
                 camera.targetTexture = oldTarget;
                 Object.Destroy(world);
-                foreach (var panel in panels) panel.Restore();
+                panels.Dispose();
             }
         }
 
@@ -130,37 +121,6 @@ namespace RescueRanch.Tests
             zoom.SetPixels32(pixels);
             zoom.Apply();
             return zoom;
-        }
-
-        // Un panel dibujado en su propio RenderTexture, limpio en cada cuadro, con lo que hay que devolverle después.
-        private sealed class PanelTarget
-        {
-            private readonly RenderTexture _oldTarget;
-            private readonly bool _oldClear;
-            private readonly Color _oldClearColor;
-
-            public PanelTarget(PanelSettings settings, RenderTexture texture)
-            {
-                Settings = settings;
-                Texture = texture;
-                _oldTarget = settings.targetTexture;
-                _oldClear = settings.clearColor;
-                _oldClearColor = settings.colorClearValue;
-                settings.targetTexture = texture;
-                settings.clearColor = true;
-                settings.colorClearValue = Color.clear;
-            }
-
-            public PanelSettings Settings { get; }
-            public RenderTexture Texture { get; }
-
-            public void Restore()
-            {
-                Settings.targetTexture = _oldTarget;
-                Settings.clearColor = _oldClear;
-                Settings.colorClearValue = _oldClearColor;
-                Object.Destroy(Texture);
-            }
         }
     }
 }

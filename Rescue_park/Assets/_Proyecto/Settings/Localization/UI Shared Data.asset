@@ -419,28 +419,12 @@ MonoBehaviour:
     m_Key: especie_Mapache
     m_Metadata:
       m_Items: []
-  - m_Id: 2113110941700
-    m_Key: especie_Zorro rojo
-    m_Metadata:
-      m_Items: []
   - m_Id: 2113110941701
     m_Key: especie_Ciervo
     m_Metadata:
       m_Items: []
-  - m_Id: 2113110941702
-    m_Key: especie_Panda rojo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2113110941703
-    m_Key: "especie_Tuc\xE1n"
-    m_Metadata:
-      m_Items: []
   - m_Id: 2113110941704
     m_Key: especie_Capibara
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2113110941705
-    m_Key: "especie_Coat\xED"
     m_Metadata:
       m_Items: []
   - m_Id: 2113110941706
@@ -449,10 +433,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2113110941707
     m_Key: especie_Guacamayo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2113110941708
-    m_Key: especie_Mono capuchino
     m_Metadata:
       m_Items: []
   - m_Id: 2113110941709
@@ -1333,6 +1313,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1122950341861469
     m_Key: mision_3_home_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141053201195008
+    m_Key: especie_ZorroRojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141053243138048
+    m_Key: especie_PandaRojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141053243138049
+    m_Key: especie_Tucan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141053243138050
+    m_Key: especie_Coati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141053243138051
+    m_Key: especie_MonoCapuchino
     m_Metadata:
       m_Items: []
   m_Metadata:
