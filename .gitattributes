@@ -12,3 +12,13 @@
 *.zip filter=lfs diff=lfs merge=lfs -text
 *.unitypackage filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text
+
+# Unity escribe estos archivos siempre con LF; con CRLF aparecen como cambiados después de cada corrida.
+*.asset text eol=lf
+*.unity text eol=lf
+*.prefab text eol=lf
+*.meta text eol=lf
+*.mat text eol=lf
+*.mixer text eol=lf
+*.inputactions text eol=lf
+*.asmdef text eol=lf
