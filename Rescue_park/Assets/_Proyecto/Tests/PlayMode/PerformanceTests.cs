@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using RescueRanch.Animals;
-using RescueRanch.Playtest;
+using RescueRanch.Game;
 using RescueRanch.View;
 using UnityEngine;
 using UnityEngine.Profiling;
@@ -42,7 +42,7 @@ namespace RescueRanch.Tests
             {
                 yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
                 for (var i = 0; i < WarmupFrames; i++) yield return null;
-                var scene = Object.FindAnyObjectByType<TestSceneController>();
+                var scene = Object.FindAnyObjectByType<SanctuaryController>();
                 var baseline = new Sample();
                 yield return Measure(baseline);
 
@@ -50,23 +50,23 @@ namespace RescueRanch.Tests
                 AddAnimalViews(Object.FindAnyObjectByType<AnimalView>(), scene);
                 // A mediodía aparecen los que ya llegaron y siguen de visita. StartDay manda a la casa a los que había, así que
                 // no se suman: se prueba con un día cada vez más lleno hasta tener 50 a la vez.
-                scene.Session.Tick(scene.Clock.SecondsUntil(Noon));
-                for (var n = FirstDayVisitors; scene.Crowd.Visitors.Count < Visitors && n <= MaxDayVisitors; n += MoreDayVisitors)
+                scene.Session.Tick(scene.Session.Clock.SecondsUntil(Noon));
+                for (var n = FirstDayVisitors; scene.Session.Crowd.Visitors.Count < Visitors && n <= MaxDayVisitors; n += MoreDayVisitors)
                 {
-                    scene.Crowd.StartDay(n, new System.Random(n));
+                    scene.Session.Crowd.StartDay(n, new System.Random(n));
                     yield return null;
                 }
 
                 for (var i = 0; i < WarmupFrames; i++) yield return null;
                 Assert.AreEqual(Animals, scene.Session.Animals.Count);
                 Assert.GreaterOrEqual(Object.FindObjectsByType<AnimalView>(FindObjectsSortMode.None).Length, Animals);
-                Assert.GreaterOrEqual(scene.Crowd.Visitors.Count, Visitors);
+                Assert.GreaterOrEqual(scene.Session.Crowd.Visitors.Count, Visitors);
                 var loaded = new Sample();
                 yield return Measure(loaded);
 
                 var text = $"Rendimiento: {Frames} cuadros en la escena de prueba, sin VSync\n\n"
                     + "Carga | ms por cuadro (mediana) | ms (peor) | GC.Alloc por cuadro (mediana) | GC.Alloc (peor)\n"
-                    + baseline.Row("Sin carga") + loaded.Row($"{Animals} animales y {scene.Crowd.Visitors.Count} visitantes");
+                    + baseline.Row("Sin carga") + loaded.Row($"{Animals} animales y {scene.Session.Crowd.Visitors.Count} visitantes");
                 File.WriteAllText(Path.Combine(Application.dataPath, "..", "Logs", "rendimiento.txt"), text);
                 Debug.Log(text);
                 Assert.Less(loaded.MedianMs, 1000f / 60f, "RNF-01: 60 fps en PC");
@@ -80,10 +80,10 @@ namespace RescueRanch.Tests
 
         // shortcut: la partida no tiene cómo sumar animales sin rescatarlos, así que la prueba los agrega a su lista interna;
         // cambia si llega una forma de hacerlo (o una partida guardada con 100 animales).
-        private static void AddAnimals(TestSceneController scene)
+        private static void AddAnimals(SanctuaryController scene)
         {
             var animals = (List<AnimalState>)scene.Session.Animals;
-            var json = JsonUtility.ToJson(scene.Rabbit);
+            var json = JsonUtility.ToJson(scene.Session.Animals[0]);
             while (animals.Count < Animals)
             {
                 var copy = JsonUtility.FromJson<AnimalState>(json);
@@ -94,7 +94,7 @@ namespace RescueRanch.Tests
 
         // Copias de Copito repartidas por el parque, cada una paseando en un recinto de 2×2. Se copian sin los hijos que
         // AnimalView arma al despertar (cuerpo, sombra e ícono): se sueltan antes de borrarlos, que es diferido.
-        private static void AddAnimalViews(AnimalView rabbit, TestSceneController scene)
+        private static void AddAnimalViews(AnimalView rabbit, SanctuaryController scene)
         {
             rabbit.gameObject.SetActive(false);
             for (var i = 1; i < Animals; i++)
@@ -108,8 +108,8 @@ namespace RescueRanch.Tests
                 }
 
                 copy.SetActive(true);
-                var x = 1f + i % 10 * (scene.Grid.OpenWidth - 3) / 10f;
-                var y = 1f + i / 10 * (scene.Grid.OpenHeight - 3) / 10f;
+                var x = 1f + i % 10 * (scene.Session.Grid.OpenWidth - 3) / 10f;
+                var y = 1f + i / 10 * (scene.Session.Grid.OpenHeight - 3) / 10f;
                 copy.GetComponent<AnimalView>().SetHome(new Rect(x, y, 2f, 2f));
             }
 

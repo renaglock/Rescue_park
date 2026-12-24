@@ -1,3 +1,4 @@
+using RescueRanch.Game;
 using RescueRanch.Inventory;
 using RescueRanch.Missions;
 using RescueRanch.Sanctuary;
@@ -11,10 +12,12 @@ namespace RescueRanch.Playtest
     public class DebugHud : MonoBehaviour
     {
         // Los campos quedan fuera del #if: así la escena se serializa igual en todas las builds.
-        [SerializeField] private TestSceneController _scene;
+        [SerializeField] private SanctuaryController _scene;
         [SerializeField] private EditModeController _editMode;
         [SerializeField] private MusicRoom _musicRoom;
         [SerializeField] private AutopilotRunner _autopilot;
+        [Tooltip("El parque de muestra; vacío en el día 1")]
+        [SerializeField] private SampleSession _sample;
         [SerializeField] private bool _visible;
 
         /// Si los datos se ven (F3). Se lee fuera del #if para que la build final, sin el panel, no avise que el campo sobra.
@@ -31,11 +34,13 @@ namespace RescueRanch.Playtest
         private GUIStyle _style;
         private UnlimitedCoins _coins;
 
+        private bool IsSamplePark => _sample != null;
+
         // El parque de muestra es para construir: parte con monedas ilimitadas.
         private void Start()
         {
-            _coins = new UnlimitedCoins(_scene.Wallet);
-            if (_scene.IsSamplePark) _coins.Toggle();
+            _coins = new UnlimitedCoins(_scene.Session.Wallet);
+            if (IsSamplePark) _coins.Toggle();
         }
 
         private void Update()
@@ -45,28 +50,28 @@ namespace RescueRanch.Playtest
 
         private void OnGUI()
         {
-            if (_scene.Rabbit == null) return;
+            if (_scene.Session.Animals.Count == 0) return;
             // El modo edición tiene su panel, y detrás de la sala de música no se dibuja nada.
             if (_musicRoom.IsOpen || _editMode.IsEditing) return;
             Shortcuts();
             if (!_visible) return;
             _style ??= new GUIStyle(GUI.skin.label) { fontSize = Mathf.Max(12, Screen.height / 45) };
-            var clock = _scene.Clock;
-            var rabbit = _scene.Rabbit;
+            var clock = _scene.Session.Clock;
+            var rabbit = _scene.Session.Animals[0];
             var minutes = (int)(clock.DayProgress * 24 * 60);
             var text =
-                $"Monedas: {_scene.Wallet.Coins}\n" +
+                $"Monedas: {_scene.Session.Wallet.Coins}\n" +
                 $"Día {clock.Day} ({clock.Season}) {minutes / 60:00}:{minutes % 60:00}{(clock.IsPaused ? "  [pausa]" : "")}  reloj ×{_scene.TimeScale}" +
                 $"{(_scene.Session.CanSleepNow ? "  Ya puedes dormir" : "")}\n" +
                 $"{rabbit.name}: comida {Bar(rabbit.food)}  agua {Bar(rabbit.water)}  diversión {Bar(rabbit.fun)}\n" +
-                $"Felicidad {_scene.RabbitHappiness:0} ({_scene.RabbitMood})  heces {_scene.Cleaning.PoopsIn(rabbit.enclosureId)}  último cuidado: {_scene.LastCare}\n" +
-                $"Nivel {_scene.Level.Level}  atractivo {_scene.Attractiveness:0.#}  satisfechos {_scene.Level.SatisfiedVisitors}\n" +
-                $"Visitantes: {_scene.Crowd.Visitors.Count} en el parque, {_scene.Crowd.EnteredToday} de {_scene.Crowd.ExpectedToday} hoy, satisfacción {_scene.Today.Satisfaction:P0}" +
-                $"{(_scene.Today.MissingNeed != VisitorNeed.None ? $" (falta: {_scene.Today.MissingNeed})" : "")}\n" +
-                $"Mochila: bayas {_scene.Forage.Backpack.Count(Forage.Berry)}  hierbas {_scene.Forage.Backpack.Count(Forage.Herb)}  " +
-                $"ramas {_scene.Forage.Backpack.Count(Forage.Branch)}  piedras {_scene.Forage.Backpack.Count(Forage.Stone)}  " +
-                $"(arbusto: {_scene.Forage.Forest.Available(Forage.Berry)} bayas)   {MissionLine(_scene.Missions)}\n" +
-                DayLine(_scene.LastDay);
+                $"Felicidad {_scene.Session.Care.Happiness(_scene.Session.Animals[0]):0} ({_scene.Session.Care.MoodOf(_scene.Session.Animals[0])})  heces {_scene.Session.Cleaning.PoopsIn(rabbit.enclosureId)}  último cuidado: {_scene.LastCare}\n" +
+                $"Nivel {_scene.Session.Level.Level}  atractivo {_scene.Session.Today.Attractiveness:0.#}  satisfechos {_scene.Session.Level.SatisfiedVisitors}\n" +
+                $"Visitantes: {_scene.Session.Crowd.Visitors.Count} en el parque, {_scene.Session.Crowd.EnteredToday} de {_scene.Session.Crowd.ExpectedToday} hoy, satisfacción {_scene.Session.Today.Satisfaction:P0}" +
+                $"{(_scene.Session.Today.MissingNeed != VisitorNeed.None ? $" (falta: {_scene.Session.Today.MissingNeed})" : "")}\n" +
+                $"Mochila: bayas {_scene.Session.Forage.Backpack.Count(Forage.Berry)}  hierbas {_scene.Session.Forage.Backpack.Count(Forage.Herb)}  " +
+                $"ramas {_scene.Session.Forage.Backpack.Count(Forage.Branch)}  piedras {_scene.Session.Forage.Backpack.Count(Forage.Stone)}  " +
+                $"(arbusto: {_scene.Session.Forage.Forest.Available(Forage.Berry)} bayas)   {MissionLine(_scene.Session.Missions)}\n" +
+                DayLine(_scene.Session.LastDay);
             text += "WASD camina · E cuida al animal más cercano (enfermo: a la clínica), limpia el recinto o duerme junto a la cama · B construye · F3 oculta esto";
             GUI.Label(new Rect(8, 8, Screen.width - 16, Screen.height - 16), text, _style);
         }
@@ -87,8 +92,8 @@ namespace RescueRanch.Playtest
             }
 
             // Saltar a las 20:00 solo antes de esa hora: después saltaría al día siguiente y cerraría uno de paso.
-            if (!_scene.Session.CanSleepNow && GUI.Button(new Rect(x, y, size.x, size.y), "20:00") && !_scene.Clock.IsPaused)
-                _scene.Session.Tick(_scene.Clock.SecondsUntil(_scene.EconomySettings.sleepFromHour));
+            if (!_scene.Session.CanSleepNow && GUI.Button(new Rect(x, y, size.x, size.y), "20:00") && !_scene.Session.Clock.IsPaused)
+                _scene.Session.Tick(_scene.Session.Clock.SecondsUntil(_scene.Session.Content.Economy.sleepFromHour));
         }
 
         // La fila de arriba: monedas, piloto automático y la otra escena de prueba.
@@ -97,11 +102,11 @@ namespace RescueRanch.Playtest
             if (GUI.Button(button, _coins.IsOn ? "Monedas: ilimitadas" : "Monedas: normales")) _coins.Toggle();
             button.x += button.width;
             // El piloto ordena el parque a su manera: solo juega partidas que empiezan de cero.
-            if (!_scene.IsSamplePark && GUI.Button(button, _autopilot.IsOn ? "Simular: sí" : "Simular: no")) _autopilot.Toggle();
+            if (!IsSamplePark && GUI.Button(button, _autopilot.IsOn ? "Simular: sí" : "Simular: no")) _autopilot.Toggle();
             button.x += button.width;
 #if UNITY_EDITOR
-            if (GUI.Button(button, _scene.IsSamplePark ? "Ir al día 1" : "Ir al parque"))
-                UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(_scene.IsSamplePark ? DayOnePath : SampleParkPath,
+            if (GUI.Button(button, IsSamplePark ? "Ir al día 1" : "Ir al parque"))
+                UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(IsSamplePark ? DayOnePath : SampleParkPath,
                     new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
 #endif
         }

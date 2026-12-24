@@ -1,3 +1,4 @@
+using RescueRanch.Game;
 using UnityEngine;
 
 namespace RescueRanch.Playtest
@@ -6,7 +7,7 @@ namespace RescueRanch.Playtest
     /// se ve unos segundos y se cierra solo.
     public sealed class AutopilotRunner : MonoBehaviour
     {
-        [SerializeField] private TestSceneController _scene;
+        [SerializeField] private SanctuaryController _scene;
         [Tooltip("Cuánto se ve el recuento, en segundos reales")]
         [SerializeField] private float _summarySeconds = 2.5f;
 
@@ -25,7 +26,7 @@ namespace RescueRanch.Playtest
         private void Update()
         {
             if (!IsOn) return;
-            if (!_scene.SummaryOpen)
+            if (!_scene.Session.SummaryOpen)
             {
                 _summaryLeft = _summarySeconds;
                 _pilot.Step();

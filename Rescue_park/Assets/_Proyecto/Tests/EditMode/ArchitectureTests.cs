@@ -64,6 +64,14 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void TheGame_DoesNotUsePlaytestCode()
+        {
+            var users = SourceFiles("Scripts").Where(f => !Name(f).StartsWith("Scripts/Prueba/", StringComparison.Ordinal))
+                .Where(f => Regex.IsMatch(WithoutComments(File.ReadAllText(f)), @"\bPlaytest\b")).Select(Name).ToList();
+            Assert.IsEmpty(users, "Scripts/Prueba es solo para probar; lo que llega al jugador va en otra carpeta:\n" + string.Join("\n", users));
+        }
+
+        [Test]
         public void Logic_HasNoComponentTypes()
         {
             var logic = typeof(GameClock).Assembly.GetTypes()

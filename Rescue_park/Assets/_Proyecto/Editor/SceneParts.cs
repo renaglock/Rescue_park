@@ -1,5 +1,8 @@
+using System.IO;
+using System.Linq;
 using RescueRanch.Animals;
-using RescueRanch.Playtest;
+using RescueRanch.Game;
+using RescueRanch.Missions;
 using RescueRanch.Sanctuary;
 using RescueRanch.View;
 using UnityEditor;
@@ -8,9 +11,11 @@ using UnityEngine.Rendering.Universal;
 
 namespace RescueRanch.EditorTools
 {
-    /// Las piezas que comparten todas las escenas con pixel art: la luz y la cámara.
+    /// Las piezas que comparten las escenas (la luz, la cámara, el jugador, el sonido) y los assets que se conectan en ellas.
     public static class SceneParts
     {
+        public const string ControlsPath = "Assets/_Proyecto/Settings/Controles.inputactions";
+
         /// La luz pareja que necesitan los sprites para verse.
         public static Light2D GlobalLight()
         {
@@ -22,13 +27,13 @@ namespace RescueRanch.EditorTools
         /// Llena un GameContentAssets con los assets de Datos.
         public static void Content(SerializedProperty content)
         {
-            content.FindPropertyRelative("_catalog").objectReferenceValue = TestSceneBuilder.Catalog();
-            TestSceneBuilder.SetArray(content.FindPropertyRelative("_species"), TestSceneBuilder.Species());
+            content.FindPropertyRelative("_catalog").objectReferenceValue = Catalog();
+            SetArray(content.FindPropertyRelative("_species"), Species());
             content.FindPropertyRelative("_animalSettings").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AnimalSettingsAsset>(AnimalSettingsAssetCreator.AssetPath);
             content.FindPropertyRelative("_economySettings").objectReferenceValue = AssetDatabase.LoadAssetAtPath<EconomySettingsAsset>(EconomySettingsAssetCreator.AssetPath);
             content.FindPropertyRelative("_levels").objectReferenceValue = AssetDatabase.LoadAssetAtPath<LevelTable>(LevelTableCreator.AssetPath);
-            TestSceneBuilder.SetArray(content.FindPropertyRelative("_missions"), TestSceneBuilder.Missions());
-            TestSceneBuilder.SetArray(content.FindPropertyRelative("_neighbors"), TestSceneBuilder.Neighbors());
+            SetArray(content.FindPropertyRelative("_missions"), Missions());
+            SetArray(content.FindPropertyRelative("_neighbors"), Neighbors());
         }
 
         /// Un personaje parado en ese lugar.
@@ -48,11 +53,11 @@ namespace RescueRanch.EditorTools
         {
             var player = new GameObject("Jugador").transform;
             player.position = new Vector3(6f, 3f);
-            TestSceneBuilder.Set(player.gameObject.AddComponent<CharacterView>(), "_art", art);
+            Set(player.gameObject.AddComponent<CharacterView>(), "_art", art);
             var playerFeel = player.gameObject.AddComponent<PlayerFeel>();
-            TestSceneBuilder.Set(playerFeel, "_art", art);
-            TestSceneBuilder.Set(playerFeel, "_feel", feel);
-            TestSceneBuilder.Set(playerFeel, "_sounds", sounds);
+            Set(playerFeel, "_art", art);
+            Set(playerFeel, "_feel", feel);
+            Set(playerFeel, "_sounds", sounds);
             return player;
         }
 
@@ -61,8 +66,8 @@ namespace RescueRanch.EditorTools
         {
             var camera = PixelCamera(player.position);
             var follow = camera.gameObject.AddComponent<CameraFollow>();
-            TestSceneBuilder.Set(follow, "_target", player);
-            TestSceneBuilder.Set(follow, "_feel", feel);
+            Set(follow, "_target", player);
+            Set(follow, "_feel", feel);
             return camera;
         }
 
@@ -87,6 +92,119 @@ namespace RescueRanch.EditorTools
             // Muestra más parque en las pantallas alargadas en vez de franjas (PixelFit).
             cameraGo.AddComponent<RescueRanch.View.PixelPerfectFit>();
             return camera;
+        }
+
+        /// Arte/Arte.asset; lo genera si falta.
+        public static ArtLibrary LoadArt()
+        {
+            var art = AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
+            if (art != null) return art;
+            ArtGenerator.Generate();
+            return AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
+        }
+
+        /// Un objeto fijo de la escena (la cama, el arbusto de bayas) con su sombra, ordenado por su Y.
+        public static Transform Prop(string name, ArtLibrary art, Sprite sprite, Vector3 position)
+        {
+            var go = new GameObject(name);
+            go.transform.position = position;
+            SpriteSort.AddShadow(go.transform, art, false);
+            var renderer = new GameObject("Sprite").AddComponent<SpriteRenderer>();
+            renderer.transform.SetParent(go.transform, false);
+            renderer.sprite = sprite;
+            renderer.sortingOrder = SpriteSort.ForY(position.y);
+            return go.transform;
+        }
+
+        public const string FeelPath = "Assets/_Proyecto/Datos/Sensaciones.asset";
+
+        /// Los ajustes de sensación (Datos/Sensaciones.asset); lo crea con los valores por defecto si falta.
+        public static FeelSettings Feel()
+        {
+            var feel = AssetDatabase.LoadAssetAtPath<FeelSettings>(FeelPath);
+            if (feel != null) return feel;
+            feel = ScriptableObject.CreateInstance<FeelSettings>();
+            AssetDatabase.CreateAsset(feel, FeelPath);
+            AssetDatabase.SaveAssets();
+            return feel;
+        }
+
+        /// Un objeto "Sonido" con el SoundPlayer de la escena, por el grupo Efectos del mezclador.
+        public static RescueRanch.Audio.SoundPlayer Sounds()
+        {
+            if (SoundGenerator.Mixer() == null || SoundGenerator.Clips().Any(c => c == null)) SoundGenerator.Generate();
+            var go = new GameObject("Sonido");
+            var source = go.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.outputAudioMixerGroup = SoundGenerator.Group("Efectos");
+            var player = go.AddComponent<RescueRanch.Audio.SoundPlayer>();
+            var so = new SerializedObject(player);
+            SetArray(so.FindProperty("_clips"), SoundGenerator.Clips());
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return player;
+        }
+
+        /// La música del juego sobre ese objeto, con la biblioteca de Datos/Musica.asset (la genera si falta).
+        public static RescueRanch.Game.GameMusic Music(GameObject host)
+        {
+            var library = AssetDatabase.LoadAssetAtPath<RescueRanch.Audio.MusicLibrary>(MusicLibraryBuilder.LibraryPath);
+            if (library == null)
+            {
+                MusicGenerator.Generate();
+                library = AssetDatabase.LoadAssetAtPath<RescueRanch.Audio.MusicLibrary>(MusicLibraryBuilder.LibraryPath);
+            }
+
+            var manager = host.AddComponent<RescueRanch.Audio.MusicManager>();
+            Set(manager, "_library", library);
+            Set(manager, "_group", SoundGenerator.Group("Música"));
+            return host.AddComponent<RescueRanch.Game.GameMusic>();
+        }
+
+        /// Las 16 especies.
+        public static Object[] Species()
+        {
+            var species = AssetDatabase.FindAssets("t:SpeciesData", new[] { SpeciesImporter.AssetFolder })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<SpeciesData>(AssetDatabase.GUIDToAssetPath(guid))).ToArray<Object>();
+            return species.Length > 0 ? species : throw new FileNotFoundException("Faltan las especies: corre antes Rescue Ranch > Importar especies");
+        }
+
+        /// Las misiones, en orden (las crea si faltan).
+        public static Object[] Missions()
+        {
+            MissionAssetCreator.Create();
+            return AssetDatabase.FindAssets("t:MissionData", new[] { MissionAssetCreator.Folder })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MissionData>(AssetDatabase.GUIDToAssetPath(guid))).OrderBy(m => m.Number).ToArray<Object>();
+        }
+
+        /// Los vecinos (los crea si faltan).
+        public static Object[] Neighbors()
+        {
+            NeighborAssetCreator.Create();
+            return AssetDatabase.FindAssets("t:NeighborData", new[] { NeighborAssetCreator.Folder })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<RescueRanch.Neighbors.NeighborData>(AssetDatabase.GUIDToAssetPath(guid))).ToArray<Object>();
+        }
+
+        /// El catálogo importado.
+        public static ItemCatalog Catalog()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);
+            if (catalog == null) throw new FileNotFoundException("Falta el catálogo: corre antes Rescue Ranch > Importar catálogo", CatalogImporter.CatalogPath);
+            return catalog;
+        }
+
+        /// Conecta una lista de referencias.
+        public static void SetArray(SerializedProperty property, Object[] values)
+        {
+            property.arraySize = values.Length;
+            for (var i = 0; i < values.Length; i++) property.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+        }
+
+        /// Conecta una referencia privada de un componente.
+        public static void Set(Object target, string field, Object value)
+        {
+            var so = new SerializedObject(target);
+            so.FindProperty(field).objectReferenceValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
     }
 }

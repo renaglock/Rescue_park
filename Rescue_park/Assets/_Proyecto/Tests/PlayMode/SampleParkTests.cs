@@ -2,6 +2,7 @@ using System.Collections;
 using System.Linq;
 using NUnit.Framework;
 using RescueRanch.Core;
+using RescueRanch.Game;
 using RescueRanch.Playtest;
 using RescueRanch.Sanctuary;
 using RescueRanch.UI;
@@ -23,14 +24,14 @@ namespace RescueRanch.Tests
         private const string ParkPath = "Assets/_Proyecto/Escenas/Prueba.unity";
         private const string DayOnePath = "Assets/_Proyecto/Escenas/PruebaDiaUno.unity";
 
-        private TestSceneController _scene;
+        private SanctuaryController _scene;
         private EditModeController _editMode;
 
         private IEnumerator Load(string path)
         {
             yield return CaptureTests.Load(path);
             for (var i = 0; i < 5; i++) yield return null;
-            _scene = Object.FindAnyObjectByType<TestSceneController>();
+            _scene = Object.FindAnyObjectByType<SanctuaryController>();
             _editMode = Object.FindAnyObjectByType<EditModeController>();
         }
 
@@ -47,7 +48,7 @@ namespace RescueRanch.Tests
             yield return Load(ParkPath);
             var animals = Object.FindAnyObjectByType<AnimalsView>();
             Assert.AreEqual(_scene.Session.Animals.Count, animals.Count);
-            Assert.AreEqual(UnlimitedCoins.Amount, _scene.Wallet.Coins);
+            Assert.AreEqual(UnlimitedCoins.Amount, _scene.Session.Wallet.Coins);
             yield return Look(10f, 5f, "parque_entrada");
             yield return Look(34f, 5f, "parque_plaza");
             yield return Look(12f, 13f, "parque_ciervos");
@@ -77,12 +78,12 @@ namespace RescueRanch.Tests
             var root = view.GetComponent<UIDocument>().rootVisualElement;
 
             // Un clic en la tarjeta elige el objeto, y su categoría se abre.
-            _editMode.Select("Fuente");
+            _editMode.Tool.Select("Fuente");
             yield return null;
             yield return null;
             Click(root.Q<Button>("objeto-Estatua"));
             yield return null;
-            Assert.AreEqual("Estatua", _editMode.Selected.Id);
+            Assert.AreEqual("Estatua", _editMode.Tool.Selected.Id);
             Click(root.Q<Button>("pestana-Toys"));
             Assert.IsNotNull(root.Q<Button>("objeto-Hamaca"));
 
@@ -90,11 +91,11 @@ namespace RescueRanch.Tests
             yield return Point("Estatua", 8, 28, EditError.None, "edicion_cabe");
             yield return Point("Banca", 8, 30, EditError.None, "edicion_sin_camino");
             yield return Point("RecintoGrande", 8, 24, EditError.Occupied, "edicion_no_cabe");
-            var coins = _scene.Wallet.Coins;
-            Assert.AreEqual(EditError.None, _scene.Editor.Place(_scene.FindItem("RecintoGrande"), 8, 27));
-            Assert.AreEqual(coins - 900, _scene.Wallet.Coins);
-            _editMode.Undo();
-            Assert.AreEqual(coins, _scene.Wallet.Coins, "Deshacer devuelve las monedas");
+            var coins = _scene.Session.Wallet.Coins;
+            Assert.AreEqual(EditError.None, _scene.Session.Editor.Place(_scene.Session.Content.Item("RecintoGrande"), 8, 27));
+            Assert.AreEqual(coins - 900, _scene.Session.Wallet.Coins);
+            _editMode.Tool.Undo();
+            Assert.AreEqual(coins, _scene.Session.Wallet.Coins, "Deshacer devuelve las monedas");
 
             Object.FindAnyObjectByType<PixelPerfectFit>().ZoomOut = 2;
             Object.FindAnyObjectByType<CameraFollow>().Focus = new Vector2(24f, 14f);
@@ -125,9 +126,9 @@ namespace RescueRanch.Tests
                 }
 
                 yield return Press(pad, new GamepadState());
-                for (var x = 10; x <= 13; x++) Assert.IsTrue(_scene.Grid.IsWalkable(x, 30), $"Pintó hasta {_editMode.Cursor}, falta {x}");
+                for (var x = 10; x <= 13; x++) Assert.IsTrue(_scene.Session.Grid.IsWalkable(x, 30), $"Pintó hasta {_editMode.Tool.Cursor}, falta {x}");
                 yield return Press(pad, new GamepadState().WithButton(GamepadButton.West));
-                Assert.IsFalse(_scene.Grid.IsWalkable(13, 30), "X quita");
+                Assert.IsFalse(_scene.Session.Grid.IsWalkable(13, 30), "X quita");
 
                 var follow = Object.FindAnyObjectByType<CameraFollow>();
                 var before = follow.Focus.Value;
@@ -147,13 +148,13 @@ namespace RescueRanch.Tests
         public IEnumerator EditMode_WithTheSummaryOpen_DoesNotOpen()
         {
             yield return Load(DayOnePath);
-            _scene.Session.Tick(_scene.Clock.SecondsUntil(_scene.EconomySettings.sleepFromHour));
+            _scene.Session.Tick(_scene.Session.Clock.SecondsUntil(_scene.Session.Content.Economy.sleepFromHour));
             _scene.Sleep();
-            Assert.IsTrue(_scene.SummaryOpen);
+            Assert.IsTrue(_scene.Session.SummaryOpen);
             _editMode.SetEditing(true);
             Assert.IsFalse(_editMode.IsEditing);
             _scene.Session.CloseSummary();
-            Assert.IsFalse(_scene.Clock.IsPaused);
+            Assert.IsFalse(_scene.Session.Clock.IsPaused);
         }
 
         [UnityTest]
@@ -169,7 +170,7 @@ namespace RescueRanch.Tests
             _editMode.PointAt("CaminoDeTierra", new Vector2Int(0, 5));
             yield return null;
             yield return null;
-            Assert.AreEqual(EditError.Occupied, _editMode.PreviewResult);
+            Assert.AreEqual(EditError.Occupied, _editMode.Tool.PreviewResult);
             Assert.IsNotNull(root.Q<Button>("objeto-Flores"), "Sigue en la pestaña que se abrió");
             Click(root.Q<Button>("pestana-PathsAndWater"));
             Assert.IsTrue(root.Q<Button>("objeto-CaminoDeTierra").ClassListContains("elegido"), "Al volver, lo elegido sigue marcado");
@@ -185,22 +186,22 @@ namespace RescueRanch.Tests
             {
                 _editMode.SetEditing(true);
                 yield return null;
-                Assert.AreEqual(EditError.None, _scene.Editor.Place(_scene.FindItem("Flores"), 10, 30));
+                Assert.AreEqual(EditError.None, _scene.Session.Editor.Place(_scene.Session.Content.Item("Flores"), 10, 30));
                 _editMode.PointAt("CaminoDeTierra", new Vector2Int(10, 30));
                 yield return Press(pad, new GamepadState().WithButton(GamepadButton.RightStick));
-                Assert.IsNotNull(_editMode.Carrying);
+                Assert.IsNotNull(_editMode.Tool.Carrying);
                 yield return Press(pad, new GamepadState().WithButton(GamepadButton.DpadRight));
                 yield return Press(pad, new GamepadState().WithButton(GamepadButton.South));
-                Assert.IsNull(_editMode.Carrying);
+                Assert.IsNull(_editMode.Tool.Carrying);
                 yield return Press(pad, new GamepadState().WithButton(GamepadButton.South).WithButton(GamepadButton.DpadRight));
-                Assert.IsNull(_scene.Grid.GetPlacementAt(_editMode.Cursor.x, _editMode.Cursor.y), "No pintó un camino");
+                Assert.IsNull(_scene.Session.Grid.GetPlacementAt(_editMode.Tool.Cursor.x, _editMode.Tool.Cursor.y), "No pintó un camino");
                 // Un rechazo no se queda pegado al elegir otra cosa.
                 yield return Press(pad, new GamepadState());
                 _editMode.PointAt("Fuente", new Vector2Int(0, 5));
                 yield return Press(pad, new GamepadState().WithButton(GamepadButton.South));
-                Assert.AreNotEqual(EditError.None, _editMode.LastResult);
-                _editMode.Select("Flores");
-                Assert.AreEqual(EditError.None, _editMode.LastResult);
+                Assert.AreNotEqual(EditError.None, _editMode.Tool.LastResult);
+                _editMode.Tool.Select("Flores");
+                Assert.AreEqual(EditError.None, _editMode.Tool.LastResult);
             }
             finally
             {
@@ -222,7 +223,7 @@ namespace RescueRanch.Tests
             _editMode.SetEditing(true);
             yield return null;
             yield return null;
-            _editMode.Select("Flores");
+            _editMode.Tool.Select("Flores");
             yield return null;
             var root = Object.FindAnyObjectByType<EditView>().GetComponent<UIDocument>().rootVisualElement;
             Assert.IsTrue(root.Q<Button>("objeto-Flores").enabledSelf);
@@ -240,7 +241,7 @@ namespace RescueRanch.Tests
             Assert.IsTrue(runner.IsOn);
             foreach (var (day, x, y) in new[] { (2, 8f, 5f), (6, 10f, 6f), (14, 12f, 12f), (24, 14f, 12f) })
             {
-                while (_scene.Clock.Day < day || _scene.Clock.Hour < 13)
+                while (_scene.Session.Clock.Day < day || _scene.Session.Clock.Hour < 13)
                 {
                     _scene.Session.CloseSummary();
                     _scene.Session.Tick(GameClock.SecondsPerHour / 2f);
@@ -252,7 +253,7 @@ namespace RescueRanch.Tests
             }
 
             Assert.AreEqual(_scene.Session.Animals.Count(a => a.enclosureId != 0 && !a.inClinic), Object.FindAnyObjectByType<AnimalsView>().Count);
-            Assert.GreaterOrEqual(_scene.Level.Level, 4);
+            Assert.GreaterOrEqual(_scene.Session.Level.Level, 4);
             Object.FindAnyObjectByType<HudView>().SetVisible(false);
             Object.FindAnyObjectByType<PixelPerfectFit>().ZoomOut = 2;
             yield return Look(20f, 12f, "simulada_lejos");
@@ -262,7 +263,7 @@ namespace RescueRanch.Tests
         {
             _editMode.PointAt(itemId, new Vector2Int(x, y));
             yield return new WaitForSecondsRealtime(0.6f);
-            Assert.AreEqual(expected, _editMode.PreviewResult, name);
+            Assert.AreEqual(expected, _editMode.Tool.PreviewResult, name);
             yield return Captures.Take(Task, name);
         }
 

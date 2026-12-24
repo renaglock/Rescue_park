@@ -1,283 +1,58 @@
-using System.IO;
-using System.Linq;
-using RescueRanch.Animals;
-using RescueRanch.Missions;
+using RescueRanch.Game;
 using RescueRanch.Playtest;
-using RescueRanch.Sanctuary;
-using RescueRanch.View;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Rendering.Universal;
-using UnityEngine.SceneManagement;
 
 namespace RescueRanch.EditorTools
 {
-    // Arma desde cero las escenas de prueba: Prueba.unity (el parque de muestra, con todas las especies y monedas ilimitadas) y
-    // PruebaDiaUno.unity (una partida nueva, que también juega el piloto automático). En modo batch:
-    // -executeMethod RescueRanch.EditorTools.TestSceneBuilder.Build
+    /// Arma las escenas de prueba, que son el santuario con el panel de depuración: Prueba.unity (el parque de muestra, con todas
+    /// las especies y monedas ilimitadas) y PruebaDiaUno.unity (una partida nueva, que también juega el piloto automático). En
+    /// modo batch: -executeMethod RescueRanch.EditorTools.TestSceneBuilder.Build
     public static class TestSceneBuilder
     {
-        public const string ScenePath = "Assets/_Proyecto/Escenas/Prueba.unity";
-        public const string DayOnePath = "Assets/_Proyecto/Escenas/PruebaDiaUno.unity";
-        public const string ControlsPath = "Assets/_Proyecto/Settings/Controles.inputactions";
+        public const string ScenePath = GameScenesBuilder.Folder + "/Prueba.unity";
+        public const string DayOnePath = GameScenesBuilder.Folder + "/PruebaDiaUno.unity";
 
         [MenuItem("Rescue Ranch/Armar escena de prueba")]
         public static void Build()
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            BuildScene(DayOnePath, true);
-            BuildScene(ScenePath, true, true);
+            SanctuarySceneBuilder.BuildScene(DayOnePath, (controller, editMode) => AddDebug(controller, editMode));
+            SanctuarySceneBuilder.BuildScene(ScenePath, (controller, editMode) =>
+            {
+                var sample = AddSample(controller, false);
+                SceneParts.Set(AddDebug(controller, editMode), "_sample", sample);
+            });
         }
 
-        /// Arma el parque en path. Con debug agrega el panel de depuración (F3); la escena Santuario del juego va sin él.
-        /// samplePark: empieza en el parque de muestra en vez del día 1.
-        public static void BuildScene(string path, bool debug, bool samplePark = false)
+        /// Al abrir la escena sola, empieza en el parque de muestra. Para el bosque, con sus misiones y rescates por hacer.
+        public static SampleSession AddSample(MonoBehaviour controller, bool forForest)
         {
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-
-            var controls = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath);
-            if (controls == null) throw new FileNotFoundException("Faltan los controles", ControlsPath);
-
-            var light = SceneParts.GlobalLight();
-            var art = LoadArt();
-            var feel = Feel();
-            var sounds = Sounds();
-            var bush = Prop("Arbusto de bayas", art, art.Get("objetos/objetos", "arbusto_bayas"), new Vector3(9.5f, 5.2f));
-            var bed = Prop("Cama", art, art.Get("objetos/cama", "cama"), new Vector3(9.5f, 2.2f));
-            var player = SceneParts.Player(art, feel, sounds);
-            var camera = SceneParts.FollowCamera(player, feel);
-
-            var park = new GameObject("Parque");
-            var controller = park.AddComponent<TestSceneController>();
-            ConnectController(controller, controls, player, bed, bush, samplePark);
-            AddParkViews(park, controller, art, feel, sounds);
-
-            var dayLight = light.gameObject.AddComponent<DayLightView>();
-            Set(dayLight, "_light", light);
-            Set(controller, "_dayLight", dayLight);
-            var editMode = AddEditMode(park, controller, camera, art);
-            if (debug) AddDebug(park, controller, editMode);
-            var mover = player.gameObject.AddComponent<PlayerMover>();
-            Set(mover, "_controls", controls);
-            Set(mover, "_feel", feel);
-            AddUi(controller, editMode, art, sounds, AddGate(controller, editMode, art), controls);
-            EditorSceneManager.SaveScene(scene, path);
-            Debug.Log($"[TestSceneBuilder] Escena guardada en {path}");
-        }
-
-        private static EditModeController AddEditMode(GameObject park, TestSceneController controller, Camera camera, ArtLibrary art)
-        {
-            var editMode = park.AddComponent<EditModeController>();
-            Set(editMode, "_scene", controller);
-            Set(editMode, "_camera", camera);
-            Set(editMode, "_follow", camera.GetComponent<CameraFollow>());
-            Set(editMode, "_fit", camera.GetComponent<PixelPerfectFit>());
-            var preview = new GameObject("Vista previa").AddComponent<PlacementPreview>();
-            preview.transform.SetParent(park.transform, false);
-            Set(preview, "_art", art);
-            Set(editMode, "_preview", preview);
-            return editMode;
+            var sample = controller.gameObject.AddComponent<SampleSession>();
+            var so = new SerializedObject(sample);
+            so.FindProperty("_forForest").boolValue = forForest;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            SceneParts.Set(controller, "_source", sample);
+            return sample;
         }
 
         // La música, el piloto automático y el panel de depuración.
-        private static void AddDebug(GameObject park, TestSceneController controller, EditModeController editMode)
+        private static DebugHud AddDebug(SanctuaryController controller, EditModeController editMode)
         {
-            var music = Music(new GameObject("Música"));
-            Set(controller, "_music", music);
+            var music = SceneParts.Music(new GameObject("Música"));
+            SceneParts.Set(controller, "_music", music);
             var room = music.gameObject.AddComponent<MusicRoom>();
-            Set(room, "_music", music);
-            Set(room, "_scene", controller);
-            var hud = park.AddComponent<DebugHud>();
-            Set(hud, "_musicRoom", room);
-            Set(hud, "_scene", controller);
-            Set(hud, "_editMode", editMode);
-            var pilot = park.AddComponent<AutopilotRunner>();
-            Set(pilot, "_scene", controller);
-            Set(hud, "_autopilot", pilot);
-        }
-
-        /// Arte/Arte.asset; lo genera si falta.
-        public static ArtLibrary LoadArt()
-        {
-            var art = AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
-            if (art != null) return art;
-            ArtGenerator.Generate();
-            return AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
-        }
-
-        private static void ConnectController(TestSceneController controller, InputActionAsset controls, Transform player, Transform bed,
-            Transform bush, bool samplePark)
-        {
-            var so = new SerializedObject(controller);
-            so.FindProperty("_controls").objectReferenceValue = controls;
-            so.FindProperty("_samplePark").boolValue = samplePark;
-            SceneParts.Content(so.FindProperty("_content"));
-            so.FindProperty("_player").objectReferenceValue = player;
-            so.FindProperty("_bed").objectReferenceValue = bed;
-            so.FindProperty("_berryBush").objectReferenceValue = bush;
-            so.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        // El suelo, los objetos y los visitantes del parque, conectados al controlador.
-        private static void AddParkViews(GameObject park, TestSceneController controller, ArtLibrary art, FeelSettings feel, RescueRanch.Audio.SoundPlayer sounds)
-        {
-            var ground = park.AddComponent<ParkGroundView>();
-            var objects = park.AddComponent<ParkObjectsView>();
-            var animals = park.AddComponent<AnimalsView>();
-            var visitors = park.AddComponent<VisitorCrowdView>();
-            foreach (var view in new Object[] { ground, objects, animals, visitors }) Set(view, "_art", art);
-            Set(objects, "_feel", feel);
-            Set(objects, "_sounds", sounds);
-            Set(animals, "_feel", feel);
-            Set(animals, "_sounds", sounds);
-            Set(visitors, "_feel", feel);
-            Set(controller, "_animals", animals);
-            Set(controller, "_ground", ground);
-            Set(controller, "_objects", objects);
-            Set(controller, "_visitors", visitors);
-        }
-
-        // La salida al bosque, abajo junto a la entrada: el letrero, la caja de transporte y Rosa.
-        private static ForestGate AddGate(TestSceneController controller, EditModeController editMode, ArtLibrary art)
-        {
-            var gate = new GameObject("Salida al bosque").AddComponent<ForestGate>();
-            Set(gate, "_scene", controller);
-            Set(gate, "_editMode", editMode);
-            Set(gate, "_art", art);
-            Set(gate, "_sign", Prop("Letrero del bosque", art, art.Get("objetos/rescate", "letrero"), new Vector3(1.5f, -0.7f)));
-            Set(gate, "_box", Prop("Caja de transporte", art, art.Get("objetos/rescate", "caja"), new Vector3(3.6f, -0.5f)));
-            Set(gate, "_rosa", SceneParts.Person("Rosa", art, "personajes/rosa", new Vector3(0.4f, 0.7f)));
-            Set(controller, "_gate", gate);
-            return gate;
-        }
-
-        // La UI del juego: el HUD, el panel del modo edición, el recuento del día y los diálogos.
-        private static void AddUi(TestSceneController controller, EditModeController editMode, ArtLibrary art, RescueRanch.Audio.SoundPlayer sounds, ForestGate gate,
-            InputActionAsset controls)
-        {
-            var ui = new GameObject("UI");
-            var panel = UiBuilder.Panel();
-            var hudDocument = UiBuilder.Document(ui.transform, panel, "Hud.uxml", 0);
-            var gameHud = hudDocument.gameObject.AddComponent<RescueRanch.UI.HudView>();
-            Set(gameHud, "_art", art);
-            var editDocument = UiBuilder.Document(ui.transform, panel, "Edicion.uxml", 5);
-            var editView = editDocument.gameObject.AddComponent<RescueRanch.UI.EditView>();
-            Set(editView, "_art", art);
-            var editPanel = ui.AddComponent<EditPanel>();
-            Set(editPanel, "_scene", controller);
-            Set(editPanel, "_editMode", editMode);
-            Set(editPanel, "_view", editView);
-            var summaryDocument = UiBuilder.Document(ui.transform, panel, "Recuento.uxml", 10);
-            var summary = summaryDocument.gameObject.AddComponent<RescueRanch.UI.SummaryView>();
-            var dialog = UiBuilder.Dialog(ui.transform, panel, controls, out var dialogDocument, hudDocument);
-            Set(gate, "_dialog", dialog);
-            UiBuilder.Layout(ui, panel, sounds, hudDocument, editDocument, summaryDocument, dialogDocument);
-            Set(controller, "_sounds", sounds);
-            Set(controller, "_hud", gameHud);
-            Set(controller, "_summary", summary);
-        }
-
-        // Un objeto fijo de la escena (la cama, el arbusto de bayas) con su sombra, ordenado por su Y.
-        public static Transform Prop(string name, ArtLibrary art, Sprite sprite, Vector3 position)
-        {
-            var go = new GameObject(name);
-            go.transform.position = position;
-            SpriteSort.AddShadow(go.transform, art, false);
-            var renderer = new GameObject("Sprite").AddComponent<SpriteRenderer>();
-            renderer.transform.SetParent(go.transform, false);
-            renderer.sprite = sprite;
-            renderer.sortingOrder = SpriteSort.ForY(position.y);
-            return go.transform;
-        }
-
-        public const string FeelPath = "Assets/_Proyecto/Datos/Sensaciones.asset";
-
-        /// Los ajustes de sensación (Datos/Sensaciones.asset); lo crea con los valores por defecto si falta.
-        public static FeelSettings Feel()
-        {
-            var feel = AssetDatabase.LoadAssetAtPath<FeelSettings>(FeelPath);
-            if (feel != null) return feel;
-            feel = ScriptableObject.CreateInstance<FeelSettings>();
-            AssetDatabase.CreateAsset(feel, FeelPath);
-            AssetDatabase.SaveAssets();
-            return feel;
-        }
-
-        /// Un objeto "Sonido" con el SoundPlayer de la escena, por el grupo Efectos del mezclador.
-        public static RescueRanch.Audio.SoundPlayer Sounds()
-        {
-            if (SoundGenerator.Mixer() == null || SoundGenerator.Clips().Any(c => c == null)) SoundGenerator.Generate();
-            var go = new GameObject("Sonido");
-            var source = go.AddComponent<AudioSource>();
-            source.playOnAwake = false;
-            source.outputAudioMixerGroup = SoundGenerator.Group("Efectos");
-            var player = go.AddComponent<RescueRanch.Audio.SoundPlayer>();
-            var so = new SerializedObject(player);
-            SetArray(so.FindProperty("_clips"), SoundGenerator.Clips());
-            so.ApplyModifiedPropertiesWithoutUndo();
-            return player;
-        }
-
-        /// La música del juego sobre ese objeto, con la biblioteca de Datos/Musica.asset (la genera si falta).
-        public static RescueRanch.Game.GameMusic Music(GameObject host)
-        {
-            var library = AssetDatabase.LoadAssetAtPath<RescueRanch.Audio.MusicLibrary>(MusicLibraryBuilder.LibraryPath);
-            if (library == null)
-            {
-                MusicGenerator.Generate();
-                library = AssetDatabase.LoadAssetAtPath<RescueRanch.Audio.MusicLibrary>(MusicLibraryBuilder.LibraryPath);
-            }
-
-            var manager = host.AddComponent<RescueRanch.Audio.MusicManager>();
-            Set(manager, "_library", library);
-            Set(manager, "_group", SoundGenerator.Group("Música"));
-            return host.AddComponent<RescueRanch.Game.GameMusic>();
-        }
-
-        /// Las 16 especies.
-        public static Object[] Species()
-        {
-            var species = AssetDatabase.FindAssets("t:SpeciesData", new[] { SpeciesImporter.AssetFolder })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<SpeciesData>(AssetDatabase.GUIDToAssetPath(guid))).ToArray<Object>();
-            return species.Length > 0 ? species : throw new FileNotFoundException("Faltan las especies: corre antes Rescue Ranch > Importar especies");
-        }
-
-        /// Las misiones, en orden (las crea si faltan).
-        public static Object[] Missions()
-        {
-            MissionAssetCreator.Create();
-            return AssetDatabase.FindAssets("t:MissionData", new[] { MissionAssetCreator.Folder })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<MissionData>(AssetDatabase.GUIDToAssetPath(guid))).OrderBy(m => m.Number).ToArray<Object>();
-        }
-
-        /// Los vecinos (los crea si faltan).
-        public static Object[] Neighbors()
-        {
-            NeighborAssetCreator.Create();
-            return AssetDatabase.FindAssets("t:NeighborData", new[] { NeighborAssetCreator.Folder })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<RescueRanch.Neighbors.NeighborData>(AssetDatabase.GUIDToAssetPath(guid))).ToArray<Object>();
-        }
-
-        public static ItemCatalog Catalog()
-        {
-            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(CatalogImporter.CatalogPath);
-            if (catalog == null) throw new FileNotFoundException("Falta el catálogo: corre antes Rescue Ranch > Importar catálogo", CatalogImporter.CatalogPath);
-            return catalog;
-        }
-
-        public static void SetArray(SerializedProperty property, Object[] values)
-        {
-            property.arraySize = values.Length;
-            for (var i = 0; i < values.Length; i++) property.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
-        }
-
-        public static void Set(Object target, string field, Object value)
-        {
-            var so = new SerializedObject(target);
-            so.FindProperty(field).objectReferenceValue = value;
-            so.ApplyModifiedPropertiesWithoutUndo();
+            SceneParts.Set(room, "_music", music);
+            SceneParts.Set(room, "_scene", controller);
+            var hud = controller.gameObject.AddComponent<DebugHud>();
+            SceneParts.Set(hud, "_musicRoom", room);
+            SceneParts.Set(hud, "_scene", controller);
+            SceneParts.Set(hud, "_editMode", editMode);
+            var pilot = controller.gameObject.AddComponent<AutopilotRunner>();
+            SceneParts.Set(pilot, "_scene", controller);
+            SceneParts.Set(hud, "_autopilot", pilot);
+            return hud;
         }
     }
 }

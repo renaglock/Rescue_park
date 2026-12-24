@@ -51,10 +51,10 @@ namespace RescueRanch.EditorTools
         {
             document = Document(parent, settings, "Historia.uxml", 20);
             var dialog = document.gameObject.AddComponent<RescueRanch.Game.DialogPlayer>();
-            TestSceneBuilder.Set(dialog, "_view", document.gameObject.AddComponent<StoryDialogView>());
-            TestSceneBuilder.Set(dialog, "_controls", controls);
+            SceneParts.Set(dialog, "_view", document.gameObject.AddComponent<StoryDialogView>());
+            SceneParts.Set(dialog, "_controls", controls);
             var so = new SerializedObject(dialog);
-            TestSceneBuilder.SetArray(so.FindProperty("_hidden"), hidden);
+            SceneParts.SetArray(so.FindProperty("_hidden"), hidden);
             so.ApplyModifiedPropertiesWithoutUndo();
             return dialog;
         }
@@ -64,11 +64,11 @@ namespace RescueRanch.EditorTools
         {
             var so = new SerializedObject(host.AddComponent<ScreenLayoutView>());
             so.FindProperty("_settings").objectReferenceValue = settings;
-            TestSceneBuilder.SetArray(so.FindProperty("_documents"), documents);
+            SceneParts.SetArray(so.FindProperty("_documents"), documents);
             so.ApplyModifiedPropertiesWithoutUndo();
             so = new SerializedObject(host.AddComponent<UiSounds>());
             so.FindProperty("_sounds").objectReferenceValue = sounds;
-            TestSceneBuilder.SetArray(so.FindProperty("_documents"), documents);
+            SceneParts.SetArray(so.FindProperty("_documents"), documents);
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

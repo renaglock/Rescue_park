@@ -1,6 +1,6 @@
 using System.Collections;
 using NUnit.Framework;
-using RescueRanch.Playtest;
+using RescueRanch.Game;
 using RescueRanch.Saving;
 using RescueRanch.UI;
 using UnityEngine;
@@ -24,12 +24,12 @@ namespace RescueRanch.Tests
         {
             yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             for (var i = 0; i < 10; i++) yield return null;
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             yield return Captures.Take(Task, "hud");
             scene.Sleep();
             yield return null;
             yield return Captures.Take(Task, "hud_aviso");
-            scene.Session.Tick(scene.Clock.SecondsUntil(scene.EconomySettings.sleepFromHour));
+            scene.Session.Tick(scene.Session.Clock.SecondsUntil(scene.Session.Content.Economy.sleepFromHour));
             Assert.AreEqual(Game.SleepResult.Slept, scene.Sleep());
             yield return new WaitForSecondsRealtime(SummaryView.EntrySeconds / 2f);
             yield return Captures.Take(Task, "recuento_entrando");

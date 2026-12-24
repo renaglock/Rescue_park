@@ -8,6 +8,15 @@ namespace RescueRanch.Animals
     /// a un animal que llega y para moverlo a otro recinto (RF-10).
     public static class EnclosureRules
     {
+        /// El id del recinto más chico que le sirve a una especie con ese mínimo.
+        public static string SmallestItem(EnclosureSize minimum) => minimum switch
+        {
+            EnclosureSize.Medium => "RecintoMediano",
+            EnclosureSize.Large => "RecintoGrande",
+            EnclosureSize.Aviary => "AviarioMediano",
+            _ => "RecintoPequeno"
+        };
+
         /// Si el recinto acepta a la especie por tamaño y tipo: aviario solo para aves, y si no, al menos el mínimo.
         public static bool SizeFits(EnclosureSize minimum, EnclosureSize enclosure)
         {

@@ -51,6 +51,16 @@ namespace RescueRanch.Exploration
             return cells;
         }
 
+        /// La casilla del animal de esa misión (el número está escrito en el mapa).
+        public Vector2Int MissionCell(int mission) => Cells((char)('0' + mission))[0];
+
+        /// La casilla del rescate número index de ese día: distinta de los otros del día y de la del día anterior.
+        public Vector2Int DailyCell(int day, int index)
+        {
+            var cells = Cells(Daily);
+            return cells[(day + index * 2) % cells.Count];
+        }
+
         /// Si se puede pisar. passageOpen: ya se despejó el árbol caído (T).
         public bool IsWalkable(int x, int y, bool passageOpen)
         {

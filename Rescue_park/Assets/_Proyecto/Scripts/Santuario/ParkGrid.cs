@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using RescueRanch.Core;
 using UnityEngine;
 
 namespace RescueRanch.Sanctuary
@@ -90,6 +91,16 @@ namespace RescueRanch.Sanctuary
 
         /// Lo que tiene encima la casilla.
         public Cell GetCell(int x, int y) => _cells[x, y];
+
+        /// El id del recinto que hay en ese punto del mundo; 0 si no hay o si está afuera.
+        public int EnclosureAt(Vector2 world)
+        {
+            var cell = Cells.At(world);
+            return IsInside(cell.x, cell.y) ? _cells[cell.x, cell.y].EnclosureId : 0;
+        }
+
+        /// El punto más cercano dentro del terreno abierto, a media casilla del borde.
+        public Vector2 ClampToOpenLand(Vector2 world) => new Vector2(Mathf.Clamp(world.x, 0.5f, OpenWidth - 0.5f), Mathf.Clamp(world.y, 0.5f, OpenHeight - 0.5f));
 
         /// El objeto con ese id, o null.
         public PlacedItem GetPlacement(int id) => _placements.TryGetValue(id, out var p) ? p : null;

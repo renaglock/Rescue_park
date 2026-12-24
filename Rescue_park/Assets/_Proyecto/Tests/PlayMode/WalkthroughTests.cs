@@ -3,7 +3,7 @@ using System.Collections;
 using System.IO;
 using NUnit.Framework;
 using RescueRanch.Game;
-using RescueRanch.Playtest;
+using RescueRanch.View;
 using RescueRanch.UI;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -53,7 +53,7 @@ namespace RescueRanch.Tests
             yield return GameFlowTests.SkipPrologue();
             yield return GameFlowTests.RescueCopito();
             yield return Captures.Take(Task, "02_santuario");
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
 
             // Caminar hacia el recinto de Copito, con cuadros fijos para que la animación y el polvo se vean como en el juego.
             Time.captureFramerate = 60;
@@ -65,17 +65,17 @@ namespace RescueRanch.Tests
             Object.Destroy(walk);
             Time.captureFramerate = 0;
 
-            scene.Rabbit.food = 10f;
-            Assert.AreEqual(CareKind.Food, scene.CareForRabbit(), "Copito come");
+            scene.Session.Animals[0].food = 10f;
+            Assert.AreEqual(CareKind.Food, scene.CareFor(scene.Session.Animals[0]), "Copito come");
             yield return new WaitForSeconds(0.3f);
             yield return Captures.Take(Task, "04_comer");
 
-            scene.Session.Tick(scene.Clock.SecondsUntil(10f));
+            scene.Session.Tick(scene.Session.Clock.SecondsUntil(10f));
             Assert.AreEqual(SleepResult.TooEarly, scene.Sleep(), "A las 10:00 la cama se niega");
             yield return null;
             yield return Captures.Take(Task, "05_cama_temprano");
 
-            scene.Session.Tick(scene.Clock.SecondsUntil(scene.EconomySettings.sleepFromHour));
+            scene.Session.Tick(scene.Session.Clock.SecondsUntil(scene.Session.Content.Economy.sleepFromHour));
             yield return new WaitForSeconds(0.5f);
             yield return Captures.Take(Task, "06_noche");
 
@@ -100,7 +100,7 @@ namespace RescueRanch.Tests
             yield return GameFlowTests.WaitForScene(GameRoot.SanctuaryScene);
             yield return new WaitForSeconds(0.3f);
             yield return Captures.Take(Task, "09_continuar");
-            Assert.AreEqual(2, Object.FindAnyObjectByType<TestSceneController>().Clock.Day, "Continúa en el día 2");
+            Assert.AreEqual(2, Object.FindAnyObjectByType<SanctuaryController>().Session.Clock.Day, "Continúa en el día 2");
         }
     }
 }

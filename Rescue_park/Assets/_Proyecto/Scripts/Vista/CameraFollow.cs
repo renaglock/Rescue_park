@@ -1,15 +1,15 @@
 using UnityEngine;
 
-namespace RescueRanch.Playtest
+namespace RescueRanch.View
 {
     /// Sigue al personaje sin Cinemachine. Redondea a 1 px (1/16 de casilla) para no romper la Pixel Perfect Camera.
-    public class CameraFollow : MonoBehaviour
+    public sealed class CameraFollow : MonoBehaviour
     {
         private const float PixelsPerUnit = 16f;
 
         [SerializeField] private Transform _target;
         [Tooltip("De aquí sale qué tan rápido alcanza al personaje (cameraSmooth)")]
-        [SerializeField] private RescueRanch.View.FeelSettings _feel;
+        [SerializeField] private FeelSettings _feel;
 
         /// El punto que mira en vez del personaje (el modo edición recorre el parque); null = el personaje.
         public Vector2? Focus { get; set; }

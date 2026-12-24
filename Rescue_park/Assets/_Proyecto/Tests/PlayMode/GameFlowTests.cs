@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using RescueRanch.Game;
-using RescueRanch.Playtest;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
@@ -71,14 +70,14 @@ namespace RescueRanch.Tests
 
             root.NewGame();
             yield return SkipPrologue();
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             yield return RescueCopito();
             Assert.AreSame(root.Session, scene.Session, "La escena usa la partida de GameRoot");
             Assert.AreEqual(SleepResult.TooEarly, scene.Sleep());
-            scene.Session.Tick(scene.Clock.SecondsUntil(scene.EconomySettings.sleepFromHour));
+            scene.Session.Tick(scene.Session.Clock.SecondsUntil(scene.Session.Content.Economy.sleepFromHour));
             Assert.AreEqual(SleepResult.Slept, scene.Sleep());
-            var day = scene.Clock.Day;
-            var coins = scene.Wallet.Coins;
+            var day = scene.Session.Clock.Day;
+            var coins = scene.Session.Wallet.Coins;
             var saved = root.ReadSave();
             Assert.IsNotNull(saved, "Dormir guarda");
             Assert.AreEqual(day, saved.day);
@@ -90,10 +89,10 @@ namespace RescueRanch.Tests
 
             root.Continue();
             yield return WaitForScene(GameRoot.SanctuaryScene);
-            scene = Object.FindAnyObjectByType<TestSceneController>();
-            Assert.AreEqual(day, scene.Clock.Day);
-            Assert.AreEqual(coins, scene.Wallet.Coins);
-            Assert.AreEqual("Copito", scene.Rabbit.name);
+            scene = Object.FindAnyObjectByType<SanctuaryController>();
+            Assert.AreEqual(day, scene.Session.Clock.Day);
+            Assert.AreEqual(coins, scene.Session.Wallet.Coins);
+            Assert.AreEqual("Copito", scene.Session.Animals[0].name);
         }
     }
 }

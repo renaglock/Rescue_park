@@ -19,7 +19,6 @@ namespace RescueRanch.Game
         private const int DaySeed = 1;
 
         private readonly List<AnimalState> _animals;
-        private readonly EnclosureContents _enclosures = new EnclosureContents();
 
         private SanctuarySession(GameContent content, LoadedGame loaded, bool newGame)
         {
@@ -39,6 +38,7 @@ namespace RescueRanch.Game
             Missions = new MissionSystem(content.Missions);
             Neighbors = new NeighborSystem(content.Neighbors, content.Economy);
             Employees = new EmployeeSystem(content.Economy);
+            Care = new AnimalCare(content, _animals, Cleaning, () => Neighbors.ClinicDaysMultiplier);
             LoadProgress(loaded);
             Days = new DayCycle(Grid, Wallet, Forage.Backpack, Neighbors, Level, Cleaning, _animals, content.Species, content.Animals, content.Economy, DaySeed);
             Crowd = new VisitorCrowd(Grid, content.Economy);
@@ -64,6 +64,7 @@ namespace RescueRanch.Game
         private void ConnectSystems()
         {
             Clock.Advanced += OnAdvanced;
+            Care.ClinicChanged += () => AnimalsChanged?.Invoke();
             Clock.HourChanged += OnHourChanged;
             Clock.DayChanged += OnDayChanged;
             Level.LevelChanged += OnLevelChanged;
@@ -89,6 +90,8 @@ namespace RescueRanch.Game
         public GameClock Clock { get; }
         public ParkEditor Editor { get; }
         public CleaningSystem Cleaning { get; }
+        /// Cómo están los animales en su recinto y lo que hace el cuidador por ellos.
+        public AnimalCare Care { get; }
         public LevelProgress Level { get; }
         public GiftInventory Gifts { get; }
         public ForageSystem Forage { get; }
@@ -166,27 +169,6 @@ namespace RescueRanch.Game
             Clock.IsPaused = false;
         }
 
-        /// Cuida al animal llenando su barra más baja (comida, agua o juego); un animal enfermo necesita la clínica.
-        public CareKind Care(AnimalState animal, float amount)
-        {
-            if (animal == null) throw new ArgumentNullException(nameof(animal));
-            if (animal.isSick) return CareKind.NeedsClinic;
-            if (animal.food <= animal.water && animal.food <= animal.fun)
-            {
-                NeedsRules.Feed(animal, amount);
-                return CareKind.Food;
-            }
-
-            if (animal.water <= animal.fun)
-            {
-                NeedsRules.GiveWater(animal, amount);
-                return CareKind.Water;
-            }
-
-            NeedsRules.Play(animal, amount, Content.Animals);
-            return CareKind.Play;
-        }
-
         /// Recibe a un animal rescatado, o aloja al que espera en la caja: lo lleva a un recinto con lugar, a la caja, o el rescate
         /// se deja pasar (RescueRules.Arrive).
         public RescueOutcome Welcome(AnimalState animal)
@@ -207,32 +189,11 @@ namespace RescueRanch.Game
             AnimalsChanged?.Invoke();
         }
 
-        /// Lleva a la clínica a un animal enfermo; vuelve solo a su recinto cuando se cura. false si no está enfermo o ya está ahí.
-        public bool SendToClinic(AnimalState animal)
-        {
-            if (animal == null) throw new ArgumentNullException(nameof(animal));
-            if (!HealthRules.SendToClinic(animal, Content.Animals, Neighbors.ClinicDaysMultiplier)) return false;
-            AnimalsChanged?.Invoke();
-            return true;
-        }
-
-        /// La felicidad del animal con su recinto de ahora.
-        public float Happiness(AnimalState animal)
-        {
-            if (animal == null) throw new ArgumentNullException(nameof(animal));
-            var inside = _enclosures.Of(animal.enclosureId).Select(p => p.Item.Id);
-            return NeedsRules.Happiness(animal, Cleaning.IsDirty(animal.enclosureId), NeedsRules.HasFavoriteDecoration(animal, inside), Content.Animals);
-        }
-
-        /// Feliz, normal, triste o enfermo.
-        public Mood MoodOf(AnimalState animal) => NeedsRules.MoodFor(Happiness(animal), animal.isSick, Content.Animals);
-
         private bool IsOpenHour(int hour) => hour >= Content.Economy.openHour && hour < Content.Economy.closeHour;
 
-        // Lo de adentro de cada recinto se recalcula solo cuando cambia el parque, no en cada cuadro.
         private void OnParkChanged(PlacedItem _)
         {
-            _enclosures.Refresh(Grid);
+            Care.ParkChanged(Grid);
             Crowd.ParkChanged();
             UpdateToday();
         }
@@ -277,23 +238,9 @@ namespace RescueRanch.Game
 
         private void UpdateToday() => Today = Days.Preview(Clock.Day, Clock.Season, 0);
 
-        // shortcut: los animales de la caja de transporte no avanzan (no tienen recinto que revisar); se ven con los rescates.
         private void OnAdvanced(float days)
         {
-            var cured = false;
-            for (var i = 0; i < _animals.Count; i++)
-            {
-                var animal = _animals[i];
-                if (animal.enclosureId == 0) continue;
-                var species = Content.Species(animal.speciesId);
-                var context = new NeedsContext { HasCalmingDecoration = _enclosures.IsCalm(animal.enclosureId) };
-                var met = _enclosures.RequirementsMet(animal.enclosureId, species);
-                var change = AnimalSimulation.Advance(animal, species, Clock.Season, met, days, context, Content.Animals);
-                cured |= change == HealthChange.Cured;
-            }
-
-            if (cured) AnimalsChanged?.Invoke();
-            Cleaning.Advance(_animals, days);
+            Care.Advance(Clock.Season, days);
             Crowd.Advance((float)(Clock.SecondsIntoDay / GameClock.SecondsPerHour), days * 24f);
         }
     }

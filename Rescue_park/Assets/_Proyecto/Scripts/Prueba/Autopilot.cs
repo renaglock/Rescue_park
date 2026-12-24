@@ -84,8 +84,8 @@ namespace RescueRanch.Playtest
         {
             foreach (var animal in _session.Animals)
             {
-                if (animal.enclosureId == 0 || animal.inClinic || _session.SendToClinic(animal)) continue;
-                while (Math.Min(animal.food, Math.Min(animal.water, animal.fun)) < CareBelow) _session.Care(animal, CareAmount);
+                if (animal.enclosureId == 0 || animal.inClinic || _session.Care.ToClinic(animal)) continue;
+                while (Math.Min(animal.food, Math.Min(animal.water, animal.fun)) < CareBelow) _session.Care.Give(animal, CareAmount);
             }
 
             foreach (var enclosure in Enclosures().ToList())
@@ -107,7 +107,7 @@ namespace RescueRanch.Playtest
 
         private void BuyEnclosure(SpeciesData species)
         {
-            var item = _session.Content.Item(EnclosureKit.EnclosureItem(species.MinEnclosure));
+            var item = _session.Content.Item(EnclosureRules.SmallestItem(species.MinEnclosure));
             var enclosure = PlaceByAStreet(item, true);
             if (enclosure != null) Furnish(species, enclosure);
         }

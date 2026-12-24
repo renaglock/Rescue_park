@@ -85,10 +85,10 @@ namespace RescueRanch.Tests
             var changes = 0;
             session.AnimalsChanged += () => changes++;
             var sick = session.Animals.Single(a => a.isSick);
-            Assert.IsTrue(session.SendToClinic(sick));
+            Assert.IsTrue(session.Care.ToClinic(sick));
             Assert.IsTrue(sick.inClinic);
             Assert.AreEqual(1, changes);
-            Assert.IsFalse(session.SendToClinic(sick), "Ya está ahí");
+            Assert.IsFalse(session.Care.ToClinic(sick), "Ya está ahí");
             session.Tick(GameClock.SecondsPerDay * 1.1);
             Assert.IsFalse(sick.isSick || sick.inClinic);
             Assert.GreaterOrEqual(changes, 2, "Al volver también avisa");

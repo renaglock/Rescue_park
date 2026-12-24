@@ -1,7 +1,6 @@
 using System.Collections;
 using NUnit.Framework;
 using RescueRanch.Game;
-using RescueRanch.Playtest;
 using RescueRanch.View;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -26,7 +25,7 @@ namespace RescueRanch.Tests
         {
             yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             for (var i = 0; i < 10; i++) yield return null;
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             var player = Object.FindAnyObjectByType<PlayerFeel>();
             var rabbit = Object.FindAnyObjectByType<AnimalView>();
 
@@ -54,8 +53,8 @@ namespace RescueRanch.Tests
                 Object.Destroy(walk);
             }
 
-            scene.Rabbit.food = 0f;
-            Assert.AreEqual(CareKind.Food, scene.CareForRabbit());
+            scene.Session.Animals[0].food = 0f;
+            Assert.AreEqual(CareKind.Food, scene.CareFor(scene.Session.Animals[0]));
             yield return null;
             Assert.IsTrue(rabbit.IconVisible, "Al darle comida le sale un corazón");
             Assert.AreEqual("Eating", rabbit.StateName);
@@ -83,8 +82,8 @@ namespace RescueRanch.Tests
 
             Assert.IsTrue(moved, "Copito pasea por su recinto");
 
-            var bush = scene.FindItem("Arbusto");
-            Assert.AreEqual(Sanctuary.EditError.None, scene.Editor.Place(bush, 12, 6));
+            var bush = scene.Session.Content.Item("Arbusto");
+            Assert.AreEqual(Sanctuary.EditError.None, scene.Session.Editor.Place(bush, 12, 6));
             yield return null;
             Assert.IsNotNull(Object.FindAnyObjectByType<PlaceBounce>(), "Lo recién puesto rebota");
             yield return new WaitForSeconds(0.3f);

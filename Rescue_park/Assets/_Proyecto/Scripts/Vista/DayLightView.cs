@@ -2,10 +2,10 @@ using RescueRanch.Core;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-namespace RescueRanch.Playtest
+namespace RescueRanch.View
 {
     /// Tiñe la luz global 2D según la hora (GDD, "Luz"): mañana dorada, día neutro, tarde naranja y noche azul.
-    public class DayLightView : MonoBehaviour
+    public sealed class DayLightView : MonoBehaviour
     {
         [SerializeField] private Light2D _light;
         [Tooltip("A balancear: momentos del día ordenados por hora; entre ellos el color se mezcla")]

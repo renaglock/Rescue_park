@@ -11,15 +11,6 @@ namespace RescueRanch.Playtest
     {
         private const int WideFrom = 6;
 
-        /// El recinto más chico donde cabe la especie.
-        public static string EnclosureItem(EnclosureSize size) => size switch
-        {
-            EnclosureSize.Medium => "RecintoMediano",
-            EnclosureSize.Large => "RecintoGrande",
-            EnclosureSize.Aviary => "AviarioMediano",
-            _ => "RecintoPequeno"
-        };
-
         /// Cada objeto con su casilla, contada desde la esquina de abajo a la izquierda del recinto.
         public static IEnumerable<(string itemId, Vector2Int cell)> For(SpeciesData species, ItemDefinition enclosure)
         {

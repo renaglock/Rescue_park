@@ -1,7 +1,7 @@
 using System.Collections;
 using NUnit.Framework;
 using RescueRanch.Core;
-using RescueRanch.Playtest;
+using RescueRanch.Game;
 using RescueRanch.Sanctuary;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -41,7 +41,7 @@ namespace RescueRanch.Tests
         public IEnumerator Buildings_Captured()
         {
             yield return LoadPark(new Vector3(8f, 4.5f));
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             foreach (var (id, x, y) in Buildings) Place(scene, id, x, y);
             yield return Settle();
             yield return Captures.Take(Task, "edificios");
@@ -51,7 +51,7 @@ namespace RescueRanch.Tests
         public IEnumerator SmallItems_Captured()
         {
             yield return LoadPark(new Vector3(10f, 4.5f));
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             // Diez por fila; las primeras tres filas llevan piezas que se unen con sus vecinas.
             for (var i = 0; i < SmallItems.Length; i++) Place(scene, SmallItems[i], 6 + i % 10, 7 - i / 10 * 2);
             Place(scene, "TroncoCaido", 6, 1);
@@ -63,7 +63,7 @@ namespace RescueRanch.Tests
         public IEnumerator PathsAndWater_Captured()
         {
             yield return LoadPark(new Vector3(8f, 4.5f));
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             for (var x = 6; x <= 15; x++) Place(scene, "CaminoDePiedra", x, 1);
             for (var y = 2; y <= 6; y++) Place(scene, "CaminoDePiedra", 8, y);
             Place(scene, "CaminoDePiedra", 9, 6);
@@ -74,13 +74,13 @@ namespace RescueRanch.Tests
             for (var y = 2; y <= 3; y++) Place(scene, "CaminoDePiedra", 12, y);
             Place(scene, "PuenteDeMadera", 12, 4);
             for (var y = 6; y <= 7; y++) Place(scene, "CaminoDePiedra", 12, y);
-            foreach (var gift in new[] { "BancaTallada", "CarritoDeHelados", "FuenteParaAves" }) scene.Gifts.Add(gift);
+            foreach (var gift in new[] { "BancaTallada", "CarritoDeHelados", "FuenteParaAves" }) scene.Session.Gifts.Add(gift);
             foreach (var (id, x, y) in Garden) Place(scene, id, x, y);
             yield return Settle();
             yield return Captures.Take(Task, "caminos_y_agua");
             // Día 15 de 28: empieza el otoño. Solo importa cómo se ve, así que se adelanta el reloj y no la partida.
-            for (var day = scene.Clock.Day; day < 15; day++) scene.Clock.Tick(GameClock.SecondsPerDay);
-            Assert.AreEqual(Season.Autumn, scene.Clock.Season);
+            for (var day = scene.Session.Clock.Day; day < 15; day++) scene.Session.Clock.Tick(GameClock.SecondsPerDay);
+            Assert.AreEqual(Season.Autumn, scene.Session.Clock.Season);
             yield return Settle();
             yield return Captures.Take(Task, "caminos_y_agua_otono");
         }
@@ -89,7 +89,7 @@ namespace RescueRanch.Tests
         public IEnumerator DecoratedEntrance_Captured_WithTheOpeningOnThePath()
         {
             yield return LoadPark(new Vector3(2f, 1f));
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             Place(scene, EntranceRules.DecoratedEntranceItem, 0, 0);
             yield return Settle();
             yield return Captures.Take(Task, "entrada_decorada");
@@ -99,12 +99,12 @@ namespace RescueRanch.Tests
         public IEnumerator Preview_Captured_GreenYellowAndRed()
         {
             yield return LoadPark(new Vector3(6f, 3f));
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             var editMode = Object.FindAnyObjectByType<EditModeController>();
             editMode.SetEditing(true);
             yield return Preview(editMode, "Arbol", 7, 3, EditError.None, "vista_previa_verde");
             yield return Preview(editMode, "Banca", 7, 2, EditError.None, "vista_previa_amarilla");
-            Assert.IsTrue(editMode.PreviewLacksPath, "La banca lejos del camino avisa");
+            Assert.IsTrue(editMode.Tool.PreviewLacksPath, "La banca lejos del camino avisa");
             yield return Preview(editMode, "Banca", 3, 5, EditError.OutsideEnclosuresOnly, "vista_previa_roja");
             yield return Preview(editMode, "RecintoPequeno", 7, 2, EditError.None, "vista_previa_recinto");
             editMode.SetEditing(false);
@@ -115,10 +115,10 @@ namespace RescueRanch.Tests
             editMode.PointAt(itemId, new Vector2Int(x, y));
             yield return null;
             yield return null;
-            Assert.AreEqual(expected, editMode.PreviewResult, name);
+            Assert.AreEqual(expected, editMode.Tool.PreviewResult, name);
             var preview = Object.FindAnyObjectByType<View.PlacementPreview>();
             var tone = expected != EditError.None ? View.PlacementPreview.Tone.Blocked
-                : editMode.PreviewLacksPath ? View.PlacementPreview.Tone.Warning : View.PlacementPreview.Tone.Fits;
+                : editMode.Tool.PreviewLacksPath ? View.PlacementPreview.Tone.Warning : View.PlacementPreview.Tone.Fits;
             Assert.AreEqual(tone, preview.CurrentTone, name);
             Assert.Greater(preview.GhostSpriteCount, 0, $"{name}: se ve el objeto, no solo la huella");
             yield return Captures.Take(Task, name);
@@ -129,16 +129,16 @@ namespace RescueRanch.Tests
         {
             yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             yield return null;
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
-            scene.Wallet.Add(20000);
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
+            scene.Session.Wallet.Add(20000);
             foreach (var prop in new[] { "Cama", "Arbusto de bayas" }) GameObject.Find(prop).SetActive(false);
             GameObject.Find("Jugador").transform.position = center;
             Object.FindAnyObjectByType<UI.HudView>().SetVisible(false);
             yield return Settle();
         }
 
-        private static void Place(TestSceneController scene, string id, int x, int y) =>
-            Assert.AreEqual(EditError.None, scene.Editor.Place(scene.FindItem(id), x, y), $"{id} en ({x}, {y})");
+        private static void Place(SanctuaryController scene, string id, int x, int y) =>
+            Assert.AreEqual(EditError.None, scene.Session.Editor.Place(scene.Session.Content.Item(id), x, y), $"{id} en ({x}, {y})");
 
         // La cámara llega con suavidad y lo recién colocado rebota: se espera a que todo quede quieto.
         private static IEnumerator Settle()

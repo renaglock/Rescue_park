@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace RescueRanch.Playtest
+namespace RescueRanch.View
 {
     /// Camina en 8 direcciones con la acción Jugador/Mover. Hasta dónde llega lo decide la escena (Limit).
-    public class PlayerMover : MonoBehaviour
+    public sealed class PlayerMover : MonoBehaviour
     {
         [SerializeField] private InputActionAsset _controls;
-        [SerializeField] private RescueRanch.View.FeelSettings _feel;
+        [SerializeField] private FeelSettings _feel;
 
         private InputAction _move;
 

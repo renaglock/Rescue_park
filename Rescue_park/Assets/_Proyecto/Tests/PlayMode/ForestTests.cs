@@ -9,7 +9,6 @@ using RescueRanch.Exploration;
 using RescueRanch.Game;
 using RescueRanch.Inventory;
 using RescueRanch.Missions;
-using RescueRanch.Playtest;
 using RescueRanch.UI;
 using RescueRanch.View;
 using UnityEngine;
@@ -53,14 +52,14 @@ namespace RescueRanch.Tests
             root.SavePath = _savePath;
             root.NewGame();
             yield return GameFlowTests.SkipPrologue();
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
-            CollectionAssert.IsSubsetOf(new[] { "Comedero", "Bebedero" }, scene.Grid.ItemsInEnclosure(1).Select(p => p.Item.Id), "Lo que Rosa dice que trajo");
-            Assert.IsNull(scene.Rabbit, "Copito espera en el bosque");
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
+            CollectionAssert.IsSubsetOf(new[] { "Comedero", "Bebedero" }, scene.Session.Grid.ItemsInEnclosure(1).Select(p => p.Item.Id), "Lo que Rosa dice que trajo");
+            Assert.IsEmpty(scene.Session.Animals, "Copito espera en el bosque");
             yield return null;
             Assert.IsTrue(scene.Gate.IsTalking, "Rosa habla al llegar");
-            var time = scene.Clock.SecondsIntoDay;
+            var time = scene.Session.Clock.SecondsIntoDay;
             yield return new WaitForSeconds(0.8f);
-            Assert.AreEqual(time, scene.Clock.SecondsIntoDay, "Mientras habla, el día espera");
+            Assert.AreEqual(time, scene.Session.Clock.SecondsIntoDay, "Mientras habla, el día espera");
             yield return Captures.Take(Task, "01_rosa_en_el_santuario");
             yield return SkipDialog();
 
@@ -69,7 +68,7 @@ namespace RescueRanch.Tests
             yield return Captures.Take(Task, "02_letrero");
             yield return Tap();
             Object.FindAnyObjectByType<EditModeController>().SetEditing(true);
-            Assert.IsFalse(scene.Clock.IsPaused, "Construir en pleno fundido dejaría el reloj detenido en el bosque");
+            Assert.IsFalse(scene.Session.Clock.IsPaused, "Construir en pleno fundido dejaría el reloj detenido en el bosque");
             yield return GameFlowTests.WaitForScene(GameRoot.ForestScene);
             var forest = Object.FindAnyObjectByType<ForestController>();
             Assert.AreSame(root.Session, forest.Session);
@@ -99,22 +98,22 @@ namespace RescueRanch.Tests
             yield return null;
             yield return Tap();
             yield return GameFlowTests.WaitForScene(GameRoot.SanctuaryScene);
-            scene = Object.FindAnyObjectByType<TestSceneController>();
+            scene = Object.FindAnyObjectByType<SanctuaryController>();
             yield return null;
             yield return null;
             Assert.IsTrue(root.Session.Missions.IsCompleted(1), "Al volver, Copito va a su recinto");
-            Assert.AreEqual(1, scene.Rabbit.enclosureId);
+            Assert.AreEqual(1, scene.Session.Animals[0].enclosureId);
             Assert.IsTrue(scene.Gate.IsTalking);
             yield return SkipDialog();
             yield return new WaitForSeconds(0.5f);
             yield return Captures.Take(Task, "06_en_casa");
 
             // Cuidarlo y cobrar: al otro día, la entrada de los visitantes.
-            scene.Rabbit.food = 20f;
-            Assert.AreEqual(CareKind.Food, scene.CareForRabbit());
-            var coins = scene.Wallet.Coins;
+            scene.Session.Animals[0].food = 20f;
+            Assert.AreEqual(CareKind.Food, scene.CareFor(scene.Session.Animals[0]));
+            var coins = scene.Session.Wallet.Coins;
             scene.Session.Tick(GameClock.SecondsPerDay);
-            Assert.Greater(scene.Wallet.Coins, coins, "Los visitantes pagan");
+            Assert.Greater(scene.Session.Wallet.Coins, coins, "Los visitantes pagan");
             Assert.IsNotEmpty(root.Session.Rescues.In(Zone.Forest), "Y mañana hay otro que ayudar");
         }
 
@@ -129,7 +128,7 @@ namespace RescueRanch.Tests
 
             // Recolectar
             var backpack = session.Forage.Backpack;
-            var (berries, count) = (backpack.Count(Forage.Berry), forest.Forage.Count);
+            var (berries, count) = (backpack.Count(Forage.Berry), forest.Forage.Spots.Count(s => s.IsReady));
             var bush = Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).First(r => r.name == "arbusto_bayas");
             MovePlayer((Vector2)bush.transform.position + Vector2.down * 0.5f);
             yield return null;
@@ -139,7 +138,7 @@ namespace RescueRanch.Tests
             yield return Captures.Take(Task, "10_recolectar");
             yield return Tap();
             Assert.AreEqual(berries + 1, backpack.Count(Forage.Berry));
-            Assert.AreEqual(count - 1, forest.Forage.Count);
+            Assert.AreEqual(count - 1, forest.Forage.Spots.Count(s => s.IsReady));
 
             // Misión 2: cinco basuras
             yield return Visit(forest, 2, "11_laguna");

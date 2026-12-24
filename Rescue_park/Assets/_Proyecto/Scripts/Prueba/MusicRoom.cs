@@ -13,7 +13,7 @@ namespace RescueRanch.Playtest
     {
         // Fuera del #if: así la escena se serializa igual en todas las builds.
         [SerializeField] private GameMusic _music;
-        [SerializeField] private TestSceneController _scene;
+        [SerializeField] private SanctuaryController _scene;
         [SerializeField] private bool _open;
 
         /// Si la sala está abierta.
@@ -32,7 +32,7 @@ namespace RescueRanch.Playtest
         public void Toggle()
         {
             _open = !_open;
-            _scene.Clock.IsPaused = _open || _scene.SummaryOpen;
+            _scene.Session.Clock.IsPaused = _open || _scene.Session.SummaryOpen;
             // Con la sala abierta no se entra al modo edición, que también detiene el reloj: se pisarían.
             var player = _scene.Controls.FindActionMap("Jugador", true);
             if (_open)

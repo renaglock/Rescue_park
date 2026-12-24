@@ -42,12 +42,12 @@ namespace RescueRanch.Tests
             root.NewGame();
             yield return GameFlowTests.SkipPrologue();
             Assert.AreEqual(1, Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length);
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             Assert.AreSame(root.Music, scene.Music);
-            yield return Plays(music, MusicRules.Track(new MusicState { Place = MusicPlace.Park, Hour = scene.Clock.Hour }, music.Library.Settings));
+            yield return Plays(music, MusicRules.Track(new MusicState { Place = MusicPlace.Park, Hour = scene.Session.Clock.Hour }, music.Library.Settings));
             CollectionAssert.AreEqual(new[] { true, true, false }, new[] { "guitarra", "melodia", "bajo" }.Select(l => MusicRules.LayerVolume(Layer(music, l), music.State) > 0f), "El refugio suena solo con guitarra y melodía");
 
-            scene.Session.Tick(scene.Clock.SecondsUntil(20f));
+            scene.Session.Tick(scene.Session.Clock.SecondsUntil(20f));
             yield return null;
             Assert.AreEqual("parque_noche", music.Coming.name);
 
@@ -61,7 +61,7 @@ namespace RescueRanch.Tests
         {
             yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             yield return null;
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             var music = scene.Music.Manager;
             Assert.AreEqual(1, Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length);
             var editMode = Object.FindAnyObjectByType<EditModeController>();
@@ -71,9 +71,9 @@ namespace RescueRanch.Tests
             Assert.IsFalse(music.State.Editing);
 
             // El nivel nuevo se escucha recién a la mañana siguiente, cuando callan los jingles.
-            scene.Session.Tick(scene.Clock.SecondsUntil(scene.EconomySettings.sleepFromHour));
-            scene.Level.AddSatisfiedVisitors(1000);
-            Assert.IsTrue(scene.Level.Sleep(new[] { scene.Rabbit, scene.Rabbit, scene.Rabbit }, _ => Animals.Zone.Forest, scene.Wallet));
+            scene.Session.Tick(scene.Session.Clock.SecondsUntil(scene.Session.Content.Economy.sleepFromHour));
+            scene.Session.Level.AddSatisfiedVisitors(1000);
+            Assert.IsTrue(scene.Session.Level.Sleep(new[] { scene.Session.Animals[0], scene.Session.Animals[0], scene.Session.Animals[0] }, _ => Animals.Zone.Forest, scene.Session.Wallet));
             Assert.AreEqual(1, music.State.Level);
             Assert.AreEqual(SleepResult.Slept, scene.Sleep());
             var jingles = music.GetComponents<AudioSource>()[0];
@@ -91,10 +91,10 @@ namespace RescueRanch.Tests
         {
             yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             yield return null;
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             var music = scene.Music.Manager;
             scene.Session.Tick(7 * GameClock.SecondsPerDay);
-            Assert.AreEqual(Season.Summer, scene.Clock.Season);
+            Assert.AreEqual(Season.Summer, scene.Session.Clock.Season);
             Assert.AreEqual(Season.Summer, music.State.Season);
 
             music.PlayJingle("jingle_nivel");
@@ -104,7 +104,7 @@ namespace RescueRanch.Tests
             scene.Music.Silence();
             Assert.IsNull(music.Playing);
             // La partida ya no manda: las horas que pasan no traen de vuelta la música del parque.
-            scene.Session.Tick(scene.Clock.SecondsUntil(20f));
+            scene.Session.Tick(scene.Session.Clock.SecondsUntil(20f));
             yield return null;
             Assert.IsNull(music.Coming);
             scene.Music.Enter(scene.Session, MusicPlace.Park);
@@ -117,18 +117,18 @@ namespace RescueRanch.Tests
         {
             yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             yield return null;
-            var scene = Object.FindAnyObjectByType<TestSceneController>();
+            var scene = Object.FindAnyObjectByType<SanctuaryController>();
             var music = scene.Music.Manager;
             var room = Object.FindAnyObjectByType<MusicRoom>();
             room.Toggle();
-            Assert.IsTrue(scene.Clock.IsPaused);
+            Assert.IsTrue(scene.Session.Clock.IsPaused);
             Assert.IsFalse(scene.Controls.FindActionMap("Jugador").enabled, "Con la sala abierta no se entra al modo edición");
             music.State.Scene = "rosa";
             music.Muted.Add("guitarra");
             music.Refresh();
             yield return Plays(music, "rosa");
             room.Toggle();
-            Assert.IsFalse(scene.Clock.IsPaused);
+            Assert.IsFalse(scene.Session.Clock.IsPaused);
             Assert.IsTrue(scene.Controls.FindActionMap("Jugador").enabled);
             CollectionAssert.IsEmpty(music.Muted);
             Assert.IsNull(music.State.Scene);

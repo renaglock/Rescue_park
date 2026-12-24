@@ -1,0 +1,193 @@
+using RescueRanch.Animals;
+using RescueRanch.Sanctuary;
+using RescueRanch.UI;
+using RescueRanch.View;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace RescueRanch.Game
+{
+    /// Conecta la partida (SanctuarySession) con la escena del santuario: avanza el reloj, hace lo que pide el botón de interactuar
+    /// y abre el recuento. La partida viene de GameRoot; al abrir la escena sola en el Editor, de SessionSource o del día 1.
+    [DefaultExecutionOrder(-100)]
+    public sealed class SanctuaryController : MonoBehaviour
+    {
+        [SerializeField] private InputActionAsset _controls;
+        [SerializeField] private GameContentAssets _content;
+        [SerializeField] private Transform _player;
+        [SerializeField] private Transform _bed;
+        [Tooltip("Arbusto de bayas: con E se recoge una del bosque")]
+        [SerializeField] private Transform _berryBush;
+        [SerializeField] private ParkGroundView _ground;
+        [SerializeField] private ParkObjectsView _objects;
+        [SerializeField] private AnimalsView _animals;
+        [SerializeField] private VisitorCrowdView _visitors;
+        [SerializeField] private HudView _hud;
+        [SerializeField] private SummaryView _summary;
+        [SerializeField] private DayLightView _dayLight;
+        [SerializeField] private ForestGate _gate;
+        [SerializeField] private Audio.SoundPlayer _sounds;
+        [Tooltip("Solo en la escena de prueba; en el juego la música viene de Boot")]
+        [SerializeField] private GameMusic _music;
+        [Tooltip("Solo en la escena de prueba: con qué partida empieza en vez del día 1")]
+        [SerializeField] private SessionSource _source;
+        [Tooltip("A balancear: cuánto sube una barra con cada interacción")]
+        [SerializeField] private float _careAmount = 40f;
+        [SerializeField] private float _interactDistance = 1.5f;
+
+        private InputAction _interact, _pause;
+        private int _coins;
+
+        /// La partida: todos los sistemas y lo que hace el jugador.
+        public SanctuarySession Session { get; private set; }
+        /// La salida al bosque y la caja de transporte.
+        public ForestGate Gate => _gate;
+        public InputActionAsset Controls => _controls;
+        /// Los objetos del catálogo como datos: categoría, nivel y si se pintan por casilla.
+        public ItemCatalog Catalog => _content.Catalog;
+        /// La música de Boot o la de la escena de prueba; null si se abrió Santuario directo en el Editor.
+        public GameMusic Music => GameRoot.Instance != null ? GameRoot.Instance.Music : _music;
+        /// Lo último que pasó al interactuar (texto de depuración).
+        public string LastCare { get; private set; } = "";
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// Multiplica el paso del reloj; solo lo cambia el panel de depuración (1 = un día en 15 minutos).
+        public float TimeScale { get; set; } = 1f;
+#else
+        private const float TimeScale = 1f;
+#endif
+
+        private void Awake()
+        {
+            if (_controls == null || _player == null || _animals == null || _bed == null || _berryBush == null || _ground == null || _objects == null || _visitors == null
+                || _hud == null || _summary == null || _dayLight == null || _gate == null)
+                throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escenas del juego");
+            var root = GameRoot.Instance;
+            Session = root != null && root.Session != null ? root.Session : NewSession();
+            // En el juego el que escucha está en GameRoot, para que la música no se corte al cambiar de escena.
+            if (root == null) gameObject.AddComponent<AudioListener>();
+            _dayLight.Clock = Session.Clock;
+            _player.GetComponent<PlayerMover>().Limit = (_, to) => Session.Grid.ClampToOpenLand(to);
+            if (root != null && root.ReturnedFromField) _player.position = _gate.ArrivalPoint;
+            _ground.Bind(Session);
+            _objects.Bind(Session);
+            _animals.Bind(Session);
+            _visitors.Bind(Session.Crowd);
+            _interact = _controls.FindAction("Jugador/Interactuar", true);
+            _pause = _controls.FindAction("Jugador/Pausa", true);
+        }
+
+        private SanctuarySession NewSession()
+        {
+            var content = _content.Build();
+            return _source != null ? _source.Create(content) : SanctuarySession.NewGame(content, new NewGameOptions());
+        }
+
+        // La UI se conecta en Start: los UIDocument arman su árbol en su OnEnable, después del Awake de este controlador.
+        private void Start()
+        {
+            _hud.Bind(Session);
+            _hud.MenuRequested += BackToMenu;
+            _summary.Closed += Session.CloseSummary;
+            if (Music != null) Music.Enter(Session, Audio.MusicPlace.Park);
+        }
+
+        private void OnEnable()
+        {
+            _controls.FindActionMap("Jugador", true).Enable();
+            _coins = Session.Wallet.Coins;
+            Session.Wallet.CoinsChanged += OnCoinsChanged;
+        }
+
+        private void OnDisable()
+        {
+            _controls.Disable();
+            Session.Wallet.CoinsChanged -= OnCoinsChanged;
+        }
+
+        private void Update()
+        {
+            // Mientras alguien habla, el día espera.
+            if (_gate.IsTalking) return;
+            Session.Tick(Time.deltaTime * TimeScale);
+            if (_interact.WasPressedThisFrame()) Interact();
+            // Escape o Start: la acción Pausa es del mapa Jugador, que se apaga en el modo edición (ahí Escape sale de editar).
+            if (_pause.WasPressedThisFrame()) BackToMenu();
+            // El recuento se abre al despertar y se cierra con su botón o con E.
+            if (!_hud.IsBound || Session.SummaryOpen == _summary.IsOpen) return;
+            if (Session.SummaryOpen) _summary.Show(SummaryModel.From(Session.LastDay, Session));
+            else _summary.Hide();
+            _hud.SetVisible(!Session.SummaryOpen);
+        }
+
+        /// Un aviso arriba por unos segundos.
+        public void ShowNotice(string text) => _hud.ShowNotice(text);
+
+        /// Muestra u oculta el HUD de a pie (el modo edición tiene su propio panel).
+        public void SetHudVisible(bool visible)
+        {
+            if (_hud.IsBound) _hud.SetVisible(visible);
+        }
+
+        // Suena la moneda cuando entra plata (no cuando se gasta).
+        private void OnCoinsChanged(int coins)
+        {
+            if (coins > _coins && _sounds != null) _sounds.Play(Audio.Sfx.Coin);
+            _coins = coins;
+        }
+
+        /// Cuida al animal y muestra su reacción: comida da un corazón, juego una nota y agua una gota. Al enfermo lo lleva a la clínica.
+        public CareKind CareFor(AnimalState animal)
+        {
+            var kind = Session.Care.Give(animal, _careAmount);
+            var view = _animals.ViewOf(animal);
+            if (kind == CareKind.NeedsClinic && Session.Care.ToClinic(animal)) _hud.ShowNotice(Texts.Get("aviso_clinica"));
+            else if (view != null && kind == CareKind.Food) view.React("corazon", true);
+            else if (view != null && kind == CareKind.Play) view.React("nota", false);
+            else if (view != null && kind == CareKind.Water) view.React("gota", false);
+            LastCare = $"{animal.name}: {kind}";
+            return kind;
+        }
+
+        /// Duerme hasta la mañana desde las 20:00 (decisiones.md, 17); antes, la cama se niega.
+        public SleepResult Sleep()
+        {
+            var result = Session.TrySleep();
+            if (result == SleepResult.TooEarly) _hud.ShowTooEarly();
+            if (result == SleepResult.Slept && GameRoot.Instance != null && !GameRoot.Instance.Save()) _hud.ShowNotice(Texts.Get("aviso_no_guardo"));
+            LastCare = $"Cama: {result}";
+            return result;
+        }
+
+        /// Guarda y vuelve al menú; si no se pudo guardar, avisa y se queda. Sin Boot (escena de prueba) no hace nada.
+        public void BackToMenu()
+        {
+            if (GameRoot.Instance != null && !Session.SummaryOpen && !GameRoot.Instance.BackToMenu()) _hud.ShowNotice(Texts.Get("aviso_no_guardo"));
+        }
+
+        private void Interact()
+        {
+            if (Session.SummaryOpen)
+            {
+                Session.CloseSummary();
+                return;
+            }
+
+            Vector2 player = _player.position;
+            var animal = _animals.Nearest(player, _interactDistance);
+            var enclosureId = Session.Grid.EnclosureAt(player);
+            var action = SanctuaryActions.Choose(_interactDistance, Vector2.Distance(player, _bed.position), Vector2.Distance(player, _berryBush.position),
+                animal != null ? 0f : float.PositiveInfinity, enclosureId, _gate.DistanceToBox(player), _gate.DistanceToSign(player));
+            switch (action)
+            {
+                case SanctuaryAction.Sleep: Sleep(); break;
+                case SanctuaryAction.Gather:
+                    LastCare = Session.Forage.Forest.Gather(Inventory.Forage.Berry, Session.Forage.Backpack) ? "Baya" : "No quedan bayas hasta mañana";
+                    break;
+                case SanctuaryAction.Care: CareFor(animal); break;
+                case SanctuaryAction.Shovel: LastCare = Session.Cleaning.Shovel(enclosureId) ? "Pala" : "No hay nada que limpiar"; break;
+                case SanctuaryAction.Box: _gate.House(); break;
+                case SanctuaryAction.Forest: _gate.Leave(); break;
+            }
+        }
+    }
+}

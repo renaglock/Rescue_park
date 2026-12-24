@@ -102,7 +102,7 @@ namespace RescueRanch.Playtest
             (string species, int x, int y, int adults, bool baby) enclosure, Random random)
         {
             var species = content.Species(enclosure.species);
-            var item = content.Item(EnclosureKit.EnclosureItem(species.MinEnclosure));
+            var item = content.Item(EnclosureRules.SmallestItem(species.MinEnclosure));
             var enclosureId = Put(data, content, taken, item.Id, enclosure.x, enclosure.y);
             foreach (var (id, cell) in EnclosureKit.For(species, item)) Put(data, content, taken, id, enclosure.x + cell.x, enclosure.y + cell.y);
             for (var i = 0; i < enclosure.adults + (enclosure.baby ? 1 : 0); i++)

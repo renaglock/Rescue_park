@@ -28,7 +28,7 @@ namespace RescueRanch.EditorTools
             BuildBoot();
             BuildMenu();
             BuildPrologue();
-            TestSceneBuilder.BuildScene(SanctuaryPath, false);
+            SanctuarySceneBuilder.BuildScene(SanctuaryPath);
             ForestSceneBuilder.Build();
             EditorBuildSettings.scenes = new[] { BootPath, MenuPath, ProloguePath, SanctuaryPath, ForestSceneBuilder.ScenePath }.Select(p => new EditorBuildSettingsScene(p, true)).ToArray();
             AssetDatabase.SaveAssets();
@@ -49,7 +49,7 @@ namespace RescueRanch.EditorTools
             so.FindProperty("_mixer").objectReferenceValue = SoundGenerator.Mixer();
             // El que escucha va aquí y no en las cámaras: así no se corta el sonido entre una escena y otra.
             go.AddComponent<AudioListener>();
-            so.FindProperty("_music").objectReferenceValue = TestSceneBuilder.Music(go);
+            so.FindProperty("_music").objectReferenceValue = SceneParts.Music(go);
             // El fundido va encima de todas las pantallas.
             var document = go.AddComponent<UIDocument>();
             document.panelSettings = panel;
@@ -67,11 +67,11 @@ namespace RescueRanch.EditorTools
             var ui = new GameObject("UI");
             var menuDocument = UiBuilder.Document(ui.transform, panel, "Menu.uxml", 0);
             var optionsDocument = UiBuilder.Document(ui.transform, panel, "Opciones.uxml", 10);
-            UiBuilder.Layout(ui, panel, TestSceneBuilder.Sounds(), menuDocument, optionsDocument);
+            UiBuilder.Layout(ui, panel, SceneParts.Sounds(), menuDocument, optionsDocument);
             var controller = ui.AddComponent<MainMenuController>();
-            TestSceneBuilder.Set(controller, "_mixer", SoundGenerator.Mixer());
-            TestSceneBuilder.Set(controller, "_menu", menuDocument.gameObject.AddComponent<MenuView>());
-            TestSceneBuilder.Set(controller, "_options", optionsDocument.gameObject.AddComponent<OptionsView>());
+            SceneParts.Set(controller, "_mixer", SoundGenerator.Mixer());
+            SceneParts.Set(controller, "_menu", menuDocument.gameObject.AddComponent<MenuView>());
+            SceneParts.Set(controller, "_options", optionsDocument.gameObject.AddComponent<OptionsView>());
             EditorSceneManager.SaveScene(scene, MenuPath);
         }
 
@@ -84,18 +84,18 @@ namespace RescueRanch.EditorTools
             var camera = SceneParts.PixelCamera(Vector3.zero);
             camera.backgroundColor = Color.black;
             var view = new GameObject("Imágenes").AddComponent<StoryView>();
-            TestSceneBuilder.Set(view, "_art", TestSceneBuilder.LoadArt());
-            TestSceneBuilder.Set(view, "_camera", camera.transform);
+            SceneParts.Set(view, "_art", SceneParts.LoadArt());
+            SceneParts.Set(view, "_camera", camera.transform);
             var ui = new GameObject("UI");
             var document = UiBuilder.Document(ui.transform, panel, "Historia.uxml", 0);
-            UiBuilder.Layout(ui, panel, TestSceneBuilder.Sounds(), document);
+            UiBuilder.Layout(ui, panel, SceneParts.Sounds(), document);
             var controller = new GameObject("Prólogo").AddComponent<PrologueController>();
-            TestSceneBuilder.Set(controller, "_story", StoryAssetCreator.Prologue());
-            TestSceneBuilder.Set(controller, "_view", view);
-            TestSceneBuilder.Set(controller, "_dialog", document.gameObject.AddComponent<StoryDialogView>());
-            TestSceneBuilder.Set(controller, "_controls", AssetDatabase.LoadAssetAtPath<InputActionAsset>(TestSceneBuilder.ControlsPath));
-            TestSceneBuilder.Set(controller, "_ambience", Source(controller.gameObject, "Ambiente"));
-            TestSceneBuilder.Set(controller, "_effects", Source(controller.gameObject, "Efectos"));
+            SceneParts.Set(controller, "_story", StoryAssetCreator.Prologue());
+            SceneParts.Set(controller, "_view", view);
+            SceneParts.Set(controller, "_dialog", document.gameObject.AddComponent<StoryDialogView>());
+            SceneParts.Set(controller, "_controls", AssetDatabase.LoadAssetAtPath<InputActionAsset>(SceneParts.ControlsPath));
+            SceneParts.Set(controller, "_ambience", Source(controller.gameObject, "Ambiente"));
+            SceneParts.Set(controller, "_effects", Source(controller.gameObject, "Efectos"));
             EditorSceneManager.SaveScene(scene, ProloguePath);
         }
 

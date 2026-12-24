@@ -1,16 +1,15 @@
 using RescueRanch.Animals;
-using RescueRanch.Game;
 using RescueRanch.UI;
 using RescueRanch.View;
 using UnityEngine;
 
-namespace RescueRanch.Playtest
+namespace RescueRanch.Game
 {
     /// La salida del parque al bosque: el letrero del sendero, Rosa esperando cuando hay una misión, y la caja de transporte con
     /// el animal que todavía no tiene recinto.
     public sealed class ForestGate : MonoBehaviour
     {
-        [SerializeField] private TestSceneController _scene;
+        [SerializeField] private SanctuaryController _scene;
         [SerializeField] private EditModeController _editMode;
         [SerializeField] private DialogPlayer _dialog;
         [SerializeField] private ArtLibrary _art;
@@ -45,7 +44,7 @@ namespace RescueRanch.Playtest
             ShowBox();
             _rosa.gameObject.SetActive(IsRosaWaiting());
             var root = GameRoot.Instance;
-            if (Muted || IsTalking || _scene.SummaryOpen || _editMode.IsEditing || (root != null && root.IsLoading)) return;
+            if (Muted || IsTalking || _scene.Session.SummaryOpen || _editMode.IsEditing || (root != null && root.IsLoading)) return;
             // Al volver con alguien, se va derecho a su recinto si ya tiene uno.
             if (!_arrived)
             {
@@ -61,22 +60,21 @@ namespace RescueRanch.Playtest
             if (mission != null) _dialog.Play(mission.LetterStory, mission.AnimalName);
         }
 
-        /// Con E junto a la caja o al letrero. Devuelve si había algo que hacer ahí.
-        public bool TryInteract(Vector2 player, float distance)
-        {
-            if (Rescues.Boxed != null && Vector2.Distance(player, _box.position) <= distance)
-            {
-                House();
-                return true;
-            }
+        /// A qué distancia está la caja de transporte; infinito si no espera nadie en ella.
+        public float DistanceToBox(Vector2 player) => Rescues.Boxed == null ? float.PositiveInfinity : Vector2.Distance(player, _box.position);
 
-            if (Vector2.Distance(player, _sign.position) > distance) return false;
+        /// A qué distancia está el letrero del sendero.
+        public float DistanceToSign(Vector2 player) => Vector2.Distance(player, _sign.position);
+
+        /// Sale al bosque.
+        public void Leave()
+        {
             if (GameRoot.Instance != null) GameRoot.Instance.EnterForest();
             else _scene.ShowNotice("Escena de prueba: para ver el bosque, abre Bosque.unity o juega desde Boot.unity");
-            return true;
         }
 
-        private void House()
+        /// Lleva al animal de la caja a su recinto, o dice cuál falta.
+        public void House()
         {
             var animal = Rescues.Boxed;
             if (Rescues.House(out var finished))
@@ -86,7 +84,7 @@ namespace RescueRanch.Playtest
                 return;
             }
 
-            var enclosure = EnclosureKit.EnclosureItem(_scene.Session.Content.Species(animal.speciesId).MinEnclosure);
+            var enclosure = EnclosureRules.SmallestItem(_scene.Session.Content.Species(animal.speciesId).MinEnclosure);
             _scene.ShowNotice(Texts.Get("caja_sin_recinto", animal.name, Texts.Get("objeto_" + enclosure)));
         }
 
@@ -101,7 +99,7 @@ namespace RescueRanch.Playtest
 
         private bool IsRosaWaiting()
         {
-            var missions = _scene.Missions.Missions;
+            var missions = _scene.Session.Missions.Missions;
             for (var i = 0; i < missions.Count; i++)
                 if (missions[i].Zone == Zone.Forest && Rescues.IsWaiting(missions[i])) return true;
             return false;

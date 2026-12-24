@@ -210,12 +210,12 @@ namespace RescueRanch.Tests
             var session = NewGame();
             var copito = session.Animals[0];
             copito.food = 10f;
-            Assert.AreEqual(CareKind.Food, session.Care(copito, 40f));
+            Assert.AreEqual(CareKind.Food, session.Care.Give(copito, 40f));
             Assert.AreEqual(50f, copito.food, 0.001f);
             copito.water = 5f;
-            Assert.AreEqual(CareKind.Water, session.Care(copito, 40f));
+            Assert.AreEqual(CareKind.Water, session.Care.Give(copito, 40f));
             copito.isSick = true;
-            Assert.AreEqual(CareKind.NeedsClinic, session.Care(copito, 40f));
+            Assert.AreEqual(CareKind.NeedsClinic, session.Care.Give(copito, 40f));
         }
 
         [Test]

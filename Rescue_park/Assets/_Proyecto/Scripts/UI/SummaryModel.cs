@@ -63,7 +63,7 @@ namespace RescueRanch.UI
             if (!day.RationsPaid) model.Expenses.Add(new SummaryRow("gasto_basica", 0));
             else if (day.RationCost > 0) model.Expenses.Add(new SummaryRow("gasto_raciones", -day.RationCost));
 
-            foreach (var animal in session.Animals) model.Moods[MoodIndex(session.MoodOf(animal))]++;
+            foreach (var animal in session.Animals) model.Moods[MoodIndex(session.Care.MoodOf(animal))]++;
             if (day.LeveledUp) model.Events.Add(("evento_subio", day.Level));
             if (day.Births.Count > 0) model.Events.Add(("evento_crias", day.Births.Count));
             if (day.Conceptions > 0) model.Events.Add(("evento_preneces", day.Conceptions));
