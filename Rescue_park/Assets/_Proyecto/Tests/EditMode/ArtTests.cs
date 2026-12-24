@@ -18,10 +18,10 @@ namespace RescueRanch.Tests
         {
             ["personajes"] = new[] { (16, 24) },
             ["animales"] = new[] { (16, 16), (32, 32) },
-            ["tiles"] = new[] { (16, 16), (16, 32) },
+            ["tiles"] = new[] { (16, 16), (16, 32), (512, 512) },
             // Los edificios miden su huella (48×48 y 64×64) y lo que es más alto que ella crece hacia arriba.
-            ["objetos"] = new[] { (16, 16), (16, 24), (16, 32), (32, 16), (32, 24), (32, 32), (32, 48), (48, 48), (64, 48), (64, 64), (96, 72) },
-            ["efectos"] = new[] { (16, 16), (8, 8), (16, 8), (32, 8), (48, 8), (80, 8), (48, 17), (64, 17), (48, 35), (64, 51), (80, 67) },
+            ["objetos"] = new[] { (16, 16), (16, 24), (16, 32), (32, 16), (32, 24), (32, 32), (32, 48), (48, 32), (48, 48), (64, 48), (64, 64), (96, 72) },
+            ["efectos"] = new[] { (16, 16), (8, 8), (16, 8), (32, 8), (48, 8), (64, 8), (80, 8), (48, 17), (64, 17), (48, 35), (64, 51), (80, 67) },
             ["iconos"] = new[] { (16, 16) },
             // Las capas del prólogo: los fondos cubren la imagen de 320×180 con margen para pantallas alargadas y para el paneo.
             ["prologo"] = new[] { (480, 320), (136, 64), (96, 160), (74, 86), (64, 64), (56, 28), (56, 32), (40, 72), (32, 20) }
@@ -143,7 +143,7 @@ namespace RescueRanch.Tests
         public void ContactSheet_HasTheSheetAtEightTimesAndTwoCopiesAtRealSize()
         {
             var sheet = _sheets.First(s => s.Name == "animales/copito");
-            var grass = _sheets.First(s => s.Name == "tiles/suelo").Frame(0);
+            var grass = _sheets.First(s => s.Name == "tiles/pasto").Frame(0);
             var contact = ContactSheet.Build(sheet, _palette, grass, _sheets.First(s => s.Name == "tiles/camino_centro").Frame(0));
             try
             {
@@ -186,6 +186,54 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void Snow_CoversTheTopWithoutChangingTheShape()
+        {
+            var palette = "x10A".ToDictionary(c => c, _ => (Color32)Color.white);
+            string Sheet(string pivot) => $"# hoja: prueba\n# cuadro: 2x8\n# columnas: 1\n# pivote: {pivot}\n# cuadros: a\nx.\nx.\nxx\nxx\nxx\nxx\nxx\nxx";
+            var snowy = PixelSheet.Parse(Sheet("abajo"), palette).WithSnow("nevada", 2);
+            Assert.AreEqual("nevada", snowy.Name);
+            // La punta y los costados llevan la sombra fría, para que se vea sobre el suelo nevado.
+            Assert.AreEqual("11xx", $"{snowy.At(0, 0)}{snowy.At(0, 1)}{snowy.At(0, 2)}{snowy.At(1, 7)}");
+            Assert.AreEqual(PixelSheet.Transparent, snowy.At(1, 0));
+            // Un tile que sigue en la casilla de arriba no junta nieve en esa columna.
+            var tile = PixelSheet.Parse(Sheet("centro"), palette).WithSnow("tile", 2);
+            Assert.AreEqual("x1", $"{tile.At(0, 0)}{tile.At(1, 2)}");
+        }
+
+        [Test]
+        public void Snow_CoversTheRoofAroundTheChimney()
+        {
+            var palette = "x10A".ToDictionary(c => c, _ => (Color32)Color.white);
+            var rows = Enumerable.Range(0, 24).Select(y => y < 6 ? "......xx......" : "xxxxxxxxxxxxxx");
+            var sheet = PixelSheet.Parse("# hoja: casa\n# cuadro: 14x24\n# columnas: 1\n# pivote: abajo\n# cuadros: a\n" + string.Join("\n", rows), palette).WithSnow("nevada", 6);
+            Assert.AreNotEqual('x', sheet.At(6, 0), "Arriba de la chimenea hay nieve");
+            Assert.AreEqual('x', sheet.At(6, 4), "Pero no la tapa entera");
+            Assert.AreNotEqual('x', sheet.At(6, 7), "Y el techo de atrás también está nevado");
+            Assert.AreNotEqual('x', sheet.At(2, 7));
+        }
+
+        [Test]
+        public void Winter_CoversThePark()
+        {
+            // La nieve es blanco azulado con sombras frías, no gris: el pasto de invierno usa solo su rampa.
+            var winter = _sheets.First(s => s.Name == "tiles/pasto_invierno").Frame(0).Cast<char>().Distinct();
+            CollectionAssert.AreEquivalent(new[] { '1', '0', 'A' }, winter);
+            foreach (var sheet in new[] { "objetos/tienda", "objetos/clinica", "objetos/arbol", "objetos/cabana", "objetos/reja_vieja", "tiles/cerca" })
+                Assert.IsTrue(_sheets.Any(s => s.Name == sheet + "_invierno"), sheet);
+        }
+
+        [Test]
+        public void Grass_RepeatsWithoutASeam()
+        {
+            // El borde de la derecha sigue en el de la izquierda: ahí no cambian más píxeles que entre dos columnas del medio.
+            var grass = _sheets.First(s => s.Name == "tiles/pasto").Frame(0);
+            var size = grass.GetLength(0);
+            int Changes(int a, int b, bool rows) => Enumerable.Range(0, size).Count(i => rows ? grass[i, a] != grass[i, b] : grass[a, i] != grass[b, i]);
+            foreach (var rows in new[] { false, true })
+                Assert.LessOrEqual(Changes(size - 1, 0, rows), Enumerable.Range(0, size - 1).Max(i => Changes(i, i + 1, rows)));
+        }
+
+        [Test]
         public void Species_AreAsTallAsTheGuideSays()
         {
             // docs/arte.md, "Escala": la persona mide 16 px.
@@ -209,8 +257,8 @@ namespace RescueRanch.Tests
                 Assert.AreEqual((Vector2)sheet.DrawnSize() / 16f, library.DrawnSize(sheet.Name), sheet.Name);
             }
 
-            Assert.AreEqual("tiles/suelo_otono", library.ForSeason("tiles/suelo", Core.Season.Autumn));
-            Assert.AreEqual("tiles/suelo", library.ForSeason("tiles/suelo", Core.Season.Spring));
+            Assert.AreEqual("tiles/pasto_otono", library.ForSeason("tiles/pasto", Core.Season.Autumn));
+            Assert.AreEqual("tiles/pasto", library.ForSeason("tiles/pasto", Core.Season.Spring));
             Assert.AreEqual(4, library.Sequence("personajes/jugador", "abajo_camina").Length);
         }
 

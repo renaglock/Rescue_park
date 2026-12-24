@@ -49,7 +49,11 @@ namespace RescueRanch.Game
             ConnectSystems();
             Rescues = new FieldRescues(this, loaded.RescueDay, loaded.Rescues);
             OnParkChanged(null);
-            if (loaded.OpenedDay == Clock.Day || IsOpenHour(Clock.Hour)) OpenToday(loaded.OpenedDay == Clock.Day ? loaded.OpenedVisitors : (int?)null);
+            if (loaded.OpenedDay == Clock.Day) OpenToday(loaded.OpenedVisitors);
+            else TryOpen();
+            // Los que ya entraron hoy, para que el primer día siga donde iba.
+            Crowd.Advance(HourNow, 0f);
+            FirstDay = new FirstDay(this);
         }
 
         private void LoadProgress(LoadedGame loaded)
@@ -98,6 +102,8 @@ namespace RescueRanch.Game
         public MissionSystem Missions { get; }
         /// Los animales que esperan ayuda en el bosque y la selva, y el que va en la caja de transporte.
         public FieldRescues Rescues { get; }
+        /// La guía de Rosa.
+        public FirstDay FirstDay { get; }
         public NeighborSystem Neighbors { get; }
         public EmployeeSystem Employees { get; }
         public DayCycle Days { get; }
@@ -178,6 +184,7 @@ namespace RescueRanch.Game
             if (outcome != RescueOutcome.Skipped && !_animals.Contains(animal)) _animals.Add(animal);
             Missions.Refresh(Level.Level, JungleAnimals);
             UpdateToday();
+            if (Days.OpenedDay != Clock.Day) OpenLate();
             AnimalsChanged?.Invoke();
             return outcome;
         }
@@ -202,7 +209,7 @@ namespace RescueRanch.Game
 
         private void OnHourChanged(int hour)
         {
-            if (hour == (int)Content.Economy.openHour) OpenToday();
+            if (hour == (int)Content.Economy.openHour) TryOpen();
             if (hour == (int)Content.Economy.sleepFromHour) SleepTimeArrived?.Invoke();
             UpdateToday();
         }
@@ -218,11 +225,26 @@ namespace RescueRanch.Game
 
         private void OnMissionCompleted(MissionData mission) => MissionRewards.Apply(mission, Wallet, Level);
 
+        // El parque abre a su hora, o cuando llega el primer animal: sin ninguno no hay nada que ver.
+        private void TryOpen()
+        {
+            if (IsOpenHour(Clock.Hour) && _animals.Any(a => a.enclosureId != 0)) OpenToday();
+        }
+
+        // Llega un animal con el parque todavía cerrado. Si es el primero y ya pasó la hora de cierre, hoy no vino nadie.
+        private void OpenLate()
+        {
+            if (Clock.Hour >= Content.Economy.closeHour && _animals.Count(a => a.enclosureId != 0) == 1) Days.ResumeDay(Clock.Day, Clock.Season, 0, 0);
+            else TryOpen();
+        }
+
+        private float HourNow => (float)(Clock.SecondsIntoDay / GameClock.SecondsPerHour);
+
         // Al abrir se fija cuántos vienen hoy; savedVisitors retoma una partida abierta hoy, aunque se cargue después del cierre.
         private void OpenToday(int? savedVisitors = null)
         {
             Today = savedVisitors is int saved ? Days.ResumeDay(Clock.Day, Clock.Season, 0, saved) : Days.OpenDay(Clock.Day, Clock.Season, 0);
-            Crowd.StartDay(Today.Visitors, new Random(Clock.Day));
+            Crowd.StartDay(Today.Visitors, new Random(Clock.Day), savedVisitors == null ? HourNow : 0f);
         }
 
         // A medianoche se cierra el día que terminó, durmiendo o despierto, sin castigo (decisiones.md, 17).
@@ -241,7 +263,7 @@ namespace RescueRanch.Game
         private void OnAdvanced(float days)
         {
             Care.Advance(Clock.Season, days);
-            Crowd.Advance((float)(Clock.SecondsIntoDay / GameClock.SecondsPerHour), days * 24f);
+            Crowd.Advance(HourNow, days * 24f);
         }
     }
 }

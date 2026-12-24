@@ -1215,14 +1215,6 @@ MonoBehaviour:
     m_Key: mision_1_home_3
     m_Metadata:
       m_Items: []
-  - m_Id: 1122950341861445
-    m_Key: mision_1_home_4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1122950341861446
-    m_Key: mision_1_home_5
-    m_Metadata:
-      m_Items: []
   - m_Id: 1122950341861447
     m_Key: mision_2_letter_1
     m_Metadata:
@@ -1721,6 +1713,114 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1154267754405888
     m_Key: edad_cria_manana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426342793216
+    m_Key: persona_visitante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930560
+    m_Key: mision_1_letter_7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930561
+    m_Key: mision_1_letter_8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930562
+    m_Key: mision_1_cared_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930563
+    m_Key: mision_1_visitors_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930564
+    m_Key: mision_1_visitors_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930565
+    m_Key: mision_1_visitors_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319168
+    m_Key: mision_1_visitors_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319169
+    m_Key: mision_1_night_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319170
+    m_Key: mision_1_night_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319171
+    m_Key: parque_Rosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319172
+    m_Key: parque_OldGate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319173
+    m_Key: reja_vieja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319174
+    m_Key: guia_titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319175
+    m_Key: guia_Rescue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319176
+    m_Key: guia_Return
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319177
+    m_Key: guia_Care_Sick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319178
+    m_Key: guia_Care_Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319179
+    m_Key: guia_Care_Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319180
+    m_Key: guia_Care_Clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319181
+    m_Key: guia_Care_Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319182
+    m_Key: guia_Visitors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319183
+    m_Key: guia_Build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319184
+    m_Key: guia_Free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319185
+    m_Key: guia_Sleep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319186
+    m_Key: guia_campo_Rescue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319187
+    m_Key: guia_campo_Return
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -7,26 +7,31 @@ using UnityEngine.Tilemaps;
 
 namespace RescueRanch.View
 {
-    /// El suelo del parque en un Tilemap: pasto con variaciones, suelo gastado en los recintos, camino y agua con autotile, y
-    /// el agua animada. Se vuelve a pintar cuando cambia el parque, el nivel o la estación; solo escucha eventos.
+    /// El suelo del parque: el pasto abajo (GrassCarpet) y, en un Tilemap, el suelo gastado de los recintos, el camino y el agua con
+    /// autotile, y el agua animada. Se vuelve a pintar cuando cambia el parque, el nivel o la estación; solo escucha eventos.
     public class ParkGroundView : MonoBehaviour
     {
         [SerializeField] private ArtLibrary _art;
         [Tooltip("Segundos por cuadro del agua (3 cuadros)")]
         [SerializeField] private float _waterFrameSeconds = 0.35f;
-        [Tooltip("1 de cada N casillas de pasto lleva flores")]
-        [SerializeField] private int _flowerEvery = 9;
         [Tooltip("Casillas de pasto y bosque alrededor de la grilla: la cámara nunca ve el borde del mundo")]
         [SerializeField] private int _margin = 14;
 
         /// El borde de pasto y bosque alrededor de la grilla.
         public int Margin => _margin;
 
+        private const string Worn = "tiles/gastado";
+        // El sendero que cruza el patio, desde el camino de la entrada hasta la puerta de donde duerme el jugador.
+        private const int YardPathEnd = 10;
+        // La tierra gastada que pasa por debajo de la reja vieja: por ahí iba el camino de la reserva.
+        private static readonly RectInt OldTrail = new RectInt(5, 1 - ParkGrid.YardDepth, 2, ParkGrid.YardDepth - 1);
+
         private readonly Dictionary<Sprite, Tile> _tiles = new Dictionary<Sprite, Tile>();
         private readonly List<(Vector3Int cell, int index, int variant)> _water = new List<(Vector3Int, int, int)>();
         private SanctuarySession _session;
         private bool _subscribed;
         private Tilemap _tilemap;
+        private GrassCarpet _grass;
         private Season _season;
         // Las hojas de los 3 cuadros del agua, armadas una vez.
         private static readonly string[] WaterSheets = { "tiles/agua_0", "tiles/agua_1", "tiles/agua_2" };
@@ -45,6 +50,7 @@ namespace RescueRanch.View
             {
                 var grid = new GameObject("Suelo").AddComponent<Grid>();
                 grid.transform.SetParent(transform, false);
+                _grass = grid.gameObject.AddComponent<GrassCarpet>();
                 var map = new GameObject("Tilemap");
                 map.transform.SetParent(grid.transform, false);
                 _tilemap = map.AddComponent<Tilemap>();
@@ -132,12 +138,13 @@ namespace RescueRanch.View
             _season = _session.Clock.Season;
             _water.Clear();
             if (_season == Season.Winter) _waterFrame = 0;
-            var ground = _art.ForSeason("tiles/suelo", _season);
-            var cells = new Vector3Int[(grid.Width + 2 * _margin) * (grid.Height + 2 * _margin)];
+            var area = new RectInt(-_margin, -_margin, grid.Width + 2 * _margin, grid.Height + 2 * _margin);
+            _grass.Lay(_art.Get(_art.ForSeason("tiles/pasto", _season), "pasto"), area);
+            var cells = new Vector3Int[area.width * area.height];
             var tiles = new TileBase[cells.Length];
             var i = 0;
-            for (var x = -_margin; x < grid.Width + _margin; x++)
-                for (var y = -_margin; y < grid.Height + _margin; y++, i++)
+            for (var x = area.xMin; x < area.xMax; x++)
+                for (var y = area.yMin; y < area.yMax; y++, i++)
                 {
                     cells[i] = new Vector3Int(x, y, 0);
                     var hash = Hash(x, y);
@@ -148,7 +155,7 @@ namespace RescueRanch.View
                         var mask = BlobTiles.Mask((nx, ny) => IsPath(grid, nx, ny) || IsBridge(grid, nx, ny), x, y);
                         var (edges, centers) = _art.PathSheets(inside ? grid.GetPlacement(cell.PlacementId)?.Item.Id : null);
                         tiles[i] = mask == BlobTiles.Full && hash % 3 == 0
-                            ? TileFor(_art.At(centers, hash / 3 % _art.Count(centers)))
+                            ? TileFor(_art.At(_art.ForSeason(centers, _season), hash / 3 % _art.Count(centers)))
                             : TileFor(_art.At(_art.ForSeason(edges, _season), BlobTiles.Index(mask)));
                     }
                     else if (inside && cell.Content == CellContent.Water)
@@ -158,22 +165,28 @@ namespace RescueRanch.View
                         _water.Add((cells[i], BlobTiles.Index(mask), variant));
                         tiles[i] = WaterTile(BlobTiles.Index(mask), variant);
                     }
-                    else if (inside && cell.EnclosureId != 0) tiles[i] = TileFor(_art.Get(ground, "pasto_gastado"));
-                    else if (hash % _flowerEvery == 0) tiles[i] = TileFor(_art.Get(ground, $"pasto_flores{hash / _flowerEvery % 2}"));
-                    else tiles[i] = TileFor(_art.Get(ground, $"pasto{hash % 4}"));
+                    else if (OldTrail.Contains(new Vector2Int(x, y))) tiles[i] = TileFor(_art.At(Worn, _art.Count(Worn) - 1 - Pick(hash, 2)));
+                    else if (inside && cell.EnclosureId != 0) tiles[i] = TileFor(_art.At(Worn, Pick(hash, _art.Count(Worn))));
                 }
 
             _tilemap.ClearAllTiles();
             _tilemap.SetTiles(cells, tiles);
         }
 
-        /// Un número estable por casilla, para variar el pasto sin que cambie al volver a pintar.
+        /// Un número estable por casilla, para variar el dibujo sin que cambie al volver a pintar.
         public static int Hash(int x, int y) => ((x * 73856093) ^ (y * 19349663)) & 0x7fffffff;
 
-        /// Si la casilla se dibuja como camino: los de la grilla y el que llega a la entrada desde afuera. El puente no: lo dibuja
-        /// ParkObjectsView, con el agua debajo.
-        public static bool IsPath(ParkGrid grid, int x, int y) =>
-            grid.IsInside(x, y) ? grid.GetCell(x, y).Content == CellContent.Path : x == grid.Entrance.x && y < grid.Entrance.y;
+        // Los bits bajos del hash se repiten cada pocas casillas: se usan los del medio, para que no se vea un patrón.
+        private static int Pick(int hash, int count) => (hash >> 8) % count;
+
+        /// Si la casilla se dibuja como camino: los de la grilla, el que llega a la entrada desde afuera y el sendero del patio. El
+        /// puente no: lo dibuja ParkObjectsView, con el agua debajo.
+        public static bool IsPath(ParkGrid grid, int x, int y)
+        {
+            if (grid.IsInside(x, y)) return grid.GetCell(x, y).Content == CellContent.Path;
+            return (x == grid.Entrance.x && y < grid.Entrance.y) || (y == -ParkGrid.YardDepth && x > grid.Entrance.x && x <= YardPathEnd) ||
+                   (x == YardPathEnd && y == 1 - ParkGrid.YardDepth);
+        }
 
         private static bool IsBridge(ParkGrid grid, int x, int y) => grid.IsInside(x, y) && grid.GetCell(x, y).BridgeId != 0;
 

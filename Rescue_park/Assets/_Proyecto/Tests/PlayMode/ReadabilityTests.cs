@@ -62,7 +62,15 @@ namespace RescueRanch.Tests
                         yield return Check($"HUD {size.name}, nivel {level}", "monedas");
                     }
 
-                    foreach (var key in Keys("aviso_", "cama_", "caja_", "rescate_encontrar_", "rescate_soltar_"))
+                    foreach (var key in Keys("guia_").Where(k => k != "guia_titulo"))
+                    {
+                        hud.SetGoal(string.Format(_texts[key], LongAnimalName));
+                        yield return Check($"Objetivo {size.name}, {key}", "objetivo-texto");
+                    }
+
+                    hud.SetGoal("");
+
+                    foreach (var key in Keys("aviso_", "cama_", "caja_", "reja_", "rescate_encontrar_", "rescate_soltar_"))
                     {
                         var text = Filled(key);
                         // Al soltarlo, el aviso trae además su nombre.

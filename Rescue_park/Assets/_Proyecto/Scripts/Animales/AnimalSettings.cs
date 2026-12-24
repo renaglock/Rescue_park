@@ -31,6 +31,8 @@ namespace RescueRanch.Animals
         public float normalFrom = 40f;
         [Tooltip("Bajo esto una barra se pide con una burbuja (a balancear)")]
         public float needsHelpBelow = 50f;
+        [Tooltip("Con cuánta comida y agua llega un animal recién rescatado: viene con hambre")]
+        public float rescuedNeeds = 35f;
 
         [Header("Limpieza (a balancear)")]
         [Tooltip("Días de juego entre una hez y la siguiente; el ordenado tarda el doble (GDD)")]
@@ -92,6 +94,7 @@ namespace RescueRanch.Animals
             dirtyFromPoops = Math.Max(1, dirtyFromPoops);
             maxPoopsPerEnclosure = Math.Max(dirtyFromPoops, maxPoopsPerEnclosure);
             normalFrom = Math.Min(normalFrom, happyFrom);
+            rescuedNeeds = Math.Max(0f, Math.Min(100f, rescuedNeeds));
             needsHelpBelow = Math.Max(0f, Math.Min(100f, needsHelpBelow)); // sobre 100 pediría siempre, aun con todo lleno
             normalAttractivenessFactor = Math.Max(0f, Math.Min(1f, normalAttractivenessFactor));
         }

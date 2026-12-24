@@ -17,6 +17,21 @@ namespace RescueRanch.View
         [Tooltip("Cada cuántos segundos caminando suena un paso")]
         public float stepEvery = 0.3f;
 
+        [Tooltip("Cada cuántas casillas queda una huella en la nieve")]
+        public float footprintStride = 0.375f;
+        [Tooltip("Cuánto dura una huella")]
+        public float footprintSeconds = 9f;
+
+        [Header("Primer día")]
+        [Tooltip("Cuánto sube y baja la flecha que guía")]
+        public float arrowBob = 2f / 16f;
+        [Tooltip("Qué tan rápido se mueve la flecha")]
+        public float arrowSpeed = 6f;
+        [Tooltip("Casillas por segundo de Rosa al ir de un lugar a otro")]
+        public float rosaSpeed = 3f;
+        [Tooltip("Segundos entre una cosa que dice Rosa y la siguiente")]
+        public float rosaPause = 2.5f;
+
         [Header("Cámara")]
         [Tooltip("Qué tan rápido alcanza al jugador; 0 = pegada")]
         public float cameraSmooth = 0.12f;

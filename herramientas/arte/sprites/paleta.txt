@@ -1,6 +1,6 @@
 # Un carácter por color de la paleta; '.' es transparente.
-0 #2f5f4c
-1 #4b8549
+0 #dbe7f4
+1 #a9bddd
 2 #78a94b
 3 #a3c357
 4 #22443e

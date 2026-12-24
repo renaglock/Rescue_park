@@ -25,15 +25,29 @@ namespace RescueRanch.Tests
             return zone;
         }
 
-        [TestCase(1f, 1f, 1f, 5, 1f, 1f, SanctuaryAction.Sleep)]
-        [TestCase(Far, 1f, 1f, 5, 1f, 1f, SanctuaryAction.Gather)]
-        [TestCase(Far, Far, 1f, 5, 1f, 1f, SanctuaryAction.Care)]
-        [TestCase(Far, Far, Far, 5, 1f, 1f, SanctuaryAction.Shovel)]
-        [TestCase(Far, Far, Far, 0, 1f, 1f, SanctuaryAction.Box)]
-        [TestCase(Far, Far, Far, 0, Far, 1f, SanctuaryAction.Forest)]
-        [TestCase(Far, Far, Far, 0, Far, 1.6f, SanctuaryAction.None)]
-        public void Choose_PicksOneThingInOrder(float bed, float bush, float animal, int enclosure, float box, float sign, SanctuaryAction expected) =>
-            Assert.AreEqual(expected, SanctuaryActions.Choose(Reach, bed, bush, animal, enclosure, box, sign));
+        [Test]
+        public void Choose_PicksOneThingInOrder()
+        {
+            var near = new Surroundings { Bed = 1f, Bush = 1f, Animal = 1f, EnclosureId = 5, Box = 1f, Sign = 1f, Rosa = 1f, OldGate = 1.5f };
+            Assert.AreEqual(SanctuaryAction.Sleep, SanctuaryActions.Choose(Reach, near));
+            near.Bed = Far;
+            Assert.AreEqual(SanctuaryAction.Gather, SanctuaryActions.Choose(Reach, near));
+            near.Bush = Far;
+            Assert.AreEqual(SanctuaryAction.Care, SanctuaryActions.Choose(Reach, near));
+            near.Animal = Far;
+            Assert.AreEqual(SanctuaryAction.Shovel, SanctuaryActions.Choose(Reach, near));
+            near.EnclosureId = 0;
+            Assert.AreEqual(SanctuaryAction.Box, SanctuaryActions.Choose(Reach, near));
+            near.Box = Far;
+            Assert.AreEqual(SanctuaryAction.Forest, SanctuaryActions.Choose(Reach, near));
+            near.Sign = Far;
+            Assert.AreEqual(SanctuaryAction.Rosa, SanctuaryActions.Choose(Reach, near));
+            near.Rosa = Far;
+            Assert.AreEqual(SanctuaryAction.OldGate, SanctuaryActions.Choose(Reach, near));
+            near.OldGate = 1.6f;
+            Assert.AreEqual(SanctuaryAction.None, SanctuaryActions.Choose(Reach, near));
+            Assert.AreEqual(SanctuaryAction.None, SanctuaryActions.Choose(Reach, Surroundings.Empty));
+        }
 
         [Test]
         public void HoldTimer_CompletesOnceAndStartsOver()
@@ -120,7 +134,8 @@ namespace RescueRanch.Tests
         {
             var grid = new ParkGrid(20, 12);
             var pen = grid.Place(new ItemDefinition("RecintoPequeno", 150, 0f, 3, 3, ItemKind.Enclosure, capacity: 3), 5, 5, 0);
-            Assert.AreEqual(new Vector2(19.5f, 0.5f), grid.ClampToOpenLand(new Vector2(50f, -3f)));
+            Assert.AreEqual(new Vector2(19.5f, -3f), grid.ClampToOpenLand(new Vector2(50f, -3f)), "El patio se camina");
+            Assert.AreEqual(new Vector2(0.5f, 0.5f - ParkGrid.YardDepth), grid.ClampToOpenLand(new Vector2(-2f, -9f)));
             Assert.AreEqual(pen.Id, grid.EnclosureAt(new Vector2(6.5f, 6.5f)));
             Assert.AreEqual(0, grid.EnclosureAt(new Vector2(-1f, 0f)));
         }

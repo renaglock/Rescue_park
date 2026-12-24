@@ -31,16 +31,18 @@ namespace RescueRanch.EditorTools
             return story;
         }
 
-        // Quién dice cada globo de las misiones, en orden: r Rosa, c la carta de Rosa, a Ana, t Tito. Los textos son
+        // Quién dice cada globo de las misiones, en orden: r Rosa, c la carta de Rosa, a Ana, t Tito, v un visitante. Los textos son
         // mision_<número>_<momento>_<globo>.
         private static readonly Dictionary<string, string> MissionLines = new Dictionary<string, string>
         {
-            { "1_letter", "rrrrrr" }, { "1_find", "rr" }, { "1_free", "rrr" }, { "1_home", "rrrrr" },
+            { "1_letter", "rrrrrrrr" }, { "1_find", "rr" }, { "1_free", "rrr" }, { "1_home", "rrr" },
+            { "1_cared", "r" }, { "1_visitors", "vrrr" }, { "1_night", "rr" },
             { "2_letter", "c" }, { "2_find", "rr" }, { "2_free", "rrrr" }, { "2_home", "aaaa" },
             { "3_letter", "c" }, { "3_find", "r" }, { "3_free", "rrrrr" }, { "3_home", "ttttr" }
         };
 
-        /// La conversación de una misión en ese momento (letter, find, free o home); la crea si falta. null si no tiene.
+        /// La conversación de una misión en ese momento (letter, find, free, home o los del primer día: cared, visitors y night); la
+        /// crea si falta. null si no tiene.
         public static StoryData Mission(int number, string moment)
         {
             if (!MissionLines.TryGetValue($"{number}_{moment}", out var speakers)) return null;
@@ -62,6 +64,7 @@ namespace RescueRanch.EditorTools
             'c' => "persona_carta",
             'a' => "persona_ana",
             't' => "persona_tito",
+            'v' => "persona_visitante",
             _ => "persona_rosa"
         };
 

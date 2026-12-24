@@ -1,24 +1,31 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <!-- HUD del parque a pie (maquetas Main y Movil). Los textos con @ salen de la tabla UI de Localization. -->
     <ui:VisualElement name="raiz" class="pantalla" picking-mode="Ignore">
-        <ui:VisualElement name="tarjeta-dia" class="papel hud-dia" picking-mode="Ignore">
-            <ui:VisualElement class="fila" picking-mode="Ignore">
-                <ui:VisualElement name="icono-hora" class="icono" picking-mode="Ignore" />
-                <ui:Label name="dia" class="negrita grande" />
-                <ui:Label name="estacion" class="t-sec solo-pc" style="margin-left: 8px;" />
-                <ui:Label name="hora" class="grande" style="margin-left: auto;" />
-            </ui:VisualElement>
-            <ui:VisualElement class="separador solo-pc" picking-mode="Ignore" />
-            <ui:VisualElement class="fila entre solo-pc" picking-mode="Ignore">
-                <ui:Label name="nivel" class="negrita" style="flex-shrink: 1; font-size: 19px;" />
-                <ui:Label name="para-nivel" class="t-sec chica" style="margin-left: 8px; white-space: nowrap;" />
-            </ui:VisualElement>
-            <ui:VisualElement name="metas" class="solo-pc" picking-mode="Ignore" />
-            <ui:VisualElement class="fila solo-movil" style="margin-top: 6px;" picking-mode="Ignore">
-                <ui:Label name="nivel-corto" class="negrita chica" style="margin-right: 8px;" />
-                <ui:VisualElement class="barra" picking-mode="Ignore">
-                    <ui:VisualElement name="relleno-nivel" class="barra-relleno" picking-mode="Ignore" />
+        <ui:VisualElement class="hud-izquierda" picking-mode="Ignore">
+            <ui:VisualElement name="tarjeta-dia" class="papel" picking-mode="Ignore">
+                <ui:VisualElement class="fila" picking-mode="Ignore">
+                    <ui:VisualElement name="icono-hora" class="icono" picking-mode="Ignore" />
+                    <ui:Label name="dia" class="negrita grande" />
+                    <ui:Label name="estacion" class="t-sec solo-pc" style="margin-left: 8px;" />
+                    <ui:Label name="hora" class="grande" style="margin-left: auto;" />
                 </ui:VisualElement>
+                <ui:VisualElement class="separador solo-pc" picking-mode="Ignore" />
+                <ui:VisualElement class="fila entre solo-pc" picking-mode="Ignore">
+                    <ui:Label name="nivel" class="negrita" style="flex-shrink: 1; font-size: 19px;" />
+                    <ui:Label name="para-nivel" class="t-sec chica" style="margin-left: 8px; white-space: nowrap;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="metas" class="solo-pc" picking-mode="Ignore" />
+                <ui:VisualElement class="fila solo-movil" style="margin-top: 6px;" picking-mode="Ignore">
+                    <ui:Label name="nivel-corto" class="negrita chica" style="margin-right: 8px;" />
+                    <ui:VisualElement class="barra" picking-mode="Ignore">
+                        <ui:VisualElement name="relleno-nivel" class="barra-relleno" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <!-- El primer día, lo que toca hacer ahora. -->
+            <ui:VisualElement name="objetivo" class="papel objetivo oculto" picking-mode="Ignore">
+                <ui:Label text="@guia_titulo" class="t-sec chica solo-pc" />
+                <ui:Label name="objetivo-texto" class="objetivo-texto" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="hud-derecha fila" picking-mode="Ignore">

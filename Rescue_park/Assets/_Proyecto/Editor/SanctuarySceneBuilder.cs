@@ -24,15 +24,15 @@ namespace RescueRanch.EditorTools
             var art = SceneParts.LoadArt();
             var feel = SceneParts.Feel();
             var sounds = SceneParts.Sounds();
-            var bush = SceneParts.Prop("Arbusto de bayas", art, art.Get("objetos/objetos", "arbusto_bayas"), new Vector3(9.5f, 5.2f));
-            var bed = SceneParts.Prop("Cama", art, art.Get("objetos/cama", "cama"), new Vector3(9.5f, 2.2f));
             var player = SceneParts.Player(art, feel, sounds);
+            player.position = new Vector3(2.4f, -0.9f);
             var camera = SceneParts.FollowCamera(player, feel);
 
             var park = new GameObject("Parque");
             var controller = park.AddComponent<SanctuaryController>();
-            ConnectController(controller, controls, player, bed, bush);
+            ConnectController(controller, controls, player);
             AddParkViews(park, controller, art, feel, sounds);
+            var bed = AddYard(controller, art);
 
             var dayLight = light.gameObject.AddComponent<DayLightView>();
             SceneParts.Set(dayLight, "_light", light);
@@ -41,7 +41,9 @@ namespace RescueRanch.EditorTools
             var mover = player.gameObject.AddComponent<PlayerMover>();
             SceneParts.Set(mover, "_controls", controls);
             SceneParts.Set(mover, "_feel", feel);
-            AddUi(controller, editMode, art, sounds, AddGate(controller, editMode, art), controls);
+            var gate = AddGate(controller, editMode, art);
+            AddUi(controller, editMode, art, sounds, gate, controls);
+            AddRosa(controller, editMode, gate, art, feel, bed);
             addExtras?.Invoke(controller, editMode);
             EditorSceneManager.SaveScene(scene, path);
             Debug.Log($"[SanctuarySceneBuilder] Escena guardada en {path}");
@@ -61,15 +63,12 @@ namespace RescueRanch.EditorTools
             return editMode;
         }
 
-        private static void ConnectController(SanctuaryController controller, InputActionAsset controls, Transform player, Transform bed,
-            Transform bush)
+        private static void ConnectController(SanctuaryController controller, InputActionAsset controls, Transform player)
         {
             var so = new SerializedObject(controller);
             so.FindProperty("_controls").objectReferenceValue = controls;
             SceneParts.Content(so.FindProperty("_content"));
             so.FindProperty("_player").objectReferenceValue = player;
-            so.FindProperty("_bed").objectReferenceValue = bed;
-            so.FindProperty("_berryBush").objectReferenceValue = bush;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -92,16 +91,59 @@ namespace RescueRanch.EditorTools
             SceneParts.Set(controller, "_visitors", visitors);
         }
 
-        // La salida al bosque, abajo junto a la entrada: el letrero, la caja de transporte y Rosa.
+        // El patio, debajo de la grilla: nada se construye encima. La reja vieja del prólogo, el arbusto de bayas y dónde se duerme.
+        private static Transform AddYard(SanctuaryController controller, ArtLibrary art)
+        {
+            var oldGate = SceneParts.Seasonal("Reja vieja", art, "objetos/reja_vieja", "reja_vieja", new Vector3(6f, -2.9f), "sombra_reja");
+            var bush = SceneParts.Seasonal("Arbusto de bayas", art, "objetos/objetos", "arbusto_bayas", new Vector3(12.8f, -2.7f));
+            var bed = new GameObject("Cama").transform;
+            bed.position = new Vector3(10.5f, -2.6f);
+            var yard = new GameObject("Patio").AddComponent<YardView>();
+            var so = new SerializedObject(yard);
+            so.FindProperty("_art").objectReferenceValue = art;
+            so.FindProperty("_home").objectReferenceValue = bed;
+            SceneParts.SetArray(so.FindProperty("_props"), new Object[] { oldGate, bush });
+            so.ApplyModifiedPropertiesWithoutUndo();
+            foreach (var (field, value) in new (string, Object)[] { ("_yard", yard), ("_oldGate", oldGate.transform), ("_berryBush", bush.transform), ("_bed", bed) })
+                SceneParts.Set(controller, field, value);
+            return bed;
+        }
+
+        // Rosa y su guía del primer día.
+        private static void AddRosa(SanctuaryController controller, EditModeController editMode, ForestGate gate, ArtLibrary art, FeelSettings feel, Transform bed)
+        {
+            var guide = gate.gameObject.AddComponent<RosaGuide>();
+            var gateFields = new SerializedObject(gate);
+            foreach (var (field, value) in new (string, Object)[]
+                     {
+                         ("_scene", controller), ("_editMode", editMode), ("_gate", gate), ("_animals", controller.GetComponent<AnimalsView>()),
+                         ("_hud", Object.FindAnyObjectByType<RescueRanch.UI.HudView>()), ("_dialog", Object.FindAnyObjectByType<DialogPlayer>()),
+                         ("_rosa", SceneParts.Person("Rosa", art, "personajes/rosa", new Vector3(3.3f, -2.4f))), ("_arrow", SceneParts.Arrow(art, feel)), ("_feel", feel), ("_home", bed),
+                         ("_sign", gateFields.FindProperty("_sign").objectReferenceValue), ("_box", gateFields.FindProperty("_box").objectReferenceValue)
+                     }) SceneParts.Set(guide, field, value);
+            var so = new SerializedObject(guide);
+            var moments = so.FindProperty("_moments");
+            var names = new[] { "cared", "visitors", "night" };
+            moments.arraySize = names.Length;
+            for (var i = 0; i < names.Length; i++)
+            {
+                moments.GetArrayElementAtIndex(i).FindPropertyRelative("name").stringValue = names[i];
+                moments.GetArrayElementAtIndex(i).FindPropertyRelative("story").objectReferenceValue = StoryAssetCreator.Mission(FirstDay.Mission, names[i]);
+            }
+
+            so.ApplyModifiedPropertiesWithoutUndo();
+            SceneParts.Set(controller, "_rosa", guide);
+        }
+
+        // La salida al bosque, abajo junto a la entrada: el letrero y la caja de transporte.
         private static ForestGate AddGate(SanctuaryController controller, EditModeController editMode, ArtLibrary art)
         {
             var gate = new GameObject("Salida al bosque").AddComponent<ForestGate>();
             SceneParts.Set(gate, "_scene", controller);
             SceneParts.Set(gate, "_editMode", editMode);
             SceneParts.Set(gate, "_art", art);
-            SceneParts.Set(gate, "_sign", SceneParts.Prop("Letrero del bosque", art, art.Get("objetos/rescate", "letrero"), new Vector3(1.5f, -0.7f)));
-            SceneParts.Set(gate, "_box", SceneParts.Prop("Caja de transporte", art, art.Get("objetos/rescate", "caja"), new Vector3(3.6f, -0.5f)));
-            SceneParts.Set(gate, "_rosa", SceneParts.Person("Rosa", art, "personajes/rosa", new Vector3(0.4f, 0.7f)));
+            SceneParts.Set(gate, "_sign", SceneParts.Prop("Letrero del bosque", art, art.Get("objetos/rescate", "letrero"), new Vector3(1.8f, -2.9f)));
+            SceneParts.Set(gate, "_box", SceneParts.Prop("Caja de transporte", art, art.Get("objetos/rescate", "caja"), new Vector3(2.9f, -1.1f)));
             SceneParts.Set(controller, "_gate", gate);
             return gate;
         }

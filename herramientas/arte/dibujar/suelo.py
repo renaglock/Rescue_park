@@ -57,7 +57,7 @@ def stone_path():
                 char = rows[y0 + y][x0 + x]
                 stone = pattern.px[y, x]
                 # En el borde, la junta entre dos piedras deja ver el pasto: así las piedras no quedan cortadas en recto.
-                edge = "2" if stone == "p" else "o"
+                edge = "." if stone == "p" else "o"
                 c.put(x, y, edge if char == DIRT_EDGE else stone if char in DIRT else char)
         frames[name] = c
     return frames, columns
@@ -67,8 +67,7 @@ def stone_centers():
     """Tres variantes del centro con los mismos adoquines: limpia, con pasto entre las piedras y con una piedra clara."""
     plain, grass, light = cobbles(), cobbles(), cobbles()
     for x, y in ((3, 4), (4, 4), (11, 10), (12, 10), (12, 11)):
-        grass.put(x, y, "2")
-    grass.put(4, 3, "3"), grass.put(12, 9, "3")
+        grass.put(x, y, ".")
     for x, y in ((8, 7), (9, 7), (8, 8)):
         light.put(x, y, "B")
     return {"variante1": plain, "variante2": grass, "variante3": light}
@@ -100,11 +99,19 @@ def round_shadow(w, h):
     return c
 
 
+def tent_shadow():
+    """La sombra de la carpa: otro triángulo, corrido a la derecha, que termina en punta a media altura."""
+    c = Canvas(48, 32 + HANG)
+    c.fill((c.yy >= 17) & (c.xx >= 40 - (c.yy - 17) * 1.75) & (c.xx <= 40 + (c.yy - 17) * 0.3), "y")
+    return c
+
+
 def shadows():
     return {
         "sombra_32": building_shadow(32, 32), "sombra_48": building_shadow(48, 48), "sombra_64": building_shadow(64, 64),
         "sombra_franja": base_shadow(32, (1, 29)), "sombra_postes": base_shadow(32, (0, 2), (29, 31)), "sombra_redonda": round_shadow(32, 14),
-        "sombra_glorieta": round_shadow(48, 14), "sombra_entrada": base_shadow(64, (1, 7), (48, 54))}
+        "sombra_glorieta": round_shadow(48, 14), "sombra_entrada": base_shadow(64, (1, 7), (48, 54)),
+        "sombra_carpa": tent_shadow(), "sombra_reja": base_shadow(48, (1, 9), (12, 36), (38, 46))}
 
 
 def edit_mode():

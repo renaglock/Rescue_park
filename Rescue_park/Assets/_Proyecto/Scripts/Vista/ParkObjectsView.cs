@@ -174,8 +174,8 @@ namespace RescueRanch.View
             for (var x = -_margin; x < grid.Width + _margin; x += 2)
                 for (var y = -_margin; y < grid.Height + _margin; y += 2)
                 {
-                    // El camino de la entrada queda libre.
-                    var road = !grid.IsInside(x, y) && Mathf.Abs(x - grid.Entrance.x) <= 1 && y < grid.Entrance.y;
+                    // El camino de la entrada y el patio quedan libres.
+                    var road = y < grid.Entrance.y && (Mathf.Abs(x - grid.Entrance.x) <= 1 || (y >= -ParkGrid.YardDepth - 1 && x > grid.Entrance.x && x < grid.OpenWidth));
                     if (road || grid.IsOpen(x, y) || ParkGroundView.Hash(x, y) % _forestEvery == 0) continue;
                     var go = new GameObject("Árbol");
                     go.transform.SetParent(_forest, false);

@@ -9,6 +9,8 @@ namespace RescueRanch.Game
         Care,
         Shovel,
         Box,
-        Forest
+        Forest,
+        Rosa,
+        OldGate
     }
 }

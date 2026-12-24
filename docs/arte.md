@@ -10,7 +10,8 @@ Cada material tiene su rampa, de oscuro a claro. Un material usa 3 o 4 tonos de 
 
 | Rampa | Caracteres (oscuro → claro) | Para qué |
 | --- | --- | --- |
-| Pasto | `0` `1` `2` `3` | Suelo, pasto gastado de los recintos y animales verdes |
+| Pasto | `6` `2` `3` | Suelo: `2` de base, manchas claras en `3` y oscuras en `6`, con trama en el borde |
+| Nieve | `1` `0` `A` | Invierno: `0` de base, sombra fría en `1` y luz en `A`. No se usa en nada que no sea nieve |
 | Hojas | `4` `5` `6` `7` `8` | Copas de árboles, arbustos, setos, tortuga y loros verdes |
 | Tierra | `9` `a` `b` `c` `d` | Caminos, tierra blanda, pelajes marrones claros y la cara clara de muchos animales |
 | Madera | `e` `f` `g` `h` `i` | Troncos, cercas, bancas, carteles, ardilla, ciervo, capibara y coatí |
@@ -26,7 +27,7 @@ Cada material tiene su rampa, de oscuro a claro. Un material usa 3 o 4 tonos de 
 
 **Sepia** (el prólogo): `y` `x` `9` `a` `b` `c` `d` y `A` solo para el sol y el brillo de la llave. A contraluz manda el sol de cada imagen: la luz viene de donde está, no de arriba a la izquierda.
 
-Las estaciones no son colores nuevos: cambian unos caracteres por otros (`herramientas/arte/sprites/estaciones.txt`). El verano aclara el pasto, el otoño lo lleva a la madera y el invierno a la piedra y la nieve.
+Las estaciones no son colores nuevos: cambian unos caracteres por otros (`herramientas/arte/sprites/estaciones.txt`). El verano aclara el pasto, el otoño lo lleva a la madera y el invierno a la nieve. En ese archivo, `nieve=N` pone N píxeles de nieve sobre cada parte de arriba del dibujo (techos, cercas, copas), con contorno para que no se pierda sobre el suelo nevado: no hay que dibujar la versión nevada. El pasto es una sola textura de 512×512 que se repite (`dibujar/pasto.py`); los caminos, el agua y el suelo gastado van encima con el borde transparente.
 
 ## Luz y sombra
 
@@ -57,6 +58,8 @@ Una casilla mide 16×16 px. La persona es la medida: 16 px de alto. Los animales
 | Banca | 32×16 | 28×11 | Medido en `objetos/banca` |
 | Clínica y tienda | 48×48 y 64×64 | Todo el ancho de su huella; una puerta mide 8 a 10 de ancho y 14 a 16 de alto | Medido en `objetos/clinica` y `objetos/tienda` |
 | Ruinas del invernadero | 96×72 | Solo en el bosque: ocupan 6×3 casillas del mapa | `objetos/invernadero` |
+| Carpa y cabaña (donde se duerme) | 32×32 y 48×48 | Todo el ancho; la puerta de la cabaña, como la de la clínica | `dibujar/campamento.py` |
+| Reja vieja | 48×32 | 46×29, más alta que una persona | `dibujar/campamento.py` |
 | Baño y puesto de comida | 32×32 | Todo el ancho de su huella | Medido en `objetos/grandes_32` |
 | Comedero | 16×16 | 14×9 | Medido en `objetos/objetos` |
 | Íconos de reacción | 16×16 | 5 a 7 de lado | Medido en `efectos/iconos` |

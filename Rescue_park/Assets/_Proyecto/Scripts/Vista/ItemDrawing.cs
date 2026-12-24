@@ -30,7 +30,7 @@ namespace RescueRanch.View
             var item = placed.Item;
             if (item.Kind == ItemKind.Enclosure)
             {
-                DrawFence(root, art, grid, placed);
+                DrawFence(root, art, grid, placed, season);
                 return;
             }
 
@@ -63,17 +63,17 @@ namespace RescueRanch.View
 
         // La cerca va por el borde del recinto, de esquina a esquina, así no le quita casillas al interior. La puerta queda en el
         // tramo que da a un camino (o abajo al centro).
-        private static void DrawFence(Transform root, ArtLibrary art, ParkGrid grid, PlacedItem enclosure)
+        private static void DrawFence(Transform root, ArtLibrary art, ParkGrid grid, PlacedItem enclosure, Season season)
         {
             var gate = EnclosureFence.Gate(grid, enclosure);
             var origin = new Vector2(enclosure.X + enclosure.Item.Width / 2f, enclosure.Y);
             foreach (var (point, mask) in EnclosureFence.Posts(enclosure, gate))
             {
                 // Un poco hacia abajo: la cerca de abajo tapa lo que está en la primera fila del recinto.
-                AddSprite(root, "Cerca", art.Get("tiles/cerca", $"conexiones_{mask}"), point - origin, SpriteSort.ForY(point.y - 0.25f));
+                AddSprite(root, "Cerca", art.Get(art.ForSeason("tiles/cerca", season), $"conexiones_{mask}"), point - origin, SpriteSort.ForY(point.y - 0.25f));
             }
 
-            var sprite = art.Get("objetos/objetos", gate.Horizontal ? "puerta_horizontal_cerrada" : "puerta_vertical_cerrada");
+            var sprite = art.Get(art.ForSeason("objetos/objetos", season), gate.Horizontal ? "puerta_horizontal_cerrada" : "puerta_vertical_cerrada");
             AddSprite(root, "Puerta", sprite, gate.Center + Vector2.down * 0.5f - origin, SpriteSort.ForY(gate.Center.y - 0.25f));
         }
 

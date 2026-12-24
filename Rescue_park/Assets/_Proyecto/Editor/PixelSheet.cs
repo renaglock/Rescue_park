@@ -10,6 +10,13 @@ namespace RescueRanch.EditorTools
     public sealed class PixelSheet
     {
         public const char Transparent = '.';
+        // La rampa de la nieve en paleta.txt, y el gris del contorno de los techos y las copas nevadas.
+        private const char SnowShadow = '1', Snow = '0', SnowLight = 'A', SnowOutline = 'p';
+        private const int LowestSnow = 4;
+        private const int OutlinedSnow = 4;
+        // Cuánto baja la nieve en cada columna: tramos anchos, no dientes de un píxel.
+        private static readonly int[] SnowWave = { 0, 0, 0, 1, 1, 1, 1, 0, 0, -1, -1, -1 };
+        private const int ChimneySnow = 2, ChimneyStep = 4, WidestChimney = 10;
 
         private readonly string[] _rows;
 
@@ -90,6 +97,62 @@ namespace RescueRanch.EditorTools
         public PixelSheet Recolor(string name, IReadOnlyDictionary<char, char> swap) =>
             new PixelSheet(name, FrameWidth, FrameHeight, Columns, PivotBottom, Frames.ToArray(),
                 _rows.Select(r => new string(r.Select(c => swap.TryGetValue(c, out var to) ? to : c).ToArray())).ToArray());
+
+        /// La misma hoja nevada: cada columna del dibujo lleva hasta depth píxeles de nieve desde su punta, con el borde irregular y
+        /// una sombra fría abajo. Lo que sigue en la casilla de arriba (una cerca que se une) no se nieva, y nada queda enterrado.
+        public PixelSheet WithSnow(string name, int depth)
+        {
+            if (depth < 1) throw new ArgumentOutOfRangeException(nameof(depth));
+            var rows = _rows.Select(r => r.ToCharArray()).ToArray();
+            for (var left = 0; left < Width; left += FrameWidth)
+                for (var top = 0; top < Height; top += FrameHeight) SnowFrame(rows, left, top, depth);
+            return new PixelSheet(name, FrameWidth, FrameHeight, Columns, PivotBottom, Frames.ToArray(), rows.Select(r => new string(r)).ToArray());
+        }
+
+        private void SnowFrame(char[][] rows, int left, int top, int depth)
+        {
+            var tops = Enumerable.Range(left, FrameWidth).Select(x => Enumerable.Range(0, FrameHeight).TakeWhile(y => _rows[top + y][x] == Transparent).Count()).ToArray();
+            for (var column = 0; column < FrameWidth; column++)
+            {
+                // Lo muy bajo (una sombra, unas flores) no junta nieve.
+                if (tops[column] >= FrameHeight - LowestSnow || (tops[column] == 0 && !PivotBottom)) continue;
+                var roof = RoofBelow(tops, column);
+                SnowColumn(rows, left + column, top, tops[column], roof < 0 ? depth : ChimneySnow);
+                if (roof >= 0) SnowColumn(rows, left + column, top, roof, depth);
+            }
+        }
+
+        // La altura del techo si la columna es de una chimenea o un asta (algo angosto que sobresale de golpe por los dos lados), o -1.
+        private int RoofBelow(int[] tops, int column)
+        {
+            int Edge(int step)
+            {
+                for (var i = column; i + step >= 0 && i + step < tops.Length && Math.Abs(i - column) < WidestChimney; i += step)
+                    if (Math.Abs(tops[i + step] - tops[i]) >= ChimneyStep) return tops[i + step] > tops[i] ? tops[i + step] : -1;
+                return -1;
+            }
+
+            var (before, after) = (Edge(-1), Edge(1));
+            return before < 0 || after < 0 || Math.Max(before, after) >= FrameHeight - LowestSnow ? -1 : Math.Min(before, after);
+        }
+
+        private void SnowColumn(char[][] rows, int x, int top, int first, int depth)
+        {
+            var tall = 0;
+            while (first + tall < FrameHeight && _rows[top + first + tall][x] != Transparent) tall++;
+            var column = x % FrameWidth;
+            var deep = depth >= OutlinedSnow;
+            var snow = Math.Min(depth + (depth > 1 ? SnowWave[column % SnowWave.Length] : 0), tall / 2);
+            for (var k = 0; k < snow; k++)
+            {
+                // Lleva contorno arriba y a los lados: si no, se pierde sobre el suelo nevado.
+                var outside = k == 0 || IsOutside(column - 1, x - 1, top + first + k) || IsOutside(column + 1, x + 1, top + first + k);
+                var edge = outside && snow > 1;
+                rows[top + first + k][x] = edge ? (deep ? SnowOutline : SnowShadow) : deep && k == snow - 1 ? SnowShadow : k <= snow / 2 ? SnowLight : Snow;
+            }
+        }
+
+        private bool IsOutside(int column, int x, int y) => column < 0 || column >= FrameWidth || _rows[y][x] == Transparent;
 
         /// La misma hoja con los píxeles de una Texture2D (de abajo hacia arriba); null si no mide lo mismo o usa otros colores.
         public PixelSheet WithPixels(Color32[] pixels, int width, IReadOnlyDictionary<char, Color32> palette)

@@ -1171,32 +1171,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861431
-    m_Localized: "\xBFT\xFA respondiste el aviso? Pens\xE9 que nadie iba a venir."
+    m_Localized: "\u2026y si vuelves a tocar mi s\xE1ndwich, te declaro especie invasora.
+      \xBFMe o\xEDste, Bandida?"
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861432
+    m_Localized: "\xA1BANDIDA! \u2026No viste nada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861433
+    m_Localized: "\xBFT\xFA respondiste el aviso? Pens\xE9 que nadie iba a venir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122950341861434
     m_Localized: "Soy Rosa, la guardaparques. El terreno es\u2026 Bueno, es largo
       de contar. \xDAsalo, que para eso est\xE1."
     m_Metadata:
       m_Items: []
-  - m_Id: 1122950341861433
+  - m_Id: 1122950341861435
     m_Localized: "El bosque est\xE1 lleno de redes y cercas viejas. Los animales
       se enredan y yo no doy abasto."
     m_Metadata:
       m_Items: []
-  - m_Id: 1122950341861434
+  - m_Id: 1122950341861436
     m_Localized: "No te voy a preguntar por qu\xE9 viniste. Aqu\xED todos llegamos
       por algo."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1122950341861435
-    m_Localized: "Lo que s\xED te pregunto: \xBFme acompa\xF1as al bosque? Hay alguien
-      que nos necesita."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1122950341861436
-    m_Localized: "El sendero parte aqu\xED abajo, en el letrero. Ac\xE9rcate y presiona
-      E."
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861437
@@ -1238,14 +1237,13 @@ MonoBehaviour:
       E."
     m_Metadata:
       m_Items: []
-  - m_Id: 1122950341861445
-    m_Localized: "Cuando lleguen los visitantes, la entrada paga la comida, las cercas
-      y el pr\xF3ximo rescate."
+  - m_Id: 1174426388930560
+    m_Localized: "Lo que s\xED te pregunto: \xBFme acompa\xF1as al bosque? Hay alguien
+      que nos necesita."
     m_Metadata:
       m_Items: []
-  - m_Id: 1122950341861446
-    m_Localized: "As\xED funciona esto: animales felices, visitantes contentos y
-      m\xE1s animales rescatados."
+  - m_Id: 1174426342793216
+    m_Localized: Visitante
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861447
@@ -1769,6 +1767,115 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1154267754405888
     m_Localized: "Cr\xEDa: crece ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930561
+    m_Localized: "El sendero parte aqu\xED abajo, en el letrero. Ac\xE9rcate y presiona
+      E."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930562
+    m_Localized: "\xBFViste esos corazones? Eso no se compra con nada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930563
+    m_Localized: "\xA1Mam\xE1, mira! \xA1Un conejo! \xBFPodemos entrar?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930564
+    m_Localized: "C\xF3brales la entrada. Con eso pagas la comida, las cercas y el
+      pr\xF3ximo rescate."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426388930565
+    m_Localized: "As\xED funciona esto: animales felices, visitantes contentos y
+      m\xE1s animales rescatados."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319168
+    m_Localized: "Ahora abre el modo edici\xF3n y elige d\xF3nde va cada cosa. Si
+      te equivocas, lo mueves. Sin drama."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319169
+    m_Localized: "Se hace tarde. Duerme, que ma\xF1ana el bosque va a tener m\xE1s
+      trabajo para ti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319170
+    m_Localized: "Y\u2026 gracias por venir. De verdad."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319171
+    m_Localized: 'E: hablar con Rosa'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319172
+    m_Localized: 'E: mirar la reja vieja'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319173
+    m_Localized: "Una reja vieja con candado y sin cerca a los lados. Se podr\xEDa
+      rodear, pero parece que nadie lo hace."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319174
+    m_Localized: Ahora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319175
+    m_Localized: Camina con WASD hasta el letrero del sendero y presiona E para ir
+      al bosque.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319176
+    m_Localized: "Lleva a {0} a su recinto: ac\xE9rcate a la caja y presiona E."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319177
+    m_Localized: "{0} necesita la cl\xEDnica: ac\xE9rcate y presiona E."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319178
+    m_Localized: "{0} tiene hambre: ac\xE9rcate y presiona E."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319179
+    m_Localized: "{0} tiene sed: ac\xE9rcate y presiona E."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319180
+    m_Localized: "Hay que limpiar el recinto de {0}: ac\xE9rcate y presiona E."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319181
+    m_Localized: "{0} quiere jugar: ac\xE9rcate y presiona E."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319182
+    m_Localized: 'Espera a los primeros visitantes: llegan por el camino de la entrada.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319183
+    m_Localized: "Presiona B y ponle algo lindo al parque: un \xE1rbol, una banca,
+      unas flores."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319184
+    m_Localized: Regalonea a tus animales, junta bayas o sigue construyendo. Desde
+      las 20:00 puedes dormir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319185
+    m_Localized: 'Ya es de noche: ve a tu carpa y presiona E para dormir.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319186
+    m_Localized: "Sigue el sendero hasta la red y mant\xE9n E para soltarla."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174426397319187
+    m_Localized: Lleva a {0} de vuelta por el sendero y presiona E en la entrada.
     m_Metadata:
       m_Items: []
   references:

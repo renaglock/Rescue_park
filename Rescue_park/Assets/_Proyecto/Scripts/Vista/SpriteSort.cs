@@ -6,9 +6,12 @@ namespace RescueRanch.View
     /// (lo de más abajo en la pantalla tapa a lo de más arriba).
     public static class SpriteSort
     {
+        public const int Grass = -30001;
         public const int Ground = -30000;
         /// Lo que va pegado al suelo y se pisa: el puente y la rejilla del modo edición.
         public const int OnGround = -29000;
+        /// Las huellas en la nieve.
+        public const int Footprints = -28000;
         public const int Shadow = -20000;
         /// Lo que va sobre todo: la vista previa del modo edición y los íconos.
         public const int Overlay = 30000;

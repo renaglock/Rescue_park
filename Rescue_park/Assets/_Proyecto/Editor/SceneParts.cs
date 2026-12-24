@@ -58,6 +58,9 @@ namespace RescueRanch.EditorTools
             Set(playerFeel, "_art", art);
             Set(playerFeel, "_feel", feel);
             Set(playerFeel, "_sounds", sounds);
+            var trail = player.gameObject.AddComponent<SnowTrail>();
+            Set(trail, "_art", art);
+            Set(trail, "_feel", feel);
             return player;
         }
 
@@ -114,6 +117,35 @@ namespace RescueRanch.EditorTools
             renderer.sprite = sprite;
             renderer.sortingOrder = SpriteSort.ForY(position.y);
             return go.transform;
+        }
+
+        /// Un objeto fijo que cambia de dibujo con la estación. shadow: su sombra, si no es la ovalada chica.
+        public static SeasonalProp Seasonal(string name, ArtLibrary art, string sheet, string frame, Vector3 position, string shadow = null)
+        {
+            var prop = Prop(name, art, art.Get(sheet, frame), position);
+            if (shadow != null)
+            {
+                Object.DestroyImmediate(prop.Find("Sombra").gameObject);
+                SpriteSort.AddShadow(prop, art.Get("efectos/" + shadow, shadow));
+            }
+
+            var seasonal = prop.gameObject.AddComponent<SeasonalProp>();
+            var so = new SerializedObject(seasonal);
+            so.FindProperty("_art").objectReferenceValue = art;
+            so.FindProperty("_renderer").objectReferenceValue = prop.Find("Sprite").GetComponent<SpriteRenderer>();
+            so.FindProperty("_sheet").stringValue = sheet;
+            so.FindProperty("_frame").stringValue = frame;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return seasonal;
+        }
+
+        /// La flecha que guía el primer día.
+        public static GuideArrow Arrow(ArtLibrary art, FeelSettings feel)
+        {
+            var arrow = new GameObject("Flecha").AddComponent<GuideArrow>();
+            Set(arrow, "_art", art);
+            Set(arrow, "_feel", feel);
+            return arrow;
         }
 
         public const string FeelPath = "Assets/_Proyecto/Datos/Sensaciones.asset";

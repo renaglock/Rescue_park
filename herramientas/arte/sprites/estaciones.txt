@@ -1,34 +1,46 @@
-# Cambio de paleta por estación: hoja, sufijo y pares "de>a" con los caracteres de paleta.txt. La primavera es la base.
-# Pasto: 0-3 (2f5f4c a a3c357). Hojas: 4-8 (22443e a b2d060). Madera: e-i. Piedra: o-r. Nieve: B y A.
-tiles/suelo verano 3>8
-tiles/suelo otono 3>h
-tiles/suelo invierno 0>p 1>q 2>r 3>A
-tiles/camino verano 3>8
-tiles/camino otono 3>h
-tiles/camino invierno 0>p 1>q 2>r 3>A
-tiles/camino_de_piedra verano 3>8
-tiles/camino_de_piedra otono 3>h
-tiles/camino_de_piedra invierno 0>p 1>q 2>r 3>A
+# Una hoja en otra estación: hoja, sufijo y qué cambia. "de>a" cambia un color por otro (caracteres de paleta.txt) y "nieve=N"
+# le deja N píxeles de nieve encima. La primavera es la base.
+# Pasto: 2 y 3, con manchas de 6. Hojas: 4-8. Madera: e-i. Piedra: o-r. Nieve: 1 (sombra fría), 0 y A.
+tiles/pasto verano 3>8
+tiles/pasto otono 3>h 8>i
+tiles/pasto invierno 2>0 3>A 8>0 6>1 5>1 E>0 K>0 F>0 L>0 C>0 D>0 r>A q>1 p>1 w>0 d>0
+tiles/camino invierno 9>1 a>0
+tiles/camino_centro invierno a>0 d>A
 tiles/seto otono 4>e 5>f 6>g 7>h 8>i
-tiles/seto invierno 7>B 8>A
+tiles/seto invierno nieve=3
+tiles/cerca invierno nieve=2
+tiles/cerca_de_piedra invierno nieve=3
 objetos/arbol otono 4>e 5>f 6>g 7>h 8>i
-objetos/arbol invierno 4>o 5>p 6>q 7>B 8>A
+objetos/arbol invierno 8>7 nieve=7
 objetos/jardin_de_flores verano E>w K>t F>C L>D A>v B>u
 objetos/jardin_de_flores otono 5>f 6>g 4>e E>v K>u F>C L>D A>d B>c
-objetos/jardin_de_flores invierno 6>B w>A t>B E>F K>L C>m D>l
+objetos/jardin_de_flores invierno 5>1 6>0 w>A t>1 E>F K>L C>m D>l
+objetos/tienda invierno nieve=12
+objetos/clinica invierno nieve=8
+objetos/cabana invierno nieve=8
+objetos/carpa invierno nieve=5
+objetos/glorieta invierno nieve=9
+objetos/mirador invierno nieve=6
+objetos/altos invierno nieve=3
+objetos/banca invierno nieve=2
+objetos/banca_tallada invierno nieve=2
+objetos/bambu invierno nieve=3
+objetos/chicos invierno nieve=2
+objetos/entrada_decorada invierno nieve=3
+objetos/farol invierno nieve=3
+objetos/grandes_32 invierno nieve=4
+objetos/objetos invierno nieve=2
+objetos/reja_vieja invierno nieve=2
 # El agua congelada (decisión 20): el juego usa solo este cuadro, sin animar. La orilla de arena queda con nieve.
-tiles/agua_0 invierno 2>r j>m k>m l>n m>A n>A a>q b>r c>B
+tiles/agua_0 invierno j>m k>m l>n m>A n>A a>1 b>0 c>A
 tiles/agua_centro_0 invierno j>m m>A n>A
 # Los otros mapas: el mismo suelo con otra luz. El bosque es sombrío y la selva, de un verde más húmedo.
-tiles/suelo bosque 1>0 2>1 3>2
-tiles/camino bosque 1>0 2>1 3>2 b>a c>b d>c
+tiles/pasto bosque 5>4 6>5 2>6 3>2 8>3
+tiles/camino bosque b>a c>b d>c
 tiles/camino_centro bosque b>a c>b d>c
-tiles/agua_0 bosque 2>1
-tiles/agua_1 bosque 2>1
-tiles/agua_2 bosque 2>1
-tiles/suelo selva 0>4 1>4 2>5 3>6
-tiles/camino selva 0>4 1>4 2>5 3>6 b>a c>b d>c
+tiles/pasto selva 5>4 6>4 2>5 3>6 8>7
+tiles/camino selva b>a c>b d>c
 tiles/camino_centro selva b>a c>b d>c
-tiles/agua_0 selva 2>5 a>9 b>a c>b
-tiles/agua_1 selva 2>5 a>9 b>a c>b
-tiles/agua_2 selva 2>5 a>9 b>a c>b
+tiles/agua_0 selva a>9 b>a c>b
+tiles/agua_1 selva a>9 b>a c>b
+tiles/agua_2 selva a>9 b>a c>b

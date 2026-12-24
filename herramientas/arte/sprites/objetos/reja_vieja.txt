@@ -1,0 +1,37 @@
+# hoja: objetos/reja_vieja
+# cuadro: 48x32
+# columnas: 1
+# pivote: abajo
+# cuadros: reja_vieja
+................................................
+................................................
+...................aaaaaaa999...................
+.ooooooooo......aaaxxxxxxxxxx999......ooooooooo.
+.orrrrrrro....aaxxx..........xxx99....orrrrrrro.
+.oqqqqqqqo..aaxx..x....xx....x..xx99..oqqqqqqqo.
+.ooooooooo.axx.....x........x.....xx9.ooooooooo.
+..orrqqpo.ax..........9999..........x9.orrqqpo..
+..orrqqpo.x..........9aaag9..........x.orrqqpo..
+..orrqqpoa..........9aaaagg9..........9orrqqpo..
+..orrqqpox..........9aaaggg9..........xorrqqpo..
+..orrqqpox............................xorrqqpo..
+..orrqqpoxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxorrqqpo..
+..opppppox9999999999999xx9999999999999xopppppo..
+..orrqqpox..x..x..a..x.xx..x..x..x..x.xorrqqpo..
+..orrqqpox..x..x..x..a.xx..x..x..x..x.xorrqqpo..
+..orrqqpoa..x..x..x..x.xa..x..x..x..x.xorrqqpo..
+..orrqqpox..a..popqqqpooooqpopqqqx..x.xorrqqpo..
+..orrqqpox..x..pppqoqpoqqqopppqoqx..x.xorrqqpo..
+..orrqqpox..x..x..a..eeqeqex..x..a..x.xorrqqpo..
+..opppppoxxxxxxxxxxxeCCCCCDexxxxxxxxxxxopppppo..
+..orrqqpox..x..x..x.eCAooCDe..x..x..x.xorrqqpo..
+..orrqqpox..x..x..x.eCCooCDe..x..x..x.xorrqqpo..
+..orrqqpox..x..x..x.eCCCoCDe..a..x..x.xorrqqpo..
+..orrqqpoa..x..x..x..eeeeeex..x..a..x.xorrqqpo..
+..orrqqpox..a..x..x..x.xx..x..x..x..a.xorr56po..
+..opppppox..x..a..x..x.xx..x..x..x..x.xop567po..
+..orrqqpox..x..x..a..x.xx..x..x..x..x.xo5665po..
+..o5rqqpox..x..x..x..a.xx..x..x..x..x.x567565o..
+..565q5poxxxxxxxxxxxxxxxxxxxxxxxxxxxxx56665665..
+.5676565o..............................orrqqpo..
+..ooooooo..............................ooooooo..

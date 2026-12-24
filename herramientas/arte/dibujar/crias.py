@@ -18,7 +18,7 @@ CUBS = {
     "ardilla": dict(cut=2, half=rows(".e.. egee ehhh e@hh eddy .edd .ehd .eee"), outline="e", lid="f",
         tail=(11, 2, rows(".ee. ehhe ehge .ege .ege .ee.")),
         side=rows(".ee....e.. ehhe.eehe. ehge.ehhhe .egeeh@hhy .eggghhdde ..eghhhde. ..eeggge.."), legs=(2, 6, 1, "")),
-    "tortuga": dict(cut=2, half=rows("..444 .4566 45646 44444 .44@3 43443 444.4"), outline="4", lid="1",
+    "tortuga": dict(cut=2, half=rows("..444 .4566 45646 44444 .44@3 43443 444.4"), outline="4", lid="6",
         side=rows("..4444.... .465664444 45664643@4 4433344334 .444444444"), legs=(1, 6, 2, "3")),
     "mapache": dict(half=rows("xx... xAxxx xqqqA xAAqq xy@yA .xAAy .xxxx .xqrr .xqrr .xyxx"), outline="x", lid="x", eye="A",
         side=rows("......x.x. x....xAxAx xqx..xqqqx xyqxxxyy@yx .xqqqqxAAAy ..xqqqqxxx. ..xprrpx..."), legs=(2, 6, 1, "")),

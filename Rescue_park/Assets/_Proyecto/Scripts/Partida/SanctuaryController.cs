@@ -26,6 +26,10 @@ namespace RescueRanch.Game
         [SerializeField] private SummaryView _summary;
         [SerializeField] private DayLightView _dayLight;
         [SerializeField] private ForestGate _gate;
+        [SerializeField] private RosaGuide _rosa;
+        [SerializeField] private YardView _yard;
+        [Tooltip("La reja del prólogo")]
+        [SerializeField] private Transform _oldGate;
         [SerializeField] private AnimalInspector _inspector;
         [SerializeField] private Audio.SoundPlayer _sounds;
         [Tooltip("Solo en la escena de prueba; en el juego la música viene de Boot")]
@@ -62,7 +66,7 @@ namespace RescueRanch.Game
         private void Awake()
         {
             if (_controls == null || _player == null || _animals == null || _bed == null || _berryBush == null || _ground == null || _objects == null || _visitors == null
-                || _hud == null || _summary == null || _dayLight == null || _gate == null || _inspector == null)
+                || _hud == null || _summary == null || _dayLight == null || _gate == null || _inspector == null || _rosa == null || _yard == null || _oldGate == null)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escenas del juego");
             var root = GameRoot.Instance;
             Session = root != null && root.Session != null ? root.Session : NewSession();
@@ -75,8 +79,21 @@ namespace RescueRanch.Game
             _objects.Bind(Session);
             _animals.Bind(Session);
             _visitors.Bind(Session.Crowd);
+            _yard.Bind(Session);
+            _player.GetComponent<SnowTrail>().IsSnow = IsSnow;
             _interact = _controls.FindAction("Jugador/Interactuar", true);
             _pause = _controls.FindAction("Jugador/Pausa", true);
+        }
+
+        /// Si la ficha de un animal está abierta: nadie habla encima.
+        public bool IsCardOpen => _inspector.IsOpen;
+
+        // Los caminos se barren y en el hielo no quedan huellas.
+        private bool IsSnow(Vector2 point)
+        {
+            var cell = Core.Cells.At(point);
+            if (Session.Clock.Season != Core.Season.Winter || ParkGroundView.IsPath(Session.Grid, cell.x, cell.y)) return false;
+            return !Session.Grid.IsInside(cell.x, cell.y) || Session.Grid.GetCell(cell.x, cell.y).Content != CellContent.Water;
         }
 
         private SanctuarySession NewSession()
@@ -180,8 +197,12 @@ namespace RescueRanch.Game
             Vector2 player = _player.position;
             animal = _animals.Nearest(player, _interactDistance, true);
             enclosureId = Session.Grid.EnclosureAt(player);
-            return SanctuaryActions.Choose(_interactDistance, Vector2.Distance(player, _bed.position), Vector2.Distance(player, _berryBush.position),
-                animal != null ? 0f : float.PositiveInfinity, enclosureId, _gate.DistanceToBox(player), _gate.DistanceToSign(player));
+            return SanctuaryActions.Choose(_interactDistance, new Surroundings
+            {
+                Bed = Vector2.Distance(player, _bed.position), Bush = Vector2.Distance(player, _berryBush.position), Animal = animal != null ? 0f : float.PositiveInfinity,
+                EnclosureId = enclosureId, Box = _gate.DistanceToBox(player), Sign = _gate.DistanceToSign(player), Rosa = _rosa.DistanceTo(player),
+                OldGate = Vector2.Distance(player, _oldGate.position)
+            });
         }
 
         private void ShowPrompt(SanctuaryAction action, AnimalState animal, int enclosureId)
@@ -216,6 +237,8 @@ namespace RescueRanch.Game
                 case SanctuaryAction.Shovel: LastCare = Session.Cleaning.Shovel(enclosureId) ? "Pala" : "No hay nada que limpiar"; break;
                 case SanctuaryAction.Box: _gate.House(); break;
                 case SanctuaryAction.Forest: _gate.Leave(); break;
+                case SanctuaryAction.Rosa: _rosa.Talk(); break;
+                case SanctuaryAction.OldGate: ShowNotice(Texts.Get("reja_vieja")); break;
             }
         }
     }

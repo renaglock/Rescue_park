@@ -178,11 +178,23 @@ Label {
 
 /* ---------- HUD (Main y Movil) ---------- */
 
-.hud-dia {
+.hud-izquierda {
     position: absolute;
     left: 20px;
     top: 16px;
     width: 316px;
+}
+
+/* Lo que toca hacer el primer día, debajo de la tarjeta del día. */
+.objetivo {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background-color: #FFF7E4;
+}
+
+.objetivo-texto {
+    font-size: 18px;
+    white-space: normal;
 }
 
 .hud-derecha {
@@ -249,11 +261,18 @@ Label {
     display: none;
 }
 
-.movil .hud-dia {
+.movil .hud-izquierda {
     left: 12px;
     top: 10px;
     width: 200px;
+}
+
+.movil .hud-izquierda .papel {
     padding: 8px 10px;
+}
+
+.movil .objetivo-texto {
+    font-size: 16px;
 }
 
 .movil .hud-derecha {

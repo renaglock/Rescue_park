@@ -99,8 +99,12 @@ namespace RescueRanch.Sanctuary
             return IsInside(cell.x, cell.y) ? _cells[cell.x, cell.y].EnclosureId : 0;
         }
 
-        /// El punto más cercano dentro del terreno abierto, a media casilla del borde.
-        public Vector2 ClampToOpenLand(Vector2 world) => new Vector2(Mathf.Clamp(world.x, 0.5f, OpenWidth - 0.5f), Mathf.Clamp(world.y, 0.5f, OpenHeight - 0.5f));
+        /// Las filas del patio, abajo de la grilla: por ahí se camina, pero no se construye (la reja vieja, la cama y la salida al bosque).
+        public const int YardDepth = 4;
+
+        /// El punto más cercano por donde se camina, a media casilla del borde: el terreno abierto y el patio.
+        public Vector2 ClampToOpenLand(Vector2 world) =>
+            new Vector2(Mathf.Clamp(world.x, 0.5f, OpenWidth - 0.5f), Mathf.Clamp(world.y, 0.5f - YardDepth, OpenHeight - 0.5f));
 
         /// El objeto con ese id, o null.
         public PlacedItem GetPlacement(int id) => _placements.TryGetValue(id, out var p) ? p : null;

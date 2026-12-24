@@ -18,6 +18,7 @@ namespace RescueRanch.EditorTools
         public const string FinalFolder = "Assets/_Proyecto/Arte/Final";
         public const string LibraryPath = "Assets/_Proyecto/Arte/Arte.asset";
         public const int PixelsPerUnit = 16;
+        private const string SnowKey = "nieve=";
 
         /// herramientas/arte, fuera del proyecto de Unity.
         public static string ArtFolder => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "herramientas", "arte"));
@@ -30,7 +31,7 @@ namespace RescueRanch.EditorTools
             PixeloramaBridge.ExportAll(LoadSheets(palette), palette);
             // Recién ahora está al día Final, de donde salen las estaciones de lo retocado.
             var sheets = LoadSheets(palette);
-            var grass = sheets.First(s => s.Name == "tiles/suelo").Frame(0);
+            var grass = sheets.First(s => s.Name == "tiles/pasto").Frame(0);
             var path = sheets.First(s => s.Name == "tiles/camino_centro").Frame(0);
             foreach (var sheet in sheets)
             {
@@ -73,9 +74,12 @@ namespace RescueRanch.EditorTools
             {
                 var parts = line.Split(' ');
                 var source = sheets.FirstOrDefault(s => s.Name == parts[0]) ?? throw new FileNotFoundException($"estaciones.txt: no existe la hoja {parts[0]}");
-                var swap = parts.Skip(2).ToDictionary(p => p[0], p => p[2]);
+                var snow = parts.Skip(2).Where(p => p.StartsWith(SnowKey)).Select(p => int.Parse(p.Substring(SnowKey.Length))).FirstOrDefault();
+                var swap = parts.Skip(2).Where(p => !p.StartsWith(SnowKey)).ToDictionary(p => p[0], p => p[2]);
                 if (swap.Values.Any(c => !palette.ContainsKey(c))) throw new InvalidDataException($"estaciones.txt: color fuera de la paleta en \"{line}\"");
-                sheets.Add(Retouched(source, palette).Recolor($"{parts[0]}_{parts[1]}", swap));
+                var name = $"{parts[0]}_{parts[1]}";
+                var sheet = Retouched(source, palette).Recolor(name, swap);
+                sheets.Add(snow > 0 ? sheet.WithSnow(name, snow) : sheet);
             }
 
             return sheets;

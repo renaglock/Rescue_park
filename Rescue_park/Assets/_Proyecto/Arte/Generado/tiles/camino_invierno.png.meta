@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 33936a8b91234d644bcda3c4c061dd40
+guid: 679e05a3f7dfdcc4983da0687c1a4d20
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aaa250d9b0b64124abcd0095f4813430
-      internalID: -1001553108
+      spriteID: 655d15bd57fef2b42a4bb7d762d2a3d4
+      internalID: -1754880497
       vertices: []
       indices: 
       edges: []
@@ -163,8 +163,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9ec3fc46a3cb0a459fd9de03d9d8569
-      internalID: 260553095
+      spriteID: 78f5072362c09434e913954bb8e95c20
+      internalID: 509778064
       vertices: []
       indices: 
       edges: []
@@ -185,8 +185,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9a0d3d96ae372d642a037b7f43a4e619
-      internalID: 1417443881
+      spriteID: 70f90a1d28ee9bd4ba9d3d752ba99042
+      internalID: 1869381476
       vertices: []
       indices: 
       edges: []
@@ -207,8 +207,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9abbf3c82cdded846bc4b681515f43f9
-      internalID: -512573780
+      spriteID: d07255732fc5b9d44b6531a692f3a8f0
+      internalID: -573812346
       vertices: []
       indices: 
       edges: []
@@ -229,8 +229,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c29e3280dc6f0d469f78f71b7ac533d
-      internalID: 1628139243
+      spriteID: f3af807dc3faea346b938bcfe1faae31
+      internalID: -1772066193
       vertices: []
       indices: 
       edges: []
@@ -251,8 +251,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fdb751fcd30e72a4aaf8bfa3bf68737b
-      internalID: 347633527
+      spriteID: 7561ae3b124d8714abd242935b371a80
+      internalID: 1473644333
       vertices: []
       indices: 
       edges: []
@@ -273,8 +273,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dcd9caf2575d5ac42b907b729b347347
-      internalID: 1252822399
+      spriteID: 9a60309da5d0830458512037b10d1212
+      internalID: 467450709
       vertices: []
       indices: 
       edges: []
@@ -295,8 +295,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6d49d95eb3629040806417108d6a099
-      internalID: -78499163
+      spriteID: 2bfa58fc9c39adb49b3ccf71f335a7bd
+      internalID: 1297200761
       vertices: []
       indices: 
       edges: []
@@ -317,8 +317,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c196095e7176804db57825293edcbb5
-      internalID: -993960671
+      spriteID: af88376bf9f968349b92836d42b6d6f5
+      internalID: -1939126636
       vertices: []
       indices: 
       edges: []
@@ -339,8 +339,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7c9c7977eb24134abceefb267f11fdc
-      internalID: 1496436396
+      spriteID: 7bd178ae1761931409c1f8e8e7756fe4
+      internalID: -871556348
       vertices: []
       indices: 
       edges: []
@@ -361,8 +361,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 90bc0612a7a6d8b4fa72f1215100385e
-      internalID: 853652329
+      spriteID: 4c759d6fdbe70aa48b72b3d27ddffed7
+      internalID: 1193339262
       vertices: []
       indices: 
       edges: []
@@ -383,8 +383,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff9756aefc7ef5d42afd13e1a91fc9a1
-      internalID: -809298484
+      spriteID: ab451f38a543da940b8deb942154ae20
+      internalID: -117244342
       vertices: []
       indices: 
       edges: []
@@ -405,8 +405,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d0c5b407be7fc3e45bf676db8c5e03a0
-      internalID: 1539899883
+      spriteID: 3750bc0034e291644ab2b645c05e82ff
+      internalID: 1586801196
       vertices: []
       indices: 
       edges: []
@@ -427,8 +427,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c25416f008dd1844fb5f7fc1d38cee2b
-      internalID: -1367642838
+      spriteID: 58af2e2284bcf5e46b0e8450d51ccacf
+      internalID: -11259206
       vertices: []
       indices: 
       edges: []
@@ -449,8 +449,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71a54d670742d5b4a81d471a9de2e6b7
-      internalID: -1730469048
+      spriteID: 65d1cc433862b6e428b7a80a6700afd5
+      internalID: -1150022647
       vertices: []
       indices: 
       edges: []
@@ -471,8 +471,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 464656a1533559246bff9dc72bf21412
-      internalID: -2095325203
+      spriteID: f6711381116f0e64e87977e94681ccfa
+      internalID: -1419110576
       vertices: []
       indices: 
       edges: []
@@ -493,8 +493,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fcbfe8c7b17053449baacbb4b0cf539a
-      internalID: 1036391942
+      spriteID: 35028543f807a9943a4d4c61416f1f08
+      internalID: 418201259
       vertices: []
       indices: 
       edges: []
@@ -515,8 +515,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 130af861d7b6e9d4ebd24721c4312173
-      internalID: 1123015786
+      spriteID: fc245f558bad6684fa2d86b9d6e4b053
+      internalID: -412105091
       vertices: []
       indices: 
       edges: []
@@ -537,8 +537,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ffbcccf19df265841a4b12ad4acc5602
-      internalID: 1862315011
+      spriteID: d4d745fdbc5d65b439284d84c04ed20d
+      internalID: 2065385497
       vertices: []
       indices: 
       edges: []
@@ -559,8 +559,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c7f134deb7777e34db5012dd60f1d183
-      internalID: 1783768696
+      spriteID: fd31829edd13a5648a4c3c2a5f4621d8
+      internalID: 411523187
       vertices: []
       indices: 
       edges: []
@@ -581,8 +581,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0888b2d5c849c514baf23b7962c586b7
-      internalID: 819091565
+      spriteID: 1324729af8b198e489e2723552fae66e
+      internalID: -133416945
       vertices: []
       indices: 
       edges: []
@@ -603,8 +603,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae15c92b85982174991eeed4933c630e
-      internalID: -961547178
+      spriteID: 7a87f776e18866b41ae29adff6c4e051
+      internalID: 781484527
       vertices: []
       indices: 
       edges: []
@@ -625,8 +625,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f2ce712c307bb64181a3b2bdee0c5fb
-      internalID: -336666983
+      spriteID: 5f0d0e5e1c8430c4696eb8676f480374
+      internalID: 539380568
       vertices: []
       indices: 
       edges: []
@@ -647,8 +647,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b459051bb28c73349ba2898eb29707bd
-      internalID: 119020386
+      spriteID: 94900067aad683d479d87f76aef4aa0b
+      internalID: 1458020830
       vertices: []
       indices: 
       edges: []
@@ -669,8 +669,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6cbc5ff089d477442a869b1dbc3c2113
-      internalID: -985937977
+      spriteID: c46ab7f8e7887c64eb752ed867ae03f8
+      internalID: -342093886
       vertices: []
       indices: 
       edges: []
@@ -691,8 +691,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 731eafa34f9aca544bc46e70c9e59436
-      internalID: 1790389959
+      spriteID: c8aad175fe2e6c244817987eda123df3
+      internalID: -1477444326
       vertices: []
       indices: 
       edges: []
@@ -713,8 +713,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3707902ce97ba2444a33623d0a541b5e
-      internalID: 1516330237
+      spriteID: 9ce104cdc06a93f47b1df3b177fe94fe
+      internalID: 222712925
       vertices: []
       indices: 
       edges: []
@@ -735,8 +735,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d8930a72161bf6d45985a076082c7be0
-      internalID: 1471744921
+      spriteID: 9d33461ca1d318d43ac67f7d0e4a2cc4
+      internalID: -818840944
       vertices: []
       indices: 
       edges: []
@@ -757,8 +757,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb02f2cdb75aa04408000bbdfc1bb73e
-      internalID: 1318715755
+      spriteID: 1fdf1342705ca274eaf0a5977703d81e
+      internalID: 1396426075
       vertices: []
       indices: 
       edges: []
@@ -779,8 +779,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 127c27d3d61672745a9b92c71c89e724
-      internalID: 832687840
+      spriteID: 4d5519ba4587dc9479228878a88d1379
+      internalID: 1061425681
       vertices: []
       indices: 
       edges: []
@@ -801,8 +801,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e59d21a2e3d34504bbb5dc445b8d302e
-      internalID: 1163248370
+      spriteID: a12498592600a93409a8b9249a1a1fcd
+      internalID: 757420233
       vertices: []
       indices: 
       edges: []
@@ -823,8 +823,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 844bad3767932194e8b7f68f9edfb60c
-      internalID: 133873345
+      spriteID: 29c113959c4bdec44ad18620d5c8d05d
+      internalID: -185877286
       vertices: []
       indices: 
       edges: []
@@ -845,8 +845,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97d728d8d3bbd9542aa89600786391c2
-      internalID: -859460907
+      spriteID: 53a46b152c5cabd4d9aac459ac50b216
+      internalID: -1548673016
       vertices: []
       indices: 
       edges: []
@@ -867,8 +867,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: abc459f08b6609d468bf45b3eb4ba31a
-      internalID: 2000874314
+      spriteID: 61848b541fd8fa448a201f60cb2b2830
+      internalID: -1645648205
       vertices: []
       indices: 
       edges: []
@@ -889,8 +889,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be8d44708d4fad0418ac4db83fc1d837
-      internalID: -1484192975
+      spriteID: 747f3a2bf82834a4696e8f65aabcce22
+      internalID: 2025012800
       vertices: []
       indices: 
       edges: []
@@ -911,8 +911,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7815b3fe50cc43748acf27c44c4a394a
-      internalID: 1857835346
+      spriteID: 3aaa3b14a3a072648b5a106d3e724513
+      internalID: -948349426
       vertices: []
       indices: 
       edges: []
@@ -933,8 +933,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c8621f4a6fcbaf4ca634de76ef13f71
-      internalID: 417061188
+      spriteID: 413c2dedb4522e74b9c39d71bffb6efc
+      internalID: -1248247357
       vertices: []
       indices: 
       edges: []
@@ -955,8 +955,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab10128ebf9b3dc43b3763c80aed8a93
-      internalID: 694926510
+      spriteID: 7a6753caaa640bd4a831232515e2eb52
+      internalID: -1881442822
       vertices: []
       indices: 
       edges: []
@@ -977,8 +977,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62227173ee63d0b4a8d472f2b61a2fb6
-      internalID: 895131753
+      spriteID: c55b4b5bc1b416948a70ebc33293618c
+      internalID: -1196857765
       vertices: []
       indices: 
       edges: []
@@ -999,8 +999,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4e3a5ca6c4caf74191a5a450bd95d75
-      internalID: 1556930007
+      spriteID: 7738eb990dd36e84a8f2d5615cace660
+      internalID: 1690772948
       vertices: []
       indices: 
       edges: []
@@ -1021,8 +1021,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eae09c5257b513f44b46daab0d201f7e
-      internalID: -961855353
+      spriteID: 04bad9ef13cd75643af22860b8b7be0c
+      internalID: 546671757
       vertices: []
       indices: 
       edges: []
@@ -1043,8 +1043,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aaa98ceaa73509c4b88a8748d8acaeb4
-      internalID: 413761754
+      spriteID: 9dd0cfba8d1bf674b91344b0c3a98cfb
+      internalID: -988419578
       vertices: []
       indices: 
       edges: []
@@ -1065,8 +1065,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cdf28b2e4c8d1dc4d928933c2a1dd4fd
-      internalID: 1814058355
+      spriteID: 3d33d0f1b7ecb7f4cae02ad525510de9
+      internalID: 847931874
       vertices: []
       indices: 
       edges: []
@@ -1087,8 +1087,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82de41257c3fea840a259131e7c23c62
-      internalID: 1045490617
+      spriteID: 392a89f87cafcb74c88c3168e945f00c
+      internalID: -834749614
       vertices: []
       indices: 
       edges: []
@@ -1109,8 +1109,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 78d6cb608658fc64084acb67fadf9fde
-      internalID: -1512651388
+      spriteID: af1b74fc8eaf13043a953f1e116c1ebc
+      internalID: 1780586988
       vertices: []
       indices: 
       edges: []
@@ -1131,8 +1131,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c7fb19512ec772c4f85df043c26f4439
-      internalID: -2055750359
+      spriteID: 42ee053f30940974abf6e9ce42a333a3
+      internalID: 1679253561
       vertices: []
       indices: 
       edges: []
@@ -1153,8 +1153,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 654efa2918b4d3c4a9eebd18116bae71
-      internalID: -1023751132
+      spriteID: 7465877a31398fc4eb62503aa63cf41f
+      internalID: 1224094644
       vertices: []
       indices: 
       edges: []
@@ -1163,7 +1163,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ecccbb4c8ac4b434e983418afd9a32ae
+    spriteID: afd9384fc10e1434ca9cee156cb67b73
     internalID: 0
     vertices: []
     indices: 
@@ -1173,53 +1173,53 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      camino_invierno_mascara_0: -1001553108
-      camino_invierno_mascara_1: 260553095
-      camino_invierno_mascara_112: 1516330237
-      camino_invierno_mascara_113: 1471744921
-      camino_invierno_mascara_116: 1318715755
-      camino_invierno_mascara_117: 832687840
-      camino_invierno_mascara_119: 1163248370
-      camino_invierno_mascara_124: 133873345
-      camino_invierno_mascara_125: -859460907
-      camino_invierno_mascara_127: 2000874314
-      camino_invierno_mascara_16: 347633527
-      camino_invierno_mascara_17: 1252822399
-      camino_invierno_mascara_193: -1484192975
-      camino_invierno_mascara_197: 1857835346
-      camino_invierno_mascara_199: 417061188
-      camino_invierno_mascara_20: -78499163
-      camino_invierno_mascara_209: 694926510
-      camino_invierno_mascara_21: -993960671
-      camino_invierno_mascara_213: 895131753
-      camino_invierno_mascara_215: 1556930007
-      camino_invierno_mascara_221: -961855353
-      camino_invierno_mascara_223: 413761754
-      camino_invierno_mascara_23: 1496436396
-      camino_invierno_mascara_241: 1814058355
-      camino_invierno_mascara_245: 1045490617
-      camino_invierno_mascara_247: -1512651388
-      camino_invierno_mascara_253: -2055750359
-      camino_invierno_mascara_255: -1023751132
-      camino_invierno_mascara_28: 853652329
-      camino_invierno_mascara_29: -809298484
-      camino_invierno_mascara_31: 1539899883
-      camino_invierno_mascara_4: 1417443881
-      camino_invierno_mascara_5: -512573780
-      camino_invierno_mascara_64: -1367642838
-      camino_invierno_mascara_65: -1730469048
-      camino_invierno_mascara_68: -2095325203
-      camino_invierno_mascara_69: 1036391942
-      camino_invierno_mascara_7: 1628139243
-      camino_invierno_mascara_71: 1123015786
-      camino_invierno_mascara_80: 1862315011
-      camino_invierno_mascara_81: 1783768696
-      camino_invierno_mascara_84: 819091565
-      camino_invierno_mascara_85: -961547178
-      camino_invierno_mascara_87: -336666983
-      camino_invierno_mascara_92: 119020386
-      camino_invierno_mascara_93: -985937977
-      camino_invierno_mascara_95: 1790389959
+      camino_invierno_mascara_0: -1754880497
+      camino_invierno_mascara_1: 509778064
+      camino_invierno_mascara_112: 222712925
+      camino_invierno_mascara_113: -818840944
+      camino_invierno_mascara_116: 1396426075
+      camino_invierno_mascara_117: 1061425681
+      camino_invierno_mascara_119: 757420233
+      camino_invierno_mascara_124: -185877286
+      camino_invierno_mascara_125: -1548673016
+      camino_invierno_mascara_127: -1645648205
+      camino_invierno_mascara_16: 1473644333
+      camino_invierno_mascara_17: 467450709
+      camino_invierno_mascara_193: 2025012800
+      camino_invierno_mascara_197: -948349426
+      camino_invierno_mascara_199: -1248247357
+      camino_invierno_mascara_20: 1297200761
+      camino_invierno_mascara_209: -1881442822
+      camino_invierno_mascara_21: -1939126636
+      camino_invierno_mascara_213: -1196857765
+      camino_invierno_mascara_215: 1690772948
+      camino_invierno_mascara_221: 546671757
+      camino_invierno_mascara_223: -988419578
+      camino_invierno_mascara_23: -871556348
+      camino_invierno_mascara_241: 847931874
+      camino_invierno_mascara_245: -834749614
+      camino_invierno_mascara_247: 1780586988
+      camino_invierno_mascara_253: 1679253561
+      camino_invierno_mascara_255: 1224094644
+      camino_invierno_mascara_28: 1193339262
+      camino_invierno_mascara_29: -117244342
+      camino_invierno_mascara_31: 1586801196
+      camino_invierno_mascara_4: 1869381476
+      camino_invierno_mascara_5: -573812346
+      camino_invierno_mascara_64: -11259206
+      camino_invierno_mascara_65: -1150022647
+      camino_invierno_mascara_68: -1419110576
+      camino_invierno_mascara_69: 418201259
+      camino_invierno_mascara_7: -1772066193
+      camino_invierno_mascara_71: -412105091
+      camino_invierno_mascara_80: 2065385497
+      camino_invierno_mascara_81: 411523187
+      camino_invierno_mascara_84: -133416945
+      camino_invierno_mascara_85: 781484527
+      camino_invierno_mascara_87: 539380568
+      camino_invierno_mascara_92: 1458020830
+      camino_invierno_mascara_93: -342093886
+      camino_invierno_mascara_95: -1477444326
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

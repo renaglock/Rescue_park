@@ -62,7 +62,10 @@ Cada sprite y animación que el juego necesita según el GDD, con su tamaño, su
 | `tiles/camino_de_piedra` y `_centro` | 16x16 | 47 bordes y 3 variantes |
 | `tiles/cerca_de_piedra` y `tiles/seto` | 16x16 | 16 cada una: conexiones_ |
 | `tiles/puente` | 16x32 | puente |
-| `tiles/suelo` | 16x16 | pasto0, pasto1, pasto2, pasto3, pasto_flores0, pasto_flores1, pasto_gastado, tierra |
+| `tiles/pasto` | 512x512 | pasto: una textura que se repite cada 32 casillas |
+| `tiles/gastado` | 16x16 | gastado0 a gastado7, transparentes, encima del pasto en los recintos |
+| `objetos/carpa`, `objetos/cabana` y `objetos/reja_vieja` | 32x32, 48x48 y 48x32 | El patio de la entrada (`dibujar/campamento.py`) |
+| `efectos/huellas` y `efectos/flecha` | 8x8 y 16x16 | Las pisadas en la nieve y la flecha del primer día |
 
 Las estaciones del suelo, el camino y el árbol son cambios de paleta (`herramientas/arte/sprites/estaciones.txt`): no hace falta dibujarlas aparte.
 

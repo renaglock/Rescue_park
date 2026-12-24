@@ -38,11 +38,9 @@ namespace RescueRanch.EditorTools
             SceneParts.Set(forage, "_map", view);
             SceneParts.Set(forage, "_art", art);
             var sites = forest.AddComponent<RescueSites>();
-            SceneParts.Set(sites, "_view", view);
-            SceneParts.Set(sites, "_art", art);
-            SceneParts.Set(sites, "_feel", feel);
-            SceneParts.Set(sites, "_sounds", sounds);
-            SceneParts.Set(sites, "_rosa", SceneParts.Person("Rosa", art, "personajes/rosa", Vector3.zero));
+            var rosa = SceneParts.Person("Rosa", art, "personajes/rosa", Vector3.zero);
+            foreach (var (field, value) in new (string, Object)[] { ("_view", view), ("_art", art), ("_feel", feel), ("_sounds", sounds), ("_rosa", rosa) })
+                SceneParts.Set(sites, field, value);
             var controller = forest.AddComponent<ForestController>();
             var so = new SerializedObject(controller);
             SceneParts.Content(so.FindProperty("_content"));
@@ -52,6 +50,7 @@ namespace RescueRanch.EditorTools
                          ("_controls", controls), ("_mapText", map), ("_sounds", sounds), ("_mapView", view), ("_player", mover), ("_dayLight", dayLight),
                          ("_forageView", forage), ("_sites", sites)
                      }) SceneParts.Set(controller, field, value);
+            SceneParts.Set(controller, "_arrow", SceneParts.Arrow(art, feel));
             TestSceneBuilder.AddSample(controller, true);
             AddUi(controller, controls);
             EditorSceneManager.SaveScene(scene, ScenePath);

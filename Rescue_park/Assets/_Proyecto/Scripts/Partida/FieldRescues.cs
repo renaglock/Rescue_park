@@ -126,6 +126,7 @@ namespace RescueRanch.Game
             var species = _session.Content.Species(site.speciesId);
             var id = _session.Animals.Select(a => a.id).DefaultIfEmpty(0).Max() + 1;
             var animal = RescueRules.NewAnimal(id, species, new Random(_session.Clock.Day * 31 + id));
+            animal.food = animal.water = _session.Content.Animals.rescuedNeeds;
             if (site.mission == 0) return animal;
             var mission = _session.Missions.Get(site.mission);
             if (!string.IsNullOrEmpty(mission.AnimalName)) (animal.name, animal.sex) = (mission.AnimalName, mission.AnimalSex);

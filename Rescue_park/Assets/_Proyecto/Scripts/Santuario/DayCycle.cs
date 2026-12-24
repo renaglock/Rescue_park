@@ -122,9 +122,10 @@ namespace RescueRanch.Sanctuary
             var summary = new DaySummary { Day = day, Level = _level.Level };
             var animalsAttractiveness = RateAnimals(summary, out var happyMacaw);
             summary.Attractiveness = ParkAttractiveness.Total(_grid, animalsAttractiveness, litterOnGround, DirtyEnclosures(), _economy);
-            // Se sortea siempre, para que el azar de las crías no cambie según se haya abierto el día o no.
+            // Sin animales en sus recintos no hay nada que ver y no viene nadie: el parque abre con el primero. Se sortea siempre, para que
+            // el azar de las crías no cambie según se haya abierto el día o no.
             var visitors = VisitorRules.DailyVisitors(day, summary.Attractiveness, season, _level.Current, random, _economy);
-            summary.Visitors = day == _openedDay ? _openedVisitors : visitors;
+            summary.Visitors = day == _openedDay ? _openedVisitors : _animals.Any(IsHoused) ? visitors : 0;
 
             services = ParkServices.Count(_grid, _economy);
             var mean = _happiness.Count == 0 ? 0f : _happiness.Values.Average();

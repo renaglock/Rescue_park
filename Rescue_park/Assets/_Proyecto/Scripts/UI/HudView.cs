@@ -19,7 +19,8 @@ namespace RescueRanch.UI
         private VisualElement _root;
         private Label _day, _season, _clock, _level, _levelShort, _nextLevel, _coins, _attractiveness, _noticeText;
         private VisualElement _clockIcon, _goals, _levelFill, _notice, _prompt, _promptBar, _promptFill;
-        private Label _promptText;
+        private Label _promptText, _goalText;
+        private VisualElement _goal;
         private float _refresh, _noticeLeft;
         private int _tooEarlyTries;
         private bool _sleepNoticeShown;
@@ -32,6 +33,8 @@ namespace RescueRanch.UI
         public string NoticeText => _noticeText?.text;
         /// Lo que dice el letrero de abajo; vacío si no se ve.
         public string Prompt { get; private set; } = "";
+        /// Lo que toca hacer el primer día; vacío si no se ve.
+        public string Goal { get; private set; } = "";
 
         public void Bind(SanctuarySession session)
         {
@@ -53,6 +56,8 @@ namespace RescueRanch.UI
             _noticeText = _root.Q<Label>("aviso-texto");
             _prompt = _root.Q("letrero");
             _promptText = _root.Q<Label>("letrero-texto");
+            _goal = _root.Q("objetivo");
+            _goalText = _root.Q<Label>("objetivo-texto");
             _promptBar = _root.Q("letrero-barra");
             _promptFill = _root.Q("letrero-relleno");
             _root.Q("icono-moneda").style.backgroundImage = new StyleBackground(_art.Get(Icons, "moneda"));
@@ -78,6 +83,14 @@ namespace RescueRanch.UI
             Prompt = text ?? throw new System.ArgumentNullException(nameof(text));
             _prompt.EnableInClassList("oculto", text.Length == 0);
             _promptText.text = text;
+        }
+
+        /// Lo que toca hacer el primer día; vacío lo esconde.
+        public void SetGoal(string text)
+        {
+            Goal = text ?? throw new System.ArgumentNullException(nameof(text));
+            _goal.EnableInClassList("oculto", text.Length == 0);
+            _goalText.text = text;
         }
 
         /// Cuánto va, de 0 a 1; menos de 0 esconde la barra.

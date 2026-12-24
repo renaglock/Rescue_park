@@ -108,7 +108,7 @@ def greenhouse():
     c = Canvas(w, h)
     roof = (c.yy >= 6 + np.abs(c.xx - 47.5) * 0.52) & (c.yy < 34) & (c.xx > 1) & (c.xx < 94)
     wall = (c.yy >= 34) & (c.yy < 70) & (c.xx > 4) & (c.xx < 91)
-    c.fill(wall, "0"), c.fill(roof, "1")
+    c.fill(wall, "5"), c.fill(roof, "6")
     # Los vidrios que quedan, con el reflejo en diagonal
     for x0 in range(5, 90, 11):
         for y0, y1, part in ((35, 50, wall), (52, 67, wall), (8, 32, roof)):

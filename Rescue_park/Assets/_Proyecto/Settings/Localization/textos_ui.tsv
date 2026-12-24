@@ -291,12 +291,15 @@ persona_rosa	Rosa
 persona_carta	Carta de Rosa
 persona_ana	Ana
 persona_tito	Tito
-mision_1_letter_1	¿Tú respondiste el aviso? Pensé que nadie iba a venir.
-mision_1_letter_2	Soy Rosa, la guardaparques. El terreno es… Bueno, es largo de contar. Úsalo, que para eso está.
-mision_1_letter_3	El bosque está lleno de redes y cercas viejas. Los animales se enredan y yo no doy abasto.
-mision_1_letter_4	No te voy a preguntar por qué viniste. Aquí todos llegamos por algo.
-mision_1_letter_5	Lo que sí te pregunto: ¿me acompañas al bosque? Hay alguien que nos necesita.
-mision_1_letter_6	El sendero parte aquí abajo, en el letrero. Acércate y presiona E.
+persona_visitante	Visitante
+mision_1_letter_1	…y si vuelves a tocar mi sándwich, te declaro especie invasora. ¿Me oíste, Bandida?
+mision_1_letter_2	¡BANDIDA! …No viste nada.
+mision_1_letter_3	¿Tú respondiste el aviso? Pensé que nadie iba a venir.
+mision_1_letter_4	Soy Rosa, la guardaparques. El terreno es… Bueno, es largo de contar. Úsalo, que para eso está.
+mision_1_letter_5	El bosque está lleno de redes y cercas viejas. Los animales se enredan y yo no doy abasto.
+mision_1_letter_6	No te voy a preguntar por qué viniste. Aquí todos llegamos por algo.
+mision_1_letter_7	Lo que sí te pregunto: ¿me acompañas al bosque? Hay alguien que nos necesita.
+mision_1_letter_8	El sendero parte aquí abajo, en el letrero. Acércate y presiona E.
 mision_1_find_1	Ahí está. Tranquilo, pequeño, venimos a ayudar. …Les hablo como a personas. Funciona.
 mision_1_find_2	Si tiras de golpe, se asusta y se enreda más. Suelta la red despacito, sin apuro.
 mision_1_free_1	¡Eso! Mira cómo te huele. Te está tomando la medida.
@@ -305,8 +308,13 @@ mision_1_free_3	Ya va en la caja de transporte. Volvamos por donde vinimos, que 
 mision_1_home_1	Te traje un recinto pequeño, un comedero y un bebedero. Regalo de bienvenida. No llores.
 mision_1_home_2	Bienvenido a casa, {0}. Ya está remodelando. Buena señal.
 mision_1_home_3	Un animal feliz necesita cuatro cosas: comida, agua, juego y un recinto limpio. Su burbuja te dice qué le falta: acércate y presiona E.
-mision_1_home_4	Cuando lleguen los visitantes, la entrada paga la comida, las cercas y el próximo rescate.
-mision_1_home_5	Así funciona esto: animales felices, visitantes contentos y más animales rescatados.
+mision_1_cared_1	¿Viste esos corazones? Eso no se compra con nada.
+mision_1_visitors_1	¡Mamá, mira! ¡Un conejo! ¿Podemos entrar?
+mision_1_visitors_2	Cóbrales la entrada. Con eso pagas la comida, las cercas y el próximo rescate.
+mision_1_visitors_3	Así funciona esto: animales felices, visitantes contentos y más animales rescatados.
+mision_1_visitors_4	Ahora abre el modo edición y elige dónde va cada cosa. Si te equivocas, lo mueves. Sin drama.
+mision_1_night_1	Se hace tarde. Duerme, que mañana el bosque va a tener más trabajo para ti.
+mision_1_night_2	Y… gracias por venir. De verdad.
 mision_2_letter_1	Anoche oí chapoteos en la laguna del bosque y no me gustó el ruido. Te espero en el sendero cuando puedas. Trae guantes. P.D.: Si ves una ardilla con migas, es culpable.
 mision_2_find_1	Antes aquí venían los patos a bañarse. Ahora vienen las bolsas.
 mision_2_find_2	Algo se mueve en la orilla. Saca la basura para llegar hasta el agua.
@@ -427,4 +435,22 @@ parque_Care_Play	E: jugar con {0} · F: su ficha
 parque_Shovel	E: limpiar el recinto
 parque_Box	E: llevar a {0} a su recinto
 parque_Forest	E: ir al bosque
+parque_Rosa	E: hablar con Rosa
+parque_OldGate	E: mirar la reja vieja
+reja_vieja	Una reja vieja con candado y sin cerca a los lados. Se podría rodear, pero parece que nadie lo hace.
+# Lo que toca hacer el primer día (la guía de Rosa). {0} es el nombre del animal.
+guia_titulo	Ahora
+guia_Rescue	Camina con WASD hasta el letrero del sendero y presiona E para ir al bosque.
+guia_Return	Lleva a {0} a su recinto: acércate a la caja y presiona E.
+guia_Care_Sick	{0} necesita la clínica: acércate y presiona E.
+guia_Care_Food	{0} tiene hambre: acércate y presiona E.
+guia_Care_Water	{0} tiene sed: acércate y presiona E.
+guia_Care_Clean	Hay que limpiar el recinto de {0}: acércate y presiona E.
+guia_Care_Play	{0} quiere jugar: acércate y presiona E.
+guia_Visitors	Espera a los primeros visitantes: llegan por el camino de la entrada.
+guia_Build	Presiona B y ponle algo lindo al parque: un árbol, una banca, unas flores.
+guia_Free	Regalonea a tus animales, junta bayas o sigue construyendo. Desde las 20:00 puedes dormir.
+guia_Sleep	Ya es de noche: ve a tu carpa y presiona E para dormir.
+guia_campo_Rescue	Sigue el sendero hasta la red y mantén E para soltarla.
+guia_campo_Return	Lleva a {0} de vuelta por el sendero y presiona E en la entrada.
 nombres_prohibidos	puta,puto,hijodeputa,mierda,culo,pene,verga,weon,hueon,maricon*,maraca,cabron,pendejo,coño,sexo,nazi,hitler,violad*,fuck*,shit,bitch

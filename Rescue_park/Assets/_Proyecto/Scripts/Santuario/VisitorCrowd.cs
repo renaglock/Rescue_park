@@ -35,8 +35,8 @@ namespace RescueRanch.Sanctuary
         public int ExpectedToday => _arrivals.Count;
 
         /// Reparte la llegada de los visitantes del día entre la apertura y la última hora con tiempo para la visita.
-        /// Los que quedaban del día anterior se van.
-        public void StartDay(int visitors, Random random)
+        /// Los que quedaban del día anterior se van. fromHour: si el parque abrió tarde, nadie llegó antes de esa hora.
+        public void StartDay(int visitors, Random random, float fromHour = 0f)
         {
             if (visitors < 0) throw new ArgumentOutOfRangeException(nameof(visitors));
             _random = random ?? throw new ArgumentNullException(nameof(random));
@@ -45,8 +45,9 @@ namespace RescueRanch.Sanctuary
             _arrivals.Clear();
             _nextArrival = 0;
             EnteredToday = 0;
-            var last = Math.Max(_settings.openHour, _settings.closeHour - _settings.visitHours);
-            for (var i = 0; i < visitors; i++) _arrivals.Add(_settings.openHour + (float)_random.NextDouble() * (last - _settings.openHour));
+            var first = Math.Max(_settings.openHour, fromHour);
+            var last = Math.Max(first, _settings.closeHour - _settings.visitHours);
+            for (var i = 0; i < visitors; i++) _arrivals.Add(first + (float)_random.NextDouble() * (last - first));
             _arrivals.Sort();
         }
 

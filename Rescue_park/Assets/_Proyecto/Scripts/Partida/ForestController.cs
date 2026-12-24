@@ -31,6 +31,8 @@ namespace RescueRanch.Game
         [SerializeField] private HudView _hud;
         [SerializeField] private FieldView _field;
         [SerializeField] private DialogPlayer _dialog;
+        [Tooltip("La flecha del primer día")]
+        [SerializeField] private GuideArrow _arrow;
         [SerializeField] private AnimalNaming _naming;
         [SerializeField] private float _interactDistance = 1.4f;
         [Tooltip("GDD: de 2 a 3 segundos para soltar la red sin asustarlo")]
@@ -48,6 +50,7 @@ namespace RescueRanch.Game
         private RescueSiteView _near;
         // Lo que dice el letrero, para no volver a armar el texto en cada cuadro.
         private (string key, int a, int b) _prompt;
+        private FirstDayStep _goal;
 
         public SanctuarySession Session { get; private set; }
         public DialogPlayer Dialog => _dialog;
@@ -73,8 +76,15 @@ namespace RescueRanch.Game
             _forageView.Show(_forage);
             _sites.Show(Session, _map);
             _hold = new HoldTimer(_holdSeconds);
+            _player.GetComponent<SnowTrail>().IsSnow = IsSnow;
             _interact = _controls.FindAction("Jugador/Interactuar", true);
             _pause = _controls.FindAction("Jugador/Pausa", true);
+        }
+
+        private bool IsSnow(Vector2 point)
+        {
+            var cell = Cells.At(point);
+            return _season == Season.Winter && _map[cell.x, cell.y] != ZoneMap.Path && _map[cell.x, cell.y] != ZoneMap.Entrance && _map[cell.x, cell.y] != ZoneMap.Water;
         }
 
         private SanctuarySession NewSession()
@@ -116,7 +126,12 @@ namespace RescueRanch.Game
         private void Update()
         {
             var root = GameRoot.Instance;
-            if (_dialog.IsOpen || _naming.IsOpen || (root != null && root.IsLoading)) return;
+            if (_dialog.IsOpen || _naming.IsOpen || (root != null && root.IsLoading))
+            {
+                _arrow.Target = null;
+                return;
+            }
+
             Session.Tick(Time.deltaTime);
             if (_dayChanged) StartNewDay();
             if (_pause.WasPressedThisFrame())
@@ -125,12 +140,24 @@ namespace RescueRanch.Game
                 return;
             }
 
+            ShowGuide();
             Vector2 player = _player.transform.position;
             _near = _sites.Closest(player, out var distance);
             if (_near != null && distance <= FindDistance && Find(_near.Site)) return;
             if (root != null) root.Music.SetRescue(_near != null && _near.Site.found && distance <= LeaveDistance);
             if (_near != null && distance <= _interactDistance) Rescue(player);
             else Explore(player);
+        }
+
+        // El primer día: a dónde ir.
+        private void ShowGuide()
+        {
+            var step = Session.FirstDay.Refresh();
+            var site = step == FirstDayStep.Rescue ? _sites.OfMission(FirstDay.Mission) : null;
+            _arrow.Target = step == FirstDayStep.Return ? _entrance + Vector2.up * 0.6f : site == null ? (Vector2?)null : (Vector2)site.transform.position + Vector2.up;
+            if (_goal == step) return;
+            _goal = step;
+            _hud.SetGoal(step == FirstDayStep.Rescue || step == FirstDayStep.Return ? Texts.Get("guia_campo_" + step, Session.Rescues.Boxed?.name) : "");
         }
 
         private void StartNewDay()

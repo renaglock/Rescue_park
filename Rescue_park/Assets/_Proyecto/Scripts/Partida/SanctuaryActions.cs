@@ -5,16 +5,17 @@ namespace RescueRanch.Game
     /// Qué hace el botón de interactuar cuando hay varias cosas cerca.
     public static class SanctuaryActions
     {
-        /// Elige una sola, por orden. Cada distancia es la que hay hasta esa cosa (infinito si no está), reach es hasta dónde alcanza
-        /// el jugador y enclosureId, el recinto que pisa (0 = ninguno). La salida al bosque no se usa desde adentro de un recinto.
-        public static SanctuaryAction Choose(float reach, float bed, float bush, float animal, int enclosureId, float box, float sign)
+        /// Elige una sola, por orden. reach es hasta dónde alcanza el jugador. Lo del patio no se usa desde adentro de un recinto.
+        public static SanctuaryAction Choose(float reach, Surroundings near)
         {
-            if (bed <= reach) return SanctuaryAction.Sleep;
-            if (bush <= reach) return SanctuaryAction.Gather;
-            if (animal <= reach) return SanctuaryAction.Care;
-            if (enclosureId != 0) return SanctuaryAction.Shovel;
-            if (box <= reach) return SanctuaryAction.Box;
-            return sign <= reach ? SanctuaryAction.Forest : SanctuaryAction.None;
+            if (near.Bed <= reach) return SanctuaryAction.Sleep;
+            if (near.Bush <= reach) return SanctuaryAction.Gather;
+            if (near.Animal <= reach) return SanctuaryAction.Care;
+            if (near.EnclosureId != 0) return SanctuaryAction.Shovel;
+            if (near.Box <= reach) return SanctuaryAction.Box;
+            if (near.Sign <= reach) return SanctuaryAction.Forest;
+            if (near.Rosa <= reach) return SanctuaryAction.Rosa;
+            return near.OldGate <= reach ? SanctuaryAction.OldGate : SanctuaryAction.None;
         }
 
         /// La clave de lo que dice el letrero para esa acción, o null si no hay nada que decir. ready: si ahora se puede (hay sueño, bayas o

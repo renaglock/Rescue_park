@@ -47,6 +47,14 @@ namespace RescueRanch.View
             }
         }
 
+        /// El que espera en esa misión, o null.
+        public RescueSiteView OfMission(int mission)
+        {
+            foreach (var view in _sites)
+                if (view.Site.mission == mission) return view;
+            return null;
+        }
+
         /// El más cercano a ese punto y a qué distancia, o null si no espera nadie.
         public RescueSiteView Closest(Vector2 player, out float distance)
         {

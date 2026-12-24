@@ -41,6 +41,7 @@ namespace RescueRanch.View
             var ground = new GameObject("Tilemap");
             ground.transform.SetParent(grid.transform, false);
             _tilemap = ground.AddComponent<Tilemap>();
+            grid.gameObject.AddComponent<GrassCarpet>().Lay(_art.Get(Sheet("tiles/pasto"), "pasto"), new RectInt(-_margin, -_margin, map.Width + 2 * _margin, map.Height + 2 * _margin));
             ground.AddComponent<TilemapRenderer>().sortingOrder = SpriteSort.Ground;
             PaintGround();
             PaintWater();
@@ -92,19 +93,13 @@ namespace RescueRanch.View
 
         private void PaintGround()
         {
-            var (edges, centers, grass) = (Sheet("tiles/camino"), Sheet("tiles/camino_centro"), Sheet("tiles/suelo"));
+            var (edges, centers) = (Sheet("tiles/camino"), Sheet("tiles/camino_centro"));
             for (var x = -_margin; x < _map.Width + _margin; x++)
                 for (var y = -_margin; y < _map.Height + _margin; y++)
                 {
-                    var hash = ParkGroundView.Hash(x, y);
-                    Sprite sprite;
-                    if (IsPath(x, y))
-                    {
-                        var mask = BlobTiles.Mask(IsPath, x, y);
-                        sprite = mask == BlobTiles.Full ? _art.At(centers, hash % _art.Count(centers)) : _art.At(edges, BlobTiles.Index(mask));
-                    }
-                    else sprite = hash % 11 == 0 ? _art.Get(grass, $"pasto_flores{hash / 11 % 2}") : _art.Get(grass, $"pasto{hash % 4}");
-
+                    if (!IsPath(x, y)) continue;
+                    var mask = BlobTiles.Mask(IsPath, x, y);
+                    var sprite = mask == BlobTiles.Full ? _art.At(centers, ParkGroundView.Hash(x, y) % _art.Count(centers)) : _art.At(edges, BlobTiles.Index(mask));
                     _tilemap.SetTile(new Vector3Int(x, y, 0), TileFor(sprite));
                 }
         }

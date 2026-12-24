@@ -9,6 +9,7 @@ using RescueRanch.Exploration;
 using RescueRanch.Game;
 using RescueRanch.Inventory;
 using RescueRanch.Missions;
+using RescueRanch.Sanctuary;
 using RescueRanch.UI;
 using RescueRanch.View;
 using UnityEngine;
@@ -63,7 +64,7 @@ namespace RescueRanch.Tests
             yield return Captures.Take(Task, "01_rosa_en_el_santuario");
             yield return SkipDialog();
 
-            MovePlayer(new Vector2(1.6f, 0.6f));
+            MovePlayer((Vector2)GameObject.Find("Letrero del bosque").transform.position + Vector2.left * 0.8f);
             yield return new WaitForSeconds(1f);
             yield return Captures.Take(Task, "02_letrero");
             yield return Tap();
@@ -115,13 +116,55 @@ namespace RescueRanch.Tests
             yield return new WaitForSeconds(0.5f);
             yield return Captures.Take(Task, "06_en_casa");
 
-            // Cuidarlo y cobrar: al otro día, la entrada de los visitantes.
-            scene.Session.Animals[0].food = 20f;
-            Assert.AreEqual(CareKind.Food, scene.CareFor(scene.Session.Animals[0]));
-            var coins = scene.Session.Wallet.Coins;
-            scene.Session.Tick(GameClock.SecondsPerDay);
-            Assert.Greater(scene.Session.Wallet.Coins, coins, "Los visitantes pagan");
+            yield return FinishTheFirstDay(scene);
             Assert.IsNotEmpty(root.Session.Rescues.In(Zone.Forest), "Y mañana hay otro que ayudar");
+        }
+
+        // Lo que falta del día 1, siguiendo a Rosa: cuidar, recibir a los visitantes, construir y dormir.
+        private IEnumerator FinishTheFirstDay(SanctuaryController scene)
+        {
+            var (session, hud, arrow) = (scene.Session, Object.FindAnyObjectByType<HudView>(), Object.FindAnyObjectByType<GuideArrow>());
+            var copito = session.Animals[0];
+            Assert.AreEqual(Texts.Get("guia_Care_Food", "Copito"), hud.Goal, "Llega con hambre");
+            Assert.IsTrue(arrow.Target.HasValue);
+            // Desde su ficha: Rosa espera a que se cierre.
+            var card = Object.FindAnyObjectByType<AnimalInspector>();
+            card.Open(copito);
+            for (var i = 0; i < 10 && session.Care.NeedOf(copito) != AnimalNeed.None; i++) scene.CareFor(copito);
+            yield return new WaitForSeconds(3f);
+            Assert.IsFalse(Object.FindAnyObjectByType<DialogPlayer>().IsOpen, "Nadie habla encima de la ficha");
+            card.Close();
+            yield return Told("07_cuidado");
+            Assert.AreEqual(Texts.Get("guia_Visitors"), hud.Goal);
+            for (var i = 0; i < 200 && session.Crowd.EnteredToday == 0; i++) session.Tick(5);
+            yield return Told("08_visitantes");
+            Assert.AreEqual(Texts.Get("guia_Build"), hud.Goal);
+            Assert.AreEqual(EditError.None, session.Editor.Place(session.Content.Item("Arbol"), 8, 1));
+            yield return null;
+            Assert.AreEqual(Texts.Get("guia_Free"), hud.Goal);
+            var coins = session.Wallet.Coins;
+            session.Tick(session.Clock.SecondsUntil(session.Content.Economy.sleepFromHour));
+            yield return Told("09_noche");
+            Assert.AreEqual(Texts.Get("guia_Sleep"), hud.Goal);
+            MovePlayer((Vector2)GameObject.Find("Cama").transform.position + Vector2.down * 0.5f);
+            yield return new WaitForSeconds(1f);
+            Assert.AreEqual(Texts.Get("parque_Sleep"), hud.Prompt);
+            yield return Captures.Take(Task, "09b_carpa");
+            yield return Tap();
+            Assert.AreEqual(2, session.Clock.Day);
+            Assert.Greater(session.Wallet.Coins, coins, "Los visitantes pagan");
+            Assert.AreEqual("", hud.Goal, "La guía es del primer día");
+        }
+
+        // Espera a que Rosa hable, la mira y la salta.
+        private static IEnumerator Told(string capture)
+        {
+            var dialog = Object.FindAnyObjectByType<DialogPlayer>();
+            for (var start = Time.realtimeSinceStartup; !dialog.IsOpen && Time.realtimeSinceStartup - start < 8f;) yield return null;
+            Assert.IsTrue(dialog.IsOpen, capture);
+            yield return new WaitForSeconds(1.5f);
+            yield return Captures.Take(Task, capture);
+            yield return SkipDialog();
         }
 
         [UnityTest]

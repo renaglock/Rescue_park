@@ -43,6 +43,8 @@ namespace RescueRanch.Tests
                 yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
                 for (var i = 0; i < WarmupFrames; i++) yield return null;
                 var scene = Object.FindAnyObjectByType<SanctuaryController>();
+                // Es el día 1: si Rosa se pone a hablar, el reloj se detiene y no llegan más visitantes.
+                scene.Gate.Muted = true;
                 var baseline = new Sample();
                 yield return Measure(baseline);
 

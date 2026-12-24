@@ -24,8 +24,6 @@ namespace RescueRanch.Playtest
         private const float CareBelow = 90f;
         private const float CareAmount = 40f;
         private const int Tries = 30;
-        // La cama y el arbusto de bayas de la escena, que no están en la grilla.
-        private static readonly RectInt Corner = new RectInt(8, 1, 3, 6);
 
         private readonly SanctuarySession _session;
         private readonly Random _random;
@@ -150,7 +148,7 @@ namespace RescueRanch.Playtest
                 {
                     var y = upper && street + StreetEvery < Grid.OpenHeight ? street + StreetEvery - item.Height : street + 1;
                     var area = new RectInt(x, y, item.Width, item.Height);
-                    if (area.Overlaps(Corner) || !IsFree(new RectInt(x - 1, y, item.Width + 2, item.Height))) continue;
+                    if (!IsFree(new RectInt(x - 1, y, item.Width + 2, item.Height))) continue;
                     if (TryPlace(item, x, y)) return item.Kind == ItemKind.Enclosure ? Grid.GetPlacement(Grid.GetCell(x, y).EnclosureId) : Grid.GetPlacementAt(x, y);
                 }
 
@@ -194,7 +192,7 @@ namespace RescueRanch.Playtest
             {
                 var street = _random.Next((Grid.OpenHeight - 1) / StreetEvery + 1) * StreetEvery;
                 var x = _random.Next(1, Grid.OpenWidth);
-                if (street + 1 >= Grid.OpenHeight || Corner.Contains(new Vector2Int(x, street + 1))) continue;
+                if (street + 1 >= Grid.OpenHeight) continue;
                 if (Grid.GetCell(x, street + 1).EnclosureId == 0 && TryPlace(item, x, street + 1)) return true;
             }
 

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace RescueRanch.Game
 {
-    /// La salida del parque al bosque: el letrero del sendero, Rosa esperando cuando hay una misión, y la caja de transporte con
+    /// La salida del parque al bosque: el letrero del sendero, las cartas de Rosa cuando hay una misión, y la caja de transporte con
     /// el animal que todavía no tiene recinto.
     public sealed class ForestGate : MonoBehaviour
     {
@@ -15,7 +15,6 @@ namespace RescueRanch.Game
         [SerializeField] private ArtLibrary _art;
         [SerializeField] private Transform _sign;
         [SerializeField] private Transform _box;
-        [SerializeField] private CharacterView _rosa;
 
         private SpriteRenderer _passenger;
         private AnimalState _shown;
@@ -42,9 +41,8 @@ namespace RescueRanch.Game
         private void Update()
         {
             ShowBox();
-            _rosa.gameObject.SetActive(IsRosaWaiting());
             var root = GameRoot.Instance;
-            if (Muted || IsTalking || _scene.Session.SummaryOpen || _editMode.IsEditing || (root != null && root.IsLoading)) return;
+            if (Muted || IsTalking || _scene.IsCardOpen || _scene.Session.SummaryOpen || _editMode.IsEditing || (root != null && root.IsLoading)) return;
             // Al volver con alguien, se va derecho a su recinto si ya tiene uno.
             if (!_arrived)
             {
@@ -97,12 +95,13 @@ namespace RescueRanch.Game
             if (animal != null) _passenger.sprite = _art.Sequence(AnimalSheets.For(animal.speciesId, false), "frente_quieto")[0];
         }
 
-        private bool IsRosaWaiting()
+        /// La misión del bosque que Rosa espera hacer, o null.
+        public Missions.MissionData WaitingMission()
         {
             var missions = _scene.Session.Missions.Missions;
             for (var i = 0; i < missions.Count; i++)
-                if (missions[i].Zone == Zone.Forest && Rescues.IsWaiting(missions[i])) return true;
-            return false;
+                if (missions[i].Zone == Zone.Forest && Rescues.IsWaiting(missions[i])) return missions[i];
+            return null;
         }
     }
 }

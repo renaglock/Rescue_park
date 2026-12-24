@@ -58,7 +58,15 @@ namespace RescueRanch.Tests
                 Object.FindAnyObjectByType<PlayerMover>().transform.position = view.transform.position;
                 yield return new WaitForSeconds(0.8f);
                 yield return Captures.Take("ficha", "01_burbujas");
-                foreach (var other in scene.Session.Animals.Where(a => a.enclosureId == animal.enclosureId && a != animal)) (other.food, other.water, other.fun) = (90f, 90f, 90f);
+                foreach (var other in scene.Session.Animals.Where(a => a.enclosureId == animal.enclosureId && a != animal))
+                {
+                    // Lejos y quietos: así tocar y cuidar cae siempre en el mismo.
+                    (other.food, other.water, other.fun) = (90f, 90f, 90f);
+                    var otherView = Object.FindAnyObjectByType<AnimalsView>().ViewOf(other);
+                    otherView.enabled = false;
+                    otherView.transform.position += Vector3.right * 50f;
+                }
+
                 Object.FindAnyObjectByType<PlayerMover>().transform.position = view.transform.position;
                 yield return null;
                 yield return null;
@@ -97,6 +105,10 @@ namespace RescueRanch.Tests
                 yield return new WaitForSeconds(0.2f);
                 Assert.IsFalse(inspector.IsOpen);
                 Assert.Greater(scene.Session.Clock.SecondsIntoDay, time, "El día sigue");
+                // Los animales pasean: el más cercano puede ser otro.
+                Object.FindAnyObjectByType<PlayerMover>().transform.position = view.transform.position;
+                yield return null;
+                yield return null;
                 StringAssert.Contains("Wenceslao", Object.FindAnyObjectByType<HudView>().Prompt, "El letrero ya dice el nombre nuevo");
                 Assert.IsTrue(scene.Controls.FindActionMap("Jugador").enabled);
                 Assert.IsFalse(scene.Controls.FindActionMap("Historia").enabled);
@@ -124,6 +136,46 @@ namespace RescueRanch.Tests
             using var submit = NavigationSubmitEvent.GetPooled();
             submit.target = target;
             target.SendEvent(submit);
+        }
+
+        [UnityTest]
+        public IEnumerator Winter_CoversTheParkAndKeepsFootprints()
+        {
+            yield return Load(ParkPath);
+            var session = _scene.Session;
+            while (session.Clock.Season != Season.Winter)
+            {
+                session.Tick(GameClock.SecondsPerDay);
+                if (session.SummaryOpen) session.CloseSummary();
+            }
+
+            session.Tick(session.Clock.SecondsUntil(10f));
+            foreach (var animal in session.Animals) (animal.isSick, animal.food, animal.water, animal.fun) = (false, 100f, 100f, 100f);
+            foreach (var enclosure in session.Animals.Select(a => a.enclosureId).Distinct())
+                while (session.Cleaning.Shovel(enclosure)) { }
+            yield return Look(10f, 5f, "invierno_entrada");
+            yield return Look(34f, 5f, "invierno_plaza");
+            var (trail, mover) = (Object.FindAnyObjectByType<SnowTrail>(), Object.FindAnyObjectByType<PlayerMover>());
+            mover.transform.position = new Vector3(3f, -2f);
+            yield return new WaitForSeconds(1f);
+            for (var x = 3f; x < 8f; x += 0.1f)
+            {
+                mover.transform.position = new Vector3(x, -1.5f + 0.4f * Mathf.Sin(x));
+                yield return null;
+            }
+
+            Assert.Greater(trail.Visible, 5, "Las huellas quedan un rato");
+            yield return Captures.Take(Task, "invierno_huellas");
+            mover.transform.position = new Vector3(0.5f, -3f);
+            yield return new WaitForSeconds(1f);
+            var before = trail.Visible;
+            for (var y = -3f; y < 0f; y += 0.1f)
+            {
+                mover.transform.position = new Vector3(0.5f, y);
+                yield return null;
+            }
+
+            Assert.LessOrEqual(trail.Visible, before, "En el camino no hay nieve");
         }
 
         [UnityTest]

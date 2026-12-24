@@ -120,3 +120,8 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - **Una ventana que usa `Focus()` deja que el mando llegue a los botones de atrás** (24 dic): los botones del HUD van con `focusable="false"`, y la ventana que se esconde suelta el foco.
 - **Una regla que evita algo malo necesita una prueba de que lo bueno sigue pasando** (24 dic): los animales no se amontonaban porque casi no se movían.
 - **Un arreglo de un píxel en un dibujo se prueba en todos sus cuadros** (24 dic): borrar un píxel en uno solo hace temblar la animación. Se corrige en el script que dibuja, no en la hoja.
+- **Lo que se deduce al cargar se prueba guardando a la mitad** (24 dic): la guía del primer día repetía diálogos al continuar, y la prueba no lo veía porque guardaba antes de que pasara nada.
+- **Quien abre un diálogo solo mira todo lo que puede estar abierto** (24 dic): Rosa hablaba encima de la ficha de un animal y dejaba los controles trabados. Una ventana nueva se agrega a esa lista.
+- **Si algo que pasaba siempre ahora puede pasar tarde, se revisa el reparto del día** (24 dic): al abrir el parque a media tarde, los visitantes «ya habían venido».
+- **Al cambiar qué significa un color de la paleta, se buscan sus usos también en los scripts que dibujan** (24 dic): las hojas estaban corregidas, pero al volver a generar la tortuga regresaba el color viejo.
+- **Las pruebas con animales que pasean apartan a los demás** (24 dic): elegir «el más cercano» dependía del azar y la prueba fallaba de vez en cuando.

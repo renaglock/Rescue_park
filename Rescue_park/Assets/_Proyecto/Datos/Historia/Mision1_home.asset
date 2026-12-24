@@ -25,10 +25,6 @@ MonoBehaviour:
       textKey: mision_1_home_2
     - speakerKey: persona_rosa
       textKey: mision_1_home_3
-    - speakerKey: persona_rosa
-      textKey: mision_1_home_4
-    - speakerKey: persona_rosa
-      textKey: mision_1_home_5
     seconds: 0
     linesAfter: 0
     cameraFrom: {x: 0, y: 0}
