@@ -531,6 +531,430 @@ MonoBehaviour:
     m_Key: prologo_despues
     m_Metadata:
       m_Items: []
+  - m_Id: 1114736745390080
+    m_Key: aviso_clinica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138816
+    m_Key: edicion_titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138817
+    m_Key: edicion_pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138818
+    m_Key: edicion_deshacer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138819
+    m_Key: edicion_listo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138820
+    m_Key: edicion_catalogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138821
+    m_Key: edicion_atractivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138822
+    m_Key: edicion_ayuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138823
+    m_Key: edicion_cabe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138824
+    m_Key: edicion_no_cabe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138825
+    m_Key: edicion_sin_camino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138826
+    m_Key: edicion_moviendo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138827
+    m_Key: edicion_soltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138828
+    m_Key: edicion_gratis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138829
+    m_Key: edicion_se_abre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138830
+    m_Key: categoria_PathsAndWater
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138831
+    m_Key: categoria_Nature
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138832
+    m_Key: categoria_EnclosuresAndCare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138833
+    m_Key: categoria_Toys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138834
+    m_Key: categoria_Services
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138835
+    m_Key: categoria_Businesses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138836
+    m_Key: categoria_Decoration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138837
+    m_Key: error_OutOfBounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138838
+    m_Key: error_Occupied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138839
+    m_Key: error_Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138840
+    m_Key: error_CrossesFence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138841
+    m_Key: error_NotEnoughCoins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138842
+    m_Key: error_NothingToRemove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138843
+    m_Key: error_EnclosureNotEmpty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138844
+    m_Key: error_EnclosureHasAnimals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138845
+    m_Key: error_NeedsWater
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138846
+    m_Key: error_HoldsBridge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138847
+    m_Key: error_OnePerPark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138848
+    m_Key: error_OutsideTerrain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138849
+    m_Key: error_BlocksPath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138850
+    m_Key: error_ClinicCannotBeRemoved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138851
+    m_Key: error_OutsideEnclosuresOnly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138852
+    m_Key: error_NoGiftLeft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138853
+    m_Key: error_EntranceOnly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138854
+    m_Key: objeto_CaminoDeTierra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138855
+    m_Key: objeto_Arroyo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138856
+    m_Key: objeto_Estanque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138857
+    m_Key: objeto_PuenteDeMadera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138858
+    m_Key: objeto_CaminoDePiedra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138859
+    m_Key: objeto_Flores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138860
+    m_Key: objeto_Arbusto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138861
+    m_Key: objeto_Arbol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138862
+    m_Key: objeto_RocaDecorativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138863
+    m_Key: objeto_Seto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138864
+    m_Key: objeto_TroncoCaido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138865
+    m_Key: objeto_Hongos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138866
+    m_Key: objeto_ArbolGrande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138867
+    m_Key: objeto_JardinDeFlores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138868
+    m_Key: objeto_RecintoPequeno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138869
+    m_Key: objeto_Comedero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138870
+    m_Key: objeto_Bebedero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138871
+    m_Key: objeto_TierraBlanda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138872
+    m_Key: objeto_RocaParaAsolearse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138873
+    m_Key: objeto_RecintoMediano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138874
+    m_Key: objeto_ComederoGrande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138875
+    m_Key: objeto_BebederoGrande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138876
+    m_Key: objeto_RecintoGrande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138877
+    m_Key: objeto_AviarioMediano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138878
+    m_Key: objeto_PlataformaAlta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138879
+    m_Key: objeto_CharcoDeBarro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138880
+    m_Key: objeto_VegetacionDensa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138881
+    m_Key: objeto_Tunel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138882
+    m_Key: objeto_PelotaPequena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138883
+    m_Key: objeto_LaberintoDeRamas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138884
+    m_Key: objeto_TroncoParaTrepar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138885
+    m_Key: objeto_CajaSorpresa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138886
+    m_Key: objeto_Pelota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333120
+    m_Key: objeto_PosteRascador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333121
+    m_Key: objeto_Hamaca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333122
+    m_Key: objeto_Columpio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333123
+    m_Key: objeto_PelotaFlotante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333124
+    m_Key: objeto_TroncoHueco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333125
+    m_Key: objeto_CuerdasParaColgarse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333126
+    m_Key: objeto_Campanas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333127
+    m_Key: objeto_RompecabezasDeComida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333128
+    m_Key: objeto_PelotaGrande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333129
+    m_Key: objeto_RamasColgantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333130
+    m_Key: objeto_Basurero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333131
+    m_Key: objeto_Banca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333132
+    m_Key: objeto_Bano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333133
+    m_Key: objeto_MesaDePicnic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333134
+    m_Key: objeto_Mirador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333135
+    m_Key: objeto_Glorieta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333136
+    m_Key: objeto_ClinicaVeterinaria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333137
+    m_Key: objeto_TiendaDeSouvenirs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333138
+    m_Key: objeto_PuestoDeComida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333139
+    m_Key: objeto_CercaDecorativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333140
+    m_Key: objeto_CartelDeMadera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333141
+    m_Key: objeto_Pajarera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333142
+    m_Key: objeto_Farol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333143
+    m_Key: objeto_Banderines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333144
+    m_Key: objeto_ArcoDeFlores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333145
+    m_Key: objeto_Fuente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333146
+    m_Key: objeto_RelojDeSol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333147
+    m_Key: objeto_CercaDePiedra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333148
+    m_Key: objeto_Estatua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333149
+    m_Key: objeto_EntradaDecorada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333150
+    m_Key: objeto_BancaTallada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333151
+    m_Key: objeto_FuenteParaAves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333152
+    m_Key: objeto_CarritoDeHelados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1116806101737472
+    m_Key: edicion_con_mision
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

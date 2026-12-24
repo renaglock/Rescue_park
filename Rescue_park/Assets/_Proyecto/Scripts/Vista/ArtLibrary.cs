@@ -75,6 +75,9 @@ namespace RescueRanch.View
         /// Si existe la hoja.
         public bool Has(string sheet) => Lookup().sheets.ContainsKey(sheet);
 
+        /// Si la hoja tiene la animación (las crías no tienen todas).
+        public bool HasSequence(string sheet, string prefix) => Array.IndexOf(SheetOf(sheet).frames, prefix + 0) >= 0;
+
         /// Un cuadro por su nombre; falla con un mensaje claro si no existe.
         public Sprite Get(string sheet, string frame)
         {

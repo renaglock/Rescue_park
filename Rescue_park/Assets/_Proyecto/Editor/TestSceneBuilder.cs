@@ -14,23 +14,26 @@ using UnityEngine.SceneManagement;
 
 namespace RescueRanch.EditorTools
 {
-    // Arma Escenas/Prueba.unity desde cero: cámara Pixel Perfect que sigue al personaje, luz global,
-    // la grilla de prueba con el conejo y el modo edición. En modo batch:
+    // Arma desde cero las escenas de prueba: Prueba.unity (el parque de muestra, con todas las especies y monedas ilimitadas) y
+    // PruebaDiaUno.unity (una partida nueva, que también juega el piloto automático). En modo batch:
     // -executeMethod RescueRanch.EditorTools.TestSceneBuilder.Build
     public static class TestSceneBuilder
     {
         public const string ScenePath = "Assets/_Proyecto/Escenas/Prueba.unity";
+        public const string DayOnePath = "Assets/_Proyecto/Escenas/PruebaDiaUno.unity";
         public const string ControlsPath = "Assets/_Proyecto/Settings/Controles.inputactions";
 
         [MenuItem("Rescue Ranch/Armar escena de prueba")]
         public static void Build()
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            BuildScene(ScenePath, true);
+            BuildScene(DayOnePath, true);
+            BuildScene(ScenePath, true, true);
         }
 
         /// Arma el parque en path. Con debug agrega el panel de depuración (F3); la escena Santuario del juego va sin él.
-        public static void BuildScene(string path, bool debug)
+        /// samplePark: empieza en el parque de muestra en vez del día 1.
+        public static void BuildScene(string path, bool debug, bool samplePark = false)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -44,37 +47,43 @@ namespace RescueRanch.EditorTools
             var bush = Prop("Arbusto de bayas", art, art.Get("objetos/objetos", "arbusto_bayas"), new Vector3(9.5f, 5.2f));
             var bed = Prop("Cama", art, art.Get("objetos/cama", "cama"), new Vector3(9.5f, 2.2f));
             var player = CreatePlayer(art, feel, sounds);
-            var rabbit = CreateRabbit(art, feel, sounds);
             var camera = CreateCamera(player, feel);
 
             var park = new GameObject("Parque");
             var controller = park.AddComponent<TestSceneController>();
-            ConnectController(controller, controls, player, rabbit, bed, bush);
+            ConnectController(controller, controls, player, bed, bush, samplePark);
             AddParkViews(park, controller, art, feel, sounds);
 
             var dayLight = light.gameObject.AddComponent<DayLightView>();
             Set(dayLight, "_scene", controller);
             Set(dayLight, "_light", light);
-            AddEditMode(park, controller, camera, art, debug);
+            var editMode = AddEditMode(park, controller, camera, art);
+            if (debug) AddDebug(park, controller, editMode);
             var mover = player.gameObject.AddComponent<PlayerMover>();
             Set(mover, "_scene", controller);
             Set(mover, "_feel", feel);
-            AddUi(controller, art, sounds);
+            AddUi(controller, editMode, art, sounds);
             EditorSceneManager.SaveScene(scene, path);
             Debug.Log($"[TestSceneBuilder] Escena guardada en {path}");
         }
 
-        // El modo edición; con debug, también el panel de depuración (F3).
-        private static void AddEditMode(GameObject park, TestSceneController controller, Camera camera, ArtLibrary art, bool debug)
+        private static EditModeController AddEditMode(GameObject park, TestSceneController controller, Camera camera, ArtLibrary art)
         {
             var editMode = park.AddComponent<EditModeController>();
             Set(editMode, "_scene", controller);
             Set(editMode, "_camera", camera);
+            Set(editMode, "_follow", camera.GetComponent<CameraFollow>());
+            Set(editMode, "_fit", camera.GetComponent<PixelPerfectFit>());
             var preview = new GameObject("Vista previa").AddComponent<PlacementPreview>();
             preview.transform.SetParent(park.transform, false);
             Set(preview, "_art", art);
             Set(editMode, "_preview", preview);
-            if (!debug) return;
+            return editMode;
+        }
+
+        // La música, el piloto automático y el panel de depuración.
+        private static void AddDebug(GameObject park, TestSceneController controller, EditModeController editMode)
+        {
             var music = Music(new GameObject("Música"));
             Set(controller, "_music", music);
             var room = music.gameObject.AddComponent<MusicRoom>();
@@ -84,6 +93,9 @@ namespace RescueRanch.EditorTools
             Set(hud, "_musicRoom", room);
             Set(hud, "_scene", controller);
             Set(hud, "_editMode", editMode);
+            var pilot = park.AddComponent<AutopilotRunner>();
+            Set(pilot, "_scene", controller);
+            Set(hud, "_autopilot", pilot);
         }
 
         /// Arte/Arte.asset; lo genera si falta.
@@ -107,16 +119,6 @@ namespace RescueRanch.EditorTools
             return player;
         }
 
-        private static Transform CreateRabbit(ArtLibrary art, FeelSettings feel, RescueRanch.Audio.SoundPlayer sounds)
-        {
-            var rabbit = new GameObject("Conejo").transform;
-            var rabbitView = rabbit.gameObject.AddComponent<AnimalView>();
-            Set(rabbitView, "_art", art);
-            Set(rabbitView, "_feel", feel);
-            Set(rabbitView, "_sounds", sounds);
-            return rabbit;
-        }
-
         private static Camera CreateCamera(Transform player, FeelSettings feel)
         {
             var camera = SceneParts.PixelCamera(player.position);
@@ -126,19 +128,18 @@ namespace RescueRanch.EditorTools
             return camera;
         }
 
-        private static void ConnectController(TestSceneController controller, InputActionAsset controls, Transform player, Transform rabbit, Transform bed,
-            Transform bush)
+        private static void ConnectController(TestSceneController controller, InputActionAsset controls, Transform player, Transform bed,
+            Transform bush, bool samplePark)
         {
             var settings = AssetDatabase.LoadAssetAtPath<AnimalSettingsAsset>(AnimalSettingsAssetCreator.AssetPath);
-            var species = AssetDatabase.LoadAssetAtPath<SpeciesData>($"{SpeciesImporter.AssetFolder}/Conejo.asset");
             var so = new SerializedObject(controller);
             so.FindProperty("_controls").objectReferenceValue = controls;
-            so.FindProperty("_rabbitSpecies").objectReferenceValue = species;
+            so.FindProperty("_samplePark").boolValue = samplePark;
+            SetArray(so.FindProperty("_species"), Species());
             so.FindProperty("_animalSettings").objectReferenceValue = settings;
             so.FindProperty("_economySettings").objectReferenceValue = AssetDatabase.LoadAssetAtPath<EconomySettingsAsset>(EconomySettingsAssetCreator.AssetPath);
             so.FindProperty("_levels").objectReferenceValue = AssetDatabase.LoadAssetAtPath<LevelTable>(LevelTableCreator.AssetPath);
             so.FindProperty("_player").objectReferenceValue = player;
-            so.FindProperty("_rabbit").objectReferenceValue = rabbit;
             so.FindProperty("_bed").objectReferenceValue = bed;
             so.FindProperty("_berryBush").objectReferenceValue = bush;
             SetArray(so.FindProperty("_missions"), Missions());
@@ -152,27 +153,38 @@ namespace RescueRanch.EditorTools
         {
             var ground = park.AddComponent<ParkGroundView>();
             var objects = park.AddComponent<ParkObjectsView>();
+            var animals = park.AddComponent<AnimalsView>();
             var visitors = park.AddComponent<VisitorCrowdView>();
-            foreach (var view in new Object[] { ground, objects, visitors }) Set(view, "_art", art);
+            foreach (var view in new Object[] { ground, objects, animals, visitors }) Set(view, "_art", art);
             Set(objects, "_feel", feel);
             Set(objects, "_sounds", sounds);
+            Set(animals, "_feel", feel);
+            Set(animals, "_sounds", sounds);
             Set(visitors, "_feel", feel);
+            Set(controller, "_animals", animals);
             Set(controller, "_ground", ground);
             Set(controller, "_objects", objects);
             Set(controller, "_visitors", visitors);
         }
 
-        // La UI del juego: el HUD y el recuento del día.
-        private static void AddUi(TestSceneController controller, ArtLibrary art, RescueRanch.Audio.SoundPlayer sounds)
+        // La UI del juego: el HUD, el panel del modo edición y el recuento del día.
+        private static void AddUi(TestSceneController controller, EditModeController editMode, ArtLibrary art, RescueRanch.Audio.SoundPlayer sounds)
         {
             var ui = new GameObject("UI");
             var panel = UiBuilder.Panel();
             var hudDocument = UiBuilder.Document(ui.transform, panel, "Hud.uxml", 0);
             var gameHud = hudDocument.gameObject.AddComponent<RescueRanch.UI.HudView>();
             Set(gameHud, "_art", art);
+            var editDocument = UiBuilder.Document(ui.transform, panel, "Edicion.uxml", 5);
+            var editView = editDocument.gameObject.AddComponent<RescueRanch.UI.EditView>();
+            Set(editView, "_art", art);
+            var editPanel = ui.AddComponent<EditPanel>();
+            Set(editPanel, "_scene", controller);
+            Set(editPanel, "_editMode", editMode);
+            Set(editPanel, "_view", editView);
             var summaryDocument = UiBuilder.Document(ui.transform, panel, "Recuento.uxml", 10);
             var summary = summaryDocument.gameObject.AddComponent<RescueRanch.UI.SummaryView>();
-            UiBuilder.Layout(ui, panel, sounds, hudDocument, summaryDocument);
+            UiBuilder.Layout(ui, panel, sounds, hudDocument, editDocument, summaryDocument);
             Set(controller, "_sounds", sounds);
             Set(controller, "_hud", gameHud);
             Set(controller, "_summary", summary);
@@ -233,6 +245,14 @@ namespace RescueRanch.EditorTools
             Set(manager, "_library", library);
             Set(manager, "_group", SoundGenerator.Group("Música"));
             return host.AddComponent<RescueRanch.Game.GameMusic>();
+        }
+
+        /// Las 16 especies.
+        public static Object[] Species()
+        {
+            var species = AssetDatabase.FindAssets("t:SpeciesData", new[] { SpeciesImporter.AssetFolder })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<SpeciesData>(AssetDatabase.GUIDToAssetPath(guid))).ToArray<Object>();
+            return species.Length > 0 ? species : throw new FileNotFoundException("Faltan las especies: corre antes Rescue Ranch > Importar especies");
         }
 
         /// Las misiones, en orden (las crea si faltan).

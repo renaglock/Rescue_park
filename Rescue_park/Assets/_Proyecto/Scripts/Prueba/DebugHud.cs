@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 namespace RescueRanch.Playtest
 {
-    /// Panel de depuración: se muestra y se oculta con F3, y trae el acelerador del reloj y los atajos. Solo existe en el Editor
+    /// Panel de depuración: los botones de prueba (abajo a la derecha) y, con F3, los datos de la partida. Solo existe en el Editor
     /// y en las builds de desarrollo; en la build final la clase queda vacía (no pasa por Localization: es solo para probar).
     public class DebugHud : MonoBehaviour
     {
@@ -14,16 +14,29 @@ namespace RescueRanch.Playtest
         [SerializeField] private TestSceneController _scene;
         [SerializeField] private EditModeController _editMode;
         [SerializeField] private MusicRoom _musicRoom;
-        [SerializeField] private bool _visible = true;
+        [SerializeField] private AutopilotRunner _autopilot;
+        [SerializeField] private bool _visible;
 
-        /// Si el panel se ve (F3). Se lee fuera del #if para que la build final, sin el panel, no avise que el campo sobra.
+        /// Si los datos se ven (F3). Se lee fuera del #if para que la build final, sin el panel, no avise que el campo sobra.
         public bool Visible => _visible;
 
+#if UNITY_EDITOR
+        private const string SampleParkPath = "Assets/_Proyecto/Escenas/Prueba.unity";
+        private const string DayOnePath = "Assets/_Proyecto/Escenas/PruebaDiaUno.unity";
+#endif
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         // Las velocidades del acelerador: ×1 es un día en 15 minutos.
         private static readonly float[] Speeds = { 1f, 10f, 60f, 240f };
 
         private GUIStyle _style;
+        private UnlimitedCoins _coins;
+
+        // El parque de muestra es para construir: parte con monedas ilimitadas.
+        private void Start()
+        {
+            _coins = new UnlimitedCoins(_scene.Wallet);
+            if (_scene.IsSamplePark) _coins.Toggle();
+        }
 
         private void Update()
         {
@@ -33,8 +46,10 @@ namespace RescueRanch.Playtest
         private void OnGUI()
         {
             if (_scene.Rabbit == null) return;
-            // La sala de música ocupa la pantalla: detrás no se dibuja nada.
-            if (!_visible || _musicRoom.IsOpen) return;
+            // El modo edición tiene su panel, y detrás de la sala de música no se dibuja nada.
+            if (_musicRoom.IsOpen || _editMode.IsEditing) return;
+            Shortcuts();
+            if (!_visible) return;
             _style ??= new GUIStyle(GUI.skin.label) { fontSize = Mathf.Max(12, Screen.height / 45) };
             var clock = _scene.Clock;
             var rabbit = _scene.Rabbit;
@@ -52,14 +67,8 @@ namespace RescueRanch.Playtest
                 $"ramas {_scene.Forage.Backpack.Count(Forage.Branch)}  piedras {_scene.Forage.Backpack.Count(Forage.Stone)}  " +
                 $"(arbusto: {_scene.Forage.Forest.Available(Forage.Berry)} bayas)   {MissionLine(_scene.Missions)}\n" +
                 DayLine(_scene.LastDay);
-            text += _editMode.IsEditing
-                ? $"MODO EDICIÓN  {(_editMode.Carrying != null ? $"moviendo: {_editMode.Carrying.Item.Id}" : $"objeto: {_editMode.Selected.Id} ({_editMode.Selected.Cost})")}  casilla {_editMode.Cursor}  vista previa: {_editMode.PreviewResult}" +
-                  (_editMode.PreviewLacksPath ? " (sin camino cerca: no atenderá a nadie)" : "") +
-                  (_editMode.LastResult != EditError.None ? $"  último: {_editMode.LastResult}" : "") +
-                  "\nClic coloca · clic derecho quita · M toma y suelta (mover) · Ctrl+Z deshace · Q/E cambia de objeto · B sale"
-                : "WASD camina · E junto al conejo lo cuida, dentro del recinto usa la pala, junto a la cama duerme · B modo edición · F3 oculta";
+            text += "WASD camina · E cuida al animal más cercano (enfermo: a la clínica), limpia el recinto o duerme junto a la cama · B construye · F3 oculta esto";
             GUI.Label(new Rect(8, 8, Screen.width - 16, Screen.height - 16), text, _style);
-            Shortcuts();
         }
 
         // El acelerador y los atajos, abajo a la derecha.
@@ -68,7 +77,8 @@ namespace RescueRanch.Playtest
             var size = new Vector2(Screen.height / 9f, Screen.height / 22f);
             var x = Screen.width - size.x * (Speeds.Length + 2) - 8;
             var y = Screen.height - size.y - 8;
-            if (!_editMode.IsEditing && GUI.Button(new Rect(x, y, size.x, size.y), "Música")) _musicRoom.Toggle();
+            TestButtons(new Rect(x, y - size.y - 4, size.x * 2f, size.y));
+            if (GUI.Button(new Rect(x, y, size.x, size.y), "Música")) _musicRoom.Toggle();
             x += size.x;
             foreach (var speed in Speeds)
             {
@@ -79,6 +89,21 @@ namespace RescueRanch.Playtest
             // Saltar a las 20:00 solo antes de esa hora: después saltaría al día siguiente y cerraría uno de paso.
             if (!_scene.Session.CanSleepNow && GUI.Button(new Rect(x, y, size.x, size.y), "20:00") && !_scene.Clock.IsPaused)
                 _scene.Session.Tick(_scene.Clock.SecondsUntil(_scene.EconomySettings.sleepFromHour));
+        }
+
+        // La fila de arriba: monedas, piloto automático y la otra escena de prueba.
+        private void TestButtons(Rect button)
+        {
+            if (GUI.Button(button, _coins.IsOn ? "Monedas: ilimitadas" : "Monedas: normales")) _coins.Toggle();
+            button.x += button.width;
+            // El piloto ordena el parque a su manera: solo juega partidas que empiezan de cero.
+            if (!_scene.IsSamplePark && GUI.Button(button, _autopilot.IsOn ? "Simular: sí" : "Simular: no")) _autopilot.Toggle();
+            button.x += button.width;
+#if UNITY_EDITOR
+            if (GUI.Button(button, _scene.IsSamplePark ? "Ir al día 1" : "Ir al parque"))
+                UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(_scene.IsSamplePark ? DayOnePath : SampleParkPath,
+                    new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
+#endif
         }
 
         // Las misiones abiertas con su paso; las claves de texto se ven tal cual hasta que llegue Localization.

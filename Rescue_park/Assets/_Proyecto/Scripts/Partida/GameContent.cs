@@ -43,6 +43,19 @@ namespace RescueRanch.Game
         /// El objeto con ese id; falla si no existe.
         public ItemDefinition Item(string id) => FindItem(id) ?? throw new KeyNotFoundException($"No existe el objeto {id} en el catálogo");
 
+        /// Todas las especies.
+        public IEnumerable<SpeciesData> AllSpecies => _species.Values;
+
+        /// Una especie que ya no existe (datos cambiados o partida editada a mano) no se puede simular: el animal se descarta.
+        internal void DropLostSpecies(List<AnimalState> animals, List<string> repairs)
+        {
+            foreach (var lost in animals.Where(a => !HasSpecies(a.speciesId)).ToList())
+            {
+                animals.Remove(lost);
+                repairs.Add($"{lost.name} (#{lost.id}): la especie {lost.speciesId} no existe, se descarta");
+            }
+        }
+
         /// Si hay una especie con ese id.
         public bool HasSpecies(string id) => id != null && _species.ContainsKey(id);
 

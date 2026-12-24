@@ -59,7 +59,7 @@ namespace RescueRanch.Tests
         [UnityTest]
         public IEnumerator Park_EditingSleepingAndLevel_ReachTheMusic()
         {
-            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Prueba.unity");
+            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             yield return null;
             var scene = Object.FindAnyObjectByType<TestSceneController>();
             var music = scene.Music.Manager;
@@ -89,7 +89,7 @@ namespace RescueRanch.Tests
         [UnityTest]
         public IEnumerator Park_SeasonSceneAndSilence_ReachTheMusic()
         {
-            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Prueba.unity");
+            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             yield return null;
             var scene = Object.FindAnyObjectByType<TestSceneController>();
             var music = scene.Music.Manager;
@@ -115,7 +115,7 @@ namespace RescueRanch.Tests
         [UnityTest]
         public IEnumerator MusicRoom_OpensListensAndGivesTheMusicBack()
         {
-            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Prueba.unity");
+            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             yield return null;
             var scene = Object.FindAnyObjectByType<TestSceneController>();
             var music = scene.Music.Manager;

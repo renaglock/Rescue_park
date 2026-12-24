@@ -67,7 +67,7 @@ namespace RescueRanch.Tests
         [UnityTest]
         public IEnumerator TestScene_Captured_InBothSizes()
         {
-            yield return Load("Assets/_Proyecto/Escenas/Prueba.unity");
+            yield return Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             for (var i = 0; i < 10; i++) yield return null;
             yield return Captures.Take("prueba", "escena");
             foreach (var (size, width, height) in Captures.Sizes)

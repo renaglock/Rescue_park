@@ -16,7 +16,7 @@ namespace RescueRanch.Tests
 {
     public class TestSceneSmokeTests
     {
-        private const string ScenePath = "Assets/_Proyecto/Escenas/Prueba.unity";
+        private const string ScenePath = "Assets/_Proyecto/Escenas/PruebaDiaUno.unity";
         private readonly List<string> _errors = new List<string>();
 
         private void OnLog(string message, string stackTrace, LogType type)

@@ -14,10 +14,12 @@ namespace RescueRanch.Core
 
         /// La escala entera y la resolución del juego para una pantalla de width × height píxeles. La resolución sale par: la
         /// Pixel Perfect Camera dibuja mal con una impar (el centro queda entre dos píxeles).
-        public static (int zoom, int width, int height) For(int width, int height)
+        /// zoomOut: cuántos pasos se aleja de esa escala, sin bajar de 1.
+        public static (int zoom, int width, int height) For(int width, int height, int zoomOut = 0)
         {
             if (width < 1 || height < 1) throw new ArgumentOutOfRangeException(nameof(width), "La pantalla necesita al menos 1×1 píxeles");
-            var zoom = Math.Max(1, Math.Min(height / MinHeight, width / MinWidth));
+            if (zoomOut < 0) throw new ArgumentOutOfRangeException(nameof(zoomOut));
+            var zoom = Math.Max(1, Math.Min(height / MinHeight, width / MinWidth) - zoomOut);
             return (zoom, Math.Max(2, width / zoom / 2 * 2), Math.Max(2, height / zoom / 2 * 2));
         }
     }

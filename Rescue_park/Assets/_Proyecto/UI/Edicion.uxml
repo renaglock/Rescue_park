@@ -1,0 +1,36 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- Modo edición (maqueta Edicion). Los textos con @ salen de la tabla UI de Localization. -->
+    <ui:VisualElement name="raiz" class="pantalla" picking-mode="Ignore">
+        <ui:VisualElement class="edicion-izquierda" picking-mode="Ignore">
+            <ui:VisualElement class="papel fila edicion-barra">
+                <ui:VisualElement class="edicion-titulo">
+                    <ui:Label text="@edicion_titulo" class="negrita grande" />
+                    <ui:Label text="@edicion_pausa" class="t-sec chica solo-pc" />
+                </ui:VisualElement>
+                <ui:Button name="deshacer" text="@edicion_deshacer" class="boton boton-edicion" />
+                <ui:Button name="listo" text="@edicion_listo" class="boton boton-verde boton-edicion" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mensaje" class="papel mensaje">
+                <ui:Label name="mensaje-titulo" class="negrita" />
+                <ui:Label name="mensaje-detalle" class="chica" />
+            </ui:VisualElement>
+            <ui:Label text="@edicion_ayuda" class="edicion-ayuda chica solo-pc" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="papel catalogo">
+            <ui:VisualElement class="fila entre">
+                <ui:Label text="@edicion_catalogo" class="negrita grande" />
+                <ui:VisualElement class="fila">
+                    <ui:VisualElement name="icono-moneda" class="icono" />
+                    <ui:Label name="monedas" class="negrita" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="fila entre edicion-atractivo">
+                <ui:Label text="@edicion_atractivo" class="chica" />
+                <ui:Label name="atractivo" class="negrita" />
+            </ui:VisualElement>
+            <ui:VisualElement name="pestanas" class="fila entre pestanas-iconos" />
+            <ui:Label name="categoria" class="negrita" />
+            <ui:ScrollView name="objetos" class="objetos" horizontal-scroller-visibility="Hidden" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

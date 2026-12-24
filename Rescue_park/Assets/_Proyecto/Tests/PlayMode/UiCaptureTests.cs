@@ -22,7 +22,7 @@ namespace RescueRanch.Tests
         [UnityTest]
         public IEnumerator HudAndSummary_Captured()
         {
-            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Prueba.unity");
+            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             for (var i = 0; i < 10; i++) yield return null;
             var scene = Object.FindAnyObjectByType<TestSceneController>();
             yield return Captures.Take(Task, "hud");

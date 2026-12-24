@@ -129,3 +129,109 @@ prologo_4	Un bosque no se cuida de a uno.
 prologo_5	Puedo sola, mamá.
 prologo_6	Entonces guarda esto. Y el día que no puedas, pide ayuda.
 prologo_despues	Veinte años después
+aviso_clinica	Va camino a la clínica. Ana lo tendrá como nuevo mañana.
+edicion_titulo	Modo edición
+edicion_pausa	El tiempo está en pausa
+edicion_deshacer	Deshacer
+edicion_listo	Listo
+edicion_catalogo	Catálogo
+edicion_atractivo	Atractivo del parque
+edicion_ayuda	Clic coloca y clic derecho quita. M toma algo para moverlo. WASD recorre el parque y la rueda lo aleja. Quitar un objeto devuelve todo su costo.
+edicion_cabe	Cabe · {0} monedas · +{1} atractivo
+edicion_no_cabe	No se puede: {0}
+edicion_sin_camino	Cabe, pero sin un camino cerca nadie lo usará.
+edicion_moviendo	Moviendo: {0}
+edicion_soltar	Cabe. Clic para dejarlo aquí.
+edicion_gratis	Gratis
+edicion_con_mision	Llega con una misión
+edicion_se_abre	Se abre en el nivel {0}
+categoria_PathsAndWater	Caminos y agua
+categoria_Nature	Naturaleza
+categoria_EnclosuresAndCare	Recintos y cuidado
+categoria_Toys	Juguetes
+categoria_Services	Servicios
+categoria_Businesses	Negocios
+categoria_Decoration	Decoración
+error_OutOfBounds	está fuera del parque
+error_Occupied	ya hay algo ahí
+error_Water	hay agua debajo
+error_CrossesFence	queda a medias sobre una cerca
+error_NotEnoughCoins	faltan monedas
+error_NothingToRemove	ahí no hay nada
+error_EnclosureNotEmpty	el recinto todavía tiene cosas adentro
+error_EnclosureHasAnimals	en el recinto viven animales
+error_NeedsWater	tiene que ir sobre el agua
+error_HoldsBridge	sostiene un puente
+error_OnePerPark	solo puede haber uno en el parque
+error_OutsideTerrain	ese terreno todavía no se abre
+error_BlocksPath	los visitantes se quedarían sin camino
+error_ClinicCannotBeRemoved	la clínica solo se puede mover
+error_OutsideEnclosuresOnly	va solo fuera de los recintos
+error_NoGiftLeft	no te quedan de ese regalo
+error_EntranceOnly	solo va en la entrada del parque
+objeto_CaminoDeTierra	Camino de tierra
+objeto_Arroyo	Arroyo
+objeto_Estanque	Estanque
+objeto_PuenteDeMadera	Puente de madera
+objeto_CaminoDePiedra	Camino de piedra
+objeto_Flores	Flores
+objeto_Arbusto	Arbusto
+objeto_Arbol	Árbol
+objeto_RocaDecorativa	Roca decorativa
+objeto_Seto	Seto
+objeto_TroncoCaido	Tronco caído
+objeto_Hongos	Hongos
+objeto_ArbolGrande	Árbol grande
+objeto_JardinDeFlores	Jardín de flores
+objeto_RecintoPequeno	Recinto pequeño
+objeto_Comedero	Comedero
+objeto_Bebedero	Bebedero
+objeto_TierraBlanda	Tierra blanda
+objeto_RocaParaAsolearse	Roca para asolearse
+objeto_RecintoMediano	Recinto mediano
+objeto_ComederoGrande	Comedero grande
+objeto_BebederoGrande	Bebedero grande
+objeto_RecintoGrande	Recinto grande
+objeto_AviarioMediano	Aviario mediano
+objeto_PlataformaAlta	Plataforma alta
+objeto_CharcoDeBarro	Charco de barro
+objeto_VegetacionDensa	Vegetación densa
+objeto_Tunel	Túnel
+objeto_PelotaPequena	Pelota pequeña
+objeto_LaberintoDeRamas	Laberinto de ramas
+objeto_TroncoParaTrepar	Tronco para trepar
+objeto_CajaSorpresa	Caja sorpresa
+objeto_Pelota	Pelota
+objeto_PosteRascador	Poste rascador
+objeto_Hamaca	Hamaca
+objeto_Columpio	Columpio
+objeto_PelotaFlotante	Pelota flotante
+objeto_TroncoHueco	Tronco hueco
+objeto_CuerdasParaColgarse	Cuerdas para colgarse
+objeto_Campanas	Campanas
+objeto_RompecabezasDeComida	Rompecabezas de comida
+objeto_PelotaGrande	Pelota grande
+objeto_RamasColgantes	Ramas colgantes
+objeto_Basurero	Basurero
+objeto_Banca	Banca
+objeto_Bano	Baño
+objeto_MesaDePicnic	Mesa de pícnic
+objeto_Mirador	Mirador
+objeto_Glorieta	Glorieta
+objeto_ClinicaVeterinaria	Clínica veterinaria
+objeto_TiendaDeSouvenirs	Tienda de souvenirs
+objeto_PuestoDeComida	Puesto de comida
+objeto_CercaDecorativa	Cerca decorativa
+objeto_CartelDeMadera	Cartel de madera
+objeto_Pajarera	Pajarera
+objeto_Farol	Farol
+objeto_Banderines	Banderines
+objeto_ArcoDeFlores	Arco de flores
+objeto_Fuente	Fuente
+objeto_RelojDeSol	Reloj de sol
+objeto_CercaDePiedra	Cerca de piedra
+objeto_Estatua	Estatua
+objeto_EntradaDecorada	Entrada decorada
+objeto_BancaTallada	Banca tallada
+objeto_FuenteParaAves	Fuente para aves
+objeto_CarritoDeHelados	Carrito de helados

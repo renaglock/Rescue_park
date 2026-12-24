@@ -13,6 +13,10 @@ namespace RescueRanch.View
         private PixelPerfectCamera _pixelPerfect;
         private int _lastWidth;
         private int _lastHeight;
+        private int _lastZoomOut;
+
+        /// Cuántos pasos de escala entera se aleja la cámara (0 = la del juego). Lo usa el modo edición para ver más parque.
+        public int ZoomOut { get; set; }
 
         private void Awake()
         {
@@ -28,10 +32,11 @@ namespace RescueRanch.View
             var width = target != null ? target.width : Screen.width;
             var height = target != null ? target.height : Screen.height;
             // Con la ventana minimizada o la Game view oculta el tamaño puede ser 0: se espera a tener uno.
-            if (width < 1 || height < 1 || (width == _lastWidth && height == _lastHeight)) return;
+            if (width < 1 || height < 1 || (width == _lastWidth && height == _lastHeight && ZoomOut == _lastZoomOut)) return;
             _lastWidth = width;
             _lastHeight = height;
-            var (_, refWidth, refHeight) = PixelFit.For(width, height);
+            _lastZoomOut = ZoomOut;
+            var (_, refWidth, refHeight) = PixelFit.For(width, height, ZoomOut);
             _pixelPerfect.refResolutionX = refWidth;
             _pixelPerfect.refResolutionY = refHeight;
         }

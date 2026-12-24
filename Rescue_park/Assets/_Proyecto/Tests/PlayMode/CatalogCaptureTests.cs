@@ -18,7 +18,7 @@ namespace RescueRanch.Tests
         private static readonly (string id, int x, int y)[] Buildings =
         {
             ("MesaDePicnic", 1, 1), ("Mirador", 3, 1), ("Glorieta", 5, 0), ("Estatua", 8, 1), ("Fuente", 10, 1), ("Banca", 12, 2),
-            ("Basurero", 12, 0), ("Banderines", 13, 0), ("ArcoDeFlores", 14, 2), ("ClinicaVeterinaria", 5, 5), ("TiendaDeSouvenirs", 8, 5),
+            ("Basurero", 12, 0), ("Banderines", 13, 0), ("ArcoDeFlores", 14, 2), ("TiendaDeSouvenirs", 8, 5),
             ("PuestoDeComida", 12, 4), ("Bano", 14, 4)
         };
 
@@ -127,7 +127,7 @@ namespace RescueRanch.Tests
         // La escena de prueba con monedas de sobra, sin la cama ni el arbusto fijos y con la cámara en el punto pedido.
         private static IEnumerator LoadPark(Vector3 center)
         {
-            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Prueba.unity");
+            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             yield return null;
             var scene = Object.FindAnyObjectByType<TestSceneController>();
             scene.Wallet.Add(20000);

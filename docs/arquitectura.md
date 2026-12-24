@@ -125,9 +125,10 @@ sequenceDiagram
 | `MenuPrincipal` | Menú y Opciones (UI Toolkit) y `MainMenuController` | ídem |
 | `Prologo` | «Veinte años antes»: `StoryView` (las capas), `StoryDialogView` (el cuadro de diálogo) y `PrologueController`. Se ve al elegir «Nueva partida» y sigue al Santuario | ídem; la historia es `Datos/Historia/Prologo.asset` |
 | `Santuario` | El parque, el jugador, Copito, los visitantes, el HUD y el recuento | ídem, con `TestSceneBuilder.BuildScene` |
-| `Prueba` | Lo mismo que Santuario más el panel de depuración (F3), con su propia partida | `Rescue Ranch/Armar escena de prueba` |
+| `Prueba` | El parque de muestra (`SampleParkData`): las 16 especies, la clínica, servicios y monedas ilimitadas, más los botones de prueba (F3 muestra los datos) | `Rescue Ranch/Armar escena de prueba` |
+| `PruebaDiaUno` | Una partida nueva con los mismos botones, y «Simular», que la juega sola (`Autopilot`) | `Rescue Ranch/Armar escena de prueba` |
 
-Abrir `Santuario` o `Prueba` sin pasar por Boot arma una partida nueva, para probar en el Editor.
+Abrir `Santuario` o `PruebaDiaUno` sin pasar por Boot arma una partida nueva, para probar en el Editor.
 
 ## Controles automáticos
 

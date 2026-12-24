@@ -1,11 +1,12 @@
 using RescueRanch.Animals;
 using RescueRanch.Core;
+using RescueRanch.Sanctuary;
 using RescueRanch.Saving;
 
 namespace RescueRanch.Game
 {
-    /// Los datos del día 1: el recinto de Copito y su camino desde la entrada (regalos de Rosa en la misión 1, sin cobrar) y
-    /// Copito adentro. Pasan por SaveGame.Restore como cualquier partida guardada, así hay un solo camino para armar una partida.
+    /// Los datos del día 1: el recinto de Copito y su camino desde la entrada (regalos de Rosa en la misión 1, sin cobrar), la
+    /// clínica de Ana (viene colocada: decisiones.md, 1) y Copito adentro. Pasan por SaveGame.Restore como cualquier partida guardada, así hay un solo camino para armar una partida.
     public static class NewGameData
     {
         public const string StarterEnclosureItem = "RecintoPequeno";
@@ -29,6 +30,7 @@ namespace RescueRanch.Game
             var nextId = 2;
             for (var y = 0; y <= cell.y; y++) data.placements.Add(new PlacedItemSave { id = nextId++, itemId = StarterPathItem, x = 0, y = y });
             for (var x = 1; x < cell.x; x++) data.placements.Add(new PlacedItemSave { id = nextId++, itemId = StarterPathItem, x = x, y = cell.y });
+            data.placements.Add(new PlacedItemSave { id = nextId, itemId = ParkServices.ClinicItem, x = options.ClinicCell.x, y = options.ClinicCell.y });
             data.animals.Add(new AnimalState
             {
                 id = 1,

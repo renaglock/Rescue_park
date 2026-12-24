@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RescueRanch.Sanctuary;
@@ -7,28 +8,34 @@ using UnityEngine.InputSystem;
 
 namespace RescueRanch.Playtest
 {
-    /// Modo edición de la escena de prueba: pausa el reloj, mueve un cursor con el mouse o el mando,
-    /// muestra la vista previa verde o roja y coloca, mueve, quita y deshace con ParkEditor.
+    /// El modo edición: pausa el reloj, mueve un cursor con el mouse o el mando, recorre el parque con la cámara, muestra la vista
+    /// previa y coloca, pinta, mueve, quita y deshace con ParkEditor. El panel del catálogo lo conecta EditPanel.
     public class EditModeController : MonoBehaviour
     {
         [SerializeField] private TestSceneController _scene;
         [SerializeField] private Camera _camera;
         [SerializeField] private PlacementPreview _preview;
-        [Tooltip("Objetos que se pueden elegir con Q y E (LB y RB en el mando)")]
-        [SerializeField]
-        private string[] _palette =
-        {
-            "Flores", "Arbusto", "Arbol", "RocaDecorativa", "CaminoDeTierra", "Estanque", "Comedero", "Bebedero",
-            "TierraBlanda", "Tunel", "Banca", "Basurero", "RecintoPequeno"
-        };
+        [SerializeField] private CameraFollow _follow;
+        [SerializeField] private PixelPerfectFit _fit;
         [Tooltip("Segundos entre pasos del cursor al mantener el stick")]
         [SerializeField] private float _cursorRepeat = 0.15f;
 
+        [Tooltip("Casillas por segundo al recorrer el parque")]
+        [SerializeField] private float _panSpeed = 14f;
+
+        private const int MaxZoomOut = 2;
+
         private InputActionMap _playerMap;
         private InputActionMap _editMap;
-        private InputAction _build, _point, _cursor, _place, _remove, _undo, _previous, _next, _exit, _move;
+        private InputAction _build, _point, _cursor, _place, _remove, _undo, _previous, _next, _exit, _move, _pan, _zoom;
         private List<ItemDefinition> _items;
+        // Los que se pintan casilla por casilla al mantener apretado: caminos, agua, setos y cercas.
+        private HashSet<string> _painted;
         private Vector2 _lastPointer;
+        private bool _usingMouse;
+        private bool _overUi;
+        // El trazo empezó colocando en el parque: ni al soltar algo que se movía ni al salir del panel apretando.
+        private bool _painting;
         private float _cursorTimer;
         private int _enteredFrame = -1;
         // Id del objeto que se está moviendo (0 = ninguno): M lo toma y M o clic lo suelta en el cursor.
@@ -38,6 +45,8 @@ namespace RescueRanch.Playtest
         private int _parkVersion;
         private bool _subscribed;
 
+        /// Si el puntero está sobre un panel: ahí el clic no coloca ni quita. Lo conecta EditPanel.
+        public Func<Vector2, bool> PointerOverUi { get; set; }
         public bool IsEditing { get; private set; }
         public Vector2Int Cursor { get; private set; }
         public ItemDefinition Selected => _items[SelectedIndex];
@@ -96,10 +105,12 @@ namespace RescueRanch.Playtest
             _next = controls.FindAction("Edicion/CategoriaSiguiente", true);
             _exit = controls.FindAction("Edicion/Salir", true);
             _move = controls.FindAction("Edicion/Mover", true);
+            _pan = controls.FindAction("Edicion/Paneo", true);
+            _zoom = controls.FindAction("Edicion/Zoom", true);
 
             Subscribe();
-            var catalog = _scene.Catalog.ToDictionary(i => i.Id);
-            _items = _palette.Where(catalog.ContainsKey).Select(id => catalog[id]).ToList();
+            _items = _scene.Catalog.ForSale.Select(i => i.Definition).ToList();
+            _painted = new HashSet<string>(_scene.Catalog.ForSale.Where(i => i.PaintedPerCell).Select(i => i.Id));
             _preview.Hide();
         }
 
@@ -115,23 +126,80 @@ namespace RescueRanch.Playtest
             if (Time.frameCount == _enteredFrame) return;
             if (_exit.WasPressedThisFrame()) { SetEditing(false); return; }
 
+            var pointer = _point.ReadValue<Vector2>();
+            if (pointer != _lastPointer) _usingMouse = true;
+            _lastPointer = pointer;
+            _overUi = _usingMouse && PointerOverUi != null && PointerOverUi(pointer);
+            _painting &= _place.IsPressed();
+            MoveCamera();
             MoveCursor();
-            if (_previous.WasPressedThisFrame()) SelectedIndex = (SelectedIndex + _items.Count - 1) % _items.Count;
-            if (_next.WasPressedThisFrame()) SelectedIndex = (SelectedIndex + 1) % _items.Count;
+            if (_previous.WasPressedThisFrame()) SelectNext(-1);
+            if (_next.WasPressedThisFrame()) SelectNext(1);
+            if (_undo.WasPressedThisFrame()) Undo();
+            if (!_overUi) ActOnCursor();
+            UpdatePreview();
+        }
+
+        private void ActOnCursor()
+        {
             if (_move.WasPressedThisFrame() && _carryingId == 0) _carryingId = _scene.Grid.GetPlacementAt(Cursor.x, Cursor.y)?.Id ?? 0;
             else if (_carryingId != 0 && (_move.WasPressedThisFrame() || _place.WasPressedThisFrame())) Drop();
-            else if (_place.WasPressedThisFrame()) LastResult = _scene.Editor.Place(Selected, Cursor.x, Cursor.y);
+            else if (_place.WasPressedThisFrame()) Place();
+            else if (_painting && _painted.Contains(Selected.Id) && _scene.Editor.Preview(Selected, Cursor.x, Cursor.y) == EditError.None) Place();
             if (_remove.WasPressedThisFrame()) { _carryingId = 0; LastResult = _scene.Editor.RemoveAt(Cursor.x, Cursor.y); }
-            if (_undo.WasPressedThisFrame()) { _carryingId = 0; _scene.Editor.Undo(); }
-            UpdatePreview();
+        }
+
+        private void Place()
+        {
+            LastResult = _scene.Editor.Place(Selected, Cursor.x, Cursor.y);
+            _painting = true;
+        }
+
+        /// Deshace lo último y suelta lo que se estaba moviendo.
+        public void Undo()
+        {
+            _carryingId = 0;
+            LastResult = EditError.None;
+            _scene.Editor.Undo();
+        }
+
+        /// Si el nivel y las misiones ya abrieron el objeto.
+        public bool IsUnlocked(ItemDefinition item) => _scene.Level.IsItemUnlocked(item) && _scene.Missions.IsItemUnlocked(item.Id);
+
+        // El siguiente objeto abierto del catálogo, en orden y dando la vuelta.
+        private void SelectNext(int step)
+        {
+            _carryingId = 0;
+            LastResult = EditError.None;
+            for (var i = 1; i <= _items.Count; i++)
+            {
+                var index = (SelectedIndex + step * i + _items.Count * i) % _items.Count;
+                if (!IsUnlocked(_items[index])) continue;
+                SelectedIndex = index;
+                return;
+            }
+        }
+
+        // Recorre el terreno abierto y se aleja con la rueda. El tiempo está detenido, así que se mide sin escala.
+        private void MoveCamera()
+        {
+            var pan = Vector2.ClampMagnitude(_pan.ReadValue<Vector2>(), 1f) * (_panSpeed * Time.unscaledDeltaTime);
+            var center = (_follow.Focus ?? Vector2.zero) + pan;
+            _follow.Focus = new Vector2(Mathf.Clamp(center.x, 0f, _scene.Grid.OpenWidth), Mathf.Clamp(center.y, 0f, _scene.Grid.OpenHeight));
+            if (!_zoom.WasPressedThisFrame() || _overUi) return;
+            _fit.ZoomOut = Mathf.Clamp(_fit.ZoomOut - (int)Mathf.Sign(_zoom.ReadValue<float>()), 0, MaxZoomOut);
         }
 
         public void SetEditing(bool editing)
         {
-            if (IsEditing == editing) return;
+            // El recuento también detiene el reloj, y al cerrarse lo soltaría con el modo edición abierto.
+            if (IsEditing == editing || (editing && _scene.SummaryOpen)) return;
             IsEditing = editing;
-            _scene.Clock.IsPaused = editing || _scene.SummaryOpen; // el panel del recuento también detiene el reloj
+            _scene.Clock.IsPaused = editing;
             if (_scene.Music != null) _scene.Music.SetEditing(editing);
+            _scene.SetHudVisible(!editing);
+            _follow.Focus = editing ? _camera.transform.position : (Vector2?)null;
+            _fit.ZoomOut = 0;
             if (editing) _preview.Show(_scene.Grid);
             else _preview.Hide();
             // Ninguna versión del parque es −1: la vista previa se calcula siempre al entrar.
@@ -155,29 +223,46 @@ namespace RescueRanch.Playtest
             }
         }
 
-        /// Elige un objeto de la paleta y lleva el cursor a esa casilla, como el mouse (lo usan las capturas).
-        public void PointAt(string itemId, Vector2Int cell)
+        /// Elige un objeto del catálogo.
+        public void Select(string itemId)
         {
             var index = _items.FindIndex(i => i.Id == itemId);
-            if (index < 0) throw new System.ArgumentException($"{itemId} no está en la paleta del modo edición", nameof(itemId));
+            if (index < 0) throw new ArgumentException($"{itemId} no se vende en el catálogo", nameof(itemId));
             SelectedIndex = index;
+            _carryingId = 0;
+            LastResult = EditError.None;
+        }
+
+        /// Elige un objeto y lleva el cursor a esa casilla, como el mouse (lo usan las capturas).
+        public void PointAt(string itemId, Vector2Int cell)
+        {
+            Select(itemId);
+            _usingMouse = false;
             Cursor = cell;
         }
 
         private void MoveCursor()
         {
             // El mouse manda cuando se mueve; si no, el stick o la cruceta mueven de a una casilla.
-            var pointer = _point.ReadValue<Vector2>();
-            if (pointer != _lastPointer)
+            var before = Cursor;
+            // También con el mouse quieto: la cámara puede estar recorriendo el parque. Sobre el panel, el cursor se queda.
+            if (_usingMouse && !_overUi)
             {
-                _lastPointer = pointer;
-                var world = _camera.ScreenToWorldPoint(new Vector3(pointer.x, pointer.y, -_camera.transform.position.z));
+                var world = _camera.ScreenToWorldPoint(new Vector3(_lastPointer.x, _lastPointer.y, -_camera.transform.position.z));
                 Cursor = TestSceneController.CellAt(world);
             }
 
+            MoveCursorWithStick();
+            // El motivo del último rechazo se lee hasta que el cursor cambia de casilla.
+            if (Cursor != before) LastResult = EditError.None;
+        }
+
+        private void MoveCursorWithStick()
+        {
             var stick = _cursor.ReadValue<Vector2>();
             _cursorTimer -= Time.unscaledDeltaTime;
             if (stick.sqrMagnitude < 0.25f) { _cursorTimer = 0f; return; }
+            _usingMouse = false;
             if (_cursorTimer > 0f) return;
             _cursorTimer = _cursorRepeat;
             var step = new Vector2Int(Mathf.Abs(stick.x) > 0.5f ? (int)Mathf.Sign(stick.x) : 0, Mathf.Abs(stick.y) > 0.5f ? (int)Mathf.Sign(stick.y) : 0);

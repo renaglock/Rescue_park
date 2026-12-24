@@ -535,6 +535,431 @@ MonoBehaviour:
     m_Localized: "Veinte a\xF1os despu\xE9s"
     m_Metadata:
       m_Items: []
+  - m_Id: 1114736745390080
+    m_Localized: "Va camino a la cl\xEDnica. Ana lo tendr\xE1 como nuevo ma\xF1ana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138816
+    m_Localized: "Modo edici\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138817
+    m_Localized: "El tiempo est\xE1 en pausa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138818
+    m_Localized: Deshacer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138819
+    m_Localized: Listo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138820
+    m_Localized: "Cat\xE1logo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138821
+    m_Localized: Atractivo del parque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138822
+    m_Localized: Clic coloca y clic derecho quita. M toma algo para moverlo. WASD
+      recorre el parque y la rueda lo aleja. Quitar un objeto devuelve todo su costo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138823
+    m_Localized: "Cabe \xB7 {0} monedas \xB7 +{1} atractivo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138824
+    m_Localized: 'No se puede: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138825
+    m_Localized: "Cabe, pero sin un camino cerca nadie lo usar\xE1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138826
+    m_Localized: 'Moviendo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138827
+    m_Localized: "Cabe. Clic para dejarlo aqu\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138828
+    m_Localized: Gratis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138829
+    m_Localized: Se abre en el nivel {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138830
+    m_Localized: Caminos y agua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138831
+    m_Localized: Naturaleza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138832
+    m_Localized: Recintos y cuidado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138833
+    m_Localized: Juguetes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138834
+    m_Localized: Servicios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138835
+    m_Localized: Negocios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138836
+    m_Localized: "Decoraci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138837
+    m_Localized: "est\xE1 fuera del parque"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138838
+    m_Localized: "ya hay algo ah\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138839
+    m_Localized: hay agua debajo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138840
+    m_Localized: queda a medias sobre una cerca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138841
+    m_Localized: faltan monedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138842
+    m_Localized: "ah\xED no hay nada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138843
+    m_Localized: "el recinto todav\xEDa tiene cosas adentro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138844
+    m_Localized: en el recinto viven animales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138845
+    m_Localized: tiene que ir sobre el agua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138846
+    m_Localized: sostiene un puente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138847
+    m_Localized: solo puede haber uno en el parque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138848
+    m_Localized: "ese terreno todav\xEDa no se abre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138849
+    m_Localized: "los visitantes se quedar\xEDan sin camino"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138850
+    m_Localized: "la cl\xEDnica solo se puede mover"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138851
+    m_Localized: va solo fuera de los recintos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138852
+    m_Localized: no te quedan de ese regalo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138853
+    m_Localized: solo va en la entrada del parque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138854
+    m_Localized: Camino de tierra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138855
+    m_Localized: Arroyo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138856
+    m_Localized: Estanque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138857
+    m_Localized: Puente de madera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138858
+    m_Localized: Camino de piedra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138859
+    m_Localized: Flores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138860
+    m_Localized: Arbusto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138861
+    m_Localized: "\xC1rbol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138862
+    m_Localized: Roca decorativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138863
+    m_Localized: Seto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138864
+    m_Localized: "Tronco ca\xEDdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138865
+    m_Localized: Hongos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138866
+    m_Localized: "\xC1rbol grande"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138867
+    m_Localized: "Jard\xEDn de flores"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138868
+    m_Localized: "Recinto peque\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138869
+    m_Localized: Comedero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138870
+    m_Localized: Bebedero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138871
+    m_Localized: Tierra blanda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138872
+    m_Localized: Roca para asolearse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138873
+    m_Localized: Recinto mediano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138874
+    m_Localized: Comedero grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138875
+    m_Localized: Bebedero grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138876
+    m_Localized: Recinto grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138877
+    m_Localized: Aviario mediano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138878
+    m_Localized: Plataforma alta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138879
+    m_Localized: Charco de barro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138880
+    m_Localized: "Vegetaci\xF3n densa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138881
+    m_Localized: "T\xFAnel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138882
+    m_Localized: "Pelota peque\xF1a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138883
+    m_Localized: Laberinto de ramas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138884
+    m_Localized: Tronco para trepar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138885
+    m_Localized: Caja sorpresa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736783138886
+    m_Localized: Pelota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333120
+    m_Localized: Poste rascador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333121
+    m_Localized: Hamaca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333122
+    m_Localized: Columpio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333123
+    m_Localized: Pelota flotante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333124
+    m_Localized: Tronco hueco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333125
+    m_Localized: Cuerdas para colgarse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333126
+    m_Localized: Campanas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333127
+    m_Localized: Rompecabezas de comida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333128
+    m_Localized: Pelota grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333129
+    m_Localized: Ramas colgantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333130
+    m_Localized: Basurero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333131
+    m_Localized: Banca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333132
+    m_Localized: "Ba\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333133
+    m_Localized: "Mesa de p\xEDcnic"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333134
+    m_Localized: Mirador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333135
+    m_Localized: Glorieta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333136
+    m_Localized: "Cl\xEDnica veterinaria"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333137
+    m_Localized: Tienda de souvenirs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333138
+    m_Localized: Puesto de comida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333139
+    m_Localized: Cerca decorativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333140
+    m_Localized: Cartel de madera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333141
+    m_Localized: Pajarera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333142
+    m_Localized: Farol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333143
+    m_Localized: Banderines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333144
+    m_Localized: Arco de flores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333145
+    m_Localized: Fuente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333146
+    m_Localized: Reloj de sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333147
+    m_Localized: Cerca de piedra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333148
+    m_Localized: Estatua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333149
+    m_Localized: Entrada decorada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333150
+    m_Localized: Banca tallada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333151
+    m_Localized: Fuente para aves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114736787333152
+    m_Localized: Carrito de helados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1116806101737472
+    m_Localized: "Llega con una misi\xF3n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

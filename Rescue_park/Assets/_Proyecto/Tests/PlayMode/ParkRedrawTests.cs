@@ -18,7 +18,7 @@ namespace RescueRanch.Tests
         [UnitySetUp]
         public IEnumerator SetUp()
         {
-            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Prueba.unity");
+            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
             yield return null;
             _scene = Object.FindAnyObjectByType<TestSceneController>();
             _scene.Wallet.Add(20000);

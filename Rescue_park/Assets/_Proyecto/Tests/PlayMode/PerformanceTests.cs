@@ -40,7 +40,7 @@ namespace RescueRanch.Tests
             Application.targetFrameRate = -1;
             try
             {
-                yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Prueba.unity");
+                yield return CaptureTests.Load("Assets/_Proyecto/Escenas/PruebaDiaUno.unity");
                 for (var i = 0; i < WarmupFrames; i++) yield return null;
                 var scene = Object.FindAnyObjectByType<TestSceneController>();
                 var baseline = new Sample();

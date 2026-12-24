@@ -1,0 +1,276 @@
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using RescueRanch.Core;
+using RescueRanch.Playtest;
+using RescueRanch.Sanctuary;
+using RescueRanch.UI;
+using RescueRanch.View;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+
+namespace RescueRanch.Tests
+{
+    /// El parque de muestra, el modo edición con monedas ilimitadas y la partida que se juega sola, con sus capturas en
+    /// Logs/capturas/muestra/.
+    [Category("Capturas")]
+    public class SampleParkTests
+    {
+        private const string Task = "muestra";
+        private const string ParkPath = "Assets/_Proyecto/Escenas/Prueba.unity";
+        private const string DayOnePath = "Assets/_Proyecto/Escenas/PruebaDiaUno.unity";
+
+        private TestSceneController _scene;
+        private EditModeController _editMode;
+
+        private IEnumerator Load(string path)
+        {
+            yield return CaptureTests.Load(path);
+            for (var i = 0; i < 5; i++) yield return null;
+            _scene = Object.FindAnyObjectByType<TestSceneController>();
+            _editMode = Object.FindAnyObjectByType<EditModeController>();
+        }
+
+        private static IEnumerator Look(float x, float y, string name)
+        {
+            Object.FindAnyObjectByType<PlayerMover>().transform.position = new Vector3(x, y);
+            yield return new WaitForSecondsRealtime(1f);
+            yield return Captures.Take(Task, name);
+        }
+
+        [UnityTest]
+        public IEnumerator Park_ShowsEveryAnimal_AndTheSickOneGoesToTheClinic()
+        {
+            yield return Load(ParkPath);
+            var animals = Object.FindAnyObjectByType<AnimalsView>();
+            Assert.AreEqual(_scene.Session.Animals.Count, animals.Count);
+            Assert.AreEqual(UnlimitedCoins.Amount, _scene.Wallet.Coins);
+            yield return Look(10f, 5f, "parque_entrada");
+            yield return Look(34f, 5f, "parque_plaza");
+            yield return Look(12f, 13f, "parque_ciervos");
+            yield return Look(38f, 13f, "parque_selva");
+            yield return Look(12f, 21f, "parque_jardin");
+
+            var sick = _scene.Session.Animals.Single(a => a.isSick);
+            Assert.IsTrue(animals.ViewOf(sick).IconVisible, "El enfermo pide ayuda");
+            Assert.AreEqual(Game.CareKind.NeedsClinic, _scene.CareFor(sick));
+            Assert.IsNull(animals.ViewOf(sick), "En la clínica no se ve en su recinto");
+            _scene.Session.Tick(GameClock.SecondsPerDay * 1.1);
+            yield return null;
+            Assert.IsNotNull(animals.ViewOf(sick), "Vuelve curado");
+        }
+
+        [UnityTest]
+        public IEnumerator EditMode_CatalogPicksPlacesAndExplains()
+        {
+            yield return Load(ParkPath);
+            var hud = Object.FindAnyObjectByType<HudView>().GetComponent<UIDocument>().rootVisualElement;
+            var view = Object.FindAnyObjectByType<EditView>();
+            _editMode.SetEditing(true);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(view.IsOpen);
+            Assert.AreEqual(DisplayStyle.None, hud.resolvedStyle.display, "El HUD se esconde");
+            var root = view.GetComponent<UIDocument>().rootVisualElement;
+
+            // Un clic en la tarjeta elige el objeto, y su categoría se abre.
+            _editMode.Select("Fuente");
+            yield return null;
+            yield return null;
+            Click(root.Q<Button>("objeto-Estatua"));
+            yield return null;
+            Assert.AreEqual("Estatua", _editMode.Selected.Id);
+            Click(root.Q<Button>("pestana-Toys"));
+            Assert.IsNotNull(root.Q<Button>("objeto-Hamaca"));
+
+            Object.FindAnyObjectByType<CameraFollow>().Focus = new Vector2(12f, 28f);
+            yield return Point("Estatua", 8, 28, EditError.None, "edicion_cabe");
+            yield return Point("Banca", 8, 30, EditError.None, "edicion_sin_camino");
+            yield return Point("RecintoGrande", 8, 24, EditError.Occupied, "edicion_no_cabe");
+            var coins = _scene.Wallet.Coins;
+            Assert.AreEqual(EditError.None, _scene.Editor.Place(_scene.FindItem("RecintoGrande"), 8, 27));
+            Assert.AreEqual(coins - 900, _scene.Wallet.Coins);
+            _editMode.Undo();
+            Assert.AreEqual(coins, _scene.Wallet.Coins, "Deshacer devuelve las monedas");
+
+            Object.FindAnyObjectByType<PixelPerfectFit>().ZoomOut = 2;
+            Object.FindAnyObjectByType<CameraFollow>().Focus = new Vector2(24f, 14f);
+            yield return new WaitForSecondsRealtime(1f);
+            yield return Captures.Take(Task, "edicion_lejos");
+            Click(root.Q<Button>("listo"));
+            yield return null;
+            Assert.IsFalse(_editMode.IsEditing);
+            Assert.IsFalse(view.IsOpen);
+        }
+
+        // El mando de verdad: A mantenido pinta el camino, X quita y el stick derecho recorre el parque.
+        [UnityTest]
+        public IEnumerator EditMode_Gamepad_PaintsRemovesAndPans()
+        {
+            yield return Load(ParkPath);
+            var pad = InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                _editMode.SetEditing(true);
+                yield return null;
+                _editMode.PointAt("CaminoDeTierra", new Vector2Int(10, 30));
+                yield return Press(pad, new GamepadState().WithButton(GamepadButton.South));
+                for (var i = 0; i < 3; i++)
+                {
+                    yield return Press(pad, new GamepadState().WithButton(GamepadButton.South).WithButton(GamepadButton.DpadRight));
+                    yield return Press(pad, new GamepadState().WithButton(GamepadButton.South));
+                }
+
+                yield return Press(pad, new GamepadState());
+                for (var x = 10; x <= 13; x++) Assert.IsTrue(_scene.Grid.IsWalkable(x, 30), $"Pintó hasta {_editMode.Cursor}, falta {x}");
+                yield return Press(pad, new GamepadState().WithButton(GamepadButton.West));
+                Assert.IsFalse(_scene.Grid.IsWalkable(13, 30), "X quita");
+
+                var follow = Object.FindAnyObjectByType<CameraFollow>();
+                var before = follow.Focus.Value;
+                yield return Press(pad, new GamepadState { rightStick = Vector2.right });
+                Assert.Greater(follow.Focus.Value.x, before.x, "El stick derecho recorre el parque");
+                _editMode.SetEditing(false);
+                Assert.IsNull(follow.Focus, "Al salir, la cámara vuelve al personaje");
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(pad);
+            }
+        }
+
+        // El recuento detiene el reloj y al cerrarse lo suelta: editar encima dejaría correr el día.
+        [UnityTest]
+        public IEnumerator EditMode_WithTheSummaryOpen_DoesNotOpen()
+        {
+            yield return Load(DayOnePath);
+            _scene.Session.Tick(_scene.Clock.SecondsUntil(_scene.EconomySettings.sleepFromHour));
+            _scene.Sleep();
+            Assert.IsTrue(_scene.SummaryOpen);
+            _editMode.SetEditing(true);
+            Assert.IsFalse(_editMode.IsEditing);
+            _scene.Session.CloseSummary();
+            Assert.IsFalse(_scene.Clock.IsPaused);
+        }
+
+        [UnityTest]
+        public IEnumerator Catalog_BrowsedTab_StaysWhenThePreviewChanges()
+        {
+            yield return Load(ParkPath);
+            _editMode.SetEditing(true);
+            _editMode.PointAt("CaminoDeTierra", new Vector2Int(10, 30));
+            yield return null;
+            yield return null;
+            var root = Object.FindAnyObjectByType<EditView>().GetComponent<UIDocument>().rootVisualElement;
+            Click(root.Q<Button>("pestana-Nature"));
+            _editMode.PointAt("CaminoDeTierra", new Vector2Int(0, 5));
+            yield return null;
+            yield return null;
+            Assert.AreEqual(EditError.Occupied, _editMode.PreviewResult);
+            Assert.IsNotNull(root.Q<Button>("objeto-Flores"), "Sigue en la pestaña que se abrió");
+            Click(root.Q<Button>("pestana-PathsAndWater"));
+            Assert.IsTrue(root.Q<Button>("objeto-CaminoDeTierra").ClassListContains("elegido"), "Al volver, lo elegido sigue marcado");
+        }
+
+        // Soltar algo que se movía, o apretar en el panel y salir al parque, no pinta.
+        [UnityTest]
+        public IEnumerator EditMode_HoldingAfterDroppingAMove_DoesNotPaint()
+        {
+            yield return Load(ParkPath);
+            var pad = InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                _editMode.SetEditing(true);
+                yield return null;
+                Assert.AreEqual(EditError.None, _scene.Editor.Place(_scene.FindItem("Flores"), 10, 30));
+                _editMode.PointAt("CaminoDeTierra", new Vector2Int(10, 30));
+                yield return Press(pad, new GamepadState().WithButton(GamepadButton.RightStick));
+                Assert.IsNotNull(_editMode.Carrying);
+                yield return Press(pad, new GamepadState().WithButton(GamepadButton.DpadRight));
+                yield return Press(pad, new GamepadState().WithButton(GamepadButton.South));
+                Assert.IsNull(_editMode.Carrying);
+                yield return Press(pad, new GamepadState().WithButton(GamepadButton.South).WithButton(GamepadButton.DpadRight));
+                Assert.IsNull(_scene.Grid.GetPlacementAt(_editMode.Cursor.x, _editMode.Cursor.y), "No pintó un camino");
+                // Un rechazo no se queda pegado al elegir otra cosa.
+                yield return Press(pad, new GamepadState());
+                _editMode.PointAt("Fuente", new Vector2Int(0, 5));
+                yield return Press(pad, new GamepadState().WithButton(GamepadButton.South));
+                Assert.AreNotEqual(EditError.None, _editMode.LastResult);
+                _editMode.Select("Flores");
+                Assert.AreEqual(EditError.None, _editMode.LastResult);
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(pad);
+            }
+        }
+
+        private static IEnumerator Press(Gamepad pad, GamepadState state)
+        {
+            InputSystem.QueueStateEvent(pad, state);
+            yield return null;
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator DayOne_LockedItemsAreShownButNotPicked()
+        {
+            yield return Load(DayOnePath);
+            _editMode.SetEditing(true);
+            yield return null;
+            yield return null;
+            _editMode.Select("Flores");
+            yield return null;
+            var root = Object.FindAnyObjectByType<EditView>().GetComponent<UIDocument>().rootVisualElement;
+            Assert.IsTrue(root.Q<Button>("objeto-Flores").enabledSelf);
+            Assert.IsFalse(root.Q<Button>("objeto-ArbolGrande").enabledSelf);
+            yield return Captures.Take(Task, "edicion_dia_uno");
+        }
+
+        // La partida desde el día 1 con el piloto automático: el parque crece solo y se ve.
+        [UnityTest]
+        public IEnumerator Autopilot_PlaysTheSceneAndTheParkGrows()
+        {
+            yield return Load(DayOnePath);
+            var runner = Object.FindAnyObjectByType<AutopilotRunner>();
+            runner.Toggle();
+            Assert.IsTrue(runner.IsOn);
+            foreach (var (day, x, y) in new[] { (2, 8f, 5f), (6, 10f, 6f), (14, 12f, 12f), (24, 14f, 12f) })
+            {
+                while (_scene.Clock.Day < day || _scene.Clock.Hour < 13)
+                {
+                    _scene.Session.CloseSummary();
+                    _scene.Session.Tick(GameClock.SecondsPerHour / 2f);
+                    yield return null;
+                }
+
+                _scene.Session.CloseSummary();
+                yield return Look(x, y, $"simulada_dia_{day:00}");
+            }
+
+            Assert.AreEqual(_scene.Session.Animals.Count(a => a.enclosureId != 0 && !a.inClinic), Object.FindAnyObjectByType<AnimalsView>().Count);
+            Assert.GreaterOrEqual(_scene.Level.Level, 4);
+            Object.FindAnyObjectByType<HudView>().SetVisible(false);
+            Object.FindAnyObjectByType<PixelPerfectFit>().ZoomOut = 2;
+            yield return Look(20f, 12f, "simulada_lejos");
+        }
+
+        private IEnumerator Point(string itemId, int x, int y, EditError expected, string name)
+        {
+            _editMode.PointAt(itemId, new Vector2Int(x, y));
+            yield return new WaitForSecondsRealtime(0.6f);
+            Assert.AreEqual(expected, _editMode.PreviewResult, name);
+            yield return Captures.Take(Task, name);
+        }
+
+        private static void Click(Button button)
+        {
+            using var submit = NavigationSubmitEvent.GetPooled();
+            submit.target = button;
+            button.SendEvent(submit);
+        }
+    }
+}

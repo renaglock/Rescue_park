@@ -14,21 +14,19 @@ using UnityEngine.InputSystem;
 
 namespace RescueRanch.Playtest
 {
-    /// Conecta la partida (SanctuarySession) con la escena: avanza el reloj, el cuidado de Copito, la cama y la UI. En la
-    /// escena Santuario la partida viene de GameRoot; en la escena de prueba, o al abrir Santuario sin pasar por Boot, arma
-    /// una nueva. Lo arman Rescue Ranch > Armar escena de prueba y Armar escenas del juego.
-    // shortcut: solo el primer animal (Copito) tiene su vista en la escena; las vistas de los demás llegan con los rescates.
+    /// Conecta la partida (SanctuarySession) con la escena: avanza el reloj, el cuidado de los animales, la cama y la UI. En la
+    /// escena Santuario la partida viene de GameRoot; en las escenas de prueba, o al abrir Santuario sin pasar por Boot, arma
+    /// una: el parque de muestra o el día 1. Lo arman Rescue Ranch > Armar escena de prueba y Armar escenas del juego.
     [DefaultExecutionOrder(-100)]
     public class TestSceneController : MonoBehaviour
     {
         [SerializeField] private InputActionAsset _controls;
-        [SerializeField] private SpeciesData _rabbitSpecies;
+        [SerializeField] private SpeciesData[] _species;
         [SerializeField] private AnimalSettingsAsset _animalSettings;
         [SerializeField] private EconomySettingsAsset _economySettings;
         [SerializeField] private LevelTable _levels;
         [SerializeField] private ItemCatalog _catalog;
         [SerializeField] private Transform _player;
-        [SerializeField] private Transform _rabbit;
         [SerializeField] private Transform _bed;
         [Tooltip("Arbusto de bayas: con E se recoge una del bosque (los mapas de afuera llegan con el arte)")]
         [SerializeField] private Transform _berryBush;
@@ -36,23 +34,21 @@ namespace RescueRanch.Playtest
         [SerializeField] private NeighborData[] _neighbors;
         [SerializeField] private ParkGroundView _ground;
         [SerializeField] private ParkObjectsView _objects;
+        [SerializeField] private AnimalsView _animals;
         [SerializeField] private VisitorCrowdView _visitors;
         [SerializeField] private HudView _hud;
         [SerializeField] private SummaryView _summary;
         [SerializeField] private RescueRanch.Audio.SoundPlayer _sounds;
         [Tooltip("Solo en la escena de prueba; en el juego la música viene de Boot")]
         [SerializeField] private GameMusic _music;
-        [SerializeField] private int _width = 20;
-        [SerializeField] private int _height = 12;
-        [SerializeField] private int _startCoins = 600;
+        [Tooltip("Empieza en el parque de muestra (SampleParkData) en vez del día 1")]
+        [SerializeField] private bool _samplePark;
         [Tooltip("A balancear: cuánto sube una barra con cada interacción")]
         [SerializeField] private float _careAmount = 40f;
-        [SerializeField] private Vector2Int _enclosureCell = new Vector2Int(2, 4);
         [SerializeField] private float _interactDistance = 1.5f;
 
         private InputAction _interact;
         private InputAction _pause;
-        private AnimalView _rabbitView;
         private int _coins;
 
         /// La partida: todos los sistemas y lo que hace el jugador.
@@ -88,7 +84,10 @@ namespace RescueRanch.Playtest
         public AnimalState Rabbit { get; private set; }
         /// Id del recinto del conejo.
         public int RabbitEnclosureId => Rabbit.enclosureId;
-        public IReadOnlyList<ItemDefinition> Catalog { get; private set; }
+        /// Los objetos del catálogo como datos: categoría, nivel y si se pintan por casilla.
+        public ItemCatalog Catalog => _catalog;
+        /// Si es el parque de muestra y no una partida de verdad.
+        public bool IsSamplePark => _samplePark;
         /// Lo último que pasó al interactuar (texto de depuración).
         public string LastCare { get; private set; } = "";
         /// Si se ve el panel del recuento (al despertar, hasta interactuar de nuevo). Con el panel abierto el reloj se detiene.
@@ -102,33 +101,29 @@ namespace RescueRanch.Playtest
 
         private void Awake()
         {
-            if (_controls == null || _catalog == null || _rabbitSpecies == null || _animalSettings == null || _economySettings == null || _levels == null
-                || _player == null || _rabbit == null || _bed == null || _berryBush == null || _missions == null || _missions.Length == 0
+            if (_controls == null || _catalog == null || _species == null || _species.Length == 0 || _animalSettings == null || _economySettings == null || _levels == null
+                || _player == null || _animals == null || _bed == null || _berryBush == null || _missions == null || _missions.Length == 0
                 || _neighbors == null || _neighbors.Length == 0 || _ground == null || _objects == null || _visitors == null
                 || _hud == null || _summary == null)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escena de prueba");
-            Catalog = _catalog.Items.Select(i => i.Definition).ToList();
-            // En la escena de prueba solo hay conejos: las crías de Copito también lo son.
-            var content = new GameContent(Catalog, new[] { _rabbitSpecies }, _animalSettings.Settings, _economySettings.Settings, _levels, _missions,
-                _neighbors);
             var root = GameRoot.Instance;
-            Session = root != null && root.Session != null ? root.Session : SanctuarySession.NewGame(content, new NewGameOptions
-            {
-                StartCoins = _startCoins,
-                GridWidth = _width,
-                GridHeight = _height,
-                EnclosureCell = _enclosureCell,
-                FirstAnimalSpecies = _rabbitSpecies.Id
-            });
+            Session = root != null && root.Session != null ? root.Session : NewSession();
             // En el juego el que escucha está en GameRoot, para que la música no se corte al cambiar de escena.
             if (root == null) gameObject.AddComponent<AudioListener>();
             Rabbit = Session.Animals.Count > 0 ? Session.Animals[0] : null;
-            _rabbitView = _rabbit.GetComponent<AnimalView>();
             _ground.Bind(Session);
             _objects.Bind(Session);
+            _animals.Bind(Session);
             _visitors.Bind(Session.Crowd);
             _interact = _controls.FindAction("Jugador/Interactuar", true);
             _pause = _controls.FindAction("Jugador/Pausa", true);
+        }
+
+        private SanctuarySession NewSession()
+        {
+            var content = new GameContent(_catalog.Items.Select(i => i.Definition), _species, _animalSettings.Settings, _economySettings.Settings, _levels,
+                _missions, _neighbors);
+            return _samplePark ? SanctuarySession.Load(content, SampleParkData.Build(content)) : SanctuarySession.NewGame(content, new NewGameOptions());
         }
 
         // La UI se conecta en Start: los UIDocument arman su árbol en su OnEnable, después del Awake de este controlador.
@@ -138,13 +133,11 @@ namespace RescueRanch.Playtest
             _hud.MenuRequested += BackToMenu;
             _summary.Closed += Session.CloseSummary;
             if (Music != null) Music.Enter(Session, Audio.MusicPlace.Park);
-            PlaceRabbitInEnclosure();
         }
 
         private void OnEnable()
         {
             _controls.FindActionMap("Jugador", true).Enable();
-            Editor.ItemMoved += OnItemMoved;
             _coins = Wallet.Coins;
             Wallet.CoinsChanged += OnCoinsChanged;
         }
@@ -152,7 +145,6 @@ namespace RescueRanch.Playtest
         private void OnDisable()
         {
             _controls.Disable();
-            Editor.ItemMoved -= OnItemMoved;
             Wallet.CoinsChanged -= OnCoinsChanged;
         }
 
@@ -184,18 +176,10 @@ namespace RescueRanch.Playtest
 
         public Mood RabbitMood => Session.MoodOf(Rabbit);
 
-        private void OnItemMoved(PlacedItem from, PlacedItem to)
+        /// Muestra u oculta el HUD de a pie (el modo edición tiene su propio panel).
+        public void SetHudVisible(bool visible)
         {
-            if (Rabbit != null && to.Id == Rabbit.enclosureId) PlaceRabbitInEnclosure();
-        }
-
-        private void PlaceRabbitInEnclosure()
-        {
-            var enclosure = Rabbit == null ? null : Grid.GetPlacement(Rabbit.enclosureId);
-            // Sin recinto (una partida reparada lo deja en la caja de transporte), Copito no se dibuja.
-            _rabbit.gameObject.SetActive(enclosure != null);
-            if (enclosure == null) return;
-            _rabbitView.SetHome(new Rect(enclosure.X, enclosure.Y, enclosure.Item.Width, enclosure.Item.Height));
+            if (_hud.IsBound) _hud.SetVisible(visible);
         }
 
         // Suena la moneda cuando entra plata (no cuando se gasta).
@@ -205,14 +189,19 @@ namespace RescueRanch.Playtest
             _coins = coins;
         }
 
-        /// Cuida a Copito y muestra su reacción: comida da un corazón, juego una nota y agua una gota.
-        public CareKind CareForRabbit()
+        /// Cuida a Copito (ver CareFor).
+        public CareKind CareForRabbit() => CareFor(Rabbit);
+
+        /// Cuida al animal y muestra su reacción: comida da un corazón, juego una nota y agua una gota. Al enfermo lo lleva a la clínica.
+        public CareKind CareFor(AnimalState animal)
         {
-            var kind = Session.Care(Rabbit, _careAmount);
-            if (kind == CareKind.Food) _rabbitView.React("corazon", true);
-            else if (kind == CareKind.Play) _rabbitView.React("nota", false);
-            else if (kind == CareKind.Water) _rabbitView.React("gota", false);
-            LastCare = kind.ToString();
+            var kind = Session.Care(animal, _careAmount);
+            var view = _animals.ViewOf(animal);
+            if (kind == CareKind.NeedsClinic && Session.SendToClinic(animal)) _hud.ShowNotice(Texts.Get("aviso_clinica"));
+            else if (view != null && kind == CareKind.Food) view.React("corazon", true);
+            else if (view != null && kind == CareKind.Play) view.React("nota", false);
+            else if (view != null && kind == CareKind.Water) view.React("gota", false);
+            LastCare = $"{animal.name}: {kind}";
             return kind;
         }
 
@@ -232,8 +221,8 @@ namespace RescueRanch.Playtest
             if (GameRoot.Instance != null && !Session.SummaryOpen && !GameRoot.Instance.BackToMenu()) _hud.ShowNotice(Texts.Get("aviso_no_guardo"));
         }
 
-        // Con el panel abierto, cierra el panel. Junto a la cama: duerme. Junto al conejo: llena la barra más baja (comida,
-        // agua o juego). Dentro del recinto, lejos de él: la pala.
+        // Con el panel abierto, cierra el panel. Junto a la cama: duerme. Junto a un animal: llena su barra más baja
+        // (comida, agua o juego) o lo lleva a la clínica. Dentro del recinto, lejos de ellos: la pala.
         private void Interact()
         {
             if (SummaryOpen)
@@ -254,9 +243,10 @@ namespace RescueRanch.Playtest
                 return;
             }
 
-            if (_rabbit.gameObject.activeSelf && Vector2.Distance(_player.position, _rabbit.position) <= _interactDistance)
+            var animal = _animals.Nearest(_player.position, _interactDistance);
+            if (animal != null)
             {
-                CareForRabbit();
+                CareFor(animal);
                 return;
             }
 

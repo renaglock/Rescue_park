@@ -47,10 +47,7 @@ namespace RescueRanch.EditorTools
             var root = go.AddComponent<GameRoot>();
             var so = new SerializedObject(root);
             so.FindProperty("_catalog").objectReferenceValue = TestSceneBuilder.Catalog();
-            var species = AssetDatabase.FindAssets("t:SpeciesData", new[] { SpeciesImporter.AssetFolder })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<SpeciesData>(AssetDatabase.GUIDToAssetPath(guid))).ToArray<Object>();
-            if (species.Length == 0) throw new System.InvalidOperationException("Faltan las especies: corre antes Rescue Ranch > Importar especies");
-            TestSceneBuilder.SetArray(so.FindProperty("_species"), species);
+            TestSceneBuilder.SetArray(so.FindProperty("_species"), TestSceneBuilder.Species());
             so.FindProperty("_animalSettings").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AnimalSettingsAsset>(AnimalSettingsAssetCreator.AssetPath);
             so.FindProperty("_economySettings").objectReferenceValue = AssetDatabase.LoadAssetAtPath<EconomySettingsAsset>(EconomySettingsAssetCreator.AssetPath);
             so.FindProperty("_levels").objectReferenceValue = AssetDatabase.LoadAssetAtPath<LevelTable>(LevelTableCreator.AssetPath);
