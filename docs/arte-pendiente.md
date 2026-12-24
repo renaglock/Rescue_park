@@ -198,7 +198,8 @@ Los 63 objetos tienen su dibujo, y también los 3 regalos de amistad (banca tall
 | Nido con huevos (2 cuadros) | Tortuga, tucán y guacamayo mientras incuban (decisión 6) | 7 y 9 | Falta |
 | Arbolito que brota | La ardilla esconde nueces y a veces brota uno | 6 | Falta |
 | Astas en el suelo | El ciervo las bota al final del invierno y se venden en la tienda | 8 | Falta |
-| Basura en el suelo (8×8) | Visitantes y conserje | 4 | Falta |
+| Basura en el suelo: vaso, lata, papel y envoltorio (hasta 9×7) | Visitantes y conserje | 4 | Hecho: `efectos/basura` (`dibujar/visitantes.py`) |
+| Burbujas de los visitantes: 6 de lo que les gustó y 5 de lo que les faltó (16×16) | Visitantes | 4 | Hecho: `efectos/visitantes` (`dibujar/visitantes.py`) |
 | Basurero volcado | El coatí da vuelta los basureros | 9 | Falta |
 | Fruta echada a perder | Comedero del tucán sin cambiar | 9 | Falta |
 | Gorro (8×8) | El mono capuchino se lo quita a un visitante | 10 | Falta |

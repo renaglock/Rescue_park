@@ -5,10 +5,12 @@ using UnityEngine;
 
 namespace RescueRanch.View
 {
-    /// Lo que se para sobre el suelo: los objetos colocados con su sombra, las cercas y la puerta de los recintos, las heces y
-    /// el bosque que cubre el terreno que todavía no se abre. Todo ordenado por su Y. Solo escucha eventos.
+    /// Lo que se para sobre el suelo: los objetos colocados con su sombra, las cercas y la puerta de los recintos, las heces, la
+    /// basura y el bosque que cubre el terreno que todavía no se abre. Todo ordenado por su Y. Solo escucha eventos.
     public class ParkObjectsView : MonoBehaviour
     {
+        private const string Litter = "efectos/basura";
+
         [SerializeField] private ArtLibrary _art;
         [Tooltip("1 de cada N puntos del terreno cerrado lleva un árbol")]
         [SerializeField] private int _forestEvery = 3;
@@ -20,6 +22,7 @@ namespace RescueRanch.View
         private readonly Dictionary<int, GameObject> _placements = new Dictionary<int, GameObject>();
         // Las heces de cada recinto, por id de recinto.
         private readonly Dictionary<int, List<SpriteRenderer>> _poops = new Dictionary<int, List<SpriteRenderer>>();
+        private readonly List<SpriteRenderer> _litter = new List<SpriteRenderer>();
         // Lo que se vuelve a dibujar con cada cambio; se reusa para no pedir memoria.
         private readonly HashSet<PlacedItem> _neighbors = new HashSet<PlacedItem>();
         private SanctuarySession _session;
@@ -64,6 +67,7 @@ namespace RescueRanch.View
             _session.Editor.ItemRemoved += OnRemoved;
             _session.Editor.ItemMoved += OnMoved;
             _session.Cleaning.PoopsChanged += OnPoopsChanged;
+            _session.Litter.Changed += DrawLitter;
             _session.Level.LevelChanged += OnLevelChanged;
             _session.Clock.DayChanged += OnDayChanged;
         }
@@ -76,6 +80,7 @@ namespace RescueRanch.View
             _session.Editor.ItemRemoved -= OnRemoved;
             _session.Editor.ItemMoved -= OnMoved;
             _session.Cleaning.PoopsChanged -= OnPoopsChanged;
+            _session.Litter.Changed -= DrawLitter;
             _session.Level.LevelChanged -= OnLevelChanged;
             _session.Clock.DayChanged -= OnDayChanged;
         }
@@ -88,6 +93,7 @@ namespace RescueRanch.View
             foreach (var placed in _session.Grid.Placements) Show(placed);
             // Las heces de una partida cargada ya estaban antes de conectar la vista.
             foreach (var poops in _session.Cleaning.AllPoops) OnPoopsChanged(poops.Key, poops.Value);
+            DrawLitter();
             DrawForest();
         }
 
@@ -187,6 +193,29 @@ namespace RescueRanch.View
                     renderer.sprite = tree;
                     renderer.sortingOrder = SpriteSort.ForY(treeY);
                 }
+        }
+
+        // Cada casilla tiene siempre la misma basura, un poco corrida del centro para que no quede en fila.
+        private void DrawLitter()
+        {
+            var cells = _session.Litter.Pieces;
+            while (_litter.Count < cells.Count)
+            {
+                var go = new GameObject("Basura");
+                go.transform.SetParent(_root, false);
+                _litter.Add(go.AddComponent<SpriteRenderer>());
+            }
+
+            for (var i = 0; i < _litter.Count; i++)
+            {
+                _litter[i].gameObject.SetActive(i < cells.Count);
+                if (i >= cells.Count) continue;
+                var roll = ParkGroundView.Hash(cells[i].x, cells[i].y);
+                var y = cells[i].y + 0.2f + roll % 5 * SpriteSort.Pixel;
+                _litter[i].sprite = _art.At(Litter, roll % _art.Count(Litter));
+                _litter[i].transform.localPosition = new Vector3(cells[i].x + 0.5f + (roll % 7 - 3) * SpriteSort.Pixel, y, 0f);
+                _litter[i].sortingOrder = SpriteSort.ForY(y);
+            }
         }
 
         // Las heces se dibujan en orden por las casillas del recinto; solo importa cuántas hay.

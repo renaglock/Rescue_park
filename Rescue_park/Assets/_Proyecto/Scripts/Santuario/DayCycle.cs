@@ -55,7 +55,7 @@ namespace RescueRanch.Sanctuary
         }
 
         /// Cierra el día. litterOnGround: la basura que sigue en el suelo al dormir. La que cae ese día viene en
-        /// DaySummary.LitterDropped, y quien llama la suma a la del suelo.
+        /// DaySummary.LitterDropped, y quien llama la suma a la del suelo (LitterSystem).
         public DaySummary CloseDay(int day, Season season, int litterOnGround)
         {
             if (day < 1) throw new ArgumentOutOfRangeException(nameof(day));

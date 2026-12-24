@@ -12,6 +12,9 @@ namespace RescueRanch.Sanctuary
     // si el perfilador en Android muestra basura del GC, ParkPaths pasa a reusar los buffers.
     public class VisitorCrowd
     {
+        // La proporción áurea reparte parejo cualquier cantidad de visitantes entre 0 y 1.
+        private const float GoldenRatio = 0.618034f;
+
         private readonly ParkGrid _grid;
         private readonly EconomySettings _settings;
         private readonly List<Visitor> _visitors = new List<Visitor>();
@@ -60,7 +63,7 @@ namespace RescueRanch.Sanctuary
                 EnteredToday++;
                 // Al abrir la escena o cargar a mitad del día, las visitas que ya terminaron no aparecen.
                 var leaveAt = _arrivals[_nextArrival] + _settings.visitHours;
-                if (leaveAt > hour) _visitors.Add(new Visitor(_grid.Entrance, leaveAt));
+                if (leaveAt > hour) _visitors.Add(new Visitor(_grid.Entrance, leaveAt, EnteredToday * GoldenRatio % 1f));
             }
 
             for (var i = _visitors.Count - 1; i >= 0; i--)

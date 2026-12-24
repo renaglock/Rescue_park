@@ -26,6 +26,8 @@ namespace RescueRanch.Saving
         public int[] Neighbors;
         /// Los empleados tal como se guardaron; EmployeeSystem.Load los valida (necesita los ajustes de la economía).
         public int[] Employees;
+        /// La basura de los caminos tal como se guardó; LitterSystem.Load la valida.
+        public int[] Litter;
         /// Los regalos de amistad sin colocar, más los que ya no cabían en el parque.
         public GiftInventory Gifts;
         /// El día que ya había abierto el parque; 0 si no es el día del reloj.

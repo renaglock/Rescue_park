@@ -1878,6 +1878,23 @@ MonoBehaviour:
     m_Localized: Lleva a {0} de vuelta por el sendero y presiona E en la entrada.
     m_Metadata:
       m_Items: []
+  - m_Id: 1345911359414272
+    m_Localized: Sueldos del equipo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345911405551616
+    m_Localized: "Basura en los caminos: {0}. Bandida ya la revis\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345911405551617
+    m_Localized: "No alcanz\xF3 para los sueldos ({0} monedas): hoy el equipo no
+      viene."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345911405551618
+    m_Localized: 'E: recoger la basura'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

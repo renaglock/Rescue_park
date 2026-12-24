@@ -128,3 +128,4 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - **Si una prueba depende del sorteo del día, se prueban todos los lugares posibles** (24 dic): un matorral tapaba la basura de un rescate y la prueba solo lo veía si ese día tocaba ahí.
 - **Un límite que falla no se sube: se busca qué lo pasa** (24 dic): lo que tapaba al jugador eran los matorrales, que no se transparentaban.
 - **Una mancha grande se dibuja entera desde el mapa, no con piezas de 16 px** (24 dic): así la laguna y el sendero tienen orillas curvas (`dibujar/bosque.py`).
+- **Todo lo que el modo edición tapa o quita se guarda aparte, no se borra** (24 dic): la basura debajo de un objeto no volvía al deshacer. Cada cosa nueva que viva en la grilla lleva su prueba de deshacer.

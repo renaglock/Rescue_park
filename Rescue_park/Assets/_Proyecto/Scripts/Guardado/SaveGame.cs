@@ -47,8 +47,7 @@ namespace RescueRanch.Saving
                     .ToList(),
                 // Solo de recintos que existen: las de un recinto quitado se quedan en memoria por si se deshace.
                 poops = cleaning.AllPoops.Where(kv => grid.GetPlacement(kv.Key)?.Item.Kind == ItemKind.Enclosure).OrderBy(kv => kv.Key)
-                    .Select(kv => new PoopSave { enclosureId = kv.Key, count = kv.Value })
-                    .ToList(),
+                    .Select(kv => new PoopSave { enclosureId = kv.Key, count = kv.Value }).ToList(),
                 animals = animals.ToList(),
                 backpack = backpack.ToArray(),
                 forest = forest.ToArray(),
@@ -140,6 +139,7 @@ namespace RescueRanch.Saving
             result.Missions = data.missions ?? System.Array.Empty<int>();
             result.Neighbors = data.neighbors ?? System.Array.Empty<int>();
             result.Employees = data.employees ?? System.Array.Empty<int>();
+            result.Litter = data.litter ?? System.Array.Empty<int>();
             (result.RescueDay, result.Rescues) = (data.rescueDay, data.rescues ?? new List<RescueSite>());
             result.Gifts = RestoreGifts(data.gifts, returnedGifts, findItem, result);
             return result;

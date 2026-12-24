@@ -1823,6 +1823,22 @@ MonoBehaviour:
     m_Key: guia_campo_Return
     m_Metadata:
       m_Items: []
+  - m_Id: 1345911359414272
+    m_Key: gasto_sueldos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345911405551616
+    m_Key: evento_basura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345911405551617
+    m_Key: evento_sin_sueldos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345911405551618
+    m_Key: parque_Litter
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

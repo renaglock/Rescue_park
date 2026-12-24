@@ -78,7 +78,7 @@ namespace RescueRanch.Game
             _ground.Bind(Session);
             _objects.Bind(Session);
             _animals.Bind(Session);
-            _visitors.Bind(Session.Crowd);
+            _visitors.Bind(Session);
             _yard.Bind(Session);
             _player.GetComponent<SnowTrail>().IsSnow = IsSnow;
             _interact = _controls.FindAction("Jugador/Interactuar", true);
@@ -188,6 +188,13 @@ namespace RescueRanch.Game
             if (GameRoot.Instance != null && !Session.SummaryOpen && !GameRoot.Instance.BackToMenu()) _hud.ShowNotice(Texts.Get("aviso_no_guardo"));
         }
 
+        private void PickUpLitter()
+        {
+            if (Session.Litter.Nearest(_player.position, out _) is not { } cell || !Session.Litter.PickUp(cell)) return;
+            if (_sounds != null) _sounds.Play(Audio.Sfx.Pop);
+            LastCare = $"Basura: quedan {Session.Litter.Count}";
+        }
+
         // En el modo edición y con el recuento abierto no se camina: ahí no se toca a los animales.
         private bool CanWalk => !Session.SummaryOpen && !Session.Clock.IsPaused;
 
@@ -197,9 +204,11 @@ namespace RescueRanch.Game
             Vector2 player = _player.position;
             animal = _animals.Nearest(player, _interactDistance, true);
             enclosureId = Session.Grid.EnclosureAt(player);
+            Session.Litter.Nearest(player, out var litter);
             return SanctuaryActions.Choose(_interactDistance, new Surroundings
             {
                 Bed = Vector2.Distance(player, _bed.position), Bush = Vector2.Distance(player, _berryBush.position), Animal = animal != null ? 0f : float.PositiveInfinity,
+                AnimalNeeds = animal != null && Session.Care.NeedOf(animal) != AnimalNeed.None, Litter = litter,
                 EnclosureId = enclosureId, Box = _gate.DistanceToBox(player), Sign = _gate.DistanceToSign(player), Rosa = _rosa.DistanceTo(player),
                 OldGate = Vector2.Distance(player, _oldGate.position)
             });
@@ -235,6 +244,7 @@ namespace RescueRanch.Game
                     break;
                 case SanctuaryAction.Care: CareFor(animal); break;
                 case SanctuaryAction.Shovel: LastCare = Session.Cleaning.Shovel(enclosureId) ? "Pala" : "No hay nada que limpiar"; break;
+                case SanctuaryAction.Litter: PickUpLitter(); break;
                 case SanctuaryAction.Box: _gate.House(); break;
                 case SanctuaryAction.Forest: _gate.Leave(); break;
                 case SanctuaryAction.Rosa: _rosa.Talk(); break;

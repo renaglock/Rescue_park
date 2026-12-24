@@ -39,6 +39,7 @@ ingreso_astas	Astas del ciervo
 ingreso_nada	Hoy no entró nada.
 gasto_raciones	Comida de los animales
 gasto_basica	Comida básica: no alcanzó para las raciones
+gasto_sueldos	Sueldos del equipo
 gasto_nada	Nada. Las bayas alcanzaron.
 recuento_total	Total del día
 recuento_saldo	Saldo
@@ -64,6 +65,8 @@ evento_crias	Nacieron {0} crías.
 evento_preneces	Hay {0} preñeces nuevas.
 evento_enfermos	{0} animales necesitan la clínica.
 evento_subio	¡Subiste al nivel {0}!
+evento_basura	Basura en los caminos: {0}. Bandida ya la revisó.
+evento_sin_sueldos	No alcanzó para los sueldos ({0} monedas): hoy el equipo no viene.
 evento_tranquilo	Un día tranquilo en el santuario.
 recuento_dato	Dato del día
 dato_bandida	Almuerzos de Rosa robados por Bandida:
@@ -433,6 +436,7 @@ parque_Care_Water	E: dar agua a {0} · F: su ficha
 parque_Care_Clean	E: limpiar el recinto de {0} · F: su ficha
 parque_Care_Play	E: jugar con {0} · F: su ficha
 parque_Shovel	E: limpiar el recinto
+parque_Litter	E: recoger la basura
 parque_Box	E: llevar a {0} a su recinto
 parque_Forest	E: ir al bosque
 parque_Rosa	E: hablar con Rosa

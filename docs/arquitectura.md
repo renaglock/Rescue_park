@@ -80,6 +80,7 @@ Ninguna flecha sube: la lógica no sabe que existe una escena. `Tests/EditMode/A
 | `Wallet` | `CoinsChanged(monedas)` | `SanctuaryController` (sonido de la moneda) |
 | `ParkEditor` | `ItemPlaced`, `ItemRemoved`, `ItemMoved` | `SanctuarySession` (recalcula recintos, calma y atractivo), `ParkObjectsView`, `ParkGroundView`, `EditTool` por medio de `EditModeController` (la vista previa) |
 | `CleaningSystem` | `PoopsChanged(recinto, cantidad)` | `ParkObjectsView` |
+| `LitterSystem` | `Changed` | `SanctuarySession` (recalcula el atractivo), `ParkObjectsView` |
 | `LevelProgress` | `LevelChanged(nivel)` | `SanctuarySession` (terreno nuevo, misiones), `ParkObjectsView`, `ParkGroundView`, `GameMusic` (el jingle, y la capa nueva a la mañana siguiente) |
 | `DayCycle` | `DayClosed(resumen)` | `SanctuarySession` |
 | `MissionSystem` | `MissionOpened`, `StepAdvanced`, `MissionCompleted` | `SanctuarySession` (paga el premio), `GameMusic` (el jingle) |

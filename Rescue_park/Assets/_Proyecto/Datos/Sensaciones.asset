@@ -26,6 +26,6 @@ MonoBehaviour:
   reactionRise: 0.75
   bobHeight: 0.0625
   bobSpeed: 5
-  likeSeconds: 1.5
+  likeSeconds: 2.5
   placeBounceSeconds: 0.15
   placeStretch: 0.2

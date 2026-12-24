@@ -84,6 +84,8 @@ namespace RescueRanch.Tests
                 text.Append($"{level} | {visitors:0} | {GddVisitors[level - 1]} | {income:0} | {GddIncome[level - 1]}\n");
             }
 
+            text.Append("\nDía | Monedas al cerrar (mediana)\n");
+            foreach (var day in new[] { 7, 12, 20, 30, 45, DaysPerRun }) text.Append($"{day} | {Median(players.Select(p => p.Days[day - 1].CoinsAtEnd))}\n");
             var animals = players.Select(p => p.Days[Mathf.Min(44, p.Days.Count - 1)].Animals).ToList();
             text.Append($"\nAnimales el día 45 (mediana): {Median(animals)} (GDD: unos 60)\n");
             text.Append($"Crías en {DaysPerRun} días (mediana): {Median(players.Select(p => p.Days.Sum(d => d.Births.Count)))} (GDD: unas 9)\n");

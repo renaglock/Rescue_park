@@ -45,7 +45,7 @@ namespace RescueRanch.UI
                 Day = day.Day,
                 Animals = session.Animals.Count,
                 Level = day.Level,
-                Total = day.Income - (day.RationsPaid ? day.RationCost : 0),
+                Total = day.Income - (day.RationsPaid ? day.RationCost : 0) - day.WagesPaid,
                 Balance = day.CoinsAtEnd,
                 Visitors = day.Visitors,
                 Happy = day.SatisfiedVisitors,
@@ -62,12 +62,15 @@ namespace RescueRanch.UI
             if (day.AntlerIncome > 0) model.Income.Add(new SummaryRow("ingreso_astas", day.AntlerIncome));
             if (!day.RationsPaid) model.Expenses.Add(new SummaryRow("gasto_basica", 0));
             else if (day.RationCost > 0) model.Expenses.Add(new SummaryRow("gasto_raciones", -day.RationCost));
+            if (day.WagesPaid > 0) model.Expenses.Add(new SummaryRow("gasto_sueldos", -day.WagesPaid));
 
             foreach (var animal in session.Animals) model.Moods[MoodIndex(session.Care.MoodOf(animal))]++;
             if (day.LeveledUp) model.Events.Add(("evento_subio", day.Level));
             if (day.Births.Count > 0) model.Events.Add(("evento_crias", day.Births.Count));
             if (day.Conceptions > 0) model.Events.Add(("evento_preneces", day.Conceptions));
             if (day.SickAnimals > 0) model.Events.Add(("evento_enfermos", day.SickAnimals));
+            if (day.LitterOnGround > 0) model.Events.Add(("evento_basura", day.LitterOnGround));
+            if (day.WagesPaid < day.WagesDue) model.Events.Add(("evento_sin_sueldos", day.WagesDue));
             if (model.Events.Count == 0) model.Events.Add(("evento_tranquilo", null));
             if (day.LeveledUp) model.Tomorrow.Add("manana_nivel");
             model.Tomorrow.Add("manana_rosa");

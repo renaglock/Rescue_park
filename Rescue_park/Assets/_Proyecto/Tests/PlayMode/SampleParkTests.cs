@@ -119,6 +119,35 @@ namespace RescueRanch.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator LitterAndVisitors_AreSeenAndPickedUp()
+        {
+            yield return Load(ParkPath);
+            var session = _scene.Session;
+            foreach (var bin in session.Grid.Placements.Where(p => p.Item.Id == ParkServices.BinItem).ToList()) session.Editor.Remove(bin.Id);
+            session.Tick(session.Clock.SecondsUntil(20f));
+            session.TrySleep();
+            session.CloseSummary();
+            session.Tick(session.Clock.SecondsUntil(14f));
+            Assert.Greater(session.Litter.Count, 0);
+            var crowd = Object.FindAnyObjectByType<VisitorCrowdView>();
+            for (var start = Time.realtimeSinceStartup; crowd.VisibleIcons < 4 && Time.realtimeSinceStartup - start < 20f;) yield return null;
+            yield return Look(12.5f, 8.5f, "14_basura_y_burbujas");
+            Assert.AreEqual(session.Litter.Count, Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).Count(r => r.name == "Basura"));
+
+            var pad = InputSystem.AddDevice<Gamepad>();
+            // Lejos de los animales y de lo demás: en la calle de arriba.
+            var cell = session.Litter.Pieces.First(c => c.y == 26 || c.y == 0);
+            Object.FindAnyObjectByType<PlayerMover>().transform.position = new Vector3(cell.x + 0.5f, cell.y + 0.3f);
+            yield return null;
+            yield return null;
+            Assert.AreEqual(Texts.Get("parque_Litter"), Object.FindAnyObjectByType<HudView>().Prompt);
+            yield return Look(cell.x + 0.5f, cell.y + 0.3f, "15_recoger_basura");
+            yield return Press(pad, new GamepadState().WithButton(GamepadButton.South));
+            InputSystem.RemoveDevice(pad);
+            CollectionAssert.DoesNotContain(session.Litter.Pieces, cell);
+        }
+
         private static IEnumerator Touch(Vector3 world)
         {
             using var anyFocus = new InputWithoutFocus();

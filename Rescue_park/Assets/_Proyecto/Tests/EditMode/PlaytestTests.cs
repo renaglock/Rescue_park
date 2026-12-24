@@ -134,12 +134,12 @@ namespace RescueRanch.Tests
         {
             var session = SanctuarySession.NewGame(_content, new NewGameOptions());
             var pilot = new Autopilot(session);
-            var table = new StringBuilder("Día | Nivel | Animales | Especies | Enfermos | Atractivo | Visitantes | Satisfacción | Entró | Raciones | Monedas\n");
+            var table = new StringBuilder("Día | Nivel | Animales | Especies | Enfermos | Atractivo | Visitantes | Satisfacción | Entró | Raciones | Sueldos | Basura | Monedas\n");
             var species = 0;
             session.DayClosed += d =>
             {
                 species = session.Animals.Select(a => a.speciesId).Distinct().Count();
-                table.Append($"{d.Day} | {d.Level} | {d.Animals} | {species} | {d.SickAnimals} | {d.Attractiveness:0} | {d.Visitors} | {d.Satisfaction:P0} | {d.Income} | {d.RationCost} | {d.CoinsAtEnd}\n");
+                table.Append($"{d.Day} | {d.Level} | {d.Animals} | {species} | {d.SickAnimals} | {d.Attractiveness:0} | {d.Visitors} | {d.Satisfaction:P0} | {d.Income} | {d.RationCost} | {d.WagesPaid} | {d.LitterOnGround} | {d.CoinsAtEnd}\n");
                 Assert.IsTrue(d.RationsPaid, $"Día {d.Day}: no alcanzó para la comida");
             };
             while (session.Clock.Day <= SimulatedDays)

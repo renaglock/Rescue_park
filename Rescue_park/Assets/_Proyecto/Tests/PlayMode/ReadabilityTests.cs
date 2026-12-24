@@ -317,7 +317,13 @@ namespace RescueRanch.Tests
             for (var i = data.animals.Count; i < 4 * ManyAnimals; i++)
                 data.animals.Add(new Animals.AnimalState
                 {
-                    id = 10_000 + i, name = $"Animal {i}", speciesId = "Conejo", isSick = i % 4 == 0, food = 33f * (i % 4), water = 33f * (i % 4), fun = 33f * (i % 4)
+                    id = 10_000 + i,
+                    name = $"Animal {i}",
+                    speciesId = "Conejo",
+                    isSick = i % 4 == 0,
+                    food = 33f * (i % 4),
+                    water = 33f * (i % 4),
+                    fun = 33f * (i % 4)
                 });
             return SanctuarySession.Load(session.Content, data);
         }
@@ -326,9 +332,26 @@ namespace RescueRanch.Tests
         {
             var day = new DaySummary
             {
-                Day = LateDay, Level = level, Visitors = 288, SatisfiedVisitors = 288, Satisfaction = 1f, FavoriteSpeciesId = favorite, MissingNeed = missing,
-                TicketIncome = 28800, ShopIncome = 18888, SnackIncome = 18888, AntlerIncome = 8888, RationCost = 8888, RationsPaid = paid, SickAnimals = 88, Conceptions = 28,
-                LeveledUp = true, CoinsAtEnd = ManyCoins
+                Day = LateDay,
+                Level = level,
+                Visitors = 288,
+                SatisfiedVisitors = 288,
+                Satisfaction = 1f,
+                FavoriteSpeciesId = favorite,
+                MissingNeed = missing,
+                TicketIncome = 28800,
+                ShopIncome = 18888,
+                SnackIncome = 18888,
+                AntlerIncome = 8888,
+                RationCost = 8888,
+                RationsPaid = paid,
+                SickAnimals = 88,
+                Conceptions = 28,
+                WagesDue = 8888,
+                WagesPaid = paid ? 8888 : 0,
+                LitterOnGround = 188,
+                LeveledUp = true,
+                CoinsAtEnd = ManyCoins
             };
             for (var i = 0; i < 28; i++) day.Births.Add(new Animals.AnimalState());
             return day;

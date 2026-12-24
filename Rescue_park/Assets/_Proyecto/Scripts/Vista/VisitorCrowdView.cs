@@ -1,11 +1,12 @@
 using System.Collections.Generic;
+using RescueRanch.Game;
 using RescueRanch.Sanctuary;
 using UnityEngine;
 
 namespace RescueRanch.View
 {
     /// Dibuja a los visitantes que caminan por el parque, con los 4 aspectos de la semilla. Reusa los que se van. Al caminar
-    /// rebotan un poco, y cuando se paran a mirar algo les sale un corazón.
+    /// rebotan un poco, y cuando se paran a mirar algo una burbuja muestra lo que les gustó o lo que les faltó.
     public class VisitorCrowdView : MonoBehaviour
     {
         [SerializeField] private ArtLibrary _art;
@@ -19,27 +20,27 @@ namespace RescueRanch.View
         private readonly List<Visitor> _gone = new List<Visitor>();
         private int _created;
         private int _frame;
-        private VisitorCrowd _crowd;
+        private SanctuarySession _session;
         private Transform _root;
 
         /// Cuántos visitantes se ven ahora.
         public int ActiveCount { get; private set; }
-        /// Cuántos corazones se ven ahora.
+        /// Cuántas burbujas se ven ahora.
         public int VisibleIcons { get; private set; }
 
         /// Conecta la vista con los visitantes de la partida.
-        public void Bind(VisitorCrowd crowd) => _crowd = crowd;
+        public void Bind(SanctuarySession session) => _session = session;
 
         private void LateUpdate()
         {
-            if (_crowd == null) return;
+            if (_session == null) return;
             if (_root == null)
             {
                 _root = new GameObject("Visitantes").transform;
                 _root.SetParent(transform, false);
             }
 
-            var visitors = _crowd.Visitors;
+            var visitors = _session.Crowd.Visitors;
             _frame++;
             VisibleIcons = 0;
             for (var i = 0; i < visitors.Count; i++)
@@ -48,7 +49,7 @@ namespace RescueRanch.View
             ActiveCount = visitors.Count;
         }
 
-        // Ubica al visitante, lo hace rebotar al caminar y anima su corazón. Devuelve si el corazón se ve.
+        // Ubica al visitante, lo hace rebotar al caminar y anima su burbuja. Devuelve si la burbuja se ve.
         private bool Draw(Visitor visitor)
         {
             // Los pies van un poco bajo el centro de la casilla del camino.
@@ -67,9 +68,14 @@ namespace RescueRanch.View
             slot.View.transform.localPosition = position;
             var bob = slot.View.IsWalking ? Feel.Bob(Time.time + slot.Number * 0.17f, _feel.bobSpeed, _feel.bobHeight) : 0f;
             slot.View.Body.transform.localPosition = new Vector3(0f, bob, 0f);
-            // El corazón sale al empezar a mirar y se apaga solo.
+            // La burbuja sale al empezar a mirar y se apaga solo.
             if (!visitor.IsLooking) slot.IconAge = float.MaxValue;
-            else if (slot.IconAge == float.MaxValue) slot.IconAge = 0f;
+            else if (slot.IconAge == float.MaxValue)
+            {
+                slot.IconAge = 0f;
+                slot.Icon.sprite = _art.Get("efectos/visitantes", IconOf(_session.FeelingOf(visitor)));
+            }
+
             if (slot.IconAge < float.MaxValue) slot.IconAge += Time.deltaTime;
             var (rise, alpha) = Feel.Reaction(slot.IconAge, _feel.likeSeconds, 0.5f);
             slot.Icon.enabled = slot.IconAge < _feel.likeSeconds;
@@ -78,6 +84,22 @@ namespace RescueRanch.View
             slot.Icon.color = new Color(1f, 1f, 1f, alpha);
             return true;
         }
+
+        private static string IconOf(VisitorFeeling feeling) =>
+            feeling switch
+            {
+                VisitorFeeling.LikesAnimals => "gusta_animales",
+                VisitorFeeling.LikesSeats => "gusta_asiento",
+                VisitorFeeling.LikesFood => "gusta_comida",
+                VisitorFeeling.LikesToilet => "gusta_bano",
+                VisitorFeeling.LikesShop => "gusta_tienda",
+                VisitorFeeling.LikesView => "gusta_vista",
+                VisitorFeeling.MissesHappyAnimals => "falta_animales",
+                VisitorFeeling.MissesSeats => "falta_asiento",
+                VisitorFeeling.MissesFood => "falta_comida",
+                VisitorFeeling.MissesToilet => "falta_bano",
+                _ => "falta_basurero"
+            };
 
         // Los que no aparecieron en este cuadro ya se fueron: su vista vuelve al pozo.
         private void ReleaseGone()
@@ -101,7 +123,6 @@ namespace RescueRanch.View
             view.Init(_art, $"personajes/visitante_{_created % _looks + 1}");
             var icon = new GameObject("Ícono").AddComponent<SpriteRenderer>();
             icon.transform.SetParent(go.transform, false);
-            icon.sprite = _art.Get("efectos/iconos", "corazon");
             icon.sortingOrder = SpriteSort.Overlay;
             icon.enabled = false;
             return new Slot { View = view, Icon = icon, Number = _created++, IconAge = float.MaxValue };

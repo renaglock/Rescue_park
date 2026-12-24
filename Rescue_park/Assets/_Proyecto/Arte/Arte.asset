@@ -665,6 +665,18 @@ MonoBehaviour:
     - {fileID: 1615467038, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
     - {fileID: 696963263, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
     - {fileID: 332276203, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
+  - name: efectos/basura
+    drawn: {x: 9, y: 7}
+    frames:
+    - vaso
+    - lata
+    - papel
+    - envoltorio
+    sprites:
+    - {fileID: 1790809267, guid: cd6d8bb1c70caa246b42aabca569dbf3, type: 3}
+    - {fileID: 1716528650, guid: cd6d8bb1c70caa246b42aabca569dbf3, type: 3}
+    - {fileID: -319079729, guid: cd6d8bb1c70caa246b42aabca569dbf3, type: 3}
+    - {fileID: 930475457, guid: cd6d8bb1c70caa246b42aabca569dbf3, type: 3}
   - name: efectos/edicion
     drawn: {x: 16, y: 16}
     frames:
@@ -841,6 +853,32 @@ MonoBehaviour:
     - sombra_reja
     sprites:
     - {fileID: 795758823, guid: 433f4af4cbb387b4092673a158a2c81e, type: 3}
+  - name: efectos/visitantes
+    drawn: {x: 16, y: 14}
+    frames:
+    - gusta_animales
+    - gusta_asiento
+    - gusta_comida
+    - gusta_bano
+    - gusta_tienda
+    - gusta_vista
+    - falta_animales
+    - falta_asiento
+    - falta_comida
+    - falta_bano
+    - falta_basurero
+    sprites:
+    - {fileID: 1523062058, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
+    - {fileID: 1940099255, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
+    - {fileID: 1366592772, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
+    - {fileID: -475171913, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
+    - {fileID: 1989927420, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
+    - {fileID: 1675233289, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
+    - {fileID: -27286772, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
+    - {fileID: -915098014, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
+    - {fileID: 1624763886, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
+    - {fileID: 682835631, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
+    - {fileID: 286303833, guid: 274c7eda8ce546a4cbea67c8f22e40ce, type: 3}
   - name: iconos/catalogo
     drawn: {x: 10, y: 13}
     frames:

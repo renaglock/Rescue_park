@@ -62,8 +62,8 @@ namespace RescueRanch.View
         public float bobHeight = 1f / 16f;
         [Tooltip("Rebotes por segundo")]
         public float bobSpeed = 5f;
-        [Tooltip("Cuánto se ve el ícono cuando algo les gusta")]
-        public float likeSeconds = 1.5f;
+        [Tooltip("Cuánto se ve la burbuja con lo que les gustó o les faltó")]
+        public float likeSeconds = 2.5f;
 
         [Header("Modo edición")]
         [Tooltip("Cuánto dura el rebote del objeto recién puesto")]

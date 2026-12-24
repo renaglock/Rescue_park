@@ -11,8 +11,8 @@ using Random = System.Random;
 namespace RescueRanch.Playtest
 {
     /// Juega la partida solo, con las reglas y las monedas de verdad: cada hora cuida, limpia y lleva enfermos a la clínica; cada
-    /// mañana hace los rescates del día y de las misiones (sin caminar hasta el bosque), compra recintos y servicios, decora con lo
-    /// que sobra, y a las 20:00 duerme.
+    /// mañana hace los rescates del día y de las misiones (sin caminar hasta el bosque), compra recintos y servicios, contrata, decora con
+    /// lo que sobra, y a las 20:00 duerme.
     public sealed class Autopilot
     {
         // Las calles van cada 8 filas: entre dos quedan 7, justo para un recinto grande arriba y decoraciones delante.
@@ -75,6 +75,7 @@ namespace RescueRanch.Playtest
             FurnishEmpty();
             BuyServices();
             Decorate();
+            HireStaff();
             _session.Editor.ClearHistory();
         }
 
@@ -86,6 +87,7 @@ namespace RescueRanch.Playtest
                 while (Math.Min(animal.food, Math.Min(animal.water, animal.fun)) < CareBelow) _session.Care.Give(animal, CareAmount);
             }
 
+            while (_session.Litter.Count > 0) _session.Litter.PickUp(_session.Litter.Pieces[0]);
             foreach (var enclosure in Enclosures().ToList())
                 while (_session.Cleaning.Shovel(enclosure.Id)) { }
         }
@@ -183,6 +185,21 @@ namespace RescueRanch.Playtest
             var item = _session.Content.Item(itemId);
             while (needsMore(ParkServices.Count(Grid, _session.Content.Economy)))
                 if (!(item.Height == 1 ? PlaceInFront(item) : PlaceByAStreet(item, false) != null)) return;
+        }
+
+        // En la Reserva, los que piden sus recintos y sus visitantes; Hire se niega antes.
+        private void HireStaff()
+        {
+            var s = _session.Content.Economy;
+            var enclosures = Enclosures().Count();
+            HireWhile(Staff.Keeper, s.enclosuresPerKeeper, enclosures);
+            HireWhile(Staff.Cleaner, s.enclosuresPerCleaner, enclosures);
+            HireWhile(Staff.Janitor, s.visitorsPerJanitor, _session.Today.Visitors);
+        }
+
+        private void HireWhile(Staff kind, int each, int needed)
+        {
+            while (_session.Employees.Count(kind) * each < needed && _session.Employees.Hire(kind, _session.Level)) { }
         }
 
         // Lo chico va en cualquier punto de la fila que mira a una calle.

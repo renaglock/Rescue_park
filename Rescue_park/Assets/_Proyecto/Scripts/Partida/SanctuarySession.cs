@@ -38,6 +38,7 @@ namespace RescueRanch.Game
             Missions = new MissionSystem(content.Missions);
             Neighbors = new NeighborSystem(content.Neighbors, content.Economy);
             Employees = new EmployeeSystem(content.Economy);
+            Litter = new LitterSystem(Grid);
             Care = new AnimalCare(content, _animals, Cleaning, () => Neighbors.ClinicDaysMultiplier);
             LoadProgress(loaded);
             Days = new DayCycle(Grid, Wallet, Forage.Backpack, Neighbors, Level, Cleaning, _animals, content.Species, content.Animals, content.Economy, DaySeed);
@@ -61,6 +62,7 @@ namespace RescueRanch.Game
             if (Missions.Load(loaded.Missions) > 0) loaded.Repairs.Add("Misiones: se descartaron datos inválidos");
             if (Neighbors.Load(loaded.Neighbors) > 0) loaded.Repairs.Add("Vecinos: se descartaron datos inválidos");
             if (Employees.Load(loaded.Employees) > 0) loaded.Repairs.Add("Empleados: se descartaron datos inválidos");
+            if (Litter.Load(loaded.Litter) > 0) loaded.Repairs.Add("Basura: se descartaron casillas inválidas");
         }
 
         // Los sistemas no se llaman entre sí: la partida escucha sus eventos y los conecta. Vive lo mismo que ellos, así que
@@ -74,6 +76,7 @@ namespace RescueRanch.Game
             Level.LevelChanged += OnLevelChanged;
             Missions.MissionCompleted += OnMissionCompleted;
             Neighbors.GiftArrived += OnGiftArrived;
+            Litter.Changed += UpdateToday;
             Editor.ItemPlaced += OnParkChanged;
             Editor.ItemRemoved += OnParkChanged;
             Editor.ItemMoved += OnItemMoved;
@@ -94,6 +97,8 @@ namespace RescueRanch.Game
         public GameClock Clock { get; }
         public ParkEditor Editor { get; }
         public CleaningSystem Cleaning { get; }
+        /// La basura en los caminos.
+        public LitterSystem Litter { get; }
         /// Cómo están los animales en su recinto y lo que hace el cuidador por ellos.
         public AnimalCare Care { get; }
         public LevelProgress Level { get; }
@@ -145,6 +150,7 @@ namespace RescueRanch.Game
         {
             var data = SaveGame.Capture(Wallet, Clock, Grid, Cleaning, _animals, Level, Forage.Backpack, Forage.Forest, Forage.Jungle, Missions,
                 Neighbors, Employees, Gifts);
+            data.litter = Litter.ToArray();
             (data.rescueDay, data.rescues) = (Clock.Day, Rescues.Daily);
             if (Days.OpenedDay == Clock.Day) (data.openedDay, data.openedVisitors) = (Days.OpenedDay, Days.OpenedVisitors);
             return data;
@@ -202,6 +208,7 @@ namespace RescueRanch.Game
         {
             Care.ParkChanged(Grid);
             Crowd.ParkChanged();
+            Litter.ParkChanged();
             UpdateToday();
         }
 
@@ -209,6 +216,7 @@ namespace RescueRanch.Game
 
         private void OnHourChanged(int hour)
         {
+            if (hour == (int)Content.Economy.wakeHour) Employees.Work(_animals, Cleaning);
             if (hour == (int)Content.Economy.openHour) TryOpen();
             if (hour == (int)Content.Economy.sleepFromHour) SleepTimeArrived?.Invoke();
             UpdateToday();
@@ -243,22 +251,44 @@ namespace RescueRanch.Game
         // Al abrir se fija cuántos vienen hoy; savedVisitors retoma una partida abierta hoy, aunque se cargue después del cierre.
         private void OpenToday(int? savedVisitors = null)
         {
-            Today = savedVisitors is int saved ? Days.ResumeDay(Clock.Day, Clock.Season, 0, saved) : Days.OpenDay(Clock.Day, Clock.Season, 0);
+            Today = savedVisitors is int saved ? Days.ResumeDay(Clock.Day, Clock.Season, Litter.Count, saved) : Days.OpenDay(Clock.Day, Clock.Season, Litter.Count);
             Crowd.StartDay(Today.Visitors, new Random(Clock.Day), savedVisitors == null ? HourNow : 0f);
         }
 
         // A medianoche se cierra el día que terminó, durmiendo o despierto, sin castigo (decisiones.md, 17).
-        // shortcut: la basura no se dibuja ni se recoge todavía (0 en el suelo); DayCycle solo cuenta la que cae.
         private void OnDayChanged(int day)
         {
-            LastDay = Days.CloseDay(day - 1, GameClock.SeasonOf(day - 1), 0);
+            LastDay = Days.CloseDay(day - 1, GameClock.SeasonOf(day - 1), Litter.Count);
+            PayStaff(day);
             Neighbors.NewDay(Level.Level);
             UpdateToday();
             AnimalsChanged?.Invoke();
             DayClosed?.Invoke(LastDay);
         }
 
-        private void UpdateToday() => Today = Days.Preview(Clock.Day, Clock.Season, 0);
+        // Con el día recién cerrado: el conserje de ayer recoge la parte de los visitantes que alcanza a atender y el resto queda en los caminos. Después cobran los que
+        // vienen hoy, que trabajan al amanecer: el jugador despierta con todo listo.
+        private void PayStaff(int day)
+        {
+            Litter.Drop(LastDay.LitterDropped, new Random(day));
+            Litter.Sweep(Employees.LitterCleared(LastDay.Visitors, Litter.Count));
+            LastDay.LitterOnGround = Litter.Count;
+            LastDay.WagesDue = Employees.Wages;
+            LastDay.WagesPaid = Employees.PayDay(Wallet);
+            LastDay.CoinsAtEnd = Wallet.Coins;
+        }
+
+        /// Lo que siente ese visitante por lo que está mirando.
+        public VisitorFeeling FeelingOf(Visitor visitor)
+        {
+            if (visitor == null) throw new ArgumentNullException(nameof(visitor));
+            // Solo se mira a los animales si eso cambia la respuesta.
+            var sad = Today.MissingNeed == VisitorNeed.None && visitor.Patience >= Today.Satisfaction
+                && _animals.Any(a => a.enclosureId != 0 && Care.MoodOf(a) is (Mood.Sad or Mood.Sick));
+            return VisitorFeelings.Of(visitor.Patience, Today, sad, Grid.GetPlacement(visitor.TargetId)?.Item);
+        }
+
+        private void UpdateToday() => Today = Days.Preview(Clock.Day, Clock.Season, Litter.Count);
 
         private void OnAdvanced(float days)
         {

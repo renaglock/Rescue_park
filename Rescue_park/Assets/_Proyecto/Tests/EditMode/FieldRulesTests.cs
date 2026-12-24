@@ -28,7 +28,7 @@ namespace RescueRanch.Tests
         [Test]
         public void Choose_PicksOneThingInOrder()
         {
-            var near = new Surroundings { Bed = 1f, Bush = 1f, Animal = 1f, EnclosureId = 5, Box = 1f, Sign = 1f, Rosa = 1f, OldGate = 1.5f };
+            var near = new Surroundings { Bed = 1f, Bush = 1f, Animal = 1f, Litter = 1f, EnclosureId = 5, Box = 1f, Sign = 1f, Rosa = 1f, OldGate = 1.5f };
             Assert.AreEqual(SanctuaryAction.Sleep, SanctuaryActions.Choose(Reach, near));
             near.Bed = Far;
             Assert.AreEqual(SanctuaryAction.Gather, SanctuaryActions.Choose(Reach, near));
@@ -37,6 +37,12 @@ namespace RescueRanch.Tests
             near.Animal = Far;
             Assert.AreEqual(SanctuaryAction.Shovel, SanctuaryActions.Choose(Reach, near));
             near.EnclosureId = 0;
+            Assert.AreEqual(SanctuaryAction.Litter, SanctuaryActions.Choose(Reach, near));
+            (near.Animal, near.AnimalNeeds) = (1f, true);
+            Assert.AreEqual(SanctuaryAction.Care, SanctuaryActions.Choose(Reach, near), "El que pide algo va antes que la basura");
+            near.AnimalNeeds = false;
+            Assert.AreEqual(SanctuaryAction.Litter, SanctuaryActions.Choose(Reach, near), "Regalonear puede esperar");
+            (near.Animal, near.Litter) = (Far, Far);
             Assert.AreEqual(SanctuaryAction.Box, SanctuaryActions.Choose(Reach, near));
             near.Box = Far;
             Assert.AreEqual(SanctuaryAction.Forest, SanctuaryActions.Choose(Reach, near));

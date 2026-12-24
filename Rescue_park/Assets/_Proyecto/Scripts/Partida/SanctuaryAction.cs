@@ -8,6 +8,7 @@ namespace RescueRanch.Game
         Gather,
         Care,
         Shovel,
+        Litter,
         Box,
         Forest,
         Rosa,
