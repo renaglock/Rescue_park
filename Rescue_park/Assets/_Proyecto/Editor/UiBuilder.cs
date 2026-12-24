@@ -84,6 +84,25 @@ namespace RescueRanch.EditorTools
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// Los controles del dedo de esa pantalla: qué elemento del UXML mueve qué parte del mando.
+        public static void Touch(UIDocument document, params (string element, string path)[] bindings)
+        {
+            var so = new SerializedObject(document.gameObject.AddComponent<TouchControls>());
+            var list = so.FindProperty("_bindings");
+            list.arraySize = bindings.Length;
+            for (var i = 0; i < bindings.Length; i++)
+            {
+                list.GetArrayElementAtIndex(i).FindPropertyRelative("element").stringValue = bindings[i].element;
+                list.GetArrayElementAtIndex(i).FindPropertyRelative("path").stringValue = bindings[i].path;
+            }
+
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// Los del HUD: el joystick, el botón de acción (también tocando el letrero) y el de construir.
+        public static void HudTouch(UIDocument document) =>
+            Touch(document, ("joystick", "<Gamepad>/leftStick"), ("accion", "<Gamepad>/buttonSouth"), ("letrero", "<Gamepad>/buttonSouth"), ("construir", "<Gamepad>/buttonNorth"));
+
         private static T Load<T>(string file) where T : Object
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>($"{Folder}/{file}");

@@ -134,7 +134,7 @@ namespace RescueRanch.Game
             var goal = (step, step == FirstDayStep.Care ? Session.Care.NeedOf(needs) : AnimalNeed.None, needs?.name);
             if (_goal == goal) return;
             _goal = goal;
-            _hud.SetGoal(step == FirstDayStep.None ? "" : Texts.Get(step == FirstDayStep.Care ? "guia_Care_" + goal.Item2 : "guia_" + step, goal.name));
+            _hud.SetGoal(step == FirstDayStep.None ? "" : step == FirstDayStep.Care ? "guia_Care_" + goal.Item2 : "guia_" + step, goal.name);
         }
     }
 }

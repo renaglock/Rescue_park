@@ -36,6 +36,9 @@ namespace RescueRanch.Tests
                 Object.Destroy(zoom);
                 Object.Destroy(shot);
             }
+
+            // La pantalla vuelve a su tamaño y a sus controles antes de que la prueba siga.
+            for (var i = 0; i < FramesToSettle; i++) yield return null;
         }
 
         /// Dibuja la escena actual a width × height y devuelve la imagen (quien la recibe la destruye).

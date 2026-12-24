@@ -27,7 +27,7 @@ namespace RescueRanch.UI
         private string _selectedId;
         private VisualElement _root, _message;
         private ScrollView _list;
-        private Label _title, _detail, _coins, _attractiveness, _categoryName;
+        private Label _title, _detail, _coins, _attractiveness, _categoryName, _help;
 
         /// El jugador tocó un objeto del catálogo (su id).
         public event Action<string> ItemPicked;
@@ -47,6 +47,9 @@ namespace RescueRanch.UI
             _coins = _root.Q<Label>("monedas");
             _attractiveness = _root.Q<Label>("atractivo");
             _categoryName = _root.Q<Label>("categoria");
+            _help = _root.Q<Label>("ayuda");
+            // En el teléfono ayuda y mapa se pelean el espacio: después de colocar algo, ya se sabe cómo.
+            if (TryGetComponent<TouchControls>(out var touch)) touch.Pressed += _ => _help.AddToClassList("oculto");
             _list = _root.Q<ScrollView>("objetos");
             // El tema del ScrollView manda sobre el USS: las dos columnas se piden aquí.
             _list.contentContainer.style.flexDirection = FlexDirection.Row;
@@ -66,6 +69,7 @@ namespace RescueRanch.UI
             _items = items.ToList();
             _isUnlocked = isUnlocked;
             _level = level;
+            _help.RemoveFromClassList("oculto");
             ShowCategory(_category);
             SetVisible(true);
         }
@@ -100,6 +104,7 @@ namespace RescueRanch.UI
                 if (_cards.TryGetValue(item.Id, out var selected)) _list.ScrollTo(selected);
             }
 
+            _help.text = Texts.Get("edicion_ayuda");
             var fits = error == EditError.None;
             _message.EnableInClassList("mensaje-no", !fits);
             _message.EnableInClassList("mensaje-ojo", fits && lacksPath);

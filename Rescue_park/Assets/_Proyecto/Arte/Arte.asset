@@ -1040,11 +1040,13 @@ MonoBehaviour:
     - luna
     - moneda
     - campana
+    - construir
     sprites:
     - {fileID: 1418965675, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
     - {fileID: -213652256, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
     - {fileID: -1462441956, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
     - {fileID: 309845759, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
+    - {fileID: -1753995998, guid: 163f8ba994158a64d910dbc1ec14d77d, type: 3}
   - name: iconos/inventario
     drawn: {x: 13, y: 14}
     frames:

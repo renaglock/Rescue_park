@@ -207,9 +207,15 @@ namespace RescueRanch.Game
             Session.Litter.Nearest(player, out var litter);
             return SanctuaryActions.Choose(_interactDistance, new Surroundings
             {
-                Bed = Vector2.Distance(player, _bed.position), Bush = Vector2.Distance(player, _berryBush.position), Animal = animal != null ? 0f : float.PositiveInfinity,
-                AnimalNeeds = animal != null && Session.Care.NeedOf(animal) != AnimalNeed.None, Litter = litter,
-                EnclosureId = enclosureId, Box = _gate.DistanceToBox(player), Sign = _gate.DistanceToSign(player), Rosa = _rosa.DistanceTo(player),
+                Bed = Vector2.Distance(player, _bed.position),
+                Bush = Vector2.Distance(player, _berryBush.position),
+                Animal = animal != null ? 0f : float.PositiveInfinity,
+                AnimalNeeds = animal != null && Session.Care.NeedOf(animal) != AnimalNeed.None,
+                Litter = litter,
+                EnclosureId = enclosureId,
+                Box = _gate.DistanceToBox(player),
+                Sign = _gate.DistanceToSign(player),
+                Rosa = _rosa.DistanceTo(player),
                 OldGate = Vector2.Distance(player, _oldGate.position)
             });
         }
@@ -225,7 +231,7 @@ namespace RescueRanch.Game
             if (_prompt == (action, name, need, ready)) return;
             _prompt = (action, name, need, ready);
             var key = SanctuaryActions.PromptKey(action, need, ready);
-            _hud.SetPrompt(key == null ? "" : Texts.Get(key, name));
+            _hud.SetPrompt(key ?? "", name);
         }
 
         private void Interact(SanctuaryAction action, AnimalState animal, int enclosureId)

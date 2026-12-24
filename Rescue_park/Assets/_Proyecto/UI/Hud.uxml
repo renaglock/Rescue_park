@@ -50,5 +50,15 @@
                 <ui:VisualElement name="letrero-relleno" class="barra-relleno" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <!-- Con el dedo: el joystick, el botón de acción y el de construir (TouchControls). -->
+        <ui:VisualElement name="joystick" class="solo-toque joystick">
+            <ui:VisualElement class="joystick-perilla" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="solo-toque hud-toque" picking-mode="Ignore">
+            <ui:VisualElement name="construir" class="boton boton-verde construir">
+                <ui:VisualElement name="construir-icono" class="construir-icono" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="accion" class="accion" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

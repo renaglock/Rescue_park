@@ -222,6 +222,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: hud_construir
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9775f0c24f4211946b607265d8ab46e3
+      internalID: -1753995998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -237,6 +259,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       hud_campana: 309845759
+      hud_construir: -1753995998
       hud_luna: -213652256
       hud_moneda: -1462441956
       hud_sol: 1418965675

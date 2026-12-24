@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 namespace RescueRanch.UI
 {
-    /// Opciones (maquetas Opciones y OpcionesMovil): los cuatro volúmenes y la pantalla completa. Guarda en PlayerPrefs (no
+    /// Opciones (maquetas Opciones y OpcionesMovil): los cuatro volúmenes, la pantalla completa y el lado del joystick. Guarda en PlayerPrefs (no
     /// son datos personales) y avisa cada cambio de volumen; el audio lo escucha.
     [RequireComponent(typeof(UIDocument))]
     public sealed class OptionsView : MonoBehaviour
@@ -14,6 +14,8 @@ namespace RescueRanch.UI
         public static readonly IReadOnlyList<string> Volumes = new[] { "vol-general", "vol-musica", "vol-efectos", "vol-ambiente" };
 
         private const float DefaultVolume = 80f;
+        private const string StickKey = "joystick-derecha";
+        private static readonly string[] Tabs = { "sonido", "pantalla", "controles" };
 
         private VisualElement _root;
         private Button _fullScreen;
@@ -21,6 +23,9 @@ namespace RescueRanch.UI
         /// Un volumen cambió: su nombre y el valor de 0 a 1.
         public event Action<string, float> VolumeChanged;
         public event Action Back;
+
+        /// De qué lado va el joystick de la pantalla (RNF-08); si nadie eligió, a la izquierda.
+        public static bool StickOnTheRight => PlayerPrefs.GetInt(StickKey, 0) != 0;
 
         public static float Volume(string name) => PlayerPrefs.GetFloat(name, DefaultVolume) / 100f;
 
@@ -49,25 +54,35 @@ namespace RescueRanch.UI
                 ShowFullScreen(!Screen.fullScreen);
             };
             ShowFullScreen(Screen.fullScreen);
-            _root.Q<Button>("pestana-sonido").clicked += () => Tab(true);
-            _root.Q<Button>("pestana-pantalla").clicked += () => Tab(false);
+            foreach (var tab in Tabs) _root.Q<Button>("pestana-" + tab).clicked += () => Tab(tab);
+            _root.Q<Button>("joystick-izquierda").clicked += () => SetStick(false);
+            _root.Q<Button>("joystick-derecha").clicked += () => SetStick(true);
+            SetStick(StickOnTheRight);
             _root.Q<Button>("volver").clicked += () =>
             {
                 PlayerPrefs.Save();
                 Back?.Invoke();
             };
-            Tab(true);
+            Tab(Tabs[0]);
             SetVisible(false);
         }
 
         public void SetVisible(bool visible) => _root.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
 
-        private void Tab(bool sound)
+        private void Tab(string shown)
         {
-            _root.Q("panel-sonido").EnableInClassList("oculto", !sound);
-            _root.Q("panel-pantalla").EnableInClassList("oculto", sound);
-            _root.Q("pestana-sonido").EnableInClassList("boton-activo", sound);
-            _root.Q("pestana-pantalla").EnableInClassList("boton-activo", !sound);
+            foreach (var tab in Tabs)
+            {
+                _root.Q("panel-" + tab).EnableInClassList("oculto", tab != shown);
+                _root.Q("pestana-" + tab).EnableInClassList("boton-activo", tab == shown);
+            }
+        }
+
+        private void SetStick(bool right)
+        {
+            if (right != StickOnTheRight) PlayerPrefs.SetInt(StickKey, right ? 1 : 0);
+            _root.Q("joystick-izquierda").EnableInClassList("boton-activo", !right);
+            _root.Q("joystick-derecha").EnableInClassList("boton-activo", right);
         }
 
         // Screen.fullScreen cambia recién en el cuadro siguiente: se muestra el valor pedido.

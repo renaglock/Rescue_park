@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <!-- Opciones (maquetas Opciones y OpcionesMovil): sonido y pantalla. Juego y Controles llegan después. -->
+    <!-- Opciones (maquetas Opciones y OpcionesMovil): sonido, pantalla y controles. -->
     <ui:VisualElement name="raiz" class="pantalla velo">
         <ui:VisualElement class="papel opciones">
             <ui:Label text="@opciones_titulo" class="titulo" />
@@ -7,6 +7,7 @@
                 <ui:VisualElement class="pestanas">
                     <ui:Button name="pestana-sonido" text="@opciones_sonido" class="boton" />
                     <ui:Button name="pestana-pantalla" text="@opciones_pantalla" class="boton" />
+                    <ui:Button name="pestana-controles" text="@opciones_controles" class="boton" />
                     <ui:Button name="volver" text="@opciones_volver" class="boton" style="margin-top: auto;" />
                     <ui:Label text="@opciones_privacidad" class="t-sec chica" style="margin-top: 8px;" />
                 </ui:VisualElement>
@@ -33,6 +34,13 @@
                         <ui:VisualElement class="opcion">
                             <ui:VisualElement class="opcion-texto"><ui:Label text="@pantalla_completa" class="opcion-nombre" /><ui:Label text="@pantalla_completa_detalle" class="t-sec chica" /></ui:VisualElement>
                             <ui:Button name="pantalla-completa" class="boton" style="width: 96px; -unity-text-align: middle-center;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="panel-controles" class="oculto">
+                        <ui:VisualElement class="opcion">
+                            <ui:VisualElement class="opcion-texto"><ui:Label text="@joystick" class="opcion-nombre" /><ui:Label text="@joystick_detalle" class="t-sec chica" /></ui:VisualElement>
+                            <ui:Button name="joystick-izquierda" text="@joystick_izquierda" class="boton opcion-boton" />
+                            <ui:Button name="joystick-derecha" text="@joystick_derecha" class="boton opcion-boton" />
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>

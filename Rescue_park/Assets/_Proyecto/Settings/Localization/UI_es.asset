@@ -472,11 +472,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1078250008354816
-    m_Localized: Clic o Espacio para seguir
+    m_Localized: '[Seguir] para seguir'
     m_Metadata:
       m_Items: []
-  - m_Id: 1078250008354817
-    m_Localized: Toca para seguir
+  - m_Id: 1354501969289216
+    m_Localized: clic o Espacio
     m_Metadata:
       m_Items: []
   - m_Id: 1078250008354818
@@ -544,8 +544,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1114736783138822
-    m_Localized: Clic coloca y clic derecho quita. M toma algo para moverlo. WASD
-      recorre el parque y la rueda lo aleja. Quitar un objeto devuelve todo su costo.
+    m_Localized: '[edicion] Quitar un objeto devuelve todo su costo.'
     m_Metadata:
       m_Items: []
   - m_Id: 1114736783138823
@@ -565,7 +564,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1114736783138827
-    m_Localized: "Cabe. Clic para dejarlo aqu\xED."
+    m_Localized: "Cabe. [Soltar] para dejarlo aqu\xED."
     m_Metadata:
       m_Items: []
   - m_Id: 1114736783138828
@@ -1085,35 +1084,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861410
-    m_Localized: "Mant\xE9n E para soltar la red, despacito"
+    m_Localized: '[Manten] para soltar la red, despacito'
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861411
-    m_Localized: 'E: recoger la basura ({0} de {1})'
+    m_Localized: '[accion] recoger la basura ({0} de {1})'
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861412
-    m_Localized: 'E: mover ramas y piedras ({0} de {1})'
+    m_Localized: '[accion] mover ramas y piedras ({0} de {1})'
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861413
-    m_Localized: 'E: recoger bayas'
+    m_Localized: '[accion] recoger bayas'
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861414
-    m_Localized: 'E: recoger una hierba medicinal'
+    m_Localized: '[accion] recoger una hierba medicinal'
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861415
-    m_Localized: 'E: recoger una rama'
+    m_Localized: '[accion] recoger una rama'
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861416
-    m_Localized: 'E: recoger una piedra'
+    m_Localized: '[accion] recoger una piedra'
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861417
-    m_Localized: 'E: volver al santuario'
+    m_Localized: '[accion] volver al santuario'
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861418
@@ -1150,8 +1149,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861426
-    m_Localized: "{0} espera en la caja. Le falta un hogar con espacio: {1}. Constr\xFAyelo
-      con B y vuelve por la caja."
+    m_Localized: '{0} espera en la caja. Le falta un hogar con espacio: {1}. [Construir],
+      hazle uno y vuelve por la caja.'
     m_Metadata:
       m_Items: []
   - m_Id: 1122950341861427
@@ -1233,8 +1232,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1122950341861444
     m_Localized: "Un animal feliz necesita cuatro cosas: comida, agua, juego y un
-      recinto limpio. Su burbuja te dice qu\xE9 le falta: ac\xE9rcate y presiona
-      E."
+      recinto limpio. Su burbuja te dice qu\xE9 le falta: ac\xE9rcate y [presiona]."
     m_Metadata:
       m_Items: []
   - m_Id: 1174426388930560
@@ -1710,7 +1708,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121352
-    m_Localized: "E: dormir hasta ma\xF1ana"
+    m_Localized: "[accion] dormir hasta ma\xF1ana"
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121353
@@ -1718,7 +1716,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121354
-    m_Localized: 'E: recoger bayas'
+    m_Localized: '[accion] recoger bayas'
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121355
@@ -1726,39 +1724,39 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121356
-    m_Localized: "E: regalonear a {0} \xB7 F: su ficha"
+    m_Localized: "[accion] regalonear a {0} \xB7 [ficha]"
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121357
-    m_Localized: "E: llevar a {0} a la cl\xEDnica \xB7 F: su ficha"
+    m_Localized: "[accion] llevar a {0} a la cl\xEDnica \xB7 [ficha]"
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121358
-    m_Localized: "E: dar comida a {0} \xB7 F: su ficha"
+    m_Localized: "[accion] dar comida a {0} \xB7 [ficha]"
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121359
-    m_Localized: "E: dar agua a {0} \xB7 F: su ficha"
+    m_Localized: "[accion] dar agua a {0} \xB7 [ficha]"
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121360
-    m_Localized: "E: limpiar el recinto de {0} \xB7 F: su ficha"
+    m_Localized: "[accion] limpiar el recinto de {0} \xB7 [ficha]"
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121361
-    m_Localized: "E: jugar con {0} \xB7 F: su ficha"
+    m_Localized: "[accion] jugar con {0} \xB7 [ficha]"
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121362
-    m_Localized: 'E: limpiar el recinto'
+    m_Localized: '[accion] limpiar el recinto'
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121363
-    m_Localized: 'E: llevar a {0} a su recinto'
+    m_Localized: '[accion] llevar a {0} a su recinto'
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121364
-    m_Localized: 'E: ir al bosque'
+    m_Localized: '[accion] ir al bosque'
     m_Metadata:
       m_Items: []
   - m_Id: 1148794456121365
@@ -1770,8 +1768,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1174426388930561
-    m_Localized: "El sendero parte aqu\xED abajo, en el letrero. Ac\xE9rcate y presiona
-      E."
+    m_Localized: "El sendero parte aqu\xED abajo, en el letrero. Ac\xE9rcate y [presiona]."
     m_Metadata:
       m_Items: []
   - m_Id: 1174426388930562
@@ -1807,11 +1804,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319171
-    m_Localized: 'E: hablar con Rosa'
+    m_Localized: '[accion] hablar con Rosa'
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319172
-    m_Localized: 'E: mirar la reja vieja'
+    m_Localized: '[accion] mirar la reja vieja'
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319173
@@ -1824,32 +1821,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319175
-    m_Localized: Camina con WASD hasta el letrero del sendero y presiona E para ir
-      al bosque.
+    m_Localized: '[Camina] hasta el letrero del sendero y [presiona] para ir al bosque.'
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319176
-    m_Localized: "Lleva a {0} a su recinto: ac\xE9rcate a la caja y presiona E."
+    m_Localized: "Lleva a {0} a su recinto: ac\xE9rcate a la caja y [presiona]."
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319177
-    m_Localized: "{0} necesita la cl\xEDnica: ac\xE9rcate y presiona E."
+    m_Localized: "{0} necesita la cl\xEDnica: ac\xE9rcate y [presiona]."
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319178
-    m_Localized: "{0} tiene hambre: ac\xE9rcate y presiona E."
+    m_Localized: "{0} tiene hambre: ac\xE9rcate y [presiona]."
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319179
-    m_Localized: "{0} tiene sed: ac\xE9rcate y presiona E."
+    m_Localized: "{0} tiene sed: ac\xE9rcate y [presiona]."
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319180
-    m_Localized: "Hay que limpiar el recinto de {0}: ac\xE9rcate y presiona E."
+    m_Localized: "Hay que limpiar el recinto de {0}: ac\xE9rcate y [presiona]."
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319181
-    m_Localized: "{0} quiere jugar: ac\xE9rcate y presiona E."
+    m_Localized: "{0} quiere jugar: ac\xE9rcate y [presiona]."
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319182
@@ -1857,7 +1853,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319183
-    m_Localized: "Presiona B y ponle algo lindo al parque: un \xE1rbol, una banca,
+    m_Localized: "[Construir] y ponle algo lindo al parque: un \xE1rbol, una banca,
       unas flores."
     m_Metadata:
       m_Items: []
@@ -1867,15 +1863,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319185
-    m_Localized: 'Ya es de noche: ve a tu carpa y presiona E para dormir.'
+    m_Localized: 'Ya es de noche: ve a tu carpa y [presiona] para dormir.'
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319186
-    m_Localized: "Sigue el sendero hasta la red y mant\xE9n E para soltarla."
+    m_Localized: Sigue el sendero hasta la red y [manten] para soltarla.
     m_Metadata:
       m_Items: []
   - m_Id: 1174426397319187
-    m_Localized: Lleva a {0} de vuelta por el sendero y presiona E en la entrada.
+    m_Localized: Lleva a {0} de vuelta por el sendero y [presiona] en la entrada.
     m_Metadata:
       m_Items: []
   - m_Id: 1345911359414272
@@ -1892,7 +1888,234 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1345911405551618
-    m_Localized: 'E: recoger la basura'
+    m_Localized: '[accion] recoger la basura'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831567413248
+    m_Localized: Controles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356288
+    m_Localized: Joystick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356289
+    m_Localized: "En el tel\xE9fono, ponlo del lado que te acomode."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356290
+    m_Localized: Izquierda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356291
+    m_Localized: Derecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356292
+    m_Localized: Colocar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356293
+    m_Localized: Mover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356294
+    m_Localized: Quitar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356295
+    m_Localized: 'E:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356296
+    m_Localized: 'A:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356297
+    m_Localized: Toca para
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356298
+    m_Localized: presiona E
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356299
+    m_Localized: presiona A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356300
+    m_Localized: "toca el bot\xF3n de acci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356301
+    m_Localized: "mant\xE9n E"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356302
+    m_Localized: "mant\xE9n A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356303
+    m_Localized: "mant\xE9n apretado el bot\xF3n de acci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356304
+    m_Localized: presiona B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356305
+    m_Localized: presiona Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356306
+    m_Localized: "toca el bot\xF3n de construir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356307
+    m_Localized: camina con WASD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356308
+    m_Localized: camina con el stick izquierdo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356309
+    m_Localized: camina con el joystick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356310
+    m_Localized: 'F: su ficha'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356311
+    m_Localized: 'RB: su ficha'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356312
+    m_Localized: 'toca al animal: su ficha'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356313
+    m_Localized: Clic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356314
+    m_Localized: Aprieta A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356315
+    m_Localized: Toca Colocar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356316
+    m_Localized: Clic coloca y clic derecho quita. M toma algo para moverlo. WASD
+      recorre el parque y la rueda lo aleja.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356317
+    m_Localized: "A coloca y X quita. Aprieta el stick derecho para mover algo. Con
+      \xE9l recorres el parque y los gatillos lo alejan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356318
+    m_Localized: Apunta con un dedo y toca Colocar. Con dos dedos recorres el parque
+      o lo alejas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356319
+    m_Localized: Dormir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356320
+    m_Localized: Recoger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356321
+    m_Localized: "Cari\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356322
+    m_Localized: "Cl\xEDnica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356323
+    m_Localized: Comida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356324
+    m_Localized: Agua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356325
+    m_Localized: Limpiar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356326
+    m_Localized: Jugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356327
+    m_Localized: Limpiar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356328
+    m_Localized: Recoger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356329
+    m_Localized: Llevar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356330
+    m_Localized: Bosque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356331
+    m_Localized: Hablar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356332
+    m_Localized: Mirar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356333
+    m_Localized: Soltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356334
+    m_Localized: Recoger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356335
+    m_Localized: Mover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356336
+    m_Localized: Recoger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356337
+    m_Localized: Recoger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356338
+    m_Localized: Recoger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356339
+    m_Localized: Recoger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356340
+    m_Localized: Volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354502023815168
+    m_Localized: aprieta A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354502023815169
+    m_Localized: toca
     m_Metadata:
       m_Items: []
   references:

@@ -64,7 +64,7 @@ namespace RescueRanch.Tests
 
                     foreach (var key in Keys("guia_").Where(k => k != "guia_titulo"))
                     {
-                        hud.SetGoal(string.Format(_texts[key], LongAnimalName));
+                        hud.SetGoal(key, LongAnimalName);
                         yield return Check($"Objetivo {size.name}, {key}", "objetivo-texto");
                     }
 
@@ -190,7 +190,7 @@ namespace RescueRanch.Tests
                 using (Resize(size.width, size.height))
                     foreach (var key in Keys("campo_", "parque_"))
                     {
-                        hud.SetPrompt(Filled(key));
+                        hud.SetPrompt(key, Filling(key));
                         hud.SetProgress(0.5f);
                         hud.ShowNotice(Filled("caja_sin_recinto"));
                         yield return Check($"Letrero {size.name}, {key}", "letrero-texto");
@@ -273,11 +273,12 @@ namespace RescueRanch.Tests
                     var root = menu.GetComponent<UIDocument>().rootVisualElement;
                     root.style.display = DisplayStyle.None;
                     options.SetVisible(true);
-                    foreach (var tab in new[] { "sonido", "pantalla" })
+                    foreach (var tab in new[] { "sonido", "pantalla", "controles" })
                     {
                         var panels = options.GetComponent<UIDocument>().rootVisualElement;
                         panels.Q("panel-sonido").EnableInClassList("oculto", tab != "sonido");
                         panels.Q("panel-pantalla").EnableInClassList("oculto", tab != "pantalla");
+                        panels.Q("panel-controles").EnableInClassList("oculto", tab != "controles");
                         // El valor más largo, sin mover los deslizadores: guardan en las preferencias de este PC.
                         foreach (var volume in OptionsView.Volumes) panels.Q<Label>(volume + "-valor").text = "100 %";
                         yield return Check($"Opciones {size.name}, {tab}", "volver");
@@ -362,11 +363,14 @@ namespace RescueRanch.Tests
         // El texto con datos largos en vez de {0}, {1} y {2}.
         private string Filled(string key)
         {
-            var text = _texts[key];
+            var text = Texts.Get(key);
             if (key.StartsWith("rescate_encontrar", StringComparison.Ordinal) || key.StartsWith("rescate_soltar", StringComparison.Ordinal))
                 return string.Format(text, _texts["un_MonoCapuchino"], _texts["el_MonoCapuchino"], "El mono capuchino");
-            return string.Format(text, key.StartsWith("campo_", StringComparison.Ordinal) ? "8" : key.StartsWith("parque_", StringComparison.Ordinal) ? LongAnimalName : LongName, key == "caja_sin_recinto" ? _texts["objeto_AviarioMediano"] : "8");
+            return string.Format(text, Filling(key));
         }
+
+        private object[] Filling(string key) =>
+            new object[] { key.StartsWith("campo_", StringComparison.Ordinal) ? "8" : key.StartsWith("parque_", StringComparison.Ordinal) ? LongAnimalName : LongName, key == "caja_sin_recinto" ? _texts["objeto_AviarioMediano"] : "8" };
 
         // shows: el texto que tiene que verse; sin él, una pantalla escondida pasaría.
         private IEnumerator Check(string where, string shows)

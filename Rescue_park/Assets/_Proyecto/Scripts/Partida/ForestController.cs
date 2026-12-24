@@ -103,7 +103,7 @@ namespace RescueRanch.Game
         // La UI se conecta en Start: los UIDocument arman su árbol en su OnEnable.
         private void Start()
         {
-            _hud.Bind(Session);
+            _hud.Bind(Session, false);
             _hud.MenuRequested += BackToMenu;
             _field.Bind(Session.Forage.Backpack);
             if (GameRoot.Instance != null) GameRoot.Instance.Music.Enter(Session, Audio.MusicPlace.Forest);
@@ -159,7 +159,7 @@ namespace RescueRanch.Game
             _arrow.Target = step == FirstDayStep.Return ? _entrance + Vector2.up * 0.6f : site == null ? (Vector2?)null : (Vector2)site.transform.position + Vector2.up;
             if (_goal == step) return;
             _goal = step;
-            _hud.SetGoal(step == FirstDayStep.Rescue || step == FirstDayStep.Return ? Texts.Get("guia_campo_" + step, Session.Rescues.Boxed?.name) : "");
+            _hud.SetGoal(step == FirstDayStep.Rescue || step == FirstDayStep.Return ? "guia_campo_" + step : "", Session.Rescues.Boxed?.name);
         }
 
         private void StartNewDay()
@@ -277,7 +277,7 @@ namespace RescueRanch.Game
         {
             if (_prompt == (key, a, b)) return;
             _prompt = (key, a, b);
-            _hud.SetPrompt(key.Length == 0 ? "" : Texts.Get(key, a, b));
+            _hud.SetPrompt(key, a, b);
             if (key.Length == 0) _hud.SetProgress(-1f);
         }
 

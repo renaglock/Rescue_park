@@ -902,12 +902,21 @@ Label {
     padding: 8px 10px;
 }
 
+.movil .boton-edicion {
+    height: 48px;
+}
+
+.movil .pestana-icono {
+    height: 46px;
+}
+
 .movil .edicion-atractivo {
     margin: 4px 0;
     padding: 2px 8px;
 }
 
-.movil .mensaje {
+.movil .mensaje,
+.movil .edicion-ayuda {
     width: 260px;
 }
 
@@ -963,6 +972,133 @@ Label {
 
 .movil .letrero-texto {
     font-size: 18px;
+}
+
+/* ---------- Controles con el dedo (Movil) ---------- */
+
+.solo-toque {
+    display: none;
+}
+
+.toque .solo-toque {
+    display: flex;
+}
+
+.joystick {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    width: 120px;
+    height: 120px;
+    border-radius: 60px;
+    border-width: 3px;
+    border-color: rgba(122, 78, 46, 0.8);
+    background-color: rgba(246, 233, 204, 0.55);
+    align-items: center;
+    justify-content: center;
+}
+
+.joystick-perilla {
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    border-width: 3px 3px 6px 3px;
+    border-color: #7A4E2E #7A4E2E #5A3822 #7A4E2E;
+    background-color: #F6E9CC;
+}
+
+.hud-toque {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.accion {
+    width: 84px;
+    height: 84px;
+    border-radius: 42px;
+    border-width: 3px 3px 7px 3px;
+    border-color: #8A5E1A #8A5E1A #6B4814 #8A5E1A;
+    background-color: #E8B13A;
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.accion-nada {
+    opacity: 0.5;
+}
+
+.construir {
+    width: 48px;
+    height: 48px;
+    margin-right: 10px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.construir-icono {
+    width: 32px;
+    height: 32px;
+}
+
+.apretado {
+    translate: 0 3px;
+}
+
+.joystick-derecha .joystick {
+    left: auto;
+    right: 24px;
+}
+
+.joystick-derecha .hud-toque {
+    right: auto;
+    left: 20px;
+    flex-direction: row-reverse;
+}
+
+.joystick-derecha .construir {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+/* Entre el joystick y los botones, sin tapar ninguno. */
+.toque .letrero {
+    max-width: 480px;
+}
+
+.movil.toque .letrero {
+    bottom: 74px;
+}
+
+.toque .mochila {
+    left: 50%;
+    translate: -50% 0;
+}
+
+.edicion-toque {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    flex-direction: row;
+}
+
+.boton-toque {
+    height: 56px;
+    margin-right: 8px;
+    padding: 0 16px;
+    font-size: 20px;
+    -unity-text-align: middle-center;
+}
+
+.opcion-boton {
+    width: 110px;
+    margin-left: 8px;
+    padding: 0;
+    -unity-text-align: middle-center;
 }
 
 /* ---------- Ficha del animal y su nombre (Ficha y FichaMovil) ---------- */

@@ -88,6 +88,10 @@ namespace RescueRanch.Tests
             InputSystem.QueueStateEvent(_pad, new GamepadState().WithButton(GamepadButton.South));
             yield return new WaitForSeconds(1.2f);
             yield return Captures.Take(Task, "04_red");
+            // La captura del teléfono prende el mando de la pantalla y eso suelta el botón: se vuelve a apretar.
+            InputSystem.QueueStateEvent(_pad, new GamepadState());
+            yield return null;
+            InputSystem.QueueStateEvent(_pad, new GamepadState().WithButton(GamepadButton.South));
             for (var start = Time.realtimeSinceStartup; root.Session.Rescues.Boxed == null && Time.realtimeSinceStartup - start < 10f;) yield return null;
             Assert.AreEqual("Copito", root.Session.Rescues.Boxed.name);
             InputSystem.QueueStateEvent(_pad, new GamepadState());

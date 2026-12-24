@@ -471,10 +471,6 @@ MonoBehaviour:
     m_Key: historia_seguir
     m_Metadata:
       m_Items: []
-  - m_Id: 1078250008354817
-    m_Key: historia_seguir_movil
-    m_Metadata:
-      m_Items: []
   - m_Id: 1078250008354818
     m_Key: persona_mujer_joven
     m_Metadata:
@@ -1837,6 +1833,234 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1345911405551618
     m_Key: parque_Litter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831567413248
+    m_Key: opciones_controles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356288
+    m_Key: joystick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356289
+    m_Key: joystick_detalle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356290
+    m_Key: joystick_izquierda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356291
+    m_Key: joystick_derecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356292
+    m_Key: edicion_colocar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356293
+    m_Key: edicion_mover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356294
+    m_Key: edicion_quitar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356295
+    m_Key: control_accion_Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356296
+    m_Key: control_accion_Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356297
+    m_Key: control_accion_Touch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356298
+    m_Key: control_presiona_Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356299
+    m_Key: control_presiona_Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356300
+    m_Key: control_presiona_Touch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356301
+    m_Key: control_manten_Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356302
+    m_Key: control_manten_Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356303
+    m_Key: control_manten_Touch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356304
+    m_Key: control_construir_Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356305
+    m_Key: control_construir_Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356306
+    m_Key: control_construir_Touch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356307
+    m_Key: control_camina_Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356308
+    m_Key: control_camina_Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356309
+    m_Key: control_camina_Touch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356310
+    m_Key: control_ficha_Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356311
+    m_Key: control_ficha_Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356312
+    m_Key: control_ficha_Touch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356313
+    m_Key: control_soltar_Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356314
+    m_Key: control_soltar_Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356315
+    m_Key: control_soltar_Touch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356316
+    m_Key: control_edicion_Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356317
+    m_Key: control_edicion_Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356318
+    m_Key: control_edicion_Touch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356319
+    m_Key: boton_parque_Sleep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356320
+    m_Key: boton_parque_Gather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356321
+    m_Key: boton_parque_Care_None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356322
+    m_Key: boton_parque_Care_Sick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356323
+    m_Key: boton_parque_Care_Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356324
+    m_Key: boton_parque_Care_Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356325
+    m_Key: boton_parque_Care_Clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356326
+    m_Key: boton_parque_Care_Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356327
+    m_Key: boton_parque_Shovel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356328
+    m_Key: boton_parque_Litter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356329
+    m_Key: boton_parque_Box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356330
+    m_Key: boton_parque_Forest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356331
+    m_Key: boton_parque_Rosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356332
+    m_Key: boton_parque_OldGate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356333
+    m_Key: boton_campo_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356334
+    m_Key: boton_campo_basura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356335
+    m_Key: boton_campo_tormenta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356336
+    m_Key: boton_campo_recoger_Berry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356337
+    m_Key: boton_campo_recoger_Herb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356338
+    m_Key: boton_campo_recoger_Branch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356339
+    m_Key: boton_campo_recoger_Stone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350831609356340
+    m_Key: boton_campo_volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354501969289216
+    m_Key: control_seguir_Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354502023815168
+    m_Key: control_seguir_Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354502023815169
+    m_Key: control_seguir_Touch
     m_Metadata:
       m_Items: []
   m_Metadata:

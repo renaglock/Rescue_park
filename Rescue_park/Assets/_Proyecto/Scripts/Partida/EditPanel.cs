@@ -12,7 +12,7 @@ namespace RescueRanch.Game
         [SerializeField] private EditView _view;
 
         // Los textos se arman solo si cambió algo de lo que muestran.
-        private (string id, bool carrying, EditError preview, bool lacksPath, EditError last) _shown;
+        private (string id, bool carrying, EditError preview, bool lacksPath, EditError last, ControlScheme controls) _shown;
         private int _coins;
         private float _attractiveness;
 
@@ -44,7 +44,7 @@ namespace RescueRanch.Game
 
             var tool = _editMode.Tool;
             var item = tool.InHand;
-            var now = (item.Id, tool.Carrying != null, tool.PreviewResult, tool.PreviewLacksPath, tool.LastResult);
+            var now = (item.Id, tool.Carrying != null, tool.PreviewResult, tool.PreviewLacksPath, tool.LastResult, ControlHints.Current);
             if (now == _shown) return;
             _shown = now;
             _view.ShowItem(item, now.Item2, now.LastResult != EditError.None ? now.LastResult : now.PreviewResult, now.PreviewLacksPath);

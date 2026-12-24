@@ -80,6 +80,8 @@ namespace RescueRanch.UI
         public void Hide()
         {
             _model = null;
+            // Lo escondido no puede quedarse con los botones del mando.
+            (_root.focusController?.focusedElement as VisualElement)?.Blur();
             _root.style.display = DisplayStyle.None;
         }
 

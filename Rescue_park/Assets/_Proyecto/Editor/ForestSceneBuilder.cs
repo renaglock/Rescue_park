@@ -64,6 +64,7 @@ namespace RescueRanch.EditorTools
             var hudDocument = UiBuilder.Document(ui.transform, panel, "Hud.uxml", 0);
             var hud = hudDocument.gameObject.AddComponent<HudView>();
             SceneParts.Set(hud, "_art", art);
+            UiBuilder.HudTouch(hudDocument);
             var fieldDocument = UiBuilder.Document(ui.transform, panel, "Campo.uxml", 5);
             var field = fieldDocument.gameObject.AddComponent<FieldView>();
             SceneParts.Set(field, "_art", art);

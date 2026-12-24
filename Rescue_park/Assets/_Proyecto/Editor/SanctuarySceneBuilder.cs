@@ -180,9 +180,11 @@ namespace RescueRanch.EditorTools
             var hudDocument = UiBuilder.Document(ui.transform, panel, "Hud.uxml", 0);
             var gameHud = hudDocument.gameObject.AddComponent<RescueRanch.UI.HudView>();
             SceneParts.Set(gameHud, "_art", art);
+            UiBuilder.HudTouch(hudDocument);
             var editDocument = UiBuilder.Document(ui.transform, panel, "Edicion.uxml", 5);
             var editView = editDocument.gameObject.AddComponent<RescueRanch.UI.EditView>();
             SceneParts.Set(editView, "_art", art);
+            UiBuilder.Touch(editDocument, ("colocar", "<Gamepad>/buttonSouth"), ("mover", "<Gamepad>/rightStickPress"), ("quitar", "<Gamepad>/buttonWest"));
             var editPanel = ui.AddComponent<EditPanel>();
             SceneParts.Set(editPanel, "_scene", controller);
             SceneParts.Set(editPanel, "_editMode", editMode);

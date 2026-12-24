@@ -14,7 +14,13 @@
                 <ui:Label name="mensaje-titulo" class="negrita" />
                 <ui:Label name="mensaje-detalle" class="chica" />
             </ui:VisualElement>
-            <ui:Label text="@edicion_ayuda" class="edicion-ayuda chica solo-pc" picking-mode="Ignore" />
+            <ui:Label name="ayuda" text="@edicion_ayuda" class="edicion-ayuda chica" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <!-- Con el dedo: se apunta arrastrando y recién estos botones hacen algo. -->
+        <ui:VisualElement class="solo-toque edicion-toque" picking-mode="Ignore">
+            <ui:Label name="colocar" text="@edicion_colocar" class="boton boton-verde boton-toque" />
+            <ui:Label name="mover" text="@edicion_mover" class="boton boton-toque" />
+            <ui:Label name="quitar" text="@edicion_quitar" class="boton boton-toque" />
         </ui:VisualElement>
         <ui:VisualElement class="papel catalogo">
             <ui:VisualElement class="fila entre">

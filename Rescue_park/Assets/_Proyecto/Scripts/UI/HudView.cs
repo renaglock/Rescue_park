@@ -24,6 +24,10 @@ namespace RescueRanch.UI
         private float _refresh, _noticeLeft;
         private int _tooEarlyTries;
         private bool _sleepNoticeShown;
+        // Lo que muestran el letrero y el objetivo, para volver a escribirlos si se cambia de control.
+        private (string key, object[] args) _shownPrompt = ("", null), _shownGoal = ("", null);
+        private ControlScheme _scheme;
+        private Label _action;
 
         /// El jugador tocó "Menú".
         public event System.Action MenuRequested;
@@ -36,7 +40,8 @@ namespace RescueRanch.UI
         /// Lo que toca hacer el primer día; vacío si no se ve.
         public string Goal { get; private set; } = "";
 
-        public void Bind(SanctuarySession session)
+        /// Conecta la partida. canBuild: si aquí se puede construir (en el bosque no).
+        public void Bind(SanctuarySession session, bool canBuild = true)
         {
             _session = session;
             _root = GetComponent<UIDocument>().rootVisualElement;
@@ -60,6 +65,10 @@ namespace RescueRanch.UI
             _goalText = _root.Q<Label>("objetivo-texto");
             _promptBar = _root.Q("letrero-barra");
             _promptFill = _root.Q("letrero-relleno");
+            _action = _root.Q<Label>("accion");
+            _root.Q("construir-icono").style.backgroundImage = new StyleBackground(_art.Get(Icons, "construir"));
+            _root.Q("construir").EnableInClassList("oculto", !canBuild);
+            _scheme = ControlHints.Current;
             _root.Q("icono-moneda").style.backgroundImage = new StyleBackground(_art.Get(Icons, "moneda"));
             _root.Q("icono-aviso").style.backgroundImage = new StyleBackground(_art.Get(Icons, "campana"));
             _root.Q<Button>("menu").clicked += () => MenuRequested?.Invoke();
@@ -77,20 +86,26 @@ namespace RescueRanch.UI
             _noticeLeft = NoticeSeconds;
         }
 
-        /// Lo que hace el botón de interactuar aquí; vacío lo esconde.
-        public void SetPrompt(string text)
+        /// Lo que hace el botón de interactuar aquí (la clave de su texto); vacío lo esconde. El botón de la pantalla dice boton_ y la clave.
+        public void SetPrompt(string key, params object[] args)
         {
-            Prompt = text ?? throw new System.ArgumentNullException(nameof(text));
-            _prompt.EnableInClassList("oculto", text.Length == 0);
-            _promptText.text = text;
+            _shownPrompt = (key ?? throw new System.ArgumentNullException(nameof(key)), args);
+            Prompt = key.Length == 0 ? "" : Texts.Get(key, args);
+            _prompt.EnableInClassList("oculto", key.Length == 0);
+            _promptText.text = Prompt;
+            // Sin acción (un aviso, como que no quedan bayas) el botón queda apagado y sin texto.
+            var acts = key.Length > 0 && Texts.HasAction(key);
+            _action.text = acts ? Texts.Get("boton_" + key) : "";
+            _action.EnableInClassList("accion-nada", !acts);
         }
 
-        /// Lo que toca hacer el primer día; vacío lo esconde.
-        public void SetGoal(string text)
+        /// Lo que toca hacer el primer día (la clave de su texto); vacío lo esconde.
+        public void SetGoal(string key, params object[] args)
         {
-            Goal = text ?? throw new System.ArgumentNullException(nameof(text));
-            _goal.EnableInClassList("oculto", text.Length == 0);
-            _goalText.text = text;
+            _shownGoal = (key ?? throw new System.ArgumentNullException(nameof(key)), args);
+            Goal = key.Length == 0 ? "" : Texts.Get(key, args);
+            _goal.EnableInClassList("oculto", key.Length == 0);
+            _goalText.text = Goal;
         }
 
         /// Cuánto va, de 0 a 1; menos de 0 esconde la barra.
@@ -110,6 +125,13 @@ namespace RescueRanch.UI
         private void Update()
         {
             if (_session == null) return;
+            if (_scheme != ControlHints.Current)
+            {
+                _scheme = ControlHints.Current;
+                SetPrompt(_shownPrompt.key, _shownPrompt.args);
+                SetGoal(_shownGoal.key, _shownGoal.args);
+            }
+
             if (_noticeLeft > 0f && (_noticeLeft -= Time.unscaledDeltaTime) <= 0f) _notice.AddToClassList("oculto");
             if ((_refresh -= Time.unscaledDeltaTime) > 0f) return;
             _refresh = RefreshSeconds;

@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using RescueRanch.Core;
 using RescueRanch.Sanctuary;
+using RescueRanch.UI;
 using RescueRanch.View;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,6 +14,8 @@ namespace RescueRanch.Game
     public sealed class EditModeController : MonoBehaviour
     {
         private const int MaxZoomOut = 2;
+        // Lo que se apunta queda un poco arriba del dedo, para que se vea (GDD, "Táctil preciso"). En casillas.
+        private const float AboveFinger = 1.5f;
 
         [SerializeField] private SanctuaryController _scene;
         [SerializeField] private Camera _camera;
@@ -25,6 +29,8 @@ namespace RescueRanch.Game
 
         private InputActionMap _playerMap, _editMap;
         private InputAction _build, _point, _cursor, _place, _remove, _undo, _previous, _next, _exit, _move, _pan, _zoom;
+        private readonly EditFingers _fingers = new EditFingers();
+        private readonly List<(int id, Vector2 position)> _touches = new List<(int, Vector2)>();
         private Vector2 _lastPointer;
         private bool _usingMouse, _overUi, _subscribed;
         private float _cursorTimer;
@@ -111,6 +117,7 @@ namespace RescueRanch.Game
             var pointer = _point.ReadValue<Vector2>();
             if (pointer != _lastPointer) _usingMouse = true;
             _lastPointer = pointer;
+            ReadFingers();
             _overUi = _usingMouse && PointerOverUi != null && PointerOverUi(pointer);
             if (!_place.IsPressed()) Tool.Release();
             MoveCamera();
@@ -122,8 +129,26 @@ namespace RescueRanch.Game
             UpdatePreview();
         }
 
+        // Un dedo lleva el cursor y dos mueven la cámara. Colocar, mover y quitar son botones: nada se cobra por arrastrar.
+        private void ReadFingers()
+        {
+            if (Touchscreen.current == null) return;
+            _touches.Clear();
+            foreach (var touch in Touchscreen.current.touches)
+                if (touch.isInProgress) _touches.Add((touch.touchId.ReadValue(), touch.position.ReadValue()));
+            _fingers.Read(_touches, PointerOverUi);
+            if (ControlHints.Current == ControlScheme.Touch) _usingMouse = false;
+            if (_fingers.Point is { } point) Tool.MoveTo(Cells.At(WorldAt(point) + Vector2.up * AboveFinger));
+            _follow.Focus -= WorldAt(_fingers.Pan) - WorldAt(Vector2.zero);
+            _fit.ZoomOut = Mathf.Clamp(_fit.ZoomOut + _fingers.ZoomOut, 0, MaxZoomOut);
+        }
+
+        private Vector2 WorldAt(Vector2 screen) => _camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -_camera.transform.position.z));
+
         private void ActOnCursor()
         {
+            // El navegador del teléfono repite cada toque como un clic: con el dedo solo se coloca con su botón.
+            if (ControlHints.Current == ControlScheme.Touch && Mouse.current != null && Mouse.current.leftButton.isPressed) return;
             if (_move.WasPressedThisFrame()) Tool.TakeOrDrop();
             else if (_place.WasPressedThisFrame()) Tool.Press();
             else if (_place.IsPressed()) Tool.Hold();
@@ -183,7 +208,7 @@ namespace RescueRanch.Game
         {
             // También con el mouse quieto: la cámara puede estar recorriendo el parque. Sobre el panel, el cursor se queda.
             if (_usingMouse && !_overUi)
-                Tool.MoveTo(Cells.At(_camera.ScreenToWorldPoint(new Vector3(_lastPointer.x, _lastPointer.y, -_camera.transform.position.z))));
+                Tool.MoveTo(Cells.At(WorldAt(_lastPointer)));
             var stick = _cursor.ReadValue<Vector2>();
             _cursorTimer -= Time.unscaledDeltaTime;
             if (stick.sqrMagnitude < 0.25f)

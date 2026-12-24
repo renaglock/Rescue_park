@@ -9,8 +9,8 @@ namespace RescueRanch.UI
     [RequireComponent(typeof(UIDocument))]
     public sealed class StoryDialogView : MonoBehaviour
     {
-        private VisualElement _root, _box, _curtain, _hint;
-        private Label _speaker, _text, _caption;
+        private VisualElement _root, _box, _curtain;
+        private Label _hint, _speaker, _text, _caption;
         private string _shownText;
         private int _shownLetters;
 
@@ -23,7 +23,7 @@ namespace RescueRanch.UI
             Texts.Localize(root);
             _box = root.Q("cuadro");
             _curtain = root.Q("cortina");
-            _hint = root.Q("seguir");
+            _hint = root.Q<Label>("seguir");
             _speaker = root.Q<Label>("quien");
             _text = root.Q<Label>("texto");
             _caption = root.Q<Label>("titulo");
@@ -56,6 +56,7 @@ namespace RescueRanch.UI
             _box.EnableInClassList("oculto", text == null);
             if (text == null) return;
             _speaker.text = speaker;
+            _hint.text = Texts.Get("historia_seguir");
             // Lo que falta va transparente: así las palabras no saltan de línea mientras se escriben.
             _text.text = letters < text.Length ? text.Substring(0, letters) + "<alpha=#00>" + text.Substring(letters) : text;
             _hint.style.visibility = letters < text.Length ? Visibility.Hidden : Visibility.Visible;

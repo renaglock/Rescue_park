@@ -90,6 +90,7 @@ menu_version	Versión 0.1 · MVP
 opciones_titulo	Opciones
 opciones_sonido	Sonido
 opciones_pantalla	Pantalla
+opciones_controles	Controles
 opciones_volver	Volver
 opciones_privacidad	El juego no recoge datos: ni nombre, ni correo, ni nada.
 vol_general	Volumen general
@@ -102,6 +103,10 @@ vol_ambiente	Ambiente
 vol_ambiente_detalle	Pájaros, viento, lluvia y el río
 pantalla_completa	Pantalla completa
 pantalla_completa_detalle	En el móvil, el juego siempre ocupa toda la pantalla.
+joystick	Joystick
+joystick_detalle	En el teléfono, ponlo del lado que te acomode.
+joystick_izquierda	Izquierda
+joystick_derecha	Derecha
 si	Sí
 no	No
 especie_Conejo	Conejo
@@ -121,8 +126,7 @@ especie_MonoCapuchino	Mono capuchino
 especie_Tapir	Tapir
 especie_Okapi	Okapi
 historia_saltar	Saltar
-historia_seguir	Clic o Espacio para seguir
-historia_seguir_movil	Toca para seguir
+historia_seguir	[Seguir] para seguir
 persona_mujer_joven	Mujer joven
 persona_mujer_mayor	Mujer mayor
 prologo_1	Se llevaron a casi todos. Quedan los que no pudimos atrapar.
@@ -139,15 +143,18 @@ edicion_deshacer	Deshacer
 edicion_listo	Listo
 edicion_catalogo	Catálogo
 edicion_atractivo	Atractivo del parque
-edicion_ayuda	Clic coloca y clic derecho quita. M toma algo para moverlo. WASD recorre el parque y la rueda lo aleja. Quitar un objeto devuelve todo su costo.
+edicion_ayuda	[edicion] Quitar un objeto devuelve todo su costo.
 edicion_cabe	Cabe · {0} monedas · +{1} atractivo
 edicion_no_cabe	No se puede: {0}
 edicion_sin_camino	Cabe, pero sin un camino cerca nadie lo usará.
 edicion_moviendo	Moviendo: {0}
-edicion_soltar	Cabe. Clic para dejarlo aquí.
+edicion_soltar	Cabe. [Soltar] para dejarlo aquí.
 edicion_gratis	Gratis
 edicion_con_mision	Llega con una misión
 edicion_se_abre	Se abre en el nivel {0}
+edicion_colocar	Colocar
+edicion_mover	Mover
+edicion_quitar	Quitar
 categoria_PathsAndWater	Caminos y agua
 categoria_Nature	Naturaleza
 categoria_EnclosuresAndCare	Recintos y cuidado
@@ -273,14 +280,14 @@ el_Okapi	el okapi
 nombres_Female	Canela, Miel, Luna, Nube, Avellana, Frambuesa, Menta, Lenga, Murta, Chispa, Pelusa, Almendra, Greda, Lluvia, Mora, Quila, Sopaipilla, Tetera, Brisa, Castaña, Violeta, Araucaria, Mermelada, Bufanda
 nombres_Male	Maqui, Piñón, Trueno, Pan, Notro, Coihue, Musgo, Bombón, Merkén, Roble, Pastel, Botón, Tizón, Queltehue, Turrón, Mate, Barro, Calcetín, Boldo, Hongo, Carbón, Kuchen, Zapallo, Gorrión
 campo_caja_ocupada	La caja ya tiene un pasajero. Primero hazle un hogar.
-campo_red	Mantén E para soltar la red, despacito
-campo_basura	E: recoger la basura ({0} de {1})
-campo_tormenta	E: mover ramas y piedras ({0} de {1})
-campo_recoger_Berry	E: recoger bayas
-campo_recoger_Herb	E: recoger una hierba medicinal
-campo_recoger_Branch	E: recoger una rama
-campo_recoger_Stone	E: recoger una piedra
-campo_volver	E: volver al santuario
+campo_red	[Manten] para soltar la red, despacito
+campo_basura	[accion] recoger la basura ({0} de {1})
+campo_tormenta	[accion] mover ramas y piedras ({0} de {1})
+campo_recoger_Berry	[accion] recoger bayas
+campo_recoger_Herb	[accion] recoger una hierba medicinal
+campo_recoger_Branch	[accion] recoger una rama
+campo_recoger_Stone	[accion] recoger una piedra
+campo_volver	[accion] volver al santuario
 rescate_encontrar_NetOrFence	Hay {0} con una pata enredada en una red vieja.
 rescate_soltar_NetOrFence	¡Libre! {2} te mira un momento… y se queda a tu lado.
 rescate_encontrar_Litter	Hay {0} entre bolsas y botellas. Recoge la basura para llegar a su lado.
@@ -289,7 +296,7 @@ rescate_encontrar_Storm	La tormenta botó ramas y piedras. Del otro lado se oye 
 rescate_soltar_Storm	El paso está libre. {2} cruza despacio hacia ti.
 rescate_nombre	Su nombre: {0}. Va en la caja: vuelvan juntos al santuario.
 caja_en_casa	{0} ya está en su recinto. Bienvenida la compañía.
-caja_sin_recinto	{0} espera en la caja. Le falta un hogar con espacio: {1}. Constrúyelo con B y vuelve por la caja.
+caja_sin_recinto	{0} espera en la caja. Le falta un hogar con espacio: {1}. [Construir], hazle uno y vuelve por la caja.
 persona_rosa	Rosa
 persona_carta	Carta de Rosa
 persona_ana	Ana
@@ -302,7 +309,7 @@ mision_1_letter_4	Soy Rosa, la guardaparques. El terreno es… Bueno, es largo d
 mision_1_letter_5	El bosque está lleno de redes y cercas viejas. Los animales se enredan y yo no doy abasto.
 mision_1_letter_6	No te voy a preguntar por qué viniste. Aquí todos llegamos por algo.
 mision_1_letter_7	Lo que sí te pregunto: ¿me acompañas al bosque? Hay alguien que nos necesita.
-mision_1_letter_8	El sendero parte aquí abajo, en el letrero. Acércate y presiona E.
+mision_1_letter_8	El sendero parte aquí abajo, en el letrero. Acércate y [presiona].
 mision_1_find_1	Ahí está. Tranquilo, pequeño, venimos a ayudar. …Les hablo como a personas. Funciona.
 mision_1_find_2	Si tiras de golpe, se asusta y se enreda más. Suelta la red despacito, sin apuro.
 mision_1_free_1	¡Eso! Mira cómo te huele. Te está tomando la medida.
@@ -310,7 +317,7 @@ mision_1_free_2	Le hace falta un nombre. Con ese pelo, yo diría {0}. Pero tú d
 mision_1_free_3	Ya va en la caja de transporte. Volvamos por donde vinimos, que este señor necesita un techo.
 mision_1_home_1	Te traje un recinto pequeño, un comedero y un bebedero. Regalo de bienvenida. No llores.
 mision_1_home_2	Bienvenido a casa, {0}. Ya está remodelando. Buena señal.
-mision_1_home_3	Un animal feliz necesita cuatro cosas: comida, agua, juego y un recinto limpio. Su burbuja te dice qué le falta: acércate y presiona E.
+mision_1_home_3	Un animal feliz necesita cuatro cosas: comida, agua, juego y un recinto limpio. Su burbuja te dice qué le falta: acércate y [presiona].
 mision_1_cared_1	¿Viste esos corazones? Eso no se compra con nada.
 mision_1_visitors_1	¡Mamá, mira! ¡Un conejo! ¿Podemos entrar?
 mision_1_visitors_2	Cóbrales la entrada. Con eso pagas la comida, las cercas y el próximo rescate.
@@ -425,36 +432,87 @@ nombre_error_Empty	Escribe al menos una letra.
 nombre_error_TooLong	Es muy largo: caben 12 letras.
 nombre_error_Repeated	Ya hay alguien con ese nombre en el santuario.
 nombre_error_Rude	Ese nombre no. Bandida lo aprueba, Rosa no.
-parque_Sleep	E: dormir hasta mañana
+parque_Sleep	[accion] dormir hasta mañana
 parque_Sleep_temprano	Tu cama. Se duerme desde las 20:00
-parque_Gather	E: recoger bayas
+parque_Gather	[accion] recoger bayas
 parque_Gather_vacio	No quedan bayas hasta mañana
-parque_Care_None	E: regalonear a {0} · F: su ficha
-parque_Care_Sick	E: llevar a {0} a la clínica · F: su ficha
-parque_Care_Food	E: dar comida a {0} · F: su ficha
-parque_Care_Water	E: dar agua a {0} · F: su ficha
-parque_Care_Clean	E: limpiar el recinto de {0} · F: su ficha
-parque_Care_Play	E: jugar con {0} · F: su ficha
-parque_Shovel	E: limpiar el recinto
-parque_Litter	E: recoger la basura
-parque_Box	E: llevar a {0} a su recinto
-parque_Forest	E: ir al bosque
-parque_Rosa	E: hablar con Rosa
-parque_OldGate	E: mirar la reja vieja
+parque_Care_None	[accion] regalonear a {0} · [ficha]
+parque_Care_Sick	[accion] llevar a {0} a la clínica · [ficha]
+parque_Care_Food	[accion] dar comida a {0} · [ficha]
+parque_Care_Water	[accion] dar agua a {0} · [ficha]
+parque_Care_Clean	[accion] limpiar el recinto de {0} · [ficha]
+parque_Care_Play	[accion] jugar con {0} · [ficha]
+parque_Shovel	[accion] limpiar el recinto
+parque_Litter	[accion] recoger la basura
+parque_Box	[accion] llevar a {0} a su recinto
+parque_Forest	[accion] ir al bosque
+parque_Rosa	[accion] hablar con Rosa
+parque_OldGate	[accion] mirar la reja vieja
 reja_vieja	Una reja vieja con candado y sin cerca a los lados. Se podría rodear, pero parece que nadie lo hace.
 # Lo que toca hacer el primer día (la guía de Rosa). {0} es el nombre del animal.
 guia_titulo	Ahora
-guia_Rescue	Camina con WASD hasta el letrero del sendero y presiona E para ir al bosque.
-guia_Return	Lleva a {0} a su recinto: acércate a la caja y presiona E.
-guia_Care_Sick	{0} necesita la clínica: acércate y presiona E.
-guia_Care_Food	{0} tiene hambre: acércate y presiona E.
-guia_Care_Water	{0} tiene sed: acércate y presiona E.
-guia_Care_Clean	Hay que limpiar el recinto de {0}: acércate y presiona E.
-guia_Care_Play	{0} quiere jugar: acércate y presiona E.
+guia_Rescue	[Camina] hasta el letrero del sendero y [presiona] para ir al bosque.
+guia_Return	Lleva a {0} a su recinto: acércate a la caja y [presiona].
+guia_Care_Sick	{0} necesita la clínica: acércate y [presiona].
+guia_Care_Food	{0} tiene hambre: acércate y [presiona].
+guia_Care_Water	{0} tiene sed: acércate y [presiona].
+guia_Care_Clean	Hay que limpiar el recinto de {0}: acércate y [presiona].
+guia_Care_Play	{0} quiere jugar: acércate y [presiona].
 guia_Visitors	Espera a los primeros visitantes: llegan por el camino de la entrada.
-guia_Build	Presiona B y ponle algo lindo al parque: un árbol, una banca, unas flores.
+guia_Build	[Construir] y ponle algo lindo al parque: un árbol, una banca, unas flores.
 guia_Free	Regalonea a tus animales, junta bayas o sigue construyendo. Desde las 20:00 puedes dormir.
-guia_Sleep	Ya es de noche: ve a tu carpa y presiona E para dormir.
-guia_campo_Rescue	Sigue el sendero hasta la red y mantén E para soltarla.
-guia_campo_Return	Lleva a {0} de vuelta por el sendero y presiona E en la entrada.
+guia_Sleep	Ya es de noche: ve a tu carpa y [presiona] para dormir.
+guia_campo_Rescue	Sigue el sendero hasta la red y [manten] para soltarla.
+guia_campo_Return	Lleva a {0} de vuelta por el sendero y [presiona] en la entrada.
 nombres_prohibidos	puta,puto,hijodeputa,mierda,culo,pene,verga,weon,hueon,maricon*,maraca,cabron,pendejo,coño,sexo,nazi,hitler,violad*,fuck*,shit,bitch
+# Cómo se llama cada control: en los demás textos, [accion] se cambia por la fila de lo que se esté usando (ControlHints).
+control_accion_Keyboard	E:
+control_accion_Gamepad	A:
+control_accion_Touch	Toca para
+control_presiona_Keyboard	presiona E
+control_presiona_Gamepad	presiona A
+control_presiona_Touch	toca el botón de acción
+control_manten_Keyboard	mantén E
+control_manten_Gamepad	mantén A
+control_manten_Touch	mantén apretado el botón de acción
+control_construir_Keyboard	presiona B
+control_construir_Gamepad	presiona Y
+control_construir_Touch	toca el botón de construir
+control_camina_Keyboard	camina con WASD
+control_camina_Gamepad	camina con el stick izquierdo
+control_camina_Touch	camina con el joystick
+control_ficha_Keyboard	F: su ficha
+control_ficha_Gamepad	RB: su ficha
+control_ficha_Touch	toca al animal: su ficha
+control_seguir_Keyboard	clic o Espacio
+control_seguir_Gamepad	aprieta A
+control_seguir_Touch	toca
+control_soltar_Keyboard	Clic
+control_soltar_Gamepad	Aprieta A
+control_soltar_Touch	Toca Colocar
+control_edicion_Keyboard	Clic coloca y clic derecho quita. M toma algo para moverlo. WASD recorre el parque y la rueda lo aleja.
+control_edicion_Gamepad	A coloca y X quita. Aprieta el stick derecho para mover algo. Con él recorres el parque y los gatillos lo alejan.
+control_edicion_Touch	Apunta con un dedo y toca Colocar. Con dos dedos recorres el parque o lo alejas.
+# Lo que dice el botón de acción de la pantalla para cada letrero.
+boton_parque_Sleep	Dormir
+boton_parque_Gather	Recoger
+boton_parque_Care_None	Cariño
+boton_parque_Care_Sick	Clínica
+boton_parque_Care_Food	Comida
+boton_parque_Care_Water	Agua
+boton_parque_Care_Clean	Limpiar
+boton_parque_Care_Play	Jugar
+boton_parque_Shovel	Limpiar
+boton_parque_Litter	Recoger
+boton_parque_Box	Llevar
+boton_parque_Forest	Bosque
+boton_parque_Rosa	Hablar
+boton_parque_OldGate	Mirar
+boton_campo_red	Soltar
+boton_campo_basura	Recoger
+boton_campo_tormenta	Mover
+boton_campo_recoger_Berry	Recoger
+boton_campo_recoger_Herb	Recoger
+boton_campo_recoger_Branch	Recoger
+boton_campo_recoger_Stone	Recoger
+boton_campo_volver	Volver

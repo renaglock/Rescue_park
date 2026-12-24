@@ -3,17 +3,20 @@ using UnityEngine.UIElements;
 
 namespace RescueRanch.UI
 {
-    /// Elige la versión de PC o la del móvil de las pantallas (ScreenLayout) y la escala de la UI de todos los documentos que
+    /// Elige la versión de PC o la del móvil de las pantallas (ScreenLayout), muestra los controles táctiles si se juega con el dedo, y la escala de la UI de todos los documentos que
     /// comparten el PanelSettings. Cambia el asset mientras se juega y lo devuelve como estaba al salir, igual que las capturas.
     public sealed class ScreenLayoutView : MonoBehaviour
     {
         public const string MobileClass = "movil";
+        private const string TouchClass = "toque";
+        private const string RightStickClass = "joystick-derecha";
 
         [SerializeField] private PanelSettings _settings;
         [SerializeField] private UIDocument[] _documents;
 
         private Vector2Int _size;
         private bool _mobile;
+        private ControlScheme? _scheme;
 
         public bool IsMobile => _mobile;
 
@@ -30,6 +33,17 @@ namespace RescueRanch.UI
 
         private void Update()
         {
+            ControlHints.Watch();
+            if (_scheme != ControlHints.Current)
+            {
+                _scheme = ControlHints.Current;
+                foreach (var document in _documents)
+                {
+                    document.rootVisualElement?.EnableInClassList(TouchClass, _scheme == ControlScheme.Touch);
+                    document.rootVisualElement?.EnableInClassList(RightStickClass, OptionsView.StickOnTheRight);
+                }
+            }
+
             // Las capturas dibujan el panel en una textura: entonces manda su tamaño, no el de la pantalla.
             var target = _settings.targetTexture;
             var size = target != null ? new Vector2Int(target.width, target.height) : new Vector2Int(Screen.width, Screen.height);

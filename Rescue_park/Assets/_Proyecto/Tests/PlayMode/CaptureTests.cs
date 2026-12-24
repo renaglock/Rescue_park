@@ -19,6 +19,7 @@ namespace RescueRanch.Tests
         /// Carga una escena por su ruta, sin ponerla en Build Settings.
         public static IEnumerator Load(string path)
         {
+            UI.ControlHints.Current = UI.ControlScheme.Keyboard;
 #if UNITY_EDITOR
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(path, new LoadSceneParameters(LoadSceneMode.Single));
 #else

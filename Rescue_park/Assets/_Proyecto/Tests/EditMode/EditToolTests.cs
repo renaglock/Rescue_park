@@ -138,7 +138,7 @@ namespace RescueRanch.Tests
         }
 
         [Test]
-        public void Undo_LetsGoAndRestoresTheCoins()
+        public void Undo_FirstLetsGo_AndThenRestoresTheCoins()
         {
             var coins = _session.Wallet.Coins;
             _tool.Select("Arbusto");
@@ -146,6 +146,8 @@ namespace RescueRanch.Tests
             _tool.TakeOrDrop();
             _tool.Undo();
             Assert.IsNull(_tool.Carrying);
+            Assert.AreEqual("Arbusto", At(Free.x, Free.y), "Arrepentirse de mover no quita nada");
+            _tool.Undo();
             Assert.IsNull(At(Free.x, Free.y));
             Assert.AreEqual(coins, _session.Wallet.Coins);
         }

@@ -38,10 +38,11 @@ namespace RescueRanch.Tests
             { "Editor", "RescueRanch.EditorTools" }, { "Tests/EditMode", "RescueRanch.Tests" }, { "Tests/PlayMode", "RescueRanch.Tests" }
         };
 
-        // Estado estático que cambia, aceptado como decisión en el reporte (calidad.md): el singleton de la partida.
+        // Estado estático que cambia, aceptado como decisión en el reporte (calidad.md): el singleton de la partida y con qué
+        // se está jugando, que lo pregunta Texts en cualquier escena.
         private static readonly string[] AllowedStaticState =
         {
-            "RescueRanch.Game.GameRoot.<Instance>k__BackingField"
+            "RescueRanch.Game.GameRoot.<Instance>k__BackingField", "RescueRanch.UI.ControlHints._current"
         };
 
         private static readonly Regex Control = new Regex(@"^(if|else|for|foreach|while|switch|catch|try|finally|using|lock|do|case|default)\b");

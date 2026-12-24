@@ -10,7 +10,7 @@ namespace RescueRanch.EditorTools
 {
     /// Arma las versiones de prueba fuera del repo, en la carpeta Builds junto a la del repo. Primero
     /// construye el contenido de Addressables, que Localization usa para las tablas. En modo batch:
-    /// -buildTarget Win64 -executeMethod RescueRanch.EditorTools.GameBuilder.BuildWindows (o -buildTarget WebGL y BuildWeb)
+    /// -buildTarget Win64 -executeMethod RescueRanch.EditorTools.GameBuilder.BuildWindows (o -buildTarget WebGL y BuildWeb, o -buildTarget Android y BuildAndroid)
     public static class GameBuilder
     {
         /// La carpeta de las builds: hermana de la carpeta del repo.
@@ -23,12 +23,20 @@ namespace RescueRanch.EditorTools
         [MenuItem("Rescue Ranch/Builds/Web")]
         public static void BuildWeb() => Build(BuildTarget.WebGL, Path.Combine(Root, "Web"), BuildOptions.None);
 
+        [MenuItem("Rescue Ranch/Builds/Android (APK de prueba)")]
+        public static void BuildAndroid()
+        {
+            Directory.CreateDirectory(Path.Combine(Root, "Android"));
+            EditorUserBuildSettings.buildAppBundle = false;
+            Build(BuildTarget.Android, Path.Combine(Root, "Android", "RescueRanch.apk"), BuildOptions.Development);
+        }
+
         // Addressables arma los textos para la plataforma activa: con otra, la build sale sin ningún texto.
         private static void ActivatePlatform(BuildTarget target)
         {
             if (EditorUserBuildSettings.activeBuildTarget == target) return;
             // Unity no deja cambiar de plataforma en modo batch
-            if (Application.isBatchMode) throw new InvalidOperationException($"Agrega -buildTarget {(target == BuildTarget.WebGL ? "WebGL" : "Win64")} al comando");
+            if (Application.isBatchMode) throw new InvalidOperationException($"Agrega -buildTarget {(target == BuildTarget.StandaloneWindows64 ? "Win64" : target.ToString())} al comando");
             if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildPipeline.GetBuildTargetGroup(target), target))
                 throw new InvalidOperationException($"No se pudo cambiar a {target}: revisa que su módulo esté instalado en Unity Hub");
         }

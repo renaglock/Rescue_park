@@ -136,11 +136,12 @@ namespace RescueRanch.Game
             LastResult = _session.Editor.RemoveAt(Cursor.x, Cursor.y);
         }
 
-        /// Deshace lo último y suelta lo que se estaba moviendo.
+        /// Deshace lo último. Si se estaba moviendo algo, solo se arrepiente de eso.
         public void Undo()
         {
+            var carrying = _carryingId != 0;
             LetGo();
-            _session.Editor.Undo();
+            if (!carrying) _session.Editor.Undo();
         }
 
         /// Pone al día si cabe, con la misma validación que Place y Move. Devuelve si había algo que recalcular.
