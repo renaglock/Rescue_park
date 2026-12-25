@@ -2,6 +2,8 @@
 las huellas en la nieve. Uso: python campamento.py [vista.png]"""
 import sys
 
+import numpy as np
+
 from edificios import roof, wall, window
 from lienzo import Canvas, preview, write_sheet
 
@@ -77,20 +79,23 @@ def old_gate():
         for y in (13, 20, 26):
             c.rect(x + 1, y, x + 5, y, "p")
     # El arco con el medio sol, como en el prólogo: barrotes finos de fierro con óxido
-    for x in range(9, 39):
-        top = 11 - round(9 * (1 - ((x - 23.5) / 15) ** 2) ** 0.5)
-        c.rect(x, top, x, min(top + (3 if x in (9, 38) else 1), 12), "x"), c.put(x, top, "a" if x < 26 else "9")
-    c.stamp(18, 5, """
-        x....xx....x
-        .x........x.
-        ....9999....
-        ...9aaag9...
-        ..9aaaagg9..
-        ..9aaaggg9..""")
+    arch = c.ell(23.5, 12, 15, 10) & ~c.ell(23.5, 12, 13.4, 8.4) & (c.yy <= 12)
+    c.fill(arch, "x"), c.fill(arch & ~np.roll(arch, 1, 0), "a"), c.fill(arch & ~np.roll(arch, 1, 0) & (c.xx > 28), "9")
+    # La curva se aplana arriba: sin esta fila el centro quedaría de 1 px y se vería abierto
+    c.rect(17, 4, 30, 4, "x")
+    # El sol descansa en el travesaño, con sus cuatro rayos, como en el prólogo
+    c.stamp(20, 8, """
+        ..9999..
+        .9aaag9.
+        9aaaagg9
+        9aaaggg9""")
+    for x, y in ((17, 7), (18, 8), (30, 7), (29, 8), (15, 10), (16, 10), (31, 10), (32, 10)):
+        c.put(x, y, "x")
     for left in (9, 24):
         for x in range(left, left + 15, 3):
             for y in range(12, 30):
-                c.put(x, y, "a" if (x * 7 + y * 5) % 13 < 2 else "x")
+                # El óxido se junta bajo los travesaños, en algunos barrotes
+                c.put(x, y, "a" if y in (14, 15, 21, 22) and (x + y // 7) % 4 == 1 else "x")
         for y in (12, 20, 29):
             c.rect(left, y, left + 14, y, "x")
         c.rect(left + 1, 13, left + 13, 13, "9")
@@ -124,18 +129,15 @@ def old_gate():
 def footprints():
     """Una pisada por cuadro: caminando hacia el lado o hacia arriba y abajo, con el pie izquierdo o el derecho."""
     side, front = Canvas(8, 8), Canvas(8, 8)
-    # La suela, un espacio y el taco; el borde de arriba a la izquierda queda en sombra y el de abajo recibe la luz.
-    side.stamp(1, 3, """
-        p.pp1.
-        1.111A
-        A.AAA.""")
-    front.stamp(2, 1, """
-        pp1.
-        p11A
-        .11A
-        ....
-        p1..
-        .AA.""")
+    # Un hoyo alargado en el sentido de la marcha, con la luz solo en la pared de abajo a la derecha
+    side.stamp(2, 3, """
+        1111
+        111A""")
+    front.stamp(3, 2, """
+        11
+        11
+        11
+        1A""")
     return {"lado": side, "frente": front}
 
 

@@ -666,7 +666,7 @@ MonoBehaviour:
     - {fileID: 696963263, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
     - {fileID: 332276203, guid: 400efeeae25576c41b933be5b7f47a49, type: 3}
   - name: efectos/basura
-    drawn: {x: 9, y: 7}
+    drawn: {x: 7, y: 9}
     frames:
     - vaso
     - lata
@@ -730,7 +730,7 @@ MonoBehaviour:
     sprites:
     - {fileID: 1220221086, guid: c9ba7b7ce9e14f549bd7dcace588145d, type: 3}
   - name: efectos/huellas
-    drawn: {x: 6, y: 5}
+    drawn: {x: 4, y: 5}
     frames:
     - lado
     - frente
@@ -1340,7 +1340,7 @@ MonoBehaviour:
     sprites:
     - {fileID: 569735658, guid: 9b04137f497e6464fb64b6cda01c7849, type: 3}
   - name: objetos/reja_vieja
-    drawn: {x: 46, y: 30}
+    drawn: {x: 46, y: 29}
     frames:
     - reja_vieja
     sprites:
@@ -3226,7 +3226,7 @@ MonoBehaviour:
     - {fileID: -361491728, guid: 90fa75a1b36b9ce4ea688009e806f5c1, type: 3}
     - {fileID: 1663630658, guid: 90fa75a1b36b9ce4ea688009e806f5c1, type: 3}
   - name: objetos/reja_vieja_invierno
-    drawn: {x: 46, y: 30}
+    drawn: {x: 46, y: 29}
     frames:
     - reja_vieja
     sprites:

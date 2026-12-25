@@ -57,7 +57,6 @@ namespace RescueRanch.View
             var foot = _next % 2 == 0 ? 2f * Pixel : -2f * Pixel;
             var print = _prints[_next];
             print.sprite = _art.Get(Sheet, side ? "lado" : "frente");
-            print.flipX = step.x < 0f;
             print.transform.position = at + (side ? new Vector2(0f, foot) : new Vector2(foot, 0f));
             _ages[_next] = 0f;
             _next = (_next + 1) % PoolSize;

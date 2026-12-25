@@ -64,6 +64,8 @@ def grass():
         stamp(c, x, y, (f".{petal}...", f"{petal}{heart}{petal}.{petal}", f".{petal}5{petal}{heart}", f"..6.5", f".{petal}6..")[:rng.integers(3, 6)])
     for x, y in scatter(rng, 104):
         stamp(c, x, y, ("rq", "qp") if rng.integers(0, 3) else (".w.", "wAw", ".d."))
+    # Esta flor quedaba justo detrás del sol de la reja vieja (6, -3) y se leía como parte de ella.
+    c.rect(320, 308, 324, 312, "2")
     return c
 
 

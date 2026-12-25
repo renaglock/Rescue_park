@@ -23,10 +23,11 @@ namespace RescueRanch.View
         private const string Worn = "tiles/gastado";
         // El sendero que cruza el patio, desde el camino de la entrada hasta la puerta de donde duerme el jugador.
         private const int YardPathEnd = 10;
-        // La tierra gastada que pasa por debajo de la reja vieja: por ahí iba el camino de la reserva.
-        private static readonly RectInt OldTrail = new RectInt(5, 1 - ParkGrid.YardDepth, 2, ParkGrid.YardDepth - 1);
+        // El camino de la reserva llega hasta la reja vieja. Al otro lado lo tapó el pasto: solo quedan unas manchas de tierra gastada.
+        private static readonly RectInt GateTrail = new RectInt(5, 1 - ParkGrid.YardDepth, 2, 1);
+        private static readonly RectInt OldTrail = new RectInt(5, 3 - ParkGrid.YardDepth, 2, ParkGrid.YardDepth - 3);
 
-        private readonly Dictionary<Sprite, Tile> _tiles = new Dictionary<Sprite, Tile>();
+        private readonly Dictionary<(Sprite sprite, Vector3 scale), Tile> _tiles = new Dictionary<(Sprite sprite, Vector3 scale), Tile>();
         private readonly List<(Vector3Int cell, int index, int variant)> _water = new List<(Vector3Int, int, int)>();
         private SanctuarySession _session;
         private bool _subscribed;
@@ -156,7 +157,8 @@ namespace RescueRanch.View
                         var (edges, centers) = _art.PathSheets(inside ? grid.GetPlacement(cell.PlacementId)?.Item.Id : null);
                         tiles[i] = mask == BlobTiles.Full && hash % 3 == 0
                             ? TileFor(_art.At(_art.ForSeason(centers, _season), hash / 3 % _art.Count(centers)))
-                            : TileFor(_art.At(_art.ForSeason(edges, _season), BlobTiles.Index(mask)));
+                            // La mitad de los tramos rectos de tierra va en espejo, para que el borde no repita el mismo diente. Los adoquines solo calzan sin voltear.
+                            : TileFor(_art.At(_art.ForSeason(edges, _season), BlobTiles.Index(mask)), edges == _art.PathSheets(null).edges && Pick(hash, 2) != 0 ? BlobTiles.Mirror(mask) : Vector3.one);
                     }
                     else if (inside && cell.Content == CellContent.Water)
                     {
@@ -179,13 +181,13 @@ namespace RescueRanch.View
         // Los bits bajos del hash se repiten cada pocas casillas: se usan los del medio, para que no se vea un patrón.
         private static int Pick(int hash, int count) => (hash >> 8) % count;
 
-        /// Si la casilla se dibuja como camino: los de la grilla, el que llega a la entrada desde afuera y el sendero del patio. El
+        /// Si la casilla se dibuja como camino: los de la grilla, el que llega a la entrada desde afuera, el sendero del patio y el tramo hasta la reja vieja. El
         /// puente no: lo dibuja ParkObjectsView, con el agua debajo.
         public static bool IsPath(ParkGrid grid, int x, int y)
         {
             if (grid.IsInside(x, y)) return grid.GetCell(x, y).Content == CellContent.Path;
             return (x == grid.Entrance.x && y < grid.Entrance.y) || (y == -ParkGrid.YardDepth && x > grid.Entrance.x && x <= YardPathEnd) ||
-                   (x == YardPathEnd && y == 1 - ParkGrid.YardDepth);
+                   (x == YardPathEnd && y == 1 - ParkGrid.YardDepth) || GateTrail.Contains(new Vector2Int(x, y));
         }
 
         private static bool IsBridge(ParkGrid grid, int x, int y) => grid.IsInside(x, y) && grid.GetCell(x, y).BridgeId != 0;
@@ -193,12 +195,15 @@ namespace RescueRanch.View
         private Tile WaterTile(int index, int variant) =>
             TileFor(variant >= 0 ? _art.At(_art.ForSeason(WaterCenterSheets[_waterFrame], _season), variant) : _art.At(_art.ForSeason(WaterSheets[_waterFrame], _season), index));
 
-        private Tile TileFor(Sprite sprite)
+        private Tile TileFor(Sprite sprite) => TileFor(sprite, Vector3.one);
+
+        private Tile TileFor(Sprite sprite, Vector3 scale)
         {
-            if (_tiles.TryGetValue(sprite, out var tile)) return tile;
+            if (_tiles.TryGetValue((sprite, scale), out var tile)) return tile;
             tile = ScriptableObject.CreateInstance<Tile>();
             tile.sprite = sprite;
-            return _tiles[sprite] = tile;
+            tile.transform = Matrix4x4.Scale(scale);
+            return _tiles[(sprite, scale)] = tile;
         }
     }
 }

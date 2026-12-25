@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using RescueRanch.View;
+using UnityEngine;
 
 namespace RescueRanch.Tests
 {
@@ -24,6 +25,23 @@ namespace RescueRanch.Tests
             }
 
             Assert.AreEqual(BlobTiles.Count, used.Count);
+        }
+
+        [Test]
+        public void Mirror_KeepsTheSameNeighbours()
+        {
+            for (var bits = 0; bits < 256; bits++)
+            {
+                var b = bits;
+                bool Same(int x, int y) => (b & (1 << ((x + 1) * 3 + y + 1 > 4 ? (x + 1) * 3 + y : (x + 1) * 3 + y + 1))) != 0;
+                var mask = BlobTiles.Mask(Same, 0, 0);
+                var scale = BlobTiles.Mirror(mask);
+                Assert.AreEqual(mask, BlobTiles.Mask((x, y) => Same(x * (int)scale.x, y * (int)scale.y), 0, 0), $"La pieza {mask} en espejo {scale}");
+            }
+
+            Assert.AreEqual(new Vector3(-1f, 1f, 1f), BlobTiles.Mirror(BlobTiles.East | BlobTiles.West), "Un tramo de lado a lado");
+            Assert.AreEqual(new Vector3(1f, -1f, 1f), BlobTiles.Mirror(BlobTiles.North | BlobTiles.South), "Un tramo de arriba a abajo");
+            Assert.AreEqual(Vector3.one, BlobTiles.Mirror(BlobTiles.North | BlobTiles.East | BlobTiles.NorthEast), "Una esquina no se puede");
         }
 
         [Test]

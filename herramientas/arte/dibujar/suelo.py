@@ -111,7 +111,7 @@ def shadows():
         "sombra_32": building_shadow(32, 32), "sombra_48": building_shadow(48, 48), "sombra_64": building_shadow(64, 64),
         "sombra_franja": base_shadow(32, (1, 29)), "sombra_postes": base_shadow(32, (0, 2), (29, 31)), "sombra_redonda": round_shadow(32, 14),
         "sombra_glorieta": round_shadow(48, 14), "sombra_entrada": base_shadow(64, (1, 7), (48, 54)),
-        "sombra_carpa": tent_shadow(), "sombra_reja": base_shadow(48, (1, 9), (12, 36), (38, 46))}
+        "sombra_carpa": tent_shadow(), "sombra_reja": base_shadow(48, (1, 46))}
 
 
 def edit_mode():

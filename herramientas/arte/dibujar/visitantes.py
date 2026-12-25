@@ -9,42 +9,47 @@ from lienzo import Canvas, from_text, preview, write_sheet
 
 # Chica, clara y con contorno: se tiene que ver sobre la tierra y sobre la piedra. Va parada en el suelo, como en el bosque.
 LITTER = {
-    # Un vaso de papel tirado, con su bombilla
+    # Un vaso de papel parado, con su tapa y su bombilla
     "vaso": """
-        .......w..
-        ......w...
-        .xxxxwx...
-        xAAuuAAx..
-        xBAuuABAx.
-        xBBuuBBAx.
-        .xxxxxxx..""",
-    # Una lata aplastada
+        ....ww.
+        ....w..
+        xxxxwxx
+        xBBBBBx
+        .xAABx.
+        .xwwtx.
+        .xwwtx.
+        .xAABx.
+        ..xxx..""",
+    # Una lata abierta, con su franja blanca
     "lata": """
-        ..oooo..
-        .orrrqo.
-        .xwwwtx.
-        .xwAwtx.
-        .xwwttx.
-        .oqqqpo.
-        ..oooo..""",
-    # Un papel arrugado
+        .oooo.
+        orooqo
+        oqqqpo
+        xwwwtx
+        xAAwtx
+        xwwAAx
+        xwwttx
+        oqqqpo
+        .oooo.""",
+    # Una hoja con dos líneas de texto, tirada de lado
     "papel": """
-        ...xxx...
-        ..xAABxx.
-        .xAABAABx
-        xAABAABBx
-        xBAAABABx
-        .xBBABBx.
-        ..xxxxx..""",
-    # Una bolsa de papas fritas abierta
+        ...xxxxxxx
+        ..xAAAAAAx
+        ..xAqqqqAx
+        .xAAAAAAx.
+        .xAqqqABx.
+        xAAAAABBx.
+        xAAAAxBx..
+        xxxxxxx...""",
+    # Un envoltorio de dulce tirado: las puntas en zigzag y una franja cruzada
     "envoltorio": """
-        .xDxDxDx.
-        .xCCCCDx.
-        xCCwwCDx.
-        xCwAAwDx.
-        xCCwwDDx.
-        .xCCDDDx.
-        .xDxDxDx.""",
+        xx........xx
+        xCxxxxxxxxCx
+        .xCCCwwtCDx.
+        xCCCwwtCCDDx
+        .xCwwtCCDDx.
+        xDxxxxxxxxDx
+        xx........xx""",
 }
 
 BUBBLE = """
@@ -75,14 +80,14 @@ ICONS = {
         .ffffff.
         ..f..f..""",
     "asiento": """
-        ghhhhhhg
-        ........
-        ghhhhhhg
-        g......g
+        hhhhhhhg
         eeeeeeee
-        ghhhhhhg
-        e......e
-        e......e""",
+        hhhhhhhg
+        .e....e.
+        hhhhhhhg
+        eeeeeeee
+        .e....e.
+        .e....e.""",
     # Una sopaipilla en su papel
     "comida": """
         ..DDDD..
@@ -93,25 +98,25 @@ ICONS = {
         rrDDDDrr
         .rAAAAr.
         ..rrrr..""",
-    # Un rollo de papel
+    # Las dos figuras del letrero del baño
     "bano": """
-        .jjjjj..
-        jnnnnnj.
-        jnjjnnjj
-        jnjjnnnj
-        jnnnnnnj
-        .jjjnnnj
-        ...jnnnj
-        ...jjjjj""",
+        .kk..KK.
+        .kk..KK.
+        ........
+        kkkk.KK.
+        kkkk.KK.
+        .kk.KKKK
+        .kk.KKKK
+        .kk..KK.""",
     # Una bolsa de la tienda
     "tienda": """
-        ..4444..
-        .4....4.
+        ..hhhh..
+        .h....h.
         55555555
-        57777765
-        57788765
-        57788765
-        57777765
+        5AA77AA5
+        5AAAAAA5
+        57AAAA75
+        577AA765
         55555555""",
     # La vista desde el mirador
     "vista": """
@@ -142,11 +147,11 @@ HEART = """
     .www.
     ..w.."""
 CROSS = """
-    w...w
     ww.ww
     .www.
-    ww.ww
-    w...w"""
+    ..w..
+    .www.
+    ww.ww"""
 
 
 def bubble(icon, mark):

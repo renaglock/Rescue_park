@@ -4,19 +4,19 @@
 # pivote: abajo
 # cuadros: bolsa botellas ramas_caidas caja red
 # nota: lo dibuja dibujar/rescate.py
-...................................44........ee......eeeeee.....................
-..................................4764......eie.....eihhhhge.........fffff......
-......oo.oo.........jj............46654....ehhe.....ee....ee........fh...gf.....
-......oqoqo.........jj.............4ee4..eehhe....eeeeeeeeeeee.....fh.....gf....
-.......oxo..........kk..............egfe.ehhe.44.eiiiiiiihhhhge....f.h...g.gf...
-......oqpo.........jmlj..........ee..egfehhe.476eihhhhhhhhhhggge..f...h.g...gf..
-....ooqqqpoo......jmmllj........eihee.eghhfe4766eeeeeeeeeeeeeeee..f....g.....f..
-...oqrqpqppppo....jnmllj.........eghhheehhgfe44.ehgyryyryyqyyqge..f.........g.f.
-..oqrrqqpqpppo....jAAAAj..........eeghhhhgeggfe.ehgyryyryyqyyqge.f.h..........f.
-..oqrqqpppqppo....jAuuBj...ooo......eehhgge.eggfehgyryyryyqyyqge.f.............f
-.oqqrqppqpppppo...jAAABj..orrqo..44.ehheegghe.eeehgdrsdrdsqsdqge.f.............f
-.oqqqpppppqpppo...jmmlkj..oqqpo.4764ehe.ooeghge.ehgsrssrssqssqge.fh.........g.gf
-.oqqppqpppppppo...jmllkj..twutt.46654e.orrqoege.eeeeeeeeeeeeeeee.f...........g.f
-.opqpppqpppppoo...jmllkj..twutt..444..orrqqpoe..ehhhhhhhhhhhhgge.fh.........g.gf
-..oppppppppppo....jllkkj..oqqpo.......oqqqppo...eeeeeeeeeeeeeeeeevueevueevueevue
-...oooooooooo......jjjj....ooo.........ooooo.....ee..........ee..ut..ut..ut..ut.
+..........................................444........eeeeee.....................
+..................................444....476444.....eihhhhge.........ffffff.....
+......oo.oo.........jj...........476444.47766654....ee....ee........f..h...f....
+......oqoqo.........jj..........4776665446766554..eeeeeeeeeeee.....fh.h.....f...
+.......oxo..........kk..........46766554.4665544.eiiiiiiihhhhge...f..........f..
+......oqpo.........jmlj..........4665544eh44444.eihhhhhhhhhhggge..f.h.h.....gf..
+....ooqqqpoo......jmmllj..........44444ehggfe...eeeeeeeeeeeeeeee.f.h...h...g..f.
+...oqrqpqppppo....jnmllj...........4764hgffe....ehgyryyryyqyyqge.fh.....g.g...f.
+..oqrrqqpqpppo....jAAAAj...........46654fee.....ehgyryyryyqyyqge.f.......g....f.
+..oqrqqpppqppo....jAuuBj...ooo.....e444fe.......ehgyryyryyqyyqgef.h.....g......f
+.oqqrqppqpppppo...jAAABj..orrqo...ehggfe...ooo..ehgdrsdrdsqsdqgef..h.......g...f
+.oqqqpppppqpppo...jmmlkj..oqqpo..ehgffe...orrqo.ehgsrssrssqssqgef...h.......g.gf
+.oqqppqpppppppo...jmllkj..twutt.eigfee...orrqqpoeeeeeeeeeeeeeeeef....h.......g.f
+.opqpppqpppppoo...jmllkj..twutt.eife.....oqqqppoehhhhhhhhhhhhggef...h.h.....g.gf
+..oppppppppppo....jllkkj..oqqpo.efe......oqpppooeeeeeeeeeeeeeeeeevueevueevueevue
+...oooooooooo......jjjj....ooo...e........ooooo..ee..........ee..ut..ut..ut..ut.

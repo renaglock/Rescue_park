@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace RescueRanch.View
 {
@@ -31,6 +32,15 @@ namespace RescueRanch.View
             if (s && w && same(x - 1, y - 1)) mask |= SouthWest;
             if (n && w && same(x - 1, y + 1)) mask |= NorthWest;
             return mask;
+        }
+
+        /// La escala que dibuja la pieza en espejo sin cortar sus uniones: de lado a lado si sigue igual hacia el este y el oeste, de
+        /// arriba a abajo si sigue igual hacia el norte y el sur, y 1 si no se puede.
+        public static Vector3 Mirror(int mask)
+        {
+            bool Same(int a, int b) => (mask & a) != 0 == ((mask & b) != 0);
+            if ((mask & East) != 0 && Same(East, West) && Same(NorthEast, NorthWest) && Same(SouthEast, SouthWest)) return new Vector3(-1f, 1f, 1f);
+            return (mask & North) != 0 && Same(North, South) && Same(NorthEast, SouthEast) && Same(NorthWest, SouthWest) ? new Vector3(1f, -1f, 1f) : Vector3.one;
         }
 
         /// La posición de la pieza en la hoja.

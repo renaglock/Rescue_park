@@ -43,24 +43,6 @@ SMALL = {
         ..jmllkj..twutt.
         ..jllkkj..oqqpo.
         ...jjjj....ooo..""",
-    # Un montón de ramas quebradas con hojas, sobre una piedra
-    "ramas_caidas": """
-        ...44........ee.
-        ..4764......eie.
-        ..46654....ehhe.
-        ...4ee4..eehhe..
-        ....egfe.ehhe.44
-        .ee..egfehhe.476
-        eihee.eghhfe4766
-        .eghhheehhgfe44.
-        ..eeghhhhgeggfe.
-        ....eehhgge.eggf
-        .44.ehheegghe.ee
-        4764ehe.ooeghge.
-        46654e.orrqoege.
-        .444..orrqqpoe..
-        ......oqqqppo...
-        .......ooooo....""",
     "letrero": """
         ................
         ..eeeeeeeeeeeee.
@@ -79,6 +61,24 @@ SMALL = {
         .....4ehfe4.....
         ....464hf464....
         ....44444444....""",
+    # Lo que botó la tormenta y corta el paso: una rama gruesa con sus hojas y una piedra
+    "ramas_caidas": """
+        ..........444...
+        ..444....476444.
+        .476444.47766654
+        4776665446766554
+        46766554.4665544
+        .4665544eh44444.
+        ..44444ehggfe...
+        ...4764hgffe....
+        ...46654fee.....
+        ...e444fe.......
+        ..ehggfe...ooo..
+        .ehgffe...orrqo.
+        eigfee...orrqqpo
+        eife.....oqqqppo
+        efe......oqpppoo
+        .e........ooooo.""",
     # La caja de transporte: tapa de madera con manilla, reja al frente y paja adentro
     "caja": """
         .....eeeeee.....
@@ -101,18 +101,20 @@ SMALL = {
 
 
 def net(size):
-    """Una red de pesca tirada encima: pocas cuerdas finas y oscuras, para que se vea la cara del animal, el borde caído y flotadores."""
+    """Una red de pesca tirada encima: rombos parejos de cuerda fina, el borde y sus flotadores."""
     c = Canvas(size, size)
     big = size > 16
-    step = 8 if big else 6
-    # Dos bultos, uno más bajo: un paño que cayó, no una campana
-    dome = c.ell(size * 0.45, size - 2, size * 0.45, size * (0.72 if big else 0.86)) | c.ell(size * 0.68, size - 2, size * 0.32, size * (0.52 if big else 0.62))
+    middle = (size - 1) / 2
+    # Un paño que cayó: ancho y de lomo plano, no una campana
+    dome = (np.abs(c.xx - middle) / (size / 2)) ** 2.4 + (np.abs(c.yy - (size - 2)) / (size * (0.74 if big else 0.84))) ** 2 <= 1
     dome &= c.yy <= size - 2
-    ropes = dome & (((c.xx + c.yy) % step == 1) | ((c.xx - c.yy) % step == 1))
+    down, up = (5, 2) if big else (1, 1)
+    ropes = dome & (((c.xx + c.yy) % 8 == down) | ((c.xx - c.yy) % 8 == up))
     if not big:
-        # Sobre un animal chico, la malla deja libre la cara: si no, no se entiende quién es
-        ropes &= ~c.ell(7.5, 10, 4.6, 3.6)
-    c.fill(ropes, "g"), c.fill(ropes & (c.xx < size * 0.4), "h")
+        # Las cuerdas que taparían los ojos de las especies chicas
+        for x, y in ((5, 4), (6, 11), (7, 10), (10, 9)):
+            ropes[y, x] = False
+    c.fill(ropes, "g"), c.fill(ropes & (c.xx < size * 0.5), "h")
     c.fill(c.edge(dome), "f")
     # La cuerda del borde, con sus flotadores
     c.fill(dome & (c.yy == size - 2), "e")
@@ -193,7 +195,7 @@ def greenhouse(snow=False):
 
 def sheets():
     return {
-        "objetos/rescate": {**{name: small(text) for name, text in SMALL.items() if name != "letrero"}, "red": net(16)},
+        "objetos/rescate": {**{name: small(SMALL[name]) for name in ("bolsa", "botellas", "ramas_caidas", "caja")}, "red": net(16)},
         # Aparte, porque es lo único de aquí que está siempre afuera y se nieva
         "objetos/letrero": {"letrero": small(SMALL["letrero"])},
         "objetos/red_32": {"red": net(32)},
