@@ -54,3 +54,12 @@ Son las respuestas a las preguntas que dejaron los reportes. Cuando no calzan co
 
 25. **Más terreno desde el principio.** El parque del nivel 1 cabía en una pantalla y se sentía chico. El terreno por nivel pasa de 192, 336, 504, 1.250 y 1.700 casillas a 504 (28×18), 720 (36×20), 1.040 (40×26), 1.500 (50×30) y 1.700 (50×34). La Reserva y las áreas extra no cambian. El usuario pidió un mapa más grande; los tamaños son una propuesta a balancear.
 26. **Lo construido no se atraviesa.** El jugador choca con las cercas, los edificios, los árboles, los muebles, el agua y las cosas del patio. A un recinto se entra por su puerta, que se abre al acercarse. Se pisan los caminos, los puentes, el arco y la entrada, y lo que está a ras de suelo: flores, hongos, tierra blanda y charco de barro.
+
+## 25 de diciembre
+
+27. **La selva espera.** No se empieza hasta que el usuario juegue 3 días seguidos y dé el visto bueno. Es la condición de la lista «Para abrir la selva» de la tanda del 24.
+28. **Menos visitantes.** El factor de la fórmula de visitantes baja de 2,9 a 2,6 (8 + 2,6 × atractivo^0,65), porque desde el nivel 4 sobraban monedas. Manda sobre el GDD y `economia.csv`.
+29. **El tapir es café.** Queda el dibujo nuevo: patas cortas, cuerpo redondo y trompa corta.
+30. **Las ideas nuevas las elige el usuario.** Claude Code no construye ideas propias: las anota en el reporte para conversarlas.
+31. **Lo que se suma antes de la selva.** El usuario eligió: Bandida en acción, Tito y Ana en el parque, visitantes con voz, las mañas de los animales, los animales al revés, los mejores amigos, el cielo de los rescatados, la postal del día y la niña que vuelve, que se llama Emilia. El detalle está en `docs/tandas/2026-12-25.md`. La lluvia quedó fuera por ahora.
+32. **La clínica se juega por dentro.** Se entra por la puerta y adentro están Ana y los animales enfermos. Es un interior, como excepción: los demás edificios siguen sin interior.

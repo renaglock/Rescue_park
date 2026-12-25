@@ -8,9 +8,9 @@ namespace RescueRanch.Sanctuary
     [Serializable]
     public class EconomySettings
     {
-        [Header("Visitantes al día (CSV: 8 + 2,9 × atractivo^0,65, ±10 %)")]
+        [Header("Visitantes al día (CSV: 8 + 2,9 × atractivo^0,65, ±10 %; el factor es 2,6 por la decisión 28)")]
         public float visitorBase = 8f;
-        public float visitorFactor = 2.9f;
+        public float visitorFactor = 2.6f;
         public float visitorExponent = 0.65f;
         [Tooltip("CSV: azar de ±10 % (0,1)")]
         public float visitorRandomRange = 0.1f;

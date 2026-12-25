@@ -74,7 +74,9 @@ namespace RescueRanch.Tests
             var firstDay = CsvNumbers(Economy("Visitantes", "Día 1 (tutorial)")["valor"])[0];
             foreach (var s in DefaultsAndAsset())
             {
-                CollectionAssert.AreEqual(formula, new[] { s.visitorBase, s.visitorFactor, s.visitorExponent });
+                Assert.AreEqual(formula[0], s.visitorBase, 1e-5f);
+                Assert.AreEqual(VisitorFactor, s.visitorFactor, 1e-5f);
+                Assert.AreEqual(formula[2], s.visitorExponent, 1e-5f);
                 Assert.AreEqual(random, s.visitorRandomRange, 1e-5f);
                 Assert.AreEqual(1 + seasons[0] / 100f, s.summerVisitorMultiplier, 1e-5f);
                 Assert.AreEqual(1 - seasons[1] / 100f, s.winterVisitorMultiplier, 1e-5f);
@@ -129,7 +131,7 @@ namespace RescueRanch.Tests
         public void DailyVisitors_WithoutRandomness_FollowTheFormula()
         {
             _settings.visitorRandomRange = 0f;
-            Assert.AreEqual((int)Math.Round(8 + 2.9 * Math.Pow(100, 0.65), MidpointRounding.AwayFromZero), Visitors(100f));
+            Assert.AreEqual((int)Math.Round(8 + VisitorFactor * Math.Pow(100, 0.65), MidpointRounding.AwayFromZero), Visitors(100f));
             Assert.AreEqual(8, Visitors(0f));
         }
 
@@ -137,13 +139,16 @@ namespace RescueRanch.Tests
         public void DailyVisitors_Seasons_SummerPlusAndWinterMinus15Percent()
         {
             _settings.visitorRandomRange = 0f;
-            var spring = 8 + 2.9 * Math.Pow(200, 0.65);
+            var spring = 8 + VisitorFactor * Math.Pow(200, 0.65);
             Assert.AreEqual((int)Math.Round(spring, MidpointRounding.AwayFromZero), Visitors(200f, Season.Autumn));
             Assert.AreEqual((int)Math.Round(spring * 1.15, MidpointRounding.AwayFromZero), Visitors(200f, Season.Summer));
             Assert.AreEqual((int)Math.Round(spring * 0.85, MidpointRounding.AwayFromZero), Visitors(200f, Season.Winter));
         }
 
-        private static readonly double Expected300 = 8 + 2.9 * Math.Pow(300, 0.65);
+        // El factor de la fórmula: decisiones.md, 28, manda sobre economia.csv.
+        private const double VisitorFactor = 2.6;
+
+        private static readonly double Expected300 = 8 + VisitorFactor * Math.Pow(300, 0.65);
 
         private List<int> VisitorsWithSeeds() => Enumerable.Range(0, 200).Select(seed => Visitors(300f, seed: seed)).ToList();
 
