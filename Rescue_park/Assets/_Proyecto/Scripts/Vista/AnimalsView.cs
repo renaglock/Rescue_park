@@ -94,12 +94,17 @@ namespace RescueRanch.View
             else MakeRoom(to);
         }
 
-        // Al que le pusieron algo encima, o en el lugar adonde va, se corre: el enfermo no pasea y se quedaría ahí.
+        // Al que le pusieron algo encima, o en el camino adonde va, se corre: el enfermo no pasea y se quedaría ahí.
         private void MakeRoom(PlacedItem placed)
         {
-            var area = new Rect(placed.X, placed.Y, placed.Item.Width, placed.Item.Height);
+            if (placed.Item.Kind == ItemKind.Enclosure) return;
             foreach (var pair in _views)
-                if (placed.Item.Kind != ItemKind.Enclosure && area.Contains(pair.Value.view.Spot)) Settle(pair.Key, pair.Value.view);
+            {
+                // Settle vuelve a llenar _items con lo de su recinto.
+                _items.Clear();
+                AddCells(placed);
+                if (RestingSpots.CrossesItem(pair.Value.view.transform.position, pair.Value.view.Spot, _items)) Settle(pair.Key, pair.Value.view);
+            }
         }
 
         // Aparece en un lugar libre de su recinto y desde ahí pasea.
@@ -147,12 +152,16 @@ namespace RescueRanch.View
             _others.Clear();
             foreach (var pair in _views)
                 if (pair.Key != animal && pair.Key.enclosureId == animal.enclosureId) _others.Add((pair.Value.view.Spot, pair.Value.view.Size));
-            _items.Clear();
             var placed = _session.Care.ItemsIn(animal.enclosureId);
-            for (var i = 0; i < placed.Count; i++)
-                for (var x = 0; x < placed[i].Item.Width; x++)
-                    for (var y = 0; y < placed[i].Item.Height; y++) _items.Add(new Vector2Int(placed[i].X + x, placed[i].Y + y));
+            _items.Clear();
+            for (var i = 0; i < placed.Count; i++) AddCells(placed[i]);
             return RestingSpots.Pick(_views[animal].home, view.Size, _others, _items, _random, from);
+        }
+
+        private void AddCells(PlacedItem placed)
+        {
+            for (var x = 0; x < placed.Item.Width; x++)
+                for (var y = 0; y < placed.Item.Height; y++) _items.Add(new Vector2Int(placed.X + x, placed.Y + y));
         }
 
         private AnimalView Create(AnimalState animal, string sheet)

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace RescueRanch.Sanctuary
 {
     /// Por dónde camina el jugador en el parque: lo construido y el agua no se atraviesan, y a un recinto se entra por su puerta.
-    /// Los visitantes tienen sus propias reglas (ParkPaths).
+    /// Los vecinos rodean con Route; los visitantes tienen sus propias reglas (ParkPaths).
     public sealed class ParkWalk
     {
         // Un cuadro largo se camina en pasos más cortos que una casilla: si no, se saltaría una cerca.
@@ -15,10 +15,15 @@ namespace RescueRanch.Sanctuary
         // shortcut: se reconocen por su id, si se agrega otro objeto que se pisa pasa a ser un campo de ItemData.
         private static readonly HashSet<string> Flat = new HashSet<string> { "Flores", "Hongos", "TierraBlanda", "CharcoDeBarro" };
 
+        private static readonly Vector2Int[] Sides = { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down };
+
         private readonly ParkGrid _grid;
         private IReadOnlyList<Rect> _obstacles = Array.Empty<Rect>();
 
         public ParkWalk(ParkGrid grid) => _grid = grid ?? throw new ArgumentNullException(nameof(grid));
+
+        /// Cambia cuando cambia lo construido (ParkGrid.Revision).
+        public int Revision => _grid.Revision;
 
         /// Lo sólido que no está en la grilla: la carpa, la reja vieja y lo demás del patio.
         public void SetObstacles(IReadOnlyList<Rect> obstacles) => _obstacles = obstacles ?? throw new ArgumentNullException(nameof(obstacles));
@@ -55,6 +60,46 @@ namespace RescueRanch.Sanctuary
 
             return from;
         }
+
+        /// Si ahí no se puede estar parado: algo construido o del patio lo ocupa.
+        public bool IsBlocked(Vector2 point) => !Fits(point, false);
+
+        /// Por dónde ir de from a to rodeando lo construido, de casilla en casilla; si no se llega, hasta lo más cerca que se pueda.
+        public List<Vector2> Route(Vector2 from, Vector2 to)
+        {
+            Vector2Int start = Core.Cells.At(_grid.ClampToOpenLand(from)), goal = Core.Cells.At(_grid.ClampToOpenLand(to));
+            var parent = new Dictionary<Vector2Int, Vector2Int> { { start, start } };
+            var queue = new Queue<Vector2Int>();
+            queue.Enqueue(start);
+            var (best, bestDistance) = (start, IsBlocked(Center(start)) ? float.MaxValue : Vector2.Distance(Center(start), to));
+            // Si construyeron sobre él, la casilla donde está no sirve de llegada: sigue buscando.
+            while (queue.Count > 0 && (best != goal || IsBlocked(Center(best))))
+            {
+                var cell = queue.Dequeue();
+                foreach (var side in Sides)
+                {
+                    var next = cell + side;
+                    if (parent.ContainsKey(next) || !CanGo(Center(cell), Center(next))) continue;
+                    parent.Add(next, cell);
+                    queue.Enqueue(next);
+                    var distance = Vector2.Distance(Center(next), to);
+                    if (distance < bestDistance && !IsBlocked(Center(next))) (best, bestDistance) = (next, distance);
+                }
+            }
+
+            var route = new List<Vector2>();
+            for (var cell = best; cell != start; cell = parent[cell]) route.Add(Center(cell));
+            // Al centro de su casilla primero, para no cortar una esquina.
+            if (!IsBlocked(Center(start))) route.Add(Center(start));
+            route.Reverse();
+            if (!IsBlocked(to) && CanGo(route.Count > 0 ? route[route.Count - 1] : from, to)) route.Add(to);
+            return route;
+        }
+
+        /// Si en línea recta se llega sin chocar.
+        public bool CanGo(Vector2 from, Vector2 to) => Vector2.Distance(Slide(from, to, false), to) < 0.01f;
+
+        private static Vector2 Center(Vector2Int cell) => Core.Cells.Center(cell.x, cell.y);
 
         private Vector2 Advance(Vector2 from, Vector2 step, bool frozen)
         {

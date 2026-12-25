@@ -43,8 +43,8 @@ namespace RescueRanch.Tests
                 spots[mover] = (spot, size);
             }
 
-            // Nadie se queda pegado a su lugar: en el recinto más chico, uno de cada cinco turnos es un paseo.
-            foreach (var count in walks) Assert.GreaterOrEqual(count, Turns / animals / 5, $"Paseos: {string.Join(" ", walks)}");
+            // Nadie se queda pegado a su lugar: en el recinto más chico, donde no hay por dónde rodear los muebles, uno de cada seis turnos es un paseo.
+            foreach (var count in walks) Assert.GreaterOrEqual(count, Turns / animals / 6, $"Paseos: {string.Join(" ", walks)}");
 
             float Next() => (float)random.NextDouble();
         }

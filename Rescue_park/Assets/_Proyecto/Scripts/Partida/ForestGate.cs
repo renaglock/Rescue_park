@@ -15,6 +15,7 @@ namespace RescueRanch.Game
         [SerializeField] private ArtLibrary _art;
         [SerializeField] private Transform _sign;
         [SerializeField] private Transform _box;
+        [SerializeField] private YardView _yard;
 
         private SpriteRenderer _passenger;
         private AnimalState _shown;
@@ -90,7 +91,7 @@ namespace RescueRanch.Game
         private void ShowBox()
         {
             var animal = Rescues.Boxed;
-            _box.gameObject.SetActive(animal != null);
+            _yard.ShowBox(animal != null);
             if (animal == _shown) return;
             _shown = animal;
             if (animal != null) _passenger.sprite = _art.Sequence(AnimalSheets.For(animal.speciesId, false), "frente_quieto")[0];

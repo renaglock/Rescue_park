@@ -4,12 +4,15 @@ using UnityEngine;
 
 namespace RescueRanch.View
 {
-    /// Dónde se para cada animal de un recinto: lejos de donde están o van los demás y nunca encima de un objeto. Prueba lugares
-    /// al azar y se queda con el primero libre; si el recinto está muy lleno, con el mejor, que puede ser donde ya está.
+    /// Dónde se para cada animal de un recinto: lejos de donde están o van los demás, nunca encima de un objeto y sin pisar
+    /// ninguno en el camino. Prueba lugares al azar y se queda con el primero libre; si el recinto está muy lleno, con el mejor, que
+    /// puede ser donde ya está.
     public static class RestingSpots
     {
         private const int Tries = 40;
         private const int WaySteps = 6;
+        // Cada cuánto se mira si el camino pisa un objeto, en casillas.
+        private const float WayCheck = 0.1f;
         // A lo alto se pueden acercar más que a lo ancho: el de atrás se sigue viendo sobre el de adelante.
         private const float DepthShare = 0.8f;
         private const float MinDepth = 0.7f;
@@ -47,19 +50,22 @@ namespace RescueRanch.View
 
         // Lo peor es pisar un objeto; después, taparse entre ellos, y al final, cruzarse con otro en el camino.
         private static float Score(Vector2 from, Vector2 spot, Vector2 size, IReadOnlyList<(Vector2 spot, Vector2 size)> others, IReadOnlyList<Vector2Int> items) =>
-            OnItem(spot, items) ? -Free : Apart * FromOthers(spot, size, others) + FromItems(spot, size, items) + OnTheWay(from, spot, size, others, items);
+            CrossesItem(from, spot, items) ? -Free : Apart * FromOthers(spot, size, others) + FromItems(spot, size, items) + OnTheWay(from, spot, size, others);
 
-        private static float OnTheWay(Vector2 from, Vector2 spot, Vector2 size, IReadOnlyList<(Vector2 spot, Vector2 size)> others, IReadOnlyList<Vector2Int> items)
+        private static float OnTheWay(Vector2 from, Vector2 spot, Vector2 size, IReadOnlyList<(Vector2 spot, Vector2 size)> others)
         {
             var nearest = 1f;
-            for (var i = 1; i < WaySteps; i++)
-            {
-                var step = Vector2.Lerp(from, spot, (float)i / WaySteps);
-                if (OnItem(step, items)) return 0f;
-                nearest = Mathf.Min(nearest, FromOthers(step, size, others));
-            }
-
+            for (var i = 1; i < WaySteps; i++) nearest = Mathf.Min(nearest, FromOthers(Vector2.Lerp(from, spot, (float)i / WaySteps), size, others));
             return nearest;
+        }
+
+        /// Si en línea recta de from a to se pisa la casilla de un objeto.
+        public static bool CrossesItem(Vector2 from, Vector2 to, IReadOnlyList<Vector2Int> items)
+        {
+            var steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(from, to) / WayCheck));
+            for (var i = 0; i <= steps; i++)
+                if (OnItem(Vector2.Lerp(from, to, (float)i / steps), items)) return true;
+            return false;
         }
 
         /// Cuán separados están dos animales: desde 1 no se tapan.

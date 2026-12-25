@@ -37,6 +37,9 @@ namespace RescueRanch.Sanctuary
         /// Alto del terreno abierto.
         public int OpenHeight { get; private set; }
 
+        /// Sube cada vez que se coloca o se quita algo: quien guarda una ruta sabe que tiene que volver a mirar.
+        public int Revision { get; private set; }
+
         /// Las áreas extra compradas en la Reserva, abiertas además del rectángulo del nivel.
         public IReadOnlyList<RectInt> ExtraAreas => _extraAreas;
 
@@ -156,6 +159,7 @@ namespace RescueRanch.Sanctuary
 
             var placed = new PlacedItem(id, item, x, y, paidCost);
             _placements.Add(id, placed);
+            Revision++;
             _countById[item.Id] = CountOf(item.Id) + 1;
             SetCells(placed, true);
             return placed;
@@ -258,6 +262,7 @@ namespace RescueRanch.Sanctuary
         {
             var placed = _placements[id];
             _placements.Remove(id);
+            Revision++;
             _countById[placed.Item.Id] = CountOf(placed.Item.Id) - 1;
             SetCells(placed, false);
             return placed;

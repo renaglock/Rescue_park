@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using RescueRanch.Animals;
+using RescueRanch.Sanctuary;
 using RescueRanch.Story;
 using RescueRanch.UI;
 using RescueRanch.View;
@@ -35,7 +36,7 @@ namespace RescueRanch.Game
         [SerializeField] private Moment[] _moments = Array.Empty<Moment>();
 
         private float _wait;
-        private bool _placed;
+        private RouteWalker _walker;
         // Lo que dice el HUD, para no volver a armar el texto en cada cuadro.
         private (FirstDayStep step, AnimalNeed need, string name) _goal;
 
@@ -80,15 +81,17 @@ namespace RescueRanch.Game
         private void Walk(FirstDayStep step)
         {
             var spot = SpotOf(step);
-            if (!_placed)
+            if (_walker == null)
             {
-                _placed = true;
-                _rosa.transform.position = spot;
+                _walker = new RouteWalker(_scene.Walk);
+                _walker.Appear(BesideSign(), spot);
+                _rosa.transform.position = _walker.Position;
                 _rosa.Teleport();
                 return;
             }
 
-            _rosa.transform.position = Vector2.MoveTowards(_rosa.transform.position, spot, _feel.rosaSpeed * Time.deltaTime);
+            _walker.Step(spot, _feel.rosaSpeed * Time.deltaTime);
+            _rosa.transform.position = _walker.Position;
         }
 
         // Al lado de lo que toca hacer, sin taparlo.

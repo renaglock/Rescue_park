@@ -15,6 +15,8 @@ namespace RescueRanch.View
         [SerializeField] private ArtLibrary _art;
         [Tooltip("Dónde está la cama")]
         [SerializeField] private Transform _home;
+        [Tooltip("La caja de transporte: solo está cuando espera un animal")]
+        [SerializeField] private Transform _box;
         [SerializeField] private SeasonalProp[] _props = System.Array.Empty<SeasonalProp>();
 
         // Hasta dónde llega hacia atrás lo que se para en el patio, en casillas: por detrás se camina.
@@ -26,7 +28,7 @@ namespace RescueRanch.View
         private SpriteRenderer _tent, _cabin;
         private bool _subscribed;
 
-        /// Lo que ocupa en el suelo cada cosa del patio, para que no se atraviese. Cambia cuando la carpa pasa a cabaña.
+        /// Lo que ocupa en el suelo cada cosa del patio, para que no se atraviese. Cambia cuando la carpa pasa a cabaña y cuando llega la caja.
         public event System.Action<Rect[]> BasesChanged;
 
         /// Conecta la vista con la partida.
@@ -80,7 +82,22 @@ namespace RescueRanch.View
             _cabin.gameObject.SetActive(cabin);
             _tent.sprite = _art.Get(_art.ForSeason("objetos/carpa", season), "carpa");
             _cabin.sprite = _art.Get(_art.ForSeason("objetos/cabana", season), "cabana");
-            BasesChanged?.Invoke(_props.Select(p => BaseOf(p.Renderer)).Append(BaseOf(cabin ? _cabin : _tent)).ToArray());
+            TellBases();
+        }
+
+        /// Pone o saca la caja de transporte.
+        public void ShowBox(bool visible)
+        {
+            if (_box.gameObject.activeSelf == visible) return;
+            _box.gameObject.SetActive(visible);
+            TellBases();
+        }
+
+        private void TellBases()
+        {
+            var solid = _props.Select(p => p.Renderer).Append(_cabin.gameObject.activeSelf ? _cabin : _tent);
+            if (_box.gameObject.activeSelf) solid = solid.Append(_box.Find("Sprite").GetComponent<SpriteRenderer>());
+            BasesChanged?.Invoke(solid.Select(BaseOf).ToArray());
         }
 
         private static Rect BaseOf(SpriteRenderer thing)

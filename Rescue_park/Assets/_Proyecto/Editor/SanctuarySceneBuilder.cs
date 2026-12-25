@@ -25,7 +25,7 @@ namespace RescueRanch.EditorTools
             var feel = SceneParts.Feel();
             var sounds = SceneParts.Sounds();
             var player = SceneParts.Player(art, feel, sounds);
-            player.position = new Vector3(2.4f, -0.9f);
+            player.position = new Vector3(2f, -0.9f);
             var camera = SceneParts.FollowCamera(player, feel);
 
             var park = new GameObject("Parque");
@@ -150,8 +150,11 @@ namespace RescueRanch.EditorTools
             var props = yard.FindProperty("_props");
             props.arraySize++;
             props.GetArrayElementAtIndex(props.arraySize - 1).objectReferenceValue = sign;
+            var box = SceneParts.Prop("Caja de transporte", art, art.Get("objetos/rescate", "caja"), new Vector3(2.9f, -1.1f));
+            yard.FindProperty("_box").objectReferenceValue = box;
             yard.ApplyModifiedPropertiesWithoutUndo();
-            SceneParts.Set(gate, "_box", SceneParts.Prop("Caja de transporte", art, art.Get("objetos/rescate", "caja"), new Vector3(2.9f, -1.1f)));
+            SceneParts.Set(gate, "_box", box);
+            SceneParts.Set(gate, "_yard", yard.targetObject);
             SceneParts.Set(controller, "_gate", gate);
             return gate;
         }

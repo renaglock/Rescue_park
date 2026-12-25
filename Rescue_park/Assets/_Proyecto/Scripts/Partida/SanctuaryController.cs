@@ -51,6 +51,8 @@ namespace RescueRanch.Game
         public SanctuarySession Session { get; private set; }
         /// La salida al bosque y la caja de transporte.
         public ForestGate Gate => _gate;
+        /// Por dónde se camina: lo construido y lo del patio no se atraviesan.
+        public ParkWalk Walk => _walk;
         public InputActionAsset Controls => _controls;
         /// Los objetos del catálogo como datos: categoría, nivel y si se pintan por casilla.
         public ItemCatalog Catalog => _content.Catalog;
