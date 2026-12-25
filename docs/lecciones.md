@@ -140,3 +140,4 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - **Los datos que salen de una tabla los pone al día el armador que la lee** (25 dic): las caras de los diálogos solo se escribían en 3 de los 15 assets. Ahora `Armar Localization` las actualiza todas.
 - **Una piel oscura se dibuja con su propia luz** (25 dic): recolorear una cara clara deja mal los brillos, las mejillas y los labios. Cada tono lleva los suyos.
 - **Al hablar, lo que baja es la mandíbula** (25 dic): si se mueve el labio de arriba, la boca parece saltar.
+- **Cada parte de un retrato nace de un lugar creíble y no pesa más que la cara** (25 dic): la trenza de Rosa salía de la mejilla y era tan ancha como el cuello. El director de arte la había aprobado: ahora también se le pregunta de dónde sale cada parte.

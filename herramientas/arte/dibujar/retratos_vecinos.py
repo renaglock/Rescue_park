@@ -269,11 +269,11 @@ def rosa(look):
     c = Canvas(W, H)
     hair, grey = "yefgh", "q"
     # pelo que cae por detrás del cuello
-    back = blob((20, 24), (18.4, 32), (18.8, 39), (21.6, 44), (27, 47), (40, 50), (49, 50), (54, 47), (55, 40), (54, 30), (52, 24), (36, 18))
+    back = blob((20, 24), (18.4, 32), (18.8, 39), (21.6, 44), (27, 47), (40, 50), (47, 50), (51.4, 46), (53.6, 39), (54, 30), (52, 24), (36, 18))
     shade(c, back, hair, lit(33, 34, 21, 24) - 0.35, (-0.5, 0.0, 0.5, 0.9), "y")
     jaw = blob((21.5, 24), (21, 33), (21.8, 40), (24.2, 46.5), (29, 52.2), (33.4, 55), (36, 55.5), (38.6, 55), (43, 52.2), (47.8, 46.5), (50.2, 40), (51, 33), (50.5, 24), (36, 17))
     locks = [blob((19, 22), (31, 22), (29, 27), (25, 31.4), (22.4, 37), (21.4, 42.6), (19.4, 38), (18.6, 30)),
-             blob((53.5, 22), (34, 22), (40, 26), (46, 30), (49.6, 36), (50.4, 42), (53, 47), (55, 42), (54.6, 31))]
+             blob((53.5, 22), (34, 22), (40, 26), (46, 30), (49.6, 36), (50, 41), (50.6, 45.4), (53.4, 40), (54.6, 31))]
     fringe = locks[0] | locks[1]
     cuff = blob((16.4, 18.6), (24, 16.6), (36, 16), (48, 16.6), (55.6, 18.6), (56, 23.4), (48, 25), (36, 25.4), (24, 25), (16, 23.4))
     bust(c, jaw, (shift(cuff, 1, 3) | shift(fringe, 2, 2)) & (YY < 44), (31, 38, 23, 40), 5.8)
@@ -286,7 +286,7 @@ def rosa(look):
         shade(c, vest, "45677", lit(28 if side < 0 else 46, 72, 14, 20) - (0.12 if side > 0 else 0), (-0.3, 0.5, 0.9, 1.5), "4")
         c.fill(stroke([(x(8.4), 63), (x(6.4), 68), (x(3.6), 77)], 1) & vest, "6" if side < 0 else "5")
     stamp(c, 20, 72, "444444444 477777664 466666554 444444444 466655554 466555554 466555554 444444444")
-    stamp(c, 45, 71, ".DDD. DCACD DCCDD .DCD. ..D..")
+    stamp(c, 44, 71, ".DDD. DCACD DCCDD .DCD. ..D..")
     # cordel y llave
     holding = look.startswith("llave")
     top = 67 if holding else 70                               # al tomarla en la mano, la sube
@@ -323,16 +323,27 @@ def rosa(look):
         tones = {"A": "c", "d": "c", "c": "b", "b": "9"}
         for y in np.nonzero(rib.any(axis=1))[0]:
             c.put(x, y, tones.get(c.px[y, x], c.px[y, x]))
-    # trenza: gajos que se cruzan, cada uno con su luz
-    for i in range(9):
-        y, left = 45.6 + i * 2.95, i % 2 == 0
-        size = 4.3 - i * 0.14
-        x = 54 + 0.8 * np.sin(i * 0.7) + (-1.5 if left else 1.5)
-        lobe = oval(x, y, size, 2.8, 0.7 if left else -0.7)
-        shade(c, lobe, "efgh", lit(x + 0.4, y + 0.4, size + 0.6, 3.4, 0.7 if left else -0.7), (-0.1, 0.36, 0.86), "e")
-        if i in (1, 2, 5):
-            c.fill(thin([(x - 1.6, y + (-1 if left else 1)), (x + 1.4, y + (1 if left else -1))]) & lobe & ~c.edge(lobe), grey)
-    stamp(c, 51, 71, ".xxxxx. xwvwwtx xtwwttx .xxxxx. .ehgge. .ehgfge ..egfe. ...ee..")
+    # trenza: nace en la nuca, se apoya en el hombro y se afina hasta la punta
+    path = curve([(44.6, 47), (47.4, 52), (50, 57.4), (51.6, 63), (51.8, 69), (51, 74)], closed=False)
+    lobes = []
+    for i in range(13):
+        x, y = (v / FINE - 0.5 for v in path[round(i * (len(path) - 1) / 12)])
+        side, size = (-1 if i % 2 == 0 else 1) * (0.85 - i * 0.03), 2.05 - i * 0.05
+        lobes.append((x + side, y, size, 0.75 if side < 0 else -0.75))
+    free = ~jaw & (XX > 41)
+    braid = np.zeros((H, W), bool)
+    for x, y, size, turn in lobes:
+        braid |= oval(x, y, size, 1.55, turn) & free
+    ring = (shift(braid, 1, 0) | shift(braid, -1, 0) | shift(braid, 0, 1) | shift(braid, 0, -1)) & ~braid & free
+    whole = braid | ring
+    c.fill((shift(whole, 1, 1) | shift(whole, 2, 1)) & np.isin(c.px, list("567")) & ~whole, "4")
+    c.fill(ring, "e")
+    for i, (x, y, size, turn) in reversed(list(enumerate(lobes))):   # cada gajo tapa la punta del que sigue
+        lobe = oval(x, y, size, 1.55, turn) & free
+        c.fill(lobe, "f"), c.fill(lobe & ~shift(lobe, 0, -1), "e")
+        if i < 8:
+            c.fill(lobe & ~shift(lobe, 1, 1) & ~shift(lobe, 0, 1) & shift(lobe, 0, -1), "g")
+    stamp(c, 49, 74, ".xwtx. .xwtx. ..efe. ..efe. ...e..")
     # cara
     nose(c, 38)
     cheeks(c, 44, "v")
