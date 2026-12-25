@@ -12,10 +12,17 @@ using UnityEngine;
 
 namespace RescueRanch.Saving
 {
-    // Guardar y cargar la partida: un solo JSON con versión en Application.persistentDataPath.
+    // Guardar y cargar la partida: un solo JSON con versión en la carpeta de FolderOn.
     public static class SaveGame
     {
-        public static string DefaultPath => Path.Combine(Application.persistentDataPath, "partida.json");
+        // En la Web, la carpeta de Unity cambia con la URL de la página, y en itch.io cada versión del juego tiene otra URL.
+        private const string WebFolder = "/idbfs/RescueRanch";
+
+        public static string DefaultPath => Path.Combine(FolderOn(Application.platform, Application.persistentDataPath), "partida.json");
+
+        /// La carpeta de lo que se guarda en esa plataforma.
+        public static string FolderOn(RuntimePlatform platform, string persistentDataPath) =>
+            platform == RuntimePlatform.WebGLPlayer ? WebFolder : persistentDataPath;
 
         // Los animales van por referencia: escribe el JSON enseguida.
         public static SaveData Capture(Wallet wallet, GameClock clock, ParkGrid grid, CleaningSystem cleaning, IEnumerable<AnimalState> animals,

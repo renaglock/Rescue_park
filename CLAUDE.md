@@ -59,7 +59,7 @@ Resumen de "Arquitectura y estructura del proyecto" en el GDD:
 - Los sistemas no se llaman entre sí: publican eventos de C# y los demás se suscriben.
 - La escena Boot carga los sistemas una vez (`DontDestroyOnLoad`) y abre el menú. Santuario, Bosque y Selva se cargan y descargan al viajar.
 - Un animal = los datos de su especie (un ScriptableObject compartido) + su estado propio: nombre, sexo, edad, peso, personalidad, decoración favorita, padres, necesidades, recinto y preñez. Solo el estado propio se guarda.
-- El guardado es un solo JSON con número de versión en `Application.persistentDataPath`.
+- El guardado es un solo JSON con número de versión en `Application.persistentDataPath`; en la Web, en una carpeta fija (`SaveGame.FolderOn`), porque la de Unity cambia con la URL.
 - Las reglas van en clases de C# puras, sin MonoBehaviour, para poder probarlas. Los MonoBehaviour solo conectan esa lógica con la escena.
 - Ningún texto que vea el jugador va escrito en el código (RNF-09): va en tablas de Localization. Los textos de depuración sí pueden ir en el código.
 

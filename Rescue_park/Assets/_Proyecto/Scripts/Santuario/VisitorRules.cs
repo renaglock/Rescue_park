@@ -6,7 +6,7 @@ namespace RescueRanch.Sanctuary
     /// Cuántos visitantes llegan al día y cuánto pagan de entrada (economia.csv).
     public static class VisitorRules
     {
-        /// CSV: 8 + 2,9 × atractivo^0,65, ±10 % al azar, verano +15 % e invierno −15 %, con el aforo del nivel como tope.
+        /// CSV: 8 + 2,9 × atractivo^0,65 (el factor es 2,6 por la decisión 28), ±10 % al azar, verano +15 % e invierno −15 %, con el aforo del nivel como tope.
         /// El día 1 (tutorial) llegan 3.
         public static int DailyVisitors(int day, float attractiveness, Season season, ParkLevel level, Random random, EconomySettings s)
         {

@@ -131,6 +131,15 @@ namespace RescueRanch.Tests
         }
 
         [Test]
+        public void OnTheWeb_TheFolderDoesNotChangeWithTheUrl()
+        {
+            // Unity guarda en IndexedDB solo lo que está dentro de /idbfs/.
+            var folder = SaveGame.FolderOn(RuntimePlatform.WebGLPlayer, "/idbfs/0a1b2c");
+            StringAssert.StartsWith("/idbfs/", folder);
+            Assert.AreEqual(folder, SaveGame.FolderOn(RuntimePlatform.WebGLPlayer, "/idbfs/9f8e7d"));
+        }
+
+        [Test]
         public void SavesFromANewerVersionOrBrokenFilesAreRejected()
         {
             var data = Capture();

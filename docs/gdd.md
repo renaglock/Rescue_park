@@ -540,7 +540,7 @@ Unity 6.3 LTS con URP 2D y C#. Es la LTS vigente, con soporte hasta diciembre de
 | UI | uGUI + TextMeshPro con fuente pixel | HUD, inventario, catálogo, menús |
 | Fuentes | Fuente pixel con licencia libre que incluya chino (por ejemplo Fusion Pixel Font) como fallback de TextMeshPro | Que el chino se vea pixel art igual que el español |
 | Datos | ScriptableObjects | Especies, objetos, niveles, misiones como assets editables |
-| Guardado | JSON en `Application.persistentDataPath` | Partida y diseño del parque en las 3 plataformas |
+| Guardado | JSON en `Application.persistentDataPath`; en la Web, en una carpeta fija que no depende de la URL | Partida y diseño del parque en las 3 plataformas |
 | Textos | Localization package | Español al lanzar; inglés y chino sin tocar código |
 | Compras (post-MVP) | Unity IAP con Google Play Billing; códigos vendidos en itch.io para PC y Web | Moneda premium para cosméticos |
 | Animación de UI | DOTween o PrimeTween (gratis) | Rebotes y transiciones |
