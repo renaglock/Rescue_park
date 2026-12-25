@@ -12,8 +12,6 @@ namespace RescueRanch.Exploration
         public const char Grass = '.', Path = '=', Water = '~', Tree = '#', Araucaria = 'A', Entrance = 'I', Debris = 'T', Ruins = 'g', RuinsCorner = 'G',
             Daily = 'x', Berry = 'b', Herb = 'h', Branch = 'l', Stone = 'p', Fern = 'f', Mushrooms = 'o', Bamboo = 'B';
 
-        // Medio ancho de los pies: el personaje no se mete de lado en un árbol.
-        private const float FootHalfWidth = 0.25f;
         private const string Blocked = "#AgGB";
         private const string InUse = "bhlpxT123456789";
 
@@ -101,7 +99,7 @@ namespace RescueRanch.Exploration
         }
 
         private bool Fits(Vector2 p, bool passageOpen) =>
-            IsWalkable(Mathf.FloorToInt(p.x - FootHalfWidth), Mathf.FloorToInt(p.y), passageOpen)
-            && IsWalkable(Mathf.FloorToInt(p.x + FootHalfWidth), Mathf.FloorToInt(p.y), passageOpen);
+            IsWalkable(Mathf.FloorToInt(p.x - Core.Cells.FootHalfWidth), Mathf.FloorToInt(p.y), passageOpen)
+            && IsWalkable(Mathf.FloorToInt(p.x + Core.Cells.FootHalfWidth), Mathf.FloorToInt(p.y), passageOpen);
     }
 }

@@ -49,3 +49,8 @@ Son las respuestas a las preguntas que dejaron los reportes. Cuando no calzan co
 ## 23 de diciembre
 
 24. **Solo en horizontal.** En el teléfono el juego no gira a vertical: se puede dar vuelta hacia los dos lados, siempre acostado. Aprobado el cambio en `ProjectSettings`.
+
+## 24 de diciembre
+
+25. **Más terreno desde el principio.** El parque del nivel 1 cabía en una pantalla y se sentía chico. El terreno por nivel pasa de 192, 336, 504, 1.250 y 1.700 casillas a 504 (28×18), 720 (36×20), 1.040 (40×26), 1.500 (50×30) y 1.700 (50×34). La Reserva y las áreas extra no cambian. El usuario pidió un mapa más grande; los tamaños son una propuesta a balancear.
+26. **Lo construido no se atraviesa.** El jugador choca con las cercas, los edificios, los árboles, los muebles, el agua y las cosas del patio. A un recinto se entra por su puerta, que se abre al acercarse. Se pisan los caminos, los puentes, el arco y la entrada, y lo que está a ras de suelo: flores, hongos, tierra blanda y charco de barro.

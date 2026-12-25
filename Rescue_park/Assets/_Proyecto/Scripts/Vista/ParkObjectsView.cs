@@ -22,10 +22,13 @@ namespace RescueRanch.View
         private readonly Dictionary<int, GameObject> _placements = new Dictionary<int, GameObject>();
         // Las heces de cada recinto, por id de recinto.
         private readonly Dictionary<int, List<SpriteRenderer>> _poops = new Dictionary<int, List<SpriteRenderer>>();
+        // La puerta que se dibujó en cada recinto, para redibujar solo los que la cambian.
+        private readonly Dictionary<int, EnclosureFence.GateSpot> _gates = new Dictionary<int, EnclosureFence.GateSpot>();
         private readonly List<SpriteRenderer> _litter = new List<SpriteRenderer>();
         // Lo que se vuelve a dibujar con cada cambio; se reusa para no pedir memoria.
         private readonly HashSet<PlacedItem> _neighbors = new HashSet<PlacedItem>();
         private SanctuarySession _session;
+        private Transform _walker;
         private bool _subscribed;
         private Transform _root;
         private Transform _forest;
@@ -34,10 +37,11 @@ namespace RescueRanch.View
         /// Cuántos objetos colocados se dibujan (caminos y agua incluidos, aunque los pinte el suelo).
         public int PlacementViewCount => _placements.Count;
 
-        /// Conecta la vista con la partida y dibuja todo.
-        public void Bind(SanctuarySession session)
+        /// Conecta la vista con la partida y dibuja todo. walker: a quién le abren las puertas.
+        public void Bind(SanctuarySession session, Transform walker)
         {
             Unsubscribe();
+            _walker = walker;
             _session = session;
             if (_root == null)
             {
@@ -90,6 +94,7 @@ namespace RescueRanch.View
             _season = _session.Clock.Season;
             foreach (var view in _placements.Values) Destroy(view);
             _placements.Clear();
+            _gates.Clear();
             foreach (var placed in _session.Grid.Placements) Show(placed);
             // Las heces de una partida cargada ya estaban antes de conectar la vista.
             foreach (var poops in _session.Cleaning.AllPoops) OnPoopsChanged(poops.Key, poops.Value);
@@ -97,7 +102,11 @@ namespace RescueRanch.View
             DrawForest();
         }
 
-        private void OnLevelChanged(int level) => DrawForest();
+        private void OnLevelChanged(int level)
+        {
+            DrawForest();
+            RedrawMovedGates();
+        }
 
         private void OnDayChanged(int day)
         {
@@ -114,28 +123,43 @@ namespace RescueRanch.View
             _placements[placed.Id] = root;
             // Los caminos y el agua los pinta ParkGroundView.
             if (item.Kind != ItemKind.Path && item.Kind != ItemKind.Water) ItemDrawing.Draw(root.transform, _art, _session.Grid, placed, _season);
+            if (item.Kind != ItemKind.Enclosure) return;
+            root.GetComponentInChildren<GateDoor>().Watch(_walker);
+            _gates[placed.Id] = EnclosureFence.Gate(_session.Grid, placed);
             // El recinto se dibuja con sus heces, que Hide apagó.
-            if (item.Kind == ItemKind.Enclosure) OnPoopsChanged(placed.Id, _session.Cleaning.PoopsIn(placed.Id));
+            OnPoopsChanged(placed.Id, _session.Cleaning.PoopsIn(placed.Id));
         }
 
-        // Lo que cambia de dibujo con lo que tiene al lado: las piezas que se unen (setos y cercas), y la puerta de un recinto,
-        // que mira al camino.
+        // Lo que cambia de dibujo con lo que tiene al lado: las puertas de los recintos y las piezas que se unen (setos y cercas).
         private void RedrawNeighbors(PlacedItem changed)
         {
-            var joins = _art.Connects(changed.Item.Id);
-            var isPath = changed.Item.Kind == ItemKind.Path || changed.Item.CountsAsPath;
-            if (!joins && !isPath) return;
+            RedrawMovedGates();
+            if (!_art.Connects(changed.Item.Id)) return;
             _neighbors.Clear();
             for (var x = changed.X - 1; x <= changed.X + changed.Item.Width; x++)
                 for (var y = changed.Y - 1; y <= changed.Y + changed.Item.Height; y++)
                 {
                     if (!_session.Grid.IsInside(x, y)) continue;
-                    var cell = _session.Grid.GetCell(x, y);
-                    var neighbor = _session.Grid.GetPlacement(isPath ? cell.EnclosureId : cell.PlacementId);
-                    if (neighbor != null && neighbor.Id != changed.Id && (isPath || neighbor.Item.Id == changed.Item.Id)) _neighbors.Add(neighbor);
+                    var neighbor = _session.Grid.GetPlacement(_session.Grid.GetCell(x, y).PlacementId);
+                    if (neighbor != null && neighbor.Id != changed.Id && neighbor.Item.Id == changed.Item.Id) _neighbors.Add(neighbor);
                 }
 
             foreach (var neighbor in _neighbors) Show(neighbor);
+        }
+
+        // La puerta mira al camino y no queda detrás de un objeto ni del terreno cerrado: cambia con lo que se coloca y al subir de nivel.
+        private void RedrawMovedGates()
+        {
+            _neighbors.Clear();
+            foreach (var drawn in _gates)
+            {
+                var enclosure = _session.Grid.GetPlacement(drawn.Key);
+                if (enclosure == null) continue;
+                var gate = EnclosureFence.Gate(_session.Grid, enclosure);
+                if (gate.From != drawn.Value.From || gate.To != drawn.Value.To) _neighbors.Add(enclosure);
+            }
+
+            foreach (var enclosure in _neighbors) Show(enclosure);
         }
 
         // Lo recién puesto rebota y suena un pop.
@@ -167,6 +191,7 @@ namespace RescueRanch.View
             if (!_placements.TryGetValue(placed.Id, out var view)) return;
             Destroy(view);
             _placements.Remove(placed.Id);
+            _gates.Remove(placed.Id);
         }
 
         // Árboles sobre el terreno que todavía no se abre: el parque crece hacia el bosque.

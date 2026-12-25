@@ -1,3 +1,4 @@
+using System.Linq;
 using RescueRanch.Core;
 using RescueRanch.Game;
 using UnityEngine;
@@ -16,9 +17,17 @@ namespace RescueRanch.View
         [SerializeField] private Transform _home;
         [SerializeField] private SeasonalProp[] _props = System.Array.Empty<SeasonalProp>();
 
+        // Hasta dónde llega hacia atrás lo que se para en el patio, en casillas: por detrás se camina.
+        private const float BaseDepth = 0.6f;
+        // Lo que el dibujo deja vacío a cada lado.
+        private const float SidePadding = 0.1f;
+
         private SanctuarySession _session;
         private SpriteRenderer _tent, _cabin;
         private bool _subscribed;
+
+        /// Lo que ocupa en el suelo cada cosa del patio, para que no se atraviese. Cambia cuando la carpa pasa a cabaña.
+        public event System.Action<Rect[]> BasesChanged;
 
         /// Conecta la vista con la partida.
         public void Bind(SanctuarySession session)
@@ -71,6 +80,13 @@ namespace RescueRanch.View
             _cabin.gameObject.SetActive(cabin);
             _tent.sprite = _art.Get(_art.ForSeason("objetos/carpa", season), "carpa");
             _cabin.sprite = _art.Get(_art.ForSeason("objetos/cabana", season), "cabana");
+            BasesChanged?.Invoke(_props.Select(p => BaseOf(p.Renderer)).Append(BaseOf(cabin ? _cabin : _tent)).ToArray());
+        }
+
+        private static Rect BaseOf(SpriteRenderer thing)
+        {
+            var (foot, width) = (thing.transform.position, thing.sprite.rect.width / thing.sprite.pixelsPerUnit - 2f * SidePadding);
+            return new Rect(foot.x - width / 2f, foot.y, width, BaseDepth);
         }
 
         private SpriteRenderer AddHome(string name, Sprite shadow)

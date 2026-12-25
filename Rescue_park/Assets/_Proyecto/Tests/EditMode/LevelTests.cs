@@ -46,7 +46,8 @@ namespace RescueRanch.Tests
         public void Defaults_NumbersPerLevel_MatchEconomiaCsv()
         {
             CollectionAssert.AreEqual(Numbers(Economy("Premios", "Al subir de nivel")["valor"]), Enumerable.Range(2, 4).Select(l => _table.Get(l).Prize));
-            CollectionAssert.AreEqual(Numbers(Economy("Terreno", "Casillas por nivel")["valor"]), Enumerable.Range(1, 5).Select(l => _table.Get(l).TerrainCells));
+            // decisiones.md, 25: más grande que en economia.csv.
+            CollectionAssert.AreEqual(new[] { 504, 720, 1040, 1500, 1700 }, Enumerable.Range(1, 5).Select(l => _table.Get(l).TerrainCells));
             CollectionAssert.AreEqual(Numbers(Economy("Visitantes", "Aforo por nivel (visitantes al día)")["valor"]), Enumerable.Range(1, 5).Select(l => _table.Get(l).DailyCapacity));
             CollectionAssert.AreEqual(Numbers(Economy("Ingresos", "Entrada por visitante")["valor"]), Enumerable.Range(1, 5).Select(l => _table.Get(l).TicketPrice));
         }
@@ -114,7 +115,7 @@ namespace RescueRanch.Tests
             progress.LevelChanged += _ => LevelTerrain.Apply(grid, progress.Current);
             progress.AddSatisfiedVisitors(40);
             progress.Sleep(Many(3, "Conejo"), ZoneOf, _wallet);
-            Assert.AreEqual((24, 14), (grid.OpenWidth, grid.OpenHeight));
+            Assert.AreEqual((36, 20), (grid.OpenWidth, grid.OpenHeight));
         }
 
         [Test]
@@ -215,12 +216,12 @@ namespace RescueRanch.Tests
         {
             var grid = new ParkGrid(50, 34);
             grid.SetOpenArea(_table.Get(1).Terrain.x, _table.Get(1).Terrain.y);
-            Assert.AreEqual(EditError.None, grid.Validate(ParkGridTests.Tree, 15, 11, int.MaxValue));
-            Assert.AreEqual(EditError.OutsideTerrain, grid.Validate(ParkGridTests.Tree, 16, 0, int.MaxValue));
-            Assert.AreEqual(EditError.OutsideTerrain, grid.Validate(ParkGridTests.Bench, 15, 0, int.MaxValue), "A medias afuera tampoco");
+            Assert.AreEqual(EditError.None, grid.Validate(ParkGridTests.Tree, 27, 17, int.MaxValue));
+            Assert.AreEqual(EditError.OutsideTerrain, grid.Validate(ParkGridTests.Tree, 28, 0, int.MaxValue));
+            Assert.AreEqual(EditError.OutsideTerrain, grid.Validate(ParkGridTests.Bench, 27, 0, int.MaxValue), "A medias afuera tampoco");
             Assert.AreEqual(EditError.OutOfBounds, grid.Validate(ParkGridTests.Tree, 50, 0, int.MaxValue));
             grid.SetOpenArea(_table.Get(2).Terrain.x, _table.Get(2).Terrain.y);
-            Assert.AreEqual(EditError.None, grid.Validate(ParkGridTests.Tree, 16, 0, int.MaxValue));
+            Assert.AreEqual(EditError.None, grid.Validate(ParkGridTests.Tree, 28, 0, int.MaxValue));
         }
 
         [Test]
@@ -233,8 +234,8 @@ namespace RescueRanch.Tests
             var settings = new AnimalSettings();
             var data = SaveGame.Capture(_wallet, new GameClock(), grid, new CleaningSystem(settings), new List<AnimalState>(), progress, new RescueRanch.Inventory.Backpack(), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Forest), new RescueRanch.Inventory.ForageZone(RescueRanch.Animals.Zone.Jungle), TestData.Missions, TestData.Neighbors, TestData.Employees, TestData.Gifts);
             var loaded = SaveGame.Restore(SaveGame.FromJson(SaveGame.ToJson(data)), _ => null, settings, _table);
-            Assert.AreEqual(24, loaded.Grid.OpenWidth);
-            Assert.AreEqual(14, loaded.Grid.OpenHeight);
+            Assert.AreEqual(36, loaded.Grid.OpenWidth);
+            Assert.AreEqual(20, loaded.Grid.OpenHeight);
             Assert.AreEqual(2, loaded.Progress.Level);
             Assert.AreEqual(77, loaded.Progress.SatisfiedVisitors);
             Assert.AreEqual(2, loaded.Progress.DaysWithoutSick);
@@ -245,7 +246,7 @@ namespace RescueRanch.Tests
         public void Restore_ItemOutsideSavedTerrain_IsRemovedAndRefunded()
         {
             var data = new SaveData { version = SaveData.CurrentVersion, day = 1, coins = 10, gridWidth = 50, gridHeight = 34, level = 1 };
-            data.placements.Add(new PlacedItemSave { id = 1, itemId = "Arbol", x = 20, y = 0, paidCost = 50 });
+            data.placements.Add(new PlacedItemSave { id = 1, itemId = "Arbol", x = 30, y = 0, paidCost = 50 });
             var loaded = SaveGame.Restore(data, id => id == "Arbol" ? ParkGridTests.Tree : null, new AnimalSettings(), _table);
             Assert.AreEqual(1, loaded.Repairs.Count);
             Assert.AreEqual(60, loaded.Wallet.Coins);
@@ -254,9 +255,9 @@ namespace RescueRanch.Tests
         [Test]
         public void Restore_Version1_LoadsAtLevel1WithItsTerrain()
         {
-            var loaded = SaveGame.Restore(SaveGame.FromJson("{\"version\":1,\"gridWidth\":20,\"gridHeight\":16}"), _ => null, new AnimalSettings(), _table);
-            Assert.AreEqual(16, loaded.Grid.OpenWidth);
-            Assert.AreEqual(12, loaded.Grid.OpenHeight);
+            var loaded = SaveGame.Restore(SaveGame.FromJson("{\"version\":1,\"gridWidth\":50,\"gridHeight\":34}"), _ => null, new AnimalSettings(), _table);
+            Assert.AreEqual(28, loaded.Grid.OpenWidth);
+            Assert.AreEqual(18, loaded.Grid.OpenHeight);
             Assert.AreEqual(1, loaded.Progress.Level);
         }
     }

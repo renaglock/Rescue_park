@@ -11,7 +11,7 @@ namespace RescueRanch.View
 
         private InputAction _move;
 
-        /// De dónde a dónde quiere ir, y a dónde llega: el borde del terreno en el parque, los árboles en el bosque.
+        /// De dónde a dónde quiere ir, y a dónde llega: las cercas y lo construido en el parque, los árboles en el bosque.
         public System.Func<Vector2, Vector2, Vector2> Limit { get; set; }
 
         private void Start() => _move = _controls.FindAction("Jugador/Mover", true);

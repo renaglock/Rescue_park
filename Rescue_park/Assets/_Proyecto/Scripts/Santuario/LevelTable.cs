@@ -22,7 +22,7 @@ namespace RescueRanch.Sanctuary
             return _levels[level - 1];
         }
 
-        /// Tabla con los valores de economia.csv, para las pruebas y para crear el asset.
+        /// Tabla con los valores de economia.csv, y el terreno de decisiones.md, 25, para las pruebas y para crear el asset.
         public static LevelTable CreateDefault()
         {
             var table = CreateInstance<LevelTable>();
@@ -35,10 +35,10 @@ namespace RescueRanch.Sanctuary
             var forest = new List<string> { "Conejo", "Erizo", "Ardilla", "Tortuga", "Mapache", "ZorroRojo" };
             return new List<ParkLevel>
             {
-                new ParkLevel(0, 0, 0, null, 0, 0, new Vector2Int(16, 12), 50, 8, new List<string> { "Conejo", "Erizo" }),
-                new ParkLevel(3, 40, 0, null, 0, 500, new Vector2Int(24, 14), 100, 9, new List<string> { "Ardilla", "Tortuga" }),
-                new ParkLevel(6, 200, 3, null, 0, 800, new Vector2Int(24, 21), 160, 10, new List<string> { "Mapache", "ZorroRojo" }),
-                new ParkLevel(10, 600, 0, forest, 0, 1500, new Vector2Int(50, 25), 230, 11, new List<string> { "Ciervo" }),
+                new ParkLevel(0, 0, 0, null, 0, 0, new Vector2Int(28, 18), 50, 8, new List<string> { "Conejo", "Erizo" }),
+                new ParkLevel(3, 40, 0, null, 0, 500, new Vector2Int(36, 20), 100, 9, new List<string> { "Ardilla", "Tortuga" }),
+                new ParkLevel(6, 200, 3, null, 0, 800, new Vector2Int(40, 26), 160, 10, new List<string> { "Mapache", "ZorroRojo" }),
+                new ParkLevel(10, 600, 0, forest, 0, 1500, new Vector2Int(50, 30), 230, 11, new List<string> { "Ciervo" }),
                 new ParkLevel(30, 1800, 0, null, 12, 3000, new Vector2Int(50, 34), 300, 12, null)
             };
         }

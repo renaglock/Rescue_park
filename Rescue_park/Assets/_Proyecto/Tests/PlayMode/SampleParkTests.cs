@@ -120,6 +120,49 @@ namespace RescueRanch.Tests
         }
 
         [UnityTest]
+        public IEnumerator Fences_StopThePlayer_AndTheGateOpens()
+        {
+            yield return Load(ParkPath);
+            var grid = _scene.Session.Grid;
+            var player = Object.FindAnyObjectByType<PlayerMover>().transform;
+            var pad = InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                // Copito y los suyos: contra la cerca de la izquierda, que no tiene puerta.
+                var pen = grid.GetPlacement(grid.EnclosureAt(new Vector2(3.5f, 6.5f)));
+                player.position = new Vector3(1.4f, 6.5f);
+                InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = Vector2.right });
+                yield return new WaitForSeconds(1.5f);
+                Assert.Less(player.position.x, pen.X, "La cerca lo detiene");
+                Assert.Greater(player.position.x, 1.5f, "Pero sí caminó hasta ella");
+
+                var gate = EnclosureFence.Gate(grid, pen);
+                var door = Object.FindObjectsByType<GateDoor>(FindObjectsSortMode.None).OrderBy(d => Vector2.Distance(d.transform.position, gate.Center)).First();
+                Assert.IsFalse(door.IsOpen, "De lejos, cerrada");
+                var outside = gate.Horizontal ? (gate.Center.y > pen.Y ? Vector2.up : Vector2.down) : gate.Center.x > pen.X ? Vector2.right : Vector2.left;
+                player.position = gate.Center + outside * 0.7f;
+                InputSystem.QueueStateEvent(pad, new GamepadState());
+                yield return null;
+                yield return null;
+                Assert.IsTrue(door.IsOpen, "Al lado, abierta");
+                yield return Captures.Take(Task, "16_puerta_abierta");
+                InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = -outside });
+                yield return new WaitForSeconds(0.4f);
+                Assert.AreEqual(pen.Id, grid.EnclosureAt(player.position), "Por la puerta se entra");
+
+                // La clínica está en (3, 1) y mide 3×3.
+                player.position = new Vector3(1.5f, 2.5f);
+                InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = Vector2.right });
+                yield return new WaitForSeconds(1.5f);
+                Assert.Less(player.position.x, 3f, "La clínica no se atraviesa");
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(pad);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator LitterAndVisitors_AreSeenAndPickedUp()
         {
             yield return Load(ParkPath);

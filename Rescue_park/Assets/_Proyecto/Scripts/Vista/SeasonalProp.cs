@@ -11,6 +11,8 @@ namespace RescueRanch.View
         [SerializeField] private string _sheet;
         [SerializeField] private string _frame;
 
+        public SpriteRenderer Renderer => _renderer;
+
         public void Show(Season season) => _renderer.sprite = _art.Get(_art.ForSeason(_sheet, season), _frame);
     }
 }

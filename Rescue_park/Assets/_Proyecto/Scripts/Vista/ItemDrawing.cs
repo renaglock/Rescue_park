@@ -73,11 +73,12 @@ namespace RescueRanch.View
                 AddSprite(root, "Cerca", art.Get(art.ForSeason("tiles/cerca", season), $"conexiones_{mask}"), point - origin, SpriteSort.ForY(point.y - 0.25f));
             }
 
-            var sprite = art.Get(art.ForSeason("objetos/objetos", season), gate.Horizontal ? "puerta_horizontal_cerrada" : "puerta_vertical_cerrada");
-            AddSprite(root, "Puerta", sprite, gate.Center + Vector2.down * 0.5f - origin, SpriteSort.ForY(gate.Center.y - 0.25f));
+            var (sheet, name) = (art.ForSeason("objetos/objetos", season), gate.Horizontal ? "puerta_horizontal_" : "puerta_vertical_");
+            var door = AddSprite(root, "Puerta", art.Get(sheet, name + "cerrada"), gate.Center + Vector2.down * 0.5f - origin, SpriteSort.ForY(gate.Center.y - 0.25f));
+            door.gameObject.AddComponent<GateDoor>().Set(door, art.Get(sheet, name + "abierta"), gate.Center);
         }
 
-        private static void AddSprite(Transform root, string name, Sprite sprite, Vector3 offset, int order)
+        private static SpriteRenderer AddSprite(Transform root, string name, Sprite sprite, Vector3 offset, int order)
         {
             var go = new GameObject(name);
             go.transform.SetParent(root, false);
@@ -85,6 +86,7 @@ namespace RescueRanch.View
             var renderer = go.AddComponent<SpriteRenderer>();
             renderer.sprite = sprite;
             renderer.sortingOrder = order;
+            return renderer;
         }
     }
 }

@@ -129,3 +129,6 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - **Un límite que falla no se sube: se busca qué lo pasa** (24 dic): lo que tapaba al jugador eran los matorrales, que no se transparentaban.
 - **Una mancha grande se dibuja entera desde el mapa, no con piezas de 16 px** (24 dic): así la laguna y el sendero tienen orillas curvas (`dibujar/bosque.py`).
 - **Todo lo que el modo edición tapa o quita se guarda aparte, no se borra** (24 dic): la basura debajo de un objeto no volvía al deshacer. Cada cosa nueva que viva en la grilla lleva su prueba de deshacer.
+- **Una prueba no busca nada en la pantalla justo después de una captura** (24 dic): la captura del teléfono cambia el tamaño y los controles, y tardan unos cuadros en volver. `Captures.Take` ahora espera a que vuelvan.
+- **`Armar escenas del juego` no arma las de prueba** (24 dic): si cambia un armador compartido, corre también `Armar escena de prueba`, o las pruebas usan una escena vieja.
+- **Una regla de paso se prueba con el jugador caminando contra ella** (24 dic): los recintos tenían cerca dibujada, reglas y pruebas, pero ninguna prueba caminaba hacia ella, y se atravesaban desde el primer día.

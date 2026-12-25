@@ -19,7 +19,7 @@ MonoBehaviour:
     _requiredSpecies: []
     _requiredJungleAnimals: 0
     _prize: 0
-    _terrain: {x: 16, y: 12}
+    _terrain: {x: 28, y: 18}
     _dailyCapacity: 50
     _ticketPrice: 8
     _unlockedSpecies:
@@ -31,7 +31,7 @@ MonoBehaviour:
     _requiredSpecies: []
     _requiredJungleAnimals: 0
     _prize: 500
-    _terrain: {x: 24, y: 14}
+    _terrain: {x: 36, y: 20}
     _dailyCapacity: 100
     _ticketPrice: 9
     _unlockedSpecies:
@@ -43,7 +43,7 @@ MonoBehaviour:
     _requiredSpecies: []
     _requiredJungleAnimals: 0
     _prize: 800
-    _terrain: {x: 24, y: 21}
+    _terrain: {x: 40, y: 26}
     _dailyCapacity: 160
     _ticketPrice: 10
     _unlockedSpecies:
@@ -61,7 +61,7 @@ MonoBehaviour:
     - ZorroRojo
     _requiredJungleAnimals: 0
     _prize: 1500
-    _terrain: {x: 50, y: 25}
+    _terrain: {x: 50, y: 30}
     _dailyCapacity: 230
     _ticketPrice: 11
     _unlockedSpecies:

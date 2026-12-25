@@ -57,6 +57,19 @@ namespace RescueRanch.Tests
         }
 
         [UnityTest]
+        public IEnumerator Gate_FeederBehindIt_MovesAndUndoBringsItBack()
+        {
+            var enclosure = Place("RecintoPequeno", 8, 2);
+            var before = GateOf(enclosure);
+            Place("Comedero", 9, 2);
+            yield return null;
+            Assert.AreNotEqual(before, GateOf(enclosure), "No queda detrás del comedero");
+            Assert.IsTrue(_scene.Session.Editor.Undo());
+            yield return null;
+            Assert.AreEqual(before, GateOf(enclosure));
+        }
+
+        [UnityTest]
         public IEnumerator Gate_PathPlacedAndRemovedNextToTheEnclosure_FollowsThePath()
         {
             var enclosure = Place("RecintoPequeno", 8, 2);

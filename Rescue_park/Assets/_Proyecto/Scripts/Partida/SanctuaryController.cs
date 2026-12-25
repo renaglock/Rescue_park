@@ -41,6 +41,7 @@ namespace RescueRanch.Game
         [SerializeField] private float _interactDistance = 1.5f;
 
         private InputAction _interact, _pause;
+        private ParkWalk _walk;
         private int _coins;
         // Lo que dice el letrero, para no volver a armar el texto en cada cuadro.
         private (SanctuaryAction action, string name, AnimalNeed need, bool ready) _prompt;
@@ -73,10 +74,12 @@ namespace RescueRanch.Game
             // En el juego el que escucha está en GameRoot, para que la música no se corte al cambiar de escena.
             if (root == null) gameObject.AddComponent<AudioListener>();
             _dayLight.Clock = Session.Clock;
-            _player.GetComponent<PlayerMover>().Limit = (_, to) => Session.Grid.ClampToOpenLand(to);
+            _walk = new ParkWalk(Session.Grid);
+            _yard.BasesChanged += _walk.SetObstacles;
+            _player.GetComponent<PlayerMover>().Limit = (from, to) => _walk.Slide(from, to, Session.Clock.Season == Core.Season.Winter);
             if (root != null && root.ReturnedFromField) _player.position = _gate.ArrivalPoint;
             _ground.Bind(Session);
-            _objects.Bind(Session);
+            _objects.Bind(Session, _player);
             _animals.Bind(Session);
             _visitors.Bind(Session);
             _yard.Bind(Session);
