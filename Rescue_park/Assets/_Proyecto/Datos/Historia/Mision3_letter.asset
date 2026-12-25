@@ -21,6 +21,7 @@ MonoBehaviour:
     lines:
     - speakerKey: persona_carta
       textKey: mision_3_letter_1
+      expression: 
     seconds: 0
     linesAfter: 0
     cameraFrom: {x: 0, y: 0}

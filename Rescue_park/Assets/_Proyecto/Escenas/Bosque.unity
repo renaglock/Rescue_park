@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &240536761
+--- !u!1 &45330394
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,9 +127,612 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 240536764}
-  - component: {fileID: 240536763}
-  - component: {fileID: 240536762}
+  - component: {fileID: 45330396}
+  - component: {fileID: 45330395}
+  m_Layer: 0
+  m_Name: Rosa
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &45330395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 45330394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b13a1761f57c2c34ebc6e89e08aaa329, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.CharacterView
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+  _sheet: personajes/rosa
+  _walkFps: 10
+  _idleFps: 2
+--- !u!4 &45330396
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 45330394}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &331378742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 331378748}
+  - component: {fileID: 331378747}
+  - component: {fileID: 331378746}
+  - component: {fileID: 331378745}
+  - component: {fileID: 331378744}
+  - component: {fileID: 331378743}
+  m_Layer: 0
+  m_Name: Bosque
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &331378743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331378742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f934a88c6e9810429d74dcba0884985, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Playtest.SampleSession
+  _forForest: 1
+--- !u!114 &331378744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331378742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32f2c6f40fc8f04429db138e4bdc43f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Game.ForestController
+  _controls: {fileID: -944628639613478452, guid: d35705d335a94e64f8bcce02236791d3, type: 3}
+  _content:
+    _catalog: {fileID: 11400000, guid: c8cd7146c7305a9439a93ab05559049a, type: 2}
+    _species:
+    - {fileID: 11400000, guid: 8f2eb67eb3a4e624eb3575353c9735d4, type: 2}
+    - {fileID: 11400000, guid: fa26a5448506fb8408cb521e6601b457, type: 2}
+    - {fileID: 11400000, guid: 6d9c7591247f4034695e4d98dc4a0e38, type: 2}
+    - {fileID: 11400000, guid: d6ba3514a9586e541a3a056e139d63e8, type: 2}
+    - {fileID: 11400000, guid: cd8d613161557ae40b927a49af843644, type: 2}
+    - {fileID: 11400000, guid: 3a01d330f61040444b972b8bb6beab05, type: 2}
+    - {fileID: 11400000, guid: 5591d9c0ccf806842b7358271b09c1d4, type: 2}
+    - {fileID: 11400000, guid: 22245cc2b082d1d4dba8056d4679ed82, type: 2}
+    - {fileID: 11400000, guid: 8f186602bafbe6644bf14d9ba20e8213, type: 2}
+    - {fileID: 11400000, guid: cf51a5c8869332c489371005364ae0a0, type: 2}
+    - {fileID: 11400000, guid: f1b8f4b6072c69f46a55bae2c3e9c895, type: 2}
+    - {fileID: 11400000, guid: 2b916d041cbd00842acc5fbbdea84cad, type: 2}
+    - {fileID: 11400000, guid: bc4571f1994434d418d5111d637107ad, type: 2}
+    - {fileID: 11400000, guid: 34c34c39a73819347b044af9b7d54c0d, type: 2}
+    - {fileID: 11400000, guid: e1e6998cb1b6c0c468deee4e100a235e, type: 2}
+    - {fileID: 11400000, guid: ede09532741588a458428175cbaeaff0, type: 2}
+    _animalSettings: {fileID: 11400000, guid: 7f3de79adbf49c44893bec5a2da9525b, type: 2}
+    _economySettings: {fileID: 11400000, guid: c3cca9fa6c0c34d41a7ef97cdcac6cb3, type: 2}
+    _levels: {fileID: 11400000, guid: dd5e8146cef4207459f4ae308376152e, type: 2}
+    _missions:
+    - {fileID: 11400000, guid: b27220e7d424e594b9dc03f62f3fa80d, type: 2}
+    - {fileID: 11400000, guid: 16443806ebcb22b43886c04e763359de, type: 2}
+    - {fileID: 11400000, guid: 4cba0cef69015c548b6971f58aa083c8, type: 2}
+    - {fileID: 11400000, guid: 351fb628a0df4c74fb129fc844b73e20, type: 2}
+    - {fileID: 11400000, guid: 15c6e3db9f1b1cd45959be28f0b03d09, type: 2}
+    - {fileID: 11400000, guid: 7653edf71a5b3ff409bc3c1ec64ffe69, type: 2}
+    _neighbors:
+    - {fileID: 11400000, guid: f62b17fbf5eb20b4a99c3305f3ce952f, type: 2}
+    - {fileID: 11400000, guid: cf29be2b68be36b4b97114a577a80c68, type: 2}
+    - {fileID: 11400000, guid: 509216bbda0b31f458a3467241990bb2, type: 2}
+  _mapText: {fileID: 4900000, guid: 5a22fab0fd345934a804ed2fbe460ad2, type: 3}
+  _sounds: {fileID: 1411870316}
+  _ambience: {fileID: 1462635565}
+  _mapView: {fileID: 331378747}
+  _player: {fileID: 1537498820}
+  _sites: {fileID: 331378745}
+  _forageView: {fileID: 331378746}
+  _dayLight: {fileID: 1148643092}
+  _hud: {fileID: 1699648922}
+  _field: {fileID: 1321427300}
+  _dialog: {fileID: 753420874}
+  _arrow: {fileID: 964346679}
+  _naming: {fileID: 863892141}
+  _interactDistance: 1.4
+  _holdSeconds: 2.5
+  _source: {fileID: 331378743}
+--- !u!114 &331378745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331378742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cce3da8e4500bb94c9d0d69e1bc3b620, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.RescueSites
+  _view: {fileID: 331378747}
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
+  _sounds: {fileID: 1411870316}
+  _rosa: {fileID: 45330395}
+--- !u!114 &331378746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331378742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e798fb66d60136543a2c01aa03b2fc10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.ForageView
+  _map: {fileID: 331378747}
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+--- !u!114 &331378747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331378742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da0998ad8363f9b498fb5a74f88df124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.FieldMapView
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
+  _player: {fileID: 1537498819}
+  _waterFrameSeconds: 0.35
+--- !u!4 &331378748
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331378742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &753420871
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 753420875}
+  - component: {fileID: 753420872}
+  - component: {fileID: 753420874}
+  - component: {fileID: 753420873}
+  m_Layer: 0
+  m_Name: Historia
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &753420872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753420871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 1b743bd2dc0a6d54caf42ec7cc9aad43, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: fc04b59c64a47c94cba375932d630d65, type: 3}
+  m_SortingOrder: 20
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &753420873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753420871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69a4d87aa3b5d944f9ebda8d028f05b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.StoryDialogView
+--- !u!114 &753420874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753420871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61e1c225e618f1a42b8ad4c52b7148fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Game.DialogPlayer
+  _view: {fileID: 753420873}
+  _controls: {fileID: -944628639613478452, guid: d35705d335a94e64f8bcce02236791d3, type: 3}
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+  _hidden:
+  - {fileID: 1699648920}
+  - {fileID: 1321427299}
+--- !u!4 &753420875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753420871}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1618570233}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &863892138
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 863892142}
+  - component: {fileID: 863892139}
+  - component: {fileID: 863892141}
+  - component: {fileID: 863892140}
+  m_Layer: 0
+  m_Name: Nombre
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &863892139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863892138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 1b743bd2dc0a6d54caf42ec7cc9aad43, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 088acf0813be5a64b90b7270c85b980c, type: 3}
+  m_SortingOrder: 16
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &863892140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863892138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 610ec33cccc883a47bee435dc685f7b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.NameView
+--- !u!114 &863892141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863892138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a50f8cbe5500ed4b9ebe1e6aeea9c76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Game.AnimalNaming
+  _view: {fileID: 863892140}
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+  _controls: {fileID: -944628639613478452, guid: d35705d335a94e64f8bcce02236791d3, type: 3}
+--- !u!4 &863892142
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863892138}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1618570233}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &964346678
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 964346680}
+  - component: {fileID: 964346679}
+  m_Layer: 0
+  m_Name: Flecha
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &964346679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964346678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 726fbb30375351d41aadf71ce3770336, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.GuideArrow
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
+--- !u!4 &964346680
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964346678}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1148643091
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1148643094}
+  - component: {fileID: 1148643093}
+  - component: {fileID: 1148643092}
+  m_Layer: 0
+  m_Name: Luz global
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1148643092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148643091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b9426c198ff3d948bf3b83777332713, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.DayLightView
+  _light: {fileID: 1148643093}
+  _keys:
+  - hour: 5
+    color: {r: 0.35, g: 0.4, b: 0.7, a: 1}
+  - hour: 7
+    color: {r: 1, g: 0.85, b: 0.6, a: 1}
+  - hour: 10
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - hour: 17
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - hour: 19
+    color: {r: 1, g: 0.7, b: 0.45, a: 1}
+  - hour: 21
+    color: {r: 0.35, g: 0.4, b: 0.7, a: 1}
+--- !u!114 &1148643093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148643091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 3
+  m_LightType: 4
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 1
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 00000000
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 1
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+--- !u!4 &1148643094
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148643091}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1321427298
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1321427301}
+  - component: {fileID: 1321427299}
+  - component: {fileID: 1321427300}
+  m_Layer: 0
+  m_Name: Campo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1321427299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321427298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 1b743bd2dc0a6d54caf42ec7cc9aad43, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: a2d8872574fdad841b95f69a0c1ed448, type: 3}
+  m_SortingOrder: 5
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &1321427300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321427298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f90e4bd20b25b83438984a774b944e6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.FieldView
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+--- !u!4 &1321427301
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321427298}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1618570233}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1411870315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1411870318}
+  - component: {fileID: 1411870317}
+  - component: {fileID: 1411870316}
   m_Layer: 0
   m_Name: Sonido
   m_TagString: Untagged
@@ -137,13 +740,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &240536762
+--- !u!114 &1411870316
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 240536761}
+  m_GameObject: {fileID: 1411870315}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 74dffd8db5964af4682cfcbb5749f751, type: 3}
@@ -175,13 +778,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 022cc5d42ee452a4984b8af047f665f8, type: 3}
   - {fileID: 8300000, guid: c354ce077962a0f48b81c67ba67d8f8b, type: 3}
   _pitchJitter: 0.06
---- !u!82 &240536763
+--- !u!82 &1411870317
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 240536761}
+  m_GameObject: {fileID: 1411870315}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 8667486278221912791, guid: a26eb4f991b74f64a91bdb5803cfd4d1, type: 2}
@@ -272,13 +875,13 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!4 &240536764
+--- !u!4 &1411870318
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 240536761}
+  m_GameObject: {fileID: 1411870315}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -287,7 +890,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &521810793
+--- !u!1 &1462635564
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -295,36 +898,42 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 521810795}
-  - component: {fileID: 521810794}
+  - component: {fileID: 1462635566}
+  - component: {fileID: 1462635565}
   m_Layer: 0
-  m_Name: Flecha
+  m_Name: Ambiente
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &521810794
+--- !u!114 &1462635565
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 521810793}
+  m_GameObject: {fileID: 1462635564}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 726fbb30375351d41aadf71ce3770336, type: 3}
+  m_Script: {fileID: 11500000, guid: cb1701148d0f4ec49ae8ecef35a5bee3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.GuideArrow
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
-  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
---- !u!4 &521810795
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.Audio.Ambience
+  _birds: {fileID: 8300000, guid: d5193e76a7047ee4bacc17e76754acf6, type: 3}
+  _crickets: {fileID: 8300000, guid: f71fbe00c14fab94ea487d1ddbbac397, type: 3}
+  _wind: {fileID: 8300000, guid: 9ac409c50b4b2394aaaf0990e3339575, type: 3}
+  _water: {fileID: 8300000, guid: a9a0d82b7c06f0746aaf6bad41436854, type: 3}
+  _group: {fileID: 2570782386861549540, guid: a26eb4f991b74f64a91bdb5803cfd4d1, type: 2}
+  _listener: {fileID: 1537498819}
+  _volume: 0.35
+  _fadeSeconds: 2
+--- !u!4 &1462635566
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 521810793}
+  m_GameObject: {fileID: 1462635564}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -333,7 +942,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &612822216
+--- !u!1 &1537498818
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -341,12 +950,270 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 612822222}
-  - component: {fileID: 612822221}
-  - component: {fileID: 612822220}
-  - component: {fileID: 612822219}
-  - component: {fileID: 612822218}
-  - component: {fileID: 612822217}
+  - component: {fileID: 1537498819}
+  - component: {fileID: 1537498823}
+  - component: {fileID: 1537498822}
+  - component: {fileID: 1537498821}
+  - component: {fileID: 1537498820}
+  m_Layer: 0
+  m_Name: Jugador
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1537498819
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537498818}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6, y: 3, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1537498820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537498818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8ec1f39257091b4a9580b888b3d08e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.PlayerMover
+  _controls: {fileID: -944628639613478452, guid: d35705d335a94e64f8bcce02236791d3, type: 3}
+  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
+--- !u!114 &1537498821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537498818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 495ca4adad5cf3b4cbe8a4753527557e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.SnowTrail
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
+--- !u!114 &1537498822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537498818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b3739844122ac3429203ac03ff884d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.PlayerFeel
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
+  _sounds: {fileID: 1411870316}
+--- !u!114 &1537498823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537498818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b13a1761f57c2c34ebc6e89e08aaa329, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.CharacterView
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+  _sheet: personajes/jugador
+  _walkFps: 10
+  _idleFps: 2
+--- !u!1 &1618570230
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1618570233}
+  - component: {fileID: 1618570232}
+  - component: {fileID: 1618570231}
+  m_Layer: 0
+  m_Name: UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1618570231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618570230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1413b92a7971bdc488b02298c7b44159, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.UiSounds
+  _sounds: {fileID: 1411870316}
+  _documents:
+  - {fileID: 1699648920}
+  - {fileID: 1321427299}
+  - {fileID: 753420872}
+  - {fileID: 863892139}
+--- !u!114 &1618570232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618570230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef945a86dc968e448b974d8409dac390, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.ScreenLayoutView
+  _settings: {fileID: 11400000, guid: 1b743bd2dc0a6d54caf42ec7cc9aad43, type: 2}
+  _documents:
+  - {fileID: 1699648920}
+  - {fileID: 1321427299}
+  - {fileID: 753420872}
+  - {fileID: 863892139}
+--- !u!4 &1618570233
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618570230}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1699648923}
+  - {fileID: 1321427301}
+  - {fileID: 753420875}
+  - {fileID: 863892142}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1699648919
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1699648923}
+  - component: {fileID: 1699648920}
+  - component: {fileID: 1699648922}
+  - component: {fileID: 1699648921}
+  m_Layer: 0
+  m_Name: Hud
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1699648920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699648919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 1b743bd2dc0a6d54caf42ec7cc9aad43, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: f76362c3e19701a4881409672c286517, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &1699648921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699648919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d435b3e8b105d499180b6f11e689d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.TouchControls
+  _bindings:
+  - element: joystick
+    path: <Gamepad>/leftStick
+  - element: accion
+    path: <Gamepad>/buttonSouth
+  - element: letrero
+    path: <Gamepad>/buttonSouth
+  - element: construir
+    path: <Gamepad>/buttonNorth
+--- !u!114 &1699648922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699648919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0aae2a57dbe225145b36898c905cac66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.HudView
+  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
+--- !u!4 &1699648923
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699648919}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1618570233}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2085380619
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2085380625}
+  - component: {fileID: 2085380624}
+  - component: {fileID: 2085380623}
+  - component: {fileID: 2085380622}
+  - component: {fileID: 2085380621}
+  - component: {fileID: 2085380620}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -354,39 +1221,39 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &612822217
+--- !u!114 &2085380620
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612822216}
+  m_GameObject: {fileID: 2085380619}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d63bcd47296aa144382af8da45769053, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RescueRanch::RescueRanch.View.CameraFollow
-  _target: {fileID: 776116919}
+  _target: {fileID: 1537498819}
   _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
---- !u!114 &612822218
+--- !u!114 &2085380621
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612822216}
+  m_GameObject: {fileID: 2085380619}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 38177d34246c97a4e9cf8e53cb34dd54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RescueRanch::RescueRanch.View.PixelPerfectFit
---- !u!114 &612822219
+--- !u!114 &2085380622
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612822216}
+  m_GameObject: {fileID: 2085380619}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
@@ -404,13 +1271,13 @@ MonoBehaviour:
   m_CropFrameX: 0
   m_CropFrameY: 0
   m_StretchFill: 0
---- !u!114 &612822220
+--- !u!114 &2085380623
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612822216}
+  m_GameObject: {fileID: 2085380619}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
@@ -448,13 +1315,13 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!20 &612822221
+--- !u!20 &2085380624
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612822216}
+  m_GameObject: {fileID: 2085380619}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -499,882 +1366,16 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &612822222
+--- !u!4 &2085380625
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612822216}
+  m_GameObject: {fileID: 2085380619}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 6, y: 3, z: -10}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &744578997
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 744579000}
-  - component: {fileID: 744578999}
-  - component: {fileID: 744578998}
-  m_Layer: 0
-  m_Name: Luz global
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &744578998
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 744578997}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b9426c198ff3d948bf3b83777332713, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.DayLightView
-  _light: {fileID: 744578999}
-  _keys:
-  - hour: 5
-    color: {r: 0.35, g: 0.4, b: 0.7, a: 1}
-  - hour: 7
-    color: {r: 1, g: 0.85, b: 0.6, a: 1}
-  - hour: 10
-    color: {r: 1, g: 1, b: 1, a: 1}
-  - hour: 17
-    color: {r: 1, g: 1, b: 1, a: 1}
-  - hour: 19
-    color: {r: 1, g: 0.7, b: 0.45, a: 1}
-  - hour: 21
-    color: {r: 0.35, g: 0.4, b: 0.7, a: 1}
---- !u!114 &744578999
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 744578997}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
-  m_ComponentVersion: 3
-  m_LightType: 4
-  m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0.5
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
-  m_LightVolumeIntensity: 1
-  m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000
-  m_LightCookieSprite: {fileID: 0}
-  m_DeprecatedPointLightCookieSprite: {fileID: 0}
-  m_LightOrder: 0
-  m_AlphaBlendOnOverlap: 0
-  m_OverlapOperation: 0
-  m_NormalMapDistance: 3
-  m_NormalMapQuality: 2
-  m_UseNormalMap: 0
-  m_ShadowsEnabled: 1
-  m_ShadowIntensity: 0.75
-  m_ShadowSoftness: 0.3
-  m_ShadowSoftnessFalloffIntensity: 0.5
-  m_ShadowVolumeIntensityEnabled: 0
-  m_ShadowVolumeIntensity: 0.75
-  m_LocalBounds:
-    m_Center: {x: 0, y: -0.00000011920929, z: 0}
-    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
-  m_PointLightInnerAngle: 360
-  m_PointLightOuterAngle: 360
-  m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 1
-  m_ShapeLightParametricSides: 5
-  m_ShapeLightParametricAngleOffset: 0
-  m_ShapeLightParametricRadius: 1
-  m_ShapeLightFalloffSize: 0.5
-  m_ShapeLightFalloffOffset: {x: 0, y: 0}
-  m_ShapePath:
-  - {x: -0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: 0.5, z: 0}
-  - {x: -0.5, y: 0.5, z: 0}
---- !u!4 &744579000
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 744578997}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &776116918
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 776116919}
-  - component: {fileID: 776116923}
-  - component: {fileID: 776116922}
-  - component: {fileID: 776116921}
-  - component: {fileID: 776116920}
-  m_Layer: 0
-  m_Name: Jugador
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &776116919
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 776116918}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6, y: 3, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &776116920
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 776116918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f8ec1f39257091b4a9580b888b3d08e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.PlayerMover
-  _controls: {fileID: -944628639613478452, guid: d35705d335a94e64f8bcce02236791d3, type: 3}
-  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
---- !u!114 &776116921
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 776116918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 495ca4adad5cf3b4cbe8a4753527557e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.SnowTrail
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
-  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
---- !u!114 &776116922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 776116918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b3739844122ac3429203ac03ff884d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.PlayerFeel
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
-  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
-  _sounds: {fileID: 240536762}
---- !u!114 &776116923
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 776116918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b13a1761f57c2c34ebc6e89e08aaa329, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.CharacterView
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
-  _sheet: personajes/jugador
-  _walkFps: 10
-  _idleFps: 2
---- !u!1 &1184291330
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1184291334}
-  - component: {fileID: 1184291331}
-  - component: {fileID: 1184291333}
-  - component: {fileID: 1184291332}
-  m_Layer: 0
-  m_Name: Historia
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1184291331
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1184291330}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: 1b743bd2dc0a6d54caf42ec7cc9aad43, type: 2}
-  m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: fc04b59c64a47c94cba375932d630d65, type: 3}
-  m_SortingOrder: 20
-  m_Position: 0
-  m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 1920
-  m_WorldSpaceHeight: 1080
-  m_PivotReferenceSize: 0
-  m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &1184291332
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1184291330}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69a4d87aa3b5d944f9ebda8d028f05b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.StoryDialogView
---- !u!114 &1184291333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1184291330}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61e1c225e618f1a42b8ad4c52b7148fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.Game.DialogPlayer
-  _view: {fileID: 1184291332}
-  _controls: {fileID: -944628639613478452, guid: d35705d335a94e64f8bcce02236791d3, type: 3}
-  _hidden:
-  - {fileID: 1864130179}
-  - {fileID: 1233661958}
---- !u!4 &1184291334
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1184291330}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1222499830}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1195828766
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1195828770}
-  - component: {fileID: 1195828767}
-  - component: {fileID: 1195828769}
-  - component: {fileID: 1195828768}
-  m_Layer: 0
-  m_Name: Nombre
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1195828767
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1195828766}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: 1b743bd2dc0a6d54caf42ec7cc9aad43, type: 2}
-  m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 088acf0813be5a64b90b7270c85b980c, type: 3}
-  m_SortingOrder: 16
-  m_Position: 0
-  m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 1920
-  m_WorldSpaceHeight: 1080
-  m_PivotReferenceSize: 0
-  m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &1195828768
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1195828766}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 610ec33cccc883a47bee435dc685f7b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.NameView
---- !u!114 &1195828769
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1195828766}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a50f8cbe5500ed4b9ebe1e6aeea9c76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.Game.AnimalNaming
-  _view: {fileID: 1195828768}
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
-  _controls: {fileID: -944628639613478452, guid: d35705d335a94e64f8bcce02236791d3, type: 3}
---- !u!4 &1195828770
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1195828766}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1222499830}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1222499827
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1222499830}
-  - component: {fileID: 1222499829}
-  - component: {fileID: 1222499828}
-  m_Layer: 0
-  m_Name: UI
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1222499828
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1222499827}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1413b92a7971bdc488b02298c7b44159, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.UiSounds
-  _sounds: {fileID: 240536762}
-  _documents:
-  - {fileID: 1864130179}
-  - {fileID: 1233661958}
-  - {fileID: 1184291331}
-  - {fileID: 1195828767}
---- !u!114 &1222499829
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1222499827}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef945a86dc968e448b974d8409dac390, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.ScreenLayoutView
-  _settings: {fileID: 11400000, guid: 1b743bd2dc0a6d54caf42ec7cc9aad43, type: 2}
-  _documents:
-  - {fileID: 1864130179}
-  - {fileID: 1233661958}
-  - {fileID: 1184291331}
-  - {fileID: 1195828767}
---- !u!4 &1222499830
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1222499827}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1864130182}
-  - {fileID: 1233661960}
-  - {fileID: 1184291334}
-  - {fileID: 1195828770}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1233661957
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1233661960}
-  - component: {fileID: 1233661958}
-  - component: {fileID: 1233661959}
-  m_Layer: 0
-  m_Name: Campo
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1233661958
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1233661957}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: 1b743bd2dc0a6d54caf42ec7cc9aad43, type: 2}
-  m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: a2d8872574fdad841b95f69a0c1ed448, type: 3}
-  m_SortingOrder: 5
-  m_Position: 0
-  m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 1920
-  m_WorldSpaceHeight: 1080
-  m_PivotReferenceSize: 0
-  m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &1233661959
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1233661957}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f90e4bd20b25b83438984a774b944e6b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.FieldView
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
---- !u!4 &1233661960
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1233661957}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1222499830}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1739366842
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1739366844}
-  - component: {fileID: 1739366843}
-  m_Layer: 0
-  m_Name: Rosa
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1739366843
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739366842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b13a1761f57c2c34ebc6e89e08aaa329, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.CharacterView
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
-  _sheet: personajes/rosa
-  _walkFps: 10
-  _idleFps: 2
---- !u!4 &1739366844
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739366842}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1791564675
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1791564681}
-  - component: {fileID: 1791564680}
-  - component: {fileID: 1791564679}
-  - component: {fileID: 1791564678}
-  - component: {fileID: 1791564677}
-  - component: {fileID: 1791564676}
-  m_Layer: 0
-  m_Name: Bosque
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1791564676
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1791564675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f934a88c6e9810429d74dcba0884985, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.Playtest.SampleSession
-  _forForest: 1
---- !u!114 &1791564677
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1791564675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 32f2c6f40fc8f04429db138e4bdc43f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.Game.ForestController
-  _controls: {fileID: -944628639613478452, guid: d35705d335a94e64f8bcce02236791d3, type: 3}
-  _content:
-    _catalog: {fileID: 11400000, guid: c8cd7146c7305a9439a93ab05559049a, type: 2}
-    _species:
-    - {fileID: 11400000, guid: 8f2eb67eb3a4e624eb3575353c9735d4, type: 2}
-    - {fileID: 11400000, guid: fa26a5448506fb8408cb521e6601b457, type: 2}
-    - {fileID: 11400000, guid: 6d9c7591247f4034695e4d98dc4a0e38, type: 2}
-    - {fileID: 11400000, guid: d6ba3514a9586e541a3a056e139d63e8, type: 2}
-    - {fileID: 11400000, guid: cd8d613161557ae40b927a49af843644, type: 2}
-    - {fileID: 11400000, guid: 3a01d330f61040444b972b8bb6beab05, type: 2}
-    - {fileID: 11400000, guid: 5591d9c0ccf806842b7358271b09c1d4, type: 2}
-    - {fileID: 11400000, guid: 22245cc2b082d1d4dba8056d4679ed82, type: 2}
-    - {fileID: 11400000, guid: 8f186602bafbe6644bf14d9ba20e8213, type: 2}
-    - {fileID: 11400000, guid: cf51a5c8869332c489371005364ae0a0, type: 2}
-    - {fileID: 11400000, guid: f1b8f4b6072c69f46a55bae2c3e9c895, type: 2}
-    - {fileID: 11400000, guid: 2b916d041cbd00842acc5fbbdea84cad, type: 2}
-    - {fileID: 11400000, guid: bc4571f1994434d418d5111d637107ad, type: 2}
-    - {fileID: 11400000, guid: 34c34c39a73819347b044af9b7d54c0d, type: 2}
-    - {fileID: 11400000, guid: e1e6998cb1b6c0c468deee4e100a235e, type: 2}
-    - {fileID: 11400000, guid: ede09532741588a458428175cbaeaff0, type: 2}
-    _animalSettings: {fileID: 11400000, guid: 7f3de79adbf49c44893bec5a2da9525b, type: 2}
-    _economySettings: {fileID: 11400000, guid: c3cca9fa6c0c34d41a7ef97cdcac6cb3, type: 2}
-    _levels: {fileID: 11400000, guid: dd5e8146cef4207459f4ae308376152e, type: 2}
-    _missions:
-    - {fileID: 11400000, guid: b27220e7d424e594b9dc03f62f3fa80d, type: 2}
-    - {fileID: 11400000, guid: 16443806ebcb22b43886c04e763359de, type: 2}
-    - {fileID: 11400000, guid: 4cba0cef69015c548b6971f58aa083c8, type: 2}
-    - {fileID: 11400000, guid: 351fb628a0df4c74fb129fc844b73e20, type: 2}
-    - {fileID: 11400000, guid: 15c6e3db9f1b1cd45959be28f0b03d09, type: 2}
-    - {fileID: 11400000, guid: 7653edf71a5b3ff409bc3c1ec64ffe69, type: 2}
-    _neighbors:
-    - {fileID: 11400000, guid: f62b17fbf5eb20b4a99c3305f3ce952f, type: 2}
-    - {fileID: 11400000, guid: cf29be2b68be36b4b97114a577a80c68, type: 2}
-    - {fileID: 11400000, guid: 509216bbda0b31f458a3467241990bb2, type: 2}
-  _mapText: {fileID: 4900000, guid: 5a22fab0fd345934a804ed2fbe460ad2, type: 3}
-  _sounds: {fileID: 240536762}
-  _ambience: {fileID: 1865202755}
-  _mapView: {fileID: 1791564680}
-  _player: {fileID: 776116920}
-  _sites: {fileID: 1791564678}
-  _forageView: {fileID: 1791564679}
-  _dayLight: {fileID: 744578998}
-  _hud: {fileID: 1864130181}
-  _field: {fileID: 1233661959}
-  _dialog: {fileID: 1184291333}
-  _arrow: {fileID: 521810794}
-  _naming: {fileID: 1195828769}
-  _interactDistance: 1.4
-  _holdSeconds: 2.5
-  _source: {fileID: 1791564676}
---- !u!114 &1791564678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1791564675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cce3da8e4500bb94c9d0d69e1bc3b620, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.RescueSites
-  _view: {fileID: 1791564680}
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
-  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
-  _sounds: {fileID: 240536762}
-  _rosa: {fileID: 1739366843}
---- !u!114 &1791564679
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1791564675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e798fb66d60136543a2c01aa03b2fc10, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.ForageView
-  _map: {fileID: 1791564680}
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
---- !u!114 &1791564680
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1791564675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da0998ad8363f9b498fb5a74f88df124, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.View.FieldMapView
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
-  _feel: {fileID: 11400000, guid: eb8d1ddd12a331947b00427527a0983a, type: 2}
-  _player: {fileID: 776116919}
-  _waterFrameSeconds: 0.35
---- !u!4 &1791564681
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1791564675}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1864130178
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1864130182}
-  - component: {fileID: 1864130179}
-  - component: {fileID: 1864130181}
-  - component: {fileID: 1864130180}
-  m_Layer: 0
-  m_Name: Hud
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1864130179
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1864130178}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: 1b743bd2dc0a6d54caf42ec7cc9aad43, type: 2}
-  m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: f76362c3e19701a4881409672c286517, type: 3}
-  m_SortingOrder: 0
-  m_Position: 0
-  m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 1920
-  m_WorldSpaceHeight: 1080
-  m_PivotReferenceSize: 0
-  m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &1864130180
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1864130178}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17d435b3e8b105d499180b6f11e689d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.TouchControls
-  _bindings:
-  - element: joystick
-    path: <Gamepad>/leftStick
-  - element: accion
-    path: <Gamepad>/buttonSouth
-  - element: letrero
-    path: <Gamepad>/buttonSouth
-  - element: construir
-    path: <Gamepad>/buttonNorth
---- !u!114 &1864130181
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1864130178}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0aae2a57dbe225145b36898c905cac66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.UI.HudView
-  _art: {fileID: 11400000, guid: 1dfa64b3b1828a844a441236c416b10b, type: 2}
---- !u!4 &1864130182
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1864130178}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1222499830}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1865202754
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1865202756}
-  - component: {fileID: 1865202755}
-  m_Layer: 0
-  m_Name: Ambiente
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1865202755
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1865202754}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb1701148d0f4ec49ae8ecef35a5bee3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RescueRanch::RescueRanch.Audio.Ambience
-  _birds: {fileID: 8300000, guid: d5193e76a7047ee4bacc17e76754acf6, type: 3}
-  _crickets: {fileID: 8300000, guid: f71fbe00c14fab94ea487d1ddbbac397, type: 3}
-  _wind: {fileID: 8300000, guid: 9ac409c50b4b2394aaaf0990e3339575, type: 3}
-  _water: {fileID: 8300000, guid: a9a0d82b7c06f0746aaf6bad41436854, type: 3}
-  _group: {fileID: 2570782386861549540, guid: a26eb4f991b74f64a91bdb5803cfd4d1, type: 2}
-  _listener: {fileID: 776116919}
-  _volume: 0.35
-  _fadeSeconds: 2
---- !u!4 &1865202756
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1865202754}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1384,12 +1385,12 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 240536764}
-  - {fileID: 744579000}
-  - {fileID: 776116919}
-  - {fileID: 612822222}
-  - {fileID: 1791564681}
-  - {fileID: 1739366844}
-  - {fileID: 1865202756}
-  - {fileID: 521810795}
-  - {fileID: 1222499830}
+  - {fileID: 1411870318}
+  - {fileID: 1148643094}
+  - {fileID: 1537498819}
+  - {fileID: 2085380625}
+  - {fileID: 331378748}
+  - {fileID: 45330396}
+  - {fileID: 1462635566}
+  - {fileID: 964346680}
+  - {fileID: 1618570233}

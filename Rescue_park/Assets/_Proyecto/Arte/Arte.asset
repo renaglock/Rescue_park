@@ -2007,6 +2007,132 @@ MonoBehaviour:
     - 0
     sprites:
     - {fileID: 70364811865627504, guid: 5c26e642295f3fd4abc3bdd8c55791e0, type: 3}
+  - name: retratos/ana
+    drawn: {x: 53, y: 80}
+    frames:
+    - normal
+    - normal_habla
+    - normal_parpadeo
+    - alegre
+    - alegre_habla
+    - alegre_parpadeo
+    - sorpresa
+    - sorpresa_habla
+    - sorpresa_parpadeo
+    - enojo
+    - enojo_habla
+    - enojo_parpadeo
+    - pena
+    - pena_habla
+    - pena_parpadeo
+    - duda
+    - duda_habla
+    - duda_parpadeo
+    sprites:
+    - {fileID: 206853335, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 1517610953, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: -221686745, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 1094594349, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 1985540143, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: -132357553, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: -1175341317, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 1421484822, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 1107932976, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: -1965407034, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 2041179303, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 762291997, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: -779558833, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 1400731555, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: -72015228, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 688128859, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 1648164364, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+    - {fileID: 1151301487, guid: b7c1324bc03dbe54ea2ca01dd2872e86, type: 3}
+  - name: retratos/rosa
+    drawn: {x: 57, y: 80}
+    frames:
+    - normal
+    - normal_habla
+    - normal_parpadeo
+    - alegre
+    - alegre_habla
+    - alegre_parpadeo
+    - sorpresa
+    - sorpresa_habla
+    - sorpresa_parpadeo
+    - enojo
+    - enojo_habla
+    - enojo_parpadeo
+    - pena
+    - pena_habla
+    - pena_parpadeo
+    - duda
+    - duda_habla
+    - duda_parpadeo
+    - llave
+    - llave_habla
+    - llave_parpadeo
+    sprites:
+    - {fileID: 1819054342, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 625181680, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 1317240428, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 98052716, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: -557377501, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 1553584754, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: -1372642600, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 174762762, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: -1834599324, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 48155142, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: -441671223, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 1276188993, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 1460134133, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: -231863172, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: -514498940, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: -2056859576, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 872637597, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 2074305482, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: -1491537069, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: -1011073566, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+    - {fileID: 675856609, guid: 923de281ce6b4c74481ca54349876bf3, type: 3}
+  - name: retratos/tito
+    drawn: {x: 72, y: 78}
+    frames:
+    - normal
+    - normal_habla
+    - normal_parpadeo
+    - alegre
+    - alegre_habla
+    - alegre_parpadeo
+    - sorpresa
+    - sorpresa_habla
+    - sorpresa_parpadeo
+    - enojo
+    - enojo_habla
+    - enojo_parpadeo
+    - pena
+    - pena_habla
+    - pena_parpadeo
+    - duda
+    - duda_habla
+    - duda_parpadeo
+    sprites:
+    - {fileID: -1503651954, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: 343503799, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: -1142809472, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: 1548811552, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: -1989898537, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: 1204129137, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: 216159864, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: 156640575, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: -9387969, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: -2116847554, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: -708368931, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: -1282890182, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: 1932993765, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: 637157619, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: -1640767977, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: -1758949123, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: 717160816, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
+    - {fileID: -128786032, guid: 6dd99c4ea667a6747a9cf821a1e7b756, type: 3}
   - name: tiles/agua_0
     drawn: {x: 16, y: 16}
     frames:

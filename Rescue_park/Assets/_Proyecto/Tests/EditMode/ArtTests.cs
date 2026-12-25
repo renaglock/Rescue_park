@@ -24,6 +24,8 @@ namespace RescueRanch.Tests
             ["objetos"] = new[] { (16, 16), (16, 24), (16, 32), (32, 16), (32, 24), (32, 32), (32, 48), (48, 32), (48, 48), (64, 48), (64, 64), (96, 72) },
             ["efectos"] = new[] { (16, 16), (8, 8), (16, 8), (32, 8), (48, 8), (64, 8), (80, 8), (48, 17), (64, 17), (48, 35), (64, 51), (80, 67) },
             ["iconos"] = new[] { (16, 16) },
+            // Los bustos del cuadro de diálogo.
+            ["retratos"] = new[] { (72, 80) },
             // Las capas del prólogo: los fondos cubren la imagen de 320×180 con margen para pantallas alargadas y para el paneo.
             ["prologo"] = new[] { (480, 320), (136, 64), (96, 160), (74, 86), (64, 64), (56, 28), (56, 32), (40, 72), (32, 20) }
         };

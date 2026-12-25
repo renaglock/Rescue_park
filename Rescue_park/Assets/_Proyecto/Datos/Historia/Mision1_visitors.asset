@@ -21,12 +21,16 @@ MonoBehaviour:
     lines:
     - speakerKey: persona_visitante
       textKey: mision_1_visitors_1
+      expression: 
     - speakerKey: persona_rosa
       textKey: mision_1_visitors_2
+      expression: normal
     - speakerKey: persona_rosa
       textKey: mision_1_visitors_3
+      expression: alegre
     - speakerKey: persona_rosa
       textKey: mision_1_visitors_4
+      expression: normal
     seconds: 0
     linesAfter: 0
     cameraFrom: {x: 0, y: 0}

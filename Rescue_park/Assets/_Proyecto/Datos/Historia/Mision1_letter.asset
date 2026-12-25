@@ -21,20 +21,28 @@ MonoBehaviour:
     lines:
     - speakerKey: persona_rosa
       textKey: mision_1_letter_1
+      expression: enojo
     - speakerKey: persona_rosa
       textKey: mision_1_letter_2
+      expression: enojo
     - speakerKey: persona_rosa
       textKey: mision_1_letter_3
+      expression: normal
     - speakerKey: persona_rosa
       textKey: mision_1_letter_4
+      expression: llave
     - speakerKey: persona_rosa
       textKey: mision_1_letter_5
+      expression: pena
     - speakerKey: persona_rosa
       textKey: mision_1_letter_6
+      expression: normal
     - speakerKey: persona_rosa
       textKey: mision_1_letter_7
+      expression: duda
     - speakerKey: persona_rosa
       textKey: mision_1_letter_8
+      expression: normal
     seconds: 0
     linesAfter: 0
     cameraFrom: {x: 0, y: 0}

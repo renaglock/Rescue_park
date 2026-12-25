@@ -27,7 +27,7 @@ namespace RescueRanch.Tests
         private const string LongName = "Queltehue Mayor";
 
         private readonly List<string> _problems = new List<string>();
-        private Dictionary<string, string> _texts;
+        private Dictionary<string, string> _texts, _faces;
         private readonly List<PanelSize> _panels = new List<PanelSize>();
 
         [SetUp]
@@ -35,7 +35,9 @@ namespace RescueRanch.Tests
         {
             _problems.Clear();
             var file = Path.Combine(Application.dataPath, "_Proyecto", "Settings", "Localization", "textos_ui.tsv");
-            _texts = File.ReadAllLines(file).Where(l => l.Length > 0 && l[0] != '#').Select(l => l.Split('\t')).ToDictionary(p => p[0], p => p[1]);
+            var lines = File.ReadAllLines(file).Where(l => l.Length > 0 && l[0] != '#').Select(l => l.Split('\t')).ToList();
+            _texts = lines.ToDictionary(p => p[0], p => p[1]);
+            _faces = lines.Where(p => p.Length == 3).ToDictionary(p => p[0], p => p[2]);
         }
 
         [TearDown]
@@ -156,6 +158,8 @@ namespace RescueRanch.Tests
             Object.FindAnyObjectByType<SanctuaryController>().SetHudVisible(false);
             var dialog = Object.FindAnyObjectByType<StoryDialogView>();
             Object.FindAnyObjectByType<DialogPlayer>().enabled = false;
+            var art = UnityEditor.AssetDatabase.LoadAssetAtPath<RescueRanch.View.ArtLibrary>("Assets/_Proyecto/Arte/Arte.asset");
+            var root = dialog.GetComponent<UIDocument>().rootVisualElement;
             foreach (var size in Captures.Sizes)
                 using (Resize(size.width, size.height))
                 {
@@ -164,10 +168,14 @@ namespace RescueRanch.Tests
                     foreach (var key in Keys("mision_", "prologo_").Where(k => k != "prologo_despues"))
                     {
                         var text = Filled(key);
+                        // Las líneas de los vecinos van con su retrato, que deja menos lugar.
+                        dialog.SetPortrait(_faces.TryGetValue(key, out var face) ? art.Get("retratos/tito", face == "llave" ? "normal" : face) : null, 1f);
                         dialog.SetLine(_texts["persona_mujer_mayor"], text, text.Length);
                         yield return Check($"Diálogo {size.name}, {key}", "texto");
+                        if (face != null && root.Q("retrato").worldBound.Overlaps(root.Q("saltar").worldBound)) _problems.Add($"{size.name}, {key}: el retrato tapa Saltar");
                     }
 
+                    dialog.SetPortrait(null, 0f);
                     dialog.SetLine(null, null, 0);
                     dialog.SetCaption(_texts["prologo_despues"]);
                     yield return Check($"Título {size.name}", "titulo");

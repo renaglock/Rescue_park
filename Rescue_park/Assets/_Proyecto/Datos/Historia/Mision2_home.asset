@@ -21,12 +21,16 @@ MonoBehaviour:
     lines:
     - speakerKey: persona_ana
       textKey: mision_2_home_1
+      expression: alegre
     - speakerKey: persona_ana
       textKey: mision_2_home_2
+      expression: duda
     - speakerKey: persona_ana
       textKey: mision_2_home_3
+      expression: alegre
     - speakerKey: persona_ana
       textKey: mision_2_home_4
+      expression: duda
     seconds: 0
     linesAfter: 0
     cameraFrom: {x: 0, y: 0}

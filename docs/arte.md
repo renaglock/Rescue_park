@@ -87,6 +87,15 @@ Una casilla mide 16×16 px. La persona es la medida: 16 px de alto. Los animales
 
 Las crías van siempre en 16×16, entre la mitad y dos tercios del alto del adulto y con la cabeza más grande. `ArtLibrary.DrawnSize` guarda estas medidas al generar el arte: de ahí salen la distancia entre animales, la altura de la burbuja y el tamaño de la sombra.
 
+## Retratos
+
+Los bustos del cuadro de diálogo miden 72×80 y se ven con el mismo tamaño de píxel que el mundo. La muestra está en `docs/maquetas/arte/retratos-en-el-juego.png`, y los dibuja `herramientas/arte/dibujar/retratos_vecinos.py`.
+
+- **La luz:** cada parte (cara, gorro, pelo, solapa) es un volumen iluminado desde arriba a la izquierda, con la función `shade`. Encima van las sombras que una parte proyecta sobre otra: el gorro y el pelo sobre la frente, la mandíbula sobre el cuello. Nada de una franja oscura pegada a un lado.
+- **El cuello** nace detrás de la mandíbula, se angosta y se abre en curva hacia los hombros (función `bust`). Nunca es un rectángulo.
+- **Las caras** solo cambian cejas, ojos y boca: normal, alegre, sorpresa, enojo, pena y duda. Rosa suma `llave`: se toca la llave y mira a otro lado, cada vez que algo le recuerda la reserva.
+- **Al hablar y al parpadear** no se mueve nada más: cada cara tiene su cuadro `_habla` y su cuadro `_parpadeo`.
+
 ## Animación
 
 | Acción | Cuadros | Velocidad | Ya en el juego |

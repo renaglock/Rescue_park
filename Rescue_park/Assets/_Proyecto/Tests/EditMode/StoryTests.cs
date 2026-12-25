@@ -182,6 +182,24 @@ namespace RescueRanch.Tests
             }
         }
 
+        [Test]
+        public void EveryLineOfANeighbor_HasItsPortrait_AndNoOneElseDoes()
+        {
+            var art = AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtGenerator.LibraryPath);
+            var neighbors = new[] { "persona_rosa", "persona_ana", "persona_tito" };
+            var lines = AssetDatabase.FindAssets("t:StoryData", new[] { StoryAssetCreator.Folder }).Select(id => AssetDatabase.LoadAssetAtPath<StoryData>(AssetDatabase.GUIDToAssetPath(id)))
+                .SelectMany(s => s.panels).SelectMany(p => p.lines).ToList();
+            foreach (var line in lines)
+            {
+                var sheet = TalkingFace.SheetOf(line);
+                Assert.AreEqual(neighbors.Contains(line.speakerKey), sheet != null, $"{line.speakerKey} en {line.textKey}");
+                if (sheet == null) continue;
+                foreach (var moment in new[] { "", TalkingFace.Talking, TalkingFace.Blinking }) Assert.IsNotNull(art.Get(sheet, line.expression + moment), line.textKey);
+            }
+
+            Assert.Greater(lines.Count(l => TalkingFace.SheetOf(l) != null), 30);
+        }
+
         // PC de 16:9 y 16:10, monitor y teléfono de 21:9, el móvil de las maquetas y tableta de 4:3.
         [TestCase(1280, 720)]
         [TestCase(1440, 900)]

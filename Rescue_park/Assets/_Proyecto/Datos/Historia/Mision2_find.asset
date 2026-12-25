@@ -21,8 +21,10 @@ MonoBehaviour:
     lines:
     - speakerKey: persona_rosa
       textKey: mision_2_find_1
+      expression: pena
     - speakerKey: persona_rosa
       textKey: mision_2_find_2
+      expression: sorpresa
     seconds: 0
     linesAfter: 0
     cameraFrom: {x: 0, y: 0}

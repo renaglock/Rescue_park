@@ -136,3 +136,7 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - **Las builds Web y Android van de a una, en primer plano y sin nada pesado abierto** (24 y 25 dic): lo que pide memoria es el enlace final. Con 7 GB libres y otras cosas corriendo se cortó dos veces; con 7,5 GB y nada más, terminó (en el peor momento quedaban 1,3 GB).
 - **Una build Web se prueba guardando y recargando la página, no solo abriéndola** (25 dic): cargaba bien, pero la partida nunca llegaba al navegador. Además, la carpeta de guardado de Unity en la Web cambia con la URL.
 - **`rescate.py` y `visitantes.py` con un argumento solo muestran la vista previa** (25 dic): para escribir las hojas se corren sin argumentos, y después `Generar arte`.
+- **Nada queda sin commit solo en una carpeta temporal** (25 dic): las tareas 4 y 5 estuvieron una hora fuera del repo mientras se hacía otra, y el usuario creyó que se habían perdido. Cada tarea se cierra con su commit antes de seguir. Si hay que apartar algo, se avisa la ruta y se copia a una carpeta durable.
+- **Los datos que salen de una tabla los pone al día el armador que la lee** (25 dic): las caras de los diálogos solo se escribían en 3 de los 15 assets. Ahora `Armar Localization` las actualiza todas.
+- **Una piel oscura se dibuja con su propia luz** (25 dic): recolorear una cara clara deja mal los brillos, las mejillas y los labios. Cada tono lleva los suyos.
+- **Al hablar, lo que baja es la mandíbula** (25 dic): si se mueve el labio de arriba, la boca parece saltar.

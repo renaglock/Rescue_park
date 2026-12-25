@@ -68,7 +68,7 @@ namespace RescueRanch.EditorTools
             var fieldDocument = UiBuilder.Document(ui.transform, panel, "Campo.uxml", 5);
             var field = fieldDocument.gameObject.AddComponent<FieldView>();
             SceneParts.Set(field, "_art", art);
-            var dialog = UiBuilder.Dialog(ui.transform, panel, controls, out var dialogDocument, hudDocument, fieldDocument);
+            var dialog = UiBuilder.Dialog(ui.transform, panel, controls, art, out var dialogDocument, hudDocument, fieldDocument);
             var naming = UiBuilder.Naming(ui.transform, panel, controls, art, out var namingDocument);
             UiBuilder.Layout(ui, panel, Object.FindAnyObjectByType<Audio.SoundPlayer>(), hudDocument, fieldDocument, dialogDocument, namingDocument);
             SceneParts.Set(controller, "_naming", naming);

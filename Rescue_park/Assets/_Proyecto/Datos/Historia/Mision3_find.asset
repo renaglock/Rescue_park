@@ -21,6 +21,7 @@ MonoBehaviour:
     lines:
     - speakerKey: persona_rosa
       textKey: mision_3_find_1
+      expression: normal
     seconds: 0
     linesAfter: 0
     cameraFrom: {x: 0, y: 0}

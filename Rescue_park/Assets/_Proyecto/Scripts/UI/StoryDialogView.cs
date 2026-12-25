@@ -1,15 +1,20 @@
 using System;
+using RescueRanch.Core;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace RescueRanch.UI
 {
-    /// Lo que va encima de las imágenes de la historia: el fundido, el texto al centro, el cuadro de diálogo y el botón Saltar.
+    /// Lo que va encima de las imágenes de la historia: el fundido, el texto al centro, el cuadro de diálogo con el retrato de quien habla y el botón Saltar.
     /// Un toque en cualquier otra parte avanza.
     [RequireComponent(typeof(UIDocument))]
     public sealed class StoryDialogView : MonoBehaviour
     {
-        private VisualElement _root, _box, _curtain;
+        // Desde dónde entra el retrato, en píxeles del juego.
+        private const float EntranceFrom = 10f;
+
+        private UIDocument _document;
+        private VisualElement _root, _box, _curtain, _portrait;
         private Label _hint, _speaker, _text, _caption;
         private string _shownText;
         private int _shownLetters;
@@ -19,10 +24,12 @@ namespace RescueRanch.UI
 
         private void Awake()
         {
-            var root = _root = GetComponent<UIDocument>().rootVisualElement;
+            _document = GetComponent<UIDocument>();
+            var root = _root = _document.rootVisualElement;
             Texts.Localize(root);
             _box = root.Q("cuadro");
             _curtain = root.Q("cortina");
+            _portrait = root.Q("retrato");
             _hint = root.Q<Label>("seguir");
             _speaker = root.Q<Label>("quien");
             _text = root.Q<Label>("texto");
@@ -47,6 +54,24 @@ namespace RescueRanch.UI
 
         /// El texto grande al centro; vacío = ninguno.
         public void SetCaption(string text) => _caption.text = text;
+
+        /// El retrato de quien habla, apoyado en la base del cuadro; null = ninguno. entrance: de 0 a 1, cuánto avanzó hasta su lugar.
+        public void SetPortrait(Sprite face, float entrance)
+        {
+            _box.EnableInClassList("con-retrato", face != null);
+            if (face == null) return;
+            // Un píxel del retrato mide lo mismo que uno del mundo.
+            var target = _document.panelSettings.targetTexture;
+            var (width, height) = target != null ? (target.width, target.height) : (Screen.width, Screen.height);
+            // Con la ventana minimizada o la Game view oculta puede ser 0.
+            if (width < 1 || height < 1) return;
+            var zoom = PixelFit.For(width, height).zoom / _root.scaledPixelsPerPoint;
+            _portrait.style.backgroundImage = new StyleBackground(face);
+            _portrait.style.width = face.rect.width * zoom;
+            _portrait.style.height = face.rect.height * zoom;
+            _portrait.style.translate = new Translate((entrance - 1f) * EntranceFrom * zoom, 0f);
+            _portrait.style.opacity = entrance;
+        }
 
         /// Muestra el globo con sus primeras letters letras; text null esconde el cuadro.
         public void SetLine(string speaker, string text, int letters)

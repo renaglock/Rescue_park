@@ -46,13 +46,14 @@ namespace RescueRanch.EditorTools
         }
 
         /// El cuadro de diálogo de las conversaciones, encima de todo lo demás. hidden: lo que se esconde mientras tanto.
-        public static RescueRanch.Game.DialogPlayer Dialog(Transform parent, PanelSettings settings, UnityEngine.InputSystem.InputActionAsset controls, out UIDocument document,
-            params UIDocument[] hidden)
+        public static RescueRanch.Game.DialogPlayer Dialog(Transform parent, PanelSettings settings, UnityEngine.InputSystem.InputActionAsset controls, RescueRanch.View.ArtLibrary art,
+            out UIDocument document, params UIDocument[] hidden)
         {
             document = Document(parent, settings, "Historia.uxml", 20);
             var dialog = document.gameObject.AddComponent<RescueRanch.Game.DialogPlayer>();
             SceneParts.Set(dialog, "_view", document.gameObject.AddComponent<StoryDialogView>());
             SceneParts.Set(dialog, "_controls", controls);
+            SceneParts.Set(dialog, "_art", art);
             var so = new SerializedObject(dialog);
             SceneParts.SetArray(so.FindProperty("_hidden"), hidden);
             so.ApplyModifiedPropertiesWithoutUndo();

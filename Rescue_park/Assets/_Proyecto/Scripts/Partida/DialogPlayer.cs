@@ -1,6 +1,7 @@
 using System;
 using RescueRanch.Story;
 using RescueRanch.UI;
+using RescueRanch.View;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -13,9 +14,11 @@ namespace RescueRanch.Game
     {
         [SerializeField] private StoryDialogView _view;
         [SerializeField] private InputActionAsset _controls;
+        [SerializeField] private ArtLibrary _art;
         [Tooltip("El HUD y lo que se esconde mientras alguien habla")]
         [SerializeField] private UIDocument[] _hidden = Array.Empty<UIDocument>();
 
+        private readonly TalkingFace _face = new TalkingFace(new System.Random());
         private StoryPlayer _player;
         private StoryLine _line;
         private string _speaker;
@@ -77,8 +80,11 @@ namespace RescueRanch.Game
             {
                 _line = _player.Line;
                 _speaker = _line == null ? null : Texts.Get(_line.speakerKey);
+                _face.Turn(_line);
             }
 
+            _face.Tick(Time.unscaledDeltaTime, _player.VisibleLetters < _player.Text.Length);
+            _view.SetPortrait(_face.Sheet == null ? null : _art.Get(_face.Sheet, _face.Frame), _face.Entrance);
             _view.SetLine(_speaker, _line == null ? null : _player.Text, _player.VisibleLetters);
         }
 
@@ -90,6 +96,7 @@ namespace RescueRanch.Game
         private void Close()
         {
             _player = null;
+            _face.Turn(null);
             _view.SetLine(null, null, 0);
             _view.SetVisible(false);
             ShowOthers(true);

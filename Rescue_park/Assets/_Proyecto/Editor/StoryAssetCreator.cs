@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using RescueRanch.Story;
 using UnityEditor;
@@ -56,7 +57,20 @@ namespace RescueRanch.EditorTools
                 new StoryPanel { lines = speakers.Select((who, i) => new StoryLine { speakerKey = Speaker(who), textKey = $"mision_{number}_{moment}_{i + 1}" }).ToArray() }
             };
             AssetDatabase.CreateAsset(story, path);
+            RefreshFaces();
             return story;
+        }
+
+        /// Pone al día, en todas las escenas, la cara con que se dice cada línea: la tercera columna de textos_ui.tsv. Las que no la tienen no llevan retrato.
+        public static void RefreshFaces()
+        {
+            var faces = File.ReadAllLines(LocalizationBuilder.SourcePath).Where(l => !l.StartsWith('#')).Select(l => l.Split('\t')).Where(p => p.Length == 3).ToDictionary(p => p[0], p => p[2]);
+            foreach (var id in AssetDatabase.FindAssets("t:StoryData", new[] { Folder }))
+            {
+                var story = AssetDatabase.LoadAssetAtPath<StoryData>(AssetDatabase.GUIDToAssetPath(id));
+                foreach (var line in story.panels.SelectMany(p => p.lines)) line.expression = faces.TryGetValue(line.textKey, out var face) ? face : "";
+                EditorUtility.SetDirty(story);
+            }
         }
 
         private static string Speaker(char who) => who switch

@@ -77,6 +77,7 @@ GDD: quieto 2–4 cuadros y caminar 4–6, en 4 direcciones. El jugador se dibuj
 | --- | --- | --- | --- |
 | Jugador | Tonos de piel (cambio de paleta de `jugador_cuerpo`), más peinados y ropa inicial para el editor de personaje, y la capa del sombrero | 5 | Cuerpo, pelo y ropa: 1 variante cada uno |
 | Rosa, Ana y Tito (vecinos) | Quieto y caminar en 4 direcciones | 5 | Hecho: personajes/rosa, ana y tito (18 cuadros cada uno, de `dibujar/vecinos.py`) |
+| Retratos de Rosa, Ana y Tito | — | 5 | Hecho: retratos/rosa, ana y tito, de 72×80. Cada cara (normal, alegre, sorpresa, enojo, pena y duda; Rosa también `llave`) tiene 3 cuadros: quieta, `_habla` y `_parpadeo` (`dibujar/retratos_vecinos.py`) |
 | Visitantes | Con gorro y sin gorro (el mono capuchino se los quita) | 10 | 4 visitantes hechos |
 | Cuidador, limpiador y conserje | Quieto y caminar en 4 direcciones | 11 | Falta |
 

@@ -3,9 +3,16 @@
     <ui:VisualElement name="raiz" class="pantalla">
         <ui:VisualElement name="cortina" class="pantalla cortina" picking-mode="Ignore" />
         <ui:Label name="titulo" class="historia-titulo" picking-mode="Ignore" />
-        <ui:VisualElement name="cuadro" class="papel dialogo oculto">
-            <ui:Label name="quien" class="dialogo-quien" />
-            <ui:Label name="texto" class="dialogo-texto" />
+        <ui:VisualElement name="cuadro" class="dialogo oculto">
+            <ui:VisualElement class="papel dialogo-papel" />
+            <!-- El busto de quien habla; StoryDialogView le da el tamaño, para que sus píxeles midan lo mismo que los del mundo. -->
+            <ui:VisualElement name="retrato" class="dialogo-retrato" picking-mode="Ignore" />
+            <ui:VisualElement class="dialogo-textos">
+                <ui:Label name="quien" class="dialogo-quien" />
+                <ui:VisualElement class="dialogo-cuerpo">
+                    <ui:Label name="texto" class="dialogo-texto" />
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:Label name="seguir" text="@historia_seguir" class="dialogo-seguir t-sec chica" />
         </ui:VisualElement>
         <!-- Sin foco: con el mando, el mismo botón que avanza lo pulsaría. Con teclado o mando se salta con su acción. -->

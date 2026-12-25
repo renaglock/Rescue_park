@@ -12,7 +12,7 @@ namespace RescueRanch.Tests
         // Lo que se perdona por redondeo, en píxeles del panel.
         private const float Slack = 1.5f;
         // Lo que pinta un fondo: ahí adentro va su texto, y encima de otro texto lo taparía.
-        private static readonly string[] Boxes = { "papel", "tarjeta", "boton", "aviso", "objeto", "chip-guardado", "edicion-ayuda", "joystick", "accion" };
+        private static readonly string[] Boxes = { "papel", "tarjeta", "boton", "aviso", "objeto", "chip-guardado", "edicion-ayuda", "joystick", "accion", "dialogo-cuerpo" };
 
         /// Los problemas de todo lo que se ve ahora en esos documentos; vacío si se lee todo.
         public static List<string> Problems(IEnumerable<UIDocument> documents)

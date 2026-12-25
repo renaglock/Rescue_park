@@ -1,4 +1,5 @@
-# Textos de la UI en español: clave<TAB>texto. Rescue Ranch > Armar Localization los pasa a la tabla UI.
+# Textos de la UI en español: clave<TAB>texto. Las líneas de Rosa, Ana y Tito llevan además <TAB>la cara de su retrato (normal, alegre, sorpresa, enojo, pena, duda o llave).
+# Rescue Ranch > Armar Localization los pasa a la tabla UI.
 # {0}, {1}… son los datos que pone el juego. El tono sale de docs/guion.md.
 hud_dia	Día {0}
 estacion_Spring	Primavera
@@ -302,52 +303,52 @@ persona_carta	Carta de Rosa
 persona_ana	Ana
 persona_tito	Tito
 persona_visitante	Visitante
-mision_1_letter_1	…y si vuelves a tocar mi sándwich, te declaro especie invasora. ¿Me oíste, Bandida?
-mision_1_letter_2	¡BANDIDA! …No viste nada.
-mision_1_letter_3	¿Tú respondiste el aviso? Pensé que nadie iba a venir.
-mision_1_letter_4	Soy Rosa, la guardaparques. El terreno es… Bueno, es largo de contar. Úsalo, que para eso está.
-mision_1_letter_5	El bosque está lleno de redes y cercas viejas. Los animales se enredan y yo no doy abasto.
-mision_1_letter_6	No te voy a preguntar por qué viniste. Aquí todos llegamos por algo.
-mision_1_letter_7	Lo que sí te pregunto: ¿me acompañas al bosque? Hay alguien que nos necesita.
-mision_1_letter_8	El sendero parte aquí abajo, en el letrero. Acércate y [presiona].
-mision_1_find_1	Ahí está. Tranquilo, pequeño, venimos a ayudar. …Les hablo como a personas. Funciona.
-mision_1_find_2	Si tiras de golpe, se asusta y se enreda más. Suelta la red despacito, sin apuro.
-mision_1_free_1	¡Eso! Mira cómo te huele. Te está tomando la medida.
-mision_1_free_2	Le hace falta un nombre. Con ese pelo, yo diría {0}. Pero tú decides.
-mision_1_free_3	Ya va en la caja de transporte. Volvamos por donde vinimos, que este señor necesita un techo.
-mision_1_home_1	Te traje un recinto pequeño, un comedero y un bebedero. Regalo de bienvenida. No llores.
-mision_1_home_2	Bienvenido a casa, {0}. Ya está remodelando. Buena señal.
-mision_1_home_3	Un animal feliz necesita cuatro cosas: comida, agua, juego y un recinto limpio. Su burbuja te dice qué le falta: acércate y [presiona].
-mision_1_cared_1	¿Viste esos corazones? Eso no se compra con nada.
+mision_1_letter_1	…y si vuelves a tocar mi sándwich, te declaro especie invasora. ¿Me oíste, Bandida?	enojo
+mision_1_letter_2	¡BANDIDA! …No viste nada.	enojo
+mision_1_letter_3	¿Tú respondiste el aviso? Pensé que nadie iba a venir.	normal
+mision_1_letter_4	Soy Rosa, la guardaparques. El terreno es… Bueno, es largo de contar. Úsalo, que para eso está.	llave
+mision_1_letter_5	El bosque está lleno de redes y cercas viejas. Los animales se enredan y yo no doy abasto.	pena
+mision_1_letter_6	No te voy a preguntar por qué viniste. Aquí todos llegamos por algo.	normal
+mision_1_letter_7	Lo que sí te pregunto: ¿me acompañas al bosque? Hay alguien que nos necesita.	duda
+mision_1_letter_8	El sendero parte aquí abajo, en el letrero. Acércate y [presiona].	normal
+mision_1_find_1	Ahí está. Tranquilo, pequeño, venimos a ayudar. …Les hablo como a personas. Funciona.	pena
+mision_1_find_2	Si tiras de golpe, se asusta y se enreda más. Suelta la red despacito, sin apuro.	normal
+mision_1_free_1	¡Eso! Mira cómo te huele. Te está tomando la medida.	alegre
+mision_1_free_2	Le hace falta un nombre. Con ese pelo, yo diría {0}. Pero tú decides.	duda
+mision_1_free_3	Ya va en la caja de transporte. Volvamos por donde vinimos, que este señor necesita un techo.	llave
+mision_1_home_1	Te traje un recinto pequeño, un comedero y un bebedero. Regalo de bienvenida. No llores.	normal
+mision_1_home_2	Bienvenido a casa, {0}. Ya está remodelando. Buena señal.	alegre
+mision_1_home_3	Un animal feliz necesita cuatro cosas: comida, agua, juego y un recinto limpio. Su burbuja te dice qué le falta: acércate y [presiona].	normal
+mision_1_cared_1	¿Viste esos corazones? Eso no se compra con nada.	alegre
 mision_1_visitors_1	¡Mamá, mira! ¡Un conejo! ¿Podemos entrar?
-mision_1_visitors_2	Cóbrales la entrada. Con eso pagas la comida, las cercas y el próximo rescate.
-mision_1_visitors_3	Así funciona esto: animales felices, visitantes contentos y más animales rescatados.
-mision_1_visitors_4	Ahora abre el modo edición y elige dónde va cada cosa. Si te equivocas, lo mueves. Sin drama.
-mision_1_night_1	Se hace tarde. Duerme, que mañana el bosque va a tener más trabajo para ti.
-mision_1_night_2	Y… gracias por venir. De verdad.
+mision_1_visitors_2	Cóbrales la entrada. Con eso pagas la comida, las cercas y el próximo rescate.	normal
+mision_1_visitors_3	Así funciona esto: animales felices, visitantes contentos y más animales rescatados.	alegre
+mision_1_visitors_4	Ahora abre el modo edición y elige dónde va cada cosa. Si te equivocas, lo mueves. Sin drama.	normal
+mision_1_night_1	Se hace tarde. Duerme, que mañana el bosque va a tener más trabajo para ti.	normal
+mision_1_night_2	Y… gracias por venir. De verdad.	normal
 mision_2_letter_1	Anoche oí chapoteos en la laguna del bosque y no me gustó el ruido. Te espero en el sendero cuando puedas. Trae guantes. P.D.: Si ves una ardilla con migas, es culpable.
-mision_2_find_1	Antes aquí venían los patos a bañarse. Ahora vienen las bolsas.
-mision_2_find_2	Algo se mueve en la orilla. Saca la basura para llegar hasta el agua.
-mision_2_free_1	¡Una tortuga! Y mira ese caparazón: tiene sus años. Despacio, señora, que nadie la apura.
-mision_2_free_2	¿Se durmió? ¿En pleno rescate? Esta señora tiene más calma que yo.
-mision_2_free_3	…Tiene una placa de metal: «R. A.». Que la vea Ana, ella sabe de estas cosas.
-mision_2_free_4	Necesita un recinto con estanque y una roca al sol. Llévala en la caja y ármale su casa.
-mision_2_home_1	Está sana. Un poco deshidratada y muy, muy dormilona.
-mision_2_home_2	¿Le ponemos {0}? Por la placa. Soy veterinaria, no poeta.
-mision_2_home_3	Hola, {0}. …Bostezó. Lo voy a tomar como un sí.
-mision_2_home_4	Lo raro es la placa. «R. A.»… Yo he visto esas letras en alguna parte. Déjame pensar.
+mision_2_find_1	Antes aquí venían los patos a bañarse. Ahora vienen las bolsas.	pena
+mision_2_find_2	Algo se mueve en la orilla. Saca la basura para llegar hasta el agua.	sorpresa
+mision_2_free_1	¡Una tortuga! Y mira ese caparazón: tiene sus años. Despacio, señora, que nadie la apura.	alegre
+mision_2_free_2	¿Se durmió? ¿En pleno rescate? Esta señora tiene más calma que yo.	sorpresa
+mision_2_free_3	…Tiene una placa de metal: «R. A.». Que la vea Ana, ella sabe de estas cosas.	llave
+mision_2_free_4	Necesita un recinto con estanque y una roca al sol. Llévala en la caja y ármale su casa.	normal
+mision_2_home_1	Está sana. Un poco deshidratada y muy, muy dormilona.	alegre
+mision_2_home_2	¿Le ponemos {0}? Por la placa. Soy veterinaria, no poeta.	duda
+mision_2_home_3	Hola, {0}. …Bostezó. Lo voy a tomar como un sí.	alegre
+mision_2_home_4	Lo raro es la placa. «R. A.»… Yo he visto esas letras en alguna parte. Déjame pensar.	duda
 mision_3_letter_1	La tormenta botó un árbol en el fondo del bosque, donde nunca va nadie. Detrás se oye algo chillando. Ven con ropa vieja.
-mision_3_find_1	El árbol tapó el sendero. Mueve esas ramas y piedras para abrir paso. Yo te dirijo.
-mision_3_free_1	…No pensé que todavía estuviera en pie. Es un invernadero viejo. Muy viejo. Cuidado con los vidrios.
-mision_3_free_2	¡Ahí! Una panda roja. Está empapada y temblando de miedo.
-mision_3_free_3	Bambú, claro. Muéstraselo despacito y no la mires fijo. Es tímida, se nota.
-mision_3_free_4	Mírala, tiritando como una brasa apagada. Le falta calor. ¿Y si le decimos {0}?
-mision_3_free_5	Necesita un recinto mediano con árboles y una plataforma alta para dormir.
-mision_3_home_1	¿Eso es un panda rojo? Aquí no hay pandas rojos. Solo había en… ¿En el invernadero? ¿Todavía existe?
-mision_3_home_2	Esta es Elena, mi esposa. Nuestra última foto en la reserva, frente al gran invernadero.
-mision_3_home_3	Adentro era verano todo el año. Bambú, plantas de selva, pájaros de colores…
-mision_3_home_4	Perdona. Uno se pone sentimental a cierta edad. Y a otras edades también.
-mision_3_home_5	Del fondo del invernadero sale vapor tibio. Mañana vamos a ver de dónde viene.
+mision_3_find_1	El árbol tapó el sendero. Mueve esas ramas y piedras para abrir paso. Yo te dirijo.	normal
+mision_3_free_1	…No pensé que todavía estuviera en pie. Es un invernadero viejo. Muy viejo. Cuidado con los vidrios.	llave
+mision_3_free_2	¡Ahí! Una panda roja. Está empapada y temblando de miedo.	sorpresa
+mision_3_free_3	Bambú, claro. Muéstraselo despacito y no la mires fijo. Es tímida, se nota.	normal
+mision_3_free_4	Mírala, tiritando como una brasa apagada. Le falta calor. ¿Y si le decimos {0}?	pena
+mision_3_free_5	Necesita un recinto mediano con árboles y una plataforma alta para dormir.	normal
+mision_3_home_1	¿Eso es un panda rojo? Aquí no hay pandas rojos. Solo había en… ¿En el invernadero? ¿Todavía existe?	sorpresa
+mision_3_home_2	Esta es Elena, mi esposa. Nuestra última foto en la reserva, frente al gran invernadero.	normal
+mision_3_home_3	Adentro era verano todo el año. Bambú, plantas de selva, pájaros de colores…	normal
+mision_3_home_4	Perdona. Uno se pone sentimental a cierta edad. Y a otras edades también.	pena
+mision_3_home_5	Del fondo del invernadero sale vapor tibio. Mañana vamos a ver de dónde viene.	duda
 # Ficha del animal, su nombre y los letreros del parque
 sexo_Female	Hembra
 sexo_Male	Macho

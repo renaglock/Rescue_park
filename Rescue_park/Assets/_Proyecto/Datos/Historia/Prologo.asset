@@ -120,10 +120,13 @@ MonoBehaviour:
     lines:
     - speakerKey: persona_mujer_joven
       textKey: prologo_1
+      expression: 
     - speakerKey: persona_mujer_mayor
       textKey: prologo_2
+      expression: 
     - speakerKey: persona_mujer_joven
       textKey: prologo_3
+      expression: 
     seconds: 0
     linesAfter: 1.2
     cameraFrom: {x: -8, y: -22}
@@ -185,8 +188,10 @@ MonoBehaviour:
     lines:
     - speakerKey: persona_mujer_mayor
       textKey: prologo_4
+      expression: 
     - speakerKey: persona_mujer_joven
       textKey: prologo_5
+      expression: 
     seconds: 0
     linesAfter: 2.8
     cameraFrom: {x: 0, y: -14}
@@ -224,6 +229,7 @@ MonoBehaviour:
     lines:
     - speakerKey: persona_mujer_mayor
       textKey: prologo_6
+      expression: 
     seconds: 0
     linesAfter: 1.2
     cameraFrom: {x: 0, y: -8}

@@ -192,7 +192,7 @@ namespace RescueRanch.EditorTools
             SceneParts.Set(editPanel, "_view", editView);
             var summaryDocument = UiBuilder.Document(ui.transform, panel, "Recuento.uxml", 10);
             var summary = summaryDocument.gameObject.AddComponent<RescueRanch.UI.SummaryView>();
-            var dialog = UiBuilder.Dialog(ui.transform, panel, controls, out var dialogDocument, hudDocument);
+            var dialog = UiBuilder.Dialog(ui.transform, panel, controls, art, out var dialogDocument, hudDocument);
             SceneParts.Set(gate, "_dialog", dialog);
             var cardDocument = AddCard(ui.transform, panel, controller, gameHud, art, controls, out var namingDocument);
             UiBuilder.Layout(ui, panel, sounds, hudDocument, editDocument, summaryDocument, dialogDocument, cardDocument, namingDocument);

@@ -9,7 +9,7 @@ using UnityEngine.Localization.Settings;
 namespace RescueRanch.EditorTools
 {
     /// Arma Localization: los ajustes del proyecto, el idioma español y la tabla UI con los textos de
-    /// Settings/Localization/textos_ui.tsv (la tabla se precarga, así los textos están listos sin esperas, también en la Web).
+    /// Settings/Localization/textos_ui.tsv (la tabla se precarga, así los textos están listos sin esperas, también en la Web), y las caras de los diálogos.
     /// En modo batch: -executeMethod RescueRanch.EditorTools.LocalizationBuilder.Build
     public static class LocalizationBuilder
     {
@@ -38,6 +38,7 @@ namespace RescueRanch.EditorTools
             EditorUtility.SetDirty(table);
             EditorUtility.SetDirty(table.SharedData);
             EditorUtility.SetDirty(collection);
+            StoryAssetCreator.RefreshFaces();
             AssetDatabase.SaveAssets();
             Debug.Log($"[LocalizationBuilder] Tabla {TableName} ({LocaleCode}) con {count} textos");
         }
@@ -75,14 +76,14 @@ namespace RescueRanch.EditorTools
             foreach (var key in collection.SharedData.Entries.Select(e => e.Key).Where(k => !keys.Contains(k)).ToList()) collection.RemoveEntry(key);
         }
 
-        // Copia textos_ui.tsv a la tabla (clave<TAB>texto; # comenta). Devuelve cuántos textos tiene.
+        // Copia textos_ui.tsv a la tabla (clave<TAB>texto y, si lo dice un vecino, <TAB>su cara; # comenta). Devuelve cuántos textos tiene.
         private static int Fill(UnityEngine.Localization.Tables.StringTable table)
         {
             var count = 0;
             foreach (var line in File.ReadAllLines(SourcePath).Where(l => l.Length > 0 && !l.StartsWith('#')))
             {
                 var parts = line.Split('\t');
-                if (parts.Length != 2) throw new InvalidDataException($"{SourcePath}: la línea \"{line}\" no es clave<TAB>texto");
+                if (parts.Length < 2 || parts.Length > 3) throw new InvalidDataException($"{SourcePath}: la línea \"{line}\" no es clave<TAB>texto, con o sin su cara");
                 var entry = table.GetEntry(parts[0]) ?? table.AddEntry(parts[0], parts[1]);
                 entry.Value = parts[1];
                 count++;

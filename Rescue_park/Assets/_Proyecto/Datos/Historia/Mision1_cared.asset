@@ -21,6 +21,7 @@ MonoBehaviour:
     lines:
     - speakerKey: persona_rosa
       textKey: mision_1_cared_1
+      expression: alegre
     seconds: 0
     linesAfter: 0
     cameraFrom: {x: 0, y: 0}

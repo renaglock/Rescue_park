@@ -63,3 +63,9 @@ Son las respuestas a las preguntas que dejaron los reportes. Cuando no calzan co
 30. **Las ideas nuevas las elige el usuario.** Claude Code no construye ideas propias: las anota en el reporte para conversarlas.
 31. **Lo que se suma antes de la selva.** El usuario eligió: Bandida en acción, Tito y Ana en el parque, visitantes con voz, las mañas de los animales, los animales al revés, los mejores amigos, el cielo de los rescatados, la postal del día y la niña que vuelve, que se llama Emilia. El detalle está en `docs/tandas/2026-12-25.md`. La lluvia quedó fuera por ahora.
 32. **La clínica se juega por dentro.** Se entra por la puerta y adentro están Ana y los animales enfermos. Es un interior, como excepción: los demás edificios siguen sin interior.
+33. **El cariño va antes que lo nuevo.** El usuario prefiere un juego bien hecho, divertido y con cariño antes que sacar builds rápido. La tanda `2026-12-25-carino.md` va antes que las tareas 6 a 15 de `2026-12-25.md`. La regla: si un texto cuenta algo, eso se ve en pantalla.
+34. **Retratos que conversan.** Los vecinos y el jugador aparecen en busto junto a sus diálogos, con expresiones. En el prólogo no, porque las siluetas esconden quiénes son.
+35. **El editor de personaje se adelanta.** Nombre, piel, pelo y ropa se eligen después del prólogo, desde ya. El protagonista sigue sin hablar.
+36. **El primer recinto lo coloca el jugador,** como dice el guion. No viene puesto de antes.
+37. **Descansar no es dormir.** Sentarse junto a un animal o en una banca hace correr el tiempo más rápido, como máximo hasta las 20:00. La decisión 17 no cambia. El día 1 suma un segundo rescate corto por la tarde, si la simulación lo permite.
+38. **El recuento parte con un momento del día** y deja los números para después. Esc abre una pausa.
