@@ -133,3 +133,4 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - **`Armar escenas del juego` no arma las de prueba** (24 dic): si cambia un armador compartido, corre también `Armar escena de prueba`, o las pruebas usan una escena vieja.
 - **Una regla de paso se prueba con el jugador caminando contra ella** (24 dic): los recintos tenían cerca dibujada, reglas y pruebas, pero ninguna prueba caminaba hacia ella, y se atravesaban desde el primer día.
 - **Un sonido nuevo se revisa junto con los que ya suenan en ese momento** (24 dic): quitar un objeto pagado hacía sonar el «puf» y la moneda a la vez, porque la devolución también avisa. Cada acción suena desde un solo lugar.
+- **Las builds Web y Android no se dejan solas en segundo plano con poca memoria** (24 dic): con unos 7 GB libres se cortaron dos veces mientras la sesión esperaba. Antes se cierran los programas pesados, y se lanza una a la vez.
