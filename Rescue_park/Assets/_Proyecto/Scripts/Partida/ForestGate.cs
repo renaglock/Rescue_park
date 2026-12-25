@@ -77,6 +77,7 @@ namespace RescueRanch.Game
             var animal = Rescues.Boxed;
             if (Rescues.House(out var finished))
             {
+                _scene.Greet(animal);
                 if (finished != null && finished.HomeStory != null) _dialog.Play(finished.HomeStory, animal.name);
                 else _scene.ShowNotice(Texts.Get("caja_en_casa", animal.name));
                 return;

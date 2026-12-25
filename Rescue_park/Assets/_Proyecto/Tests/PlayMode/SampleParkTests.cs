@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
+using RescueRanch.Audio;
 using RescueRanch.Core;
 using RescueRanch.Game;
 using RescueRanch.Playtest;
@@ -160,6 +161,25 @@ namespace RescueRanch.Tests
             {
                 InputSystem.RemoveDevice(pad);
             }
+        }
+
+        [UnityTest]
+        public IEnumerator Ambience_BirdsByDay_WaterByTheStream_CricketsByNight()
+        {
+            yield return Load(ParkPath);
+            var ambience = Object.FindAnyObjectByType<Ambience>();
+            var player = Object.FindAnyObjectByType<PlayerMover>().transform;
+            player.position = new Vector3(10f, 5f);
+            yield return new WaitForSecondsRealtime(3f);
+            Assert.AreEqual(1f, ambience.Playing.Birds, 0.01f);
+            Assert.AreEqual(0f, ambience.Playing.Water, 0.01f, "Lejos del arroyo");
+            // El arroyo va de (38, 14) a (46, 15).
+            player.position = new Vector3(44.5f, 13.6f);
+            yield return new WaitForSecondsRealtime(3f);
+            Assert.Greater(ambience.Playing.Water, 0.5f, "Junto al arroyo");
+            _scene.Session.Tick(_scene.Session.Clock.SecondsUntil(22f));
+            yield return new WaitForSecondsRealtime(3f);
+            Assert.AreEqual((0f, 1f), (ambience.Playing.Birds, Mathf.Round(ambience.Playing.Crickets)), "De noche, grillos");
         }
 
         [UnityTest]

@@ -24,12 +24,28 @@ namespace RescueRanch.EditorTools
         /// El clic de un botón: un golpecito agudo.
         public static float[] Click() => Shape(0.03f, t => Square(t, 1800f) * 0.65f * Decay(t, 0.03f, 4f));
 
-        /// El viento de la tarde: ruido muy grave que sube y baja. Dura 8 s y el final se funde con el comienzo, para el loop.
-        public static float[] Wind()
+        /// Quitar: un puf de aire que se deshace.
+        public static float[] Remove() => Shape(0.18f, t => Noise(t) * 1.4f * Decay(t, 0.18f, 2f), lowPass: 0.15f);
+
+        /// No se puede: un golpecito sordo.
+        public static float[] Error() => Shape(0.16f, t => (Sine(t, 150f) + 0.4f * Sine(t, 95f)) * 0.6f * Decay(t, 0.16f, 2.5f));
+
+        /// Deshacer: una cinta que rebobina, cada vez más aguda.
+        public static float[] Undo() => Shape(0.26f, t => Sine(t, 500f + 1800f * t) * (0.5f + 0.3f * Sine(t, 38f)) * Math.Min(1f, t / 0.02f) * Decay(t, 0.26f, 0.7f));
+
+        /// El viento de la tarde: ruido muy grave que sube y baja.
+        public static float[] Wind() => Loop(8f, 1f, t => Noise(t) * (1.6f + 0.7f * Sine(t, 2f / 8f) + 0.4f * Sine(t, 5f / 8f)), 0.03f);
+
+        // En la Web un loop mide bloques enteros: lo que falta para completar el último se rellena con silencio (musica.md).
+        public const int Block = 1024;
+
+        internal static int LoopLength(float seconds) => (int)(seconds * Rate) / Block * Block;
+
+        /// Un sonido parejo que se repite: el final se funde con el comienzo.
+        internal static float[] Loop(float seconds, float blend, Func<float, float> sound, float lowPass)
         {
-            const float seconds = 8f, blend = 1f;
-            var wave = Shape(seconds + blend, t => Noise(t) * (1.6f + 0.7f * Sine(t, 2f / seconds) + 0.4f * Sine(t, 5f / seconds)), lowPass: 0.03f);
-            var loop = new float[(int)(seconds * Rate)];
+            var wave = Shape(seconds + blend, sound, lowPass);
+            var loop = new float[LoopLength(seconds)];
             Array.Copy(wave, loop, loop.Length);
             var fade = (int)(blend * Rate);
             for (var i = 0; i < fade; i++)
@@ -77,7 +93,7 @@ namespace RescueRanch.EditorTools
         private static float Square(float t, float hz) => (t * hz) % 1f < 0.5f ? 1f : -1f;
 
         // Ruido que se repite igual en cada corrida: el mismo WAV sale idéntico y no ensucia el diff.
-        private static float Noise(float t)
+        internal static float Noise(float t)
         {
             var n = (int)(t * Rate) * 1103515245 + 12345;
             return ((n >> 8) & 0xFFFF) / 32768f - 1f;

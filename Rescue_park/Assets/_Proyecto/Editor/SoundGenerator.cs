@@ -17,11 +17,13 @@ namespace RescueRanch.EditorTools
     {
         public const string Folder = "Assets/_Proyecto/Audio";
         public const string EffectsFolder = Folder + "/Efectos";
+        /// La voz de cada especie, en un archivo con su id: una especie nueva solo agrega el suyo.
+        public const string VoicesFolder = Folder + "/Voces";
         public const string MixerPath = Folder + "/Mezclador.mixer";
         public static readonly IReadOnlyList<string> Groups = new[] { "Música", "Efectos", "Ambiente" };
 
         /// El archivo de cada Sfx, en el orden del enum.
-        public static readonly IReadOnlyList<string> Files = new[] { "pasos", "pop", "moneda", "comer", "clic" };
+        public static readonly IReadOnlyList<string> Files = new[] { "pasos", "pop", "moneda", "comer", "clic", "quitar", "no_se_puede", "deshacer" };
 
         /// Los sonidos de las escenas de la historia, que no son efectos de Sfx.
         public static readonly IReadOnlyList<string> StoryFiles = new[] { "viento", "camion", "candado" };
@@ -30,19 +32,26 @@ namespace RescueRanch.EditorTools
         public static void Generate()
         {
             Directory.CreateDirectory(EffectsFolder);
-            var sounds = new Func<float[]>[] { Synth.Step, Synth.Pop, Synth.Coin, Synth.Eat, Synth.Click };
+            var sounds = new Func<float[]>[] { Synth.Step, Synth.Pop, Synth.Coin, Synth.Eat, Synth.Click, Synth.Remove, Synth.Error, Synth.Undo };
             for (var i = 0; i < Files.Count; i++) File.WriteAllBytes($"{EffectsFolder}/{Files[i]}.wav", Wav.Encode(sounds[i](), Synth.Rate));
             sounds = new Func<float[]>[] { Synth.Wind, Synth.Truck, Synth.Padlock };
             for (var i = 0; i < StoryFiles.Count; i++) File.WriteAllBytes($"{EffectsFolder}/{StoryFiles[i]}.wav", Wav.Encode(sounds[i](), Synth.Rate));
+            foreach (var ambience in SynthNature.Ambiences) File.WriteAllBytes($"{EffectsFolder}/{ambience.Key}.wav", Wav.Encode(ambience.Value(), Synth.Rate));
+            Directory.CreateDirectory(VoicesFolder);
+            foreach (var voice in SynthNature.Voices) File.WriteAllBytes($"{VoicesFolder}/{voice.Key}.wav", Wav.Encode(voice.Value(), Synth.Rate));
             AssetDatabase.Refresh();
             if (AssetDatabase.LoadAssetAtPath<AudioMixer>(MixerPath) == null) BuildMixer();
-            Debug.Log($"[SoundGenerator] {Files.Count + StoryFiles.Count} sonidos en {EffectsFolder} y el mezclador en {MixerPath}");
+            Debug.Log($"[SoundGenerator] {Files.Count + StoryFiles.Count + SynthNature.Ambiences.Count} sonidos en {EffectsFolder}, {SynthNature.Voices.Count} voces y el mezclador en {MixerPath}");
         }
 
         /// Los clips en el orden de Sfx.
         public static AudioClip[] Clips() => Files.Select(f => AssetDatabase.LoadAssetAtPath<AudioClip>($"{EffectsFolder}/{f}.wav")).ToArray();
 
-        /// Un sonido de StoryFiles; los genera si falta.
+        /// Las voces que hay en su carpeta.
+        public static AudioClip[] VoiceClips() => !AssetDatabase.IsValidFolder(VoicesFolder) ? Array.Empty<AudioClip>()
+            : AssetDatabase.FindAssets("t:AudioClip", new[] { VoicesFolder }).Select(g => AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+
+        /// Un sonido suelto de la carpeta de efectos (la historia y los ambientes); los genera si falta.
         public static AudioClip StoryClip(string name)
         {
             var path = $"{EffectsFolder}/{name}.wav";

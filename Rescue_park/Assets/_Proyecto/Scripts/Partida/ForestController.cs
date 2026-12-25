@@ -23,6 +23,7 @@ namespace RescueRanch.Game
         [SerializeField] private GameContentAssets _content;
         [SerializeField] private TextAsset _mapText;
         [SerializeField] private Audio.SoundPlayer _sounds;
+        [SerializeField] private Audio.Ambience _ambience;
         [SerializeField] private FieldMapView _mapView;
         [SerializeField] private PlayerMover _player;
         [SerializeField] private RescueSites _sites;
@@ -72,6 +73,7 @@ namespace RescueRanch.Game
             _player.transform.position = _entrance + Vector2.right * 1.5f;
             _player.Limit = (from, to) => _map.Slide(from, to, _passageOpen);
             _dayLight.Clock = Session.Clock;
+            _ambience.Bind(Session.Clock, (x, y) => _map[x, y] == ZoneMap.Water);
             _forage = new ForageLayout(_map, Session.Forage.Forest, Session.Clock.Day);
             _forageView.Show(_forage, _season);
             _sites.Show(Session, _map);
@@ -113,12 +115,14 @@ namespace RescueRanch.Game
         {
             _controls.FindActionMap("Jugador", true).Enable();
             Session.Rescues.Changed += OnRescuesChanged;
+            if (GameRoot.Instance != null) GameRoot.Instance.Leaving += _ambience.Leave;
         }
 
         private void OnDisable()
         {
             _controls.Disable();
             Session.Rescues.Changed -= OnRescuesChanged;
+            if (GameRoot.Instance != null) GameRoot.Instance.Leaving -= _ambience.Leave;
         }
 
         private void OnRescuesChanged() => _dayChanged = true;
@@ -268,6 +272,7 @@ namespace RescueRanch.Game
 
         private void GoHome()
         {
+            _sounds.Play(Audio.Sfx.Click);
             if (GameRoot.Instance != null) GameRoot.Instance.EnterSanctuary();
             else _hud.ShowNotice(Session.Rescues.Boxed == null ? "Escena de prueba: aquí se vuelve al santuario"
                 : Session.Rescues.House() ? "Escena de prueba: el animal llegó a su recinto" : "Escena de prueba: no hay recinto con lugar");

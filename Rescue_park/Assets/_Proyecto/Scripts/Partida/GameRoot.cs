@@ -37,6 +37,8 @@ namespace RescueRanch.Game
         public string SavePath { get; set; }
         /// Si hay un cambio de escena en curso.
         public bool IsLoading { get; private set; }
+        /// La pantalla empieza a oscurecerse para cambiar de escena.
+        public event Action Leaving;
 
         private void Awake()
         {
@@ -146,6 +148,7 @@ namespace RescueRanch.Game
         private IEnumerator Go(string scene)
         {
             IsLoading = true;
+            Leaving?.Invoke();
             yield return _fader.FadeOut();
             ReturnedFromField = SceneManager.GetActiveScene().name == ForestScene;
             yield return SceneManager.LoadSceneAsync(scene);

@@ -132,3 +132,4 @@ Cada vez que algo falle o cueste más de un intento, agrega o corrige una línea
 - **Una prueba no busca nada en la pantalla justo después de una captura** (24 dic): la captura del teléfono cambia el tamaño y los controles, y tardan unos cuadros en volver. `Captures.Take` ahora espera a que vuelvan.
 - **`Armar escenas del juego` no arma las de prueba** (24 dic): si cambia un armador compartido, corre también `Armar escena de prueba`, o las pruebas usan una escena vieja.
 - **Una regla de paso se prueba con el jugador caminando contra ella** (24 dic): los recintos tenían cerca dibujada, reglas y pruebas, pero ninguna prueba caminaba hacia ella, y se atravesaban desde el primer día.
+- **Un sonido nuevo se revisa junto con los que ya suenan en ese momento** (24 dic): quitar un objeto pagado hacía sonar el «puf» y la moneda a la vez, porque la devolución también avisa. Cada acción suena desde un solo lugar.

@@ -7,6 +7,9 @@ namespace RescueRanch.Audio
         Pop,
         Coin,
         Eat,
-        Click
+        Click,
+        Remove,
+        Error,
+        Undo
     }
 }

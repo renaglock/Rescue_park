@@ -18,13 +18,14 @@ namespace RescueRanch.View
 
         private readonly List<SpriteRenderer> _pieces = new List<SpriteRenderer>();
         private AnimalView _animal;
+        private SoundPlayer _sounds;
 
         public RescueSite Site { get; private set; }
 
         /// Arma el lugar. pieceCells: dónde van las ramas si cierran un paso del mapa; null = alrededor del animal.
         public void Init(RescueSite site, FieldMapView map, ArtLibrary art, FeelSettings feel, SoundPlayer sounds, IReadOnlyList<Vector2> pieceCells)
         {
-            Site = site;
+            (Site, _sounds) = (site, sounds);
             var sheet = AnimalSheets.For(site.speciesId, false);
             _animal = new GameObject(site.speciesId).AddComponent<AnimalView>();
             _animal.transform.SetParent(transform, false);
@@ -68,6 +69,7 @@ namespace RescueRanch.View
         public void SetFree()
         {
             _animal.React("corazon", false);
+            if (_sounds != null) _sounds.PlayVoice(Site.speciesId);
             Destroy(gameObject, GoodbyeSeconds);
         }
 

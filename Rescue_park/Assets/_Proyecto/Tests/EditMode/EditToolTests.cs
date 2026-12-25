@@ -48,6 +48,29 @@ namespace RescueRanch.Tests
         private string At(int x, int y) => _session.Grid.GetPlacementAt(x, y)?.Item.Id;
 
         [Test]
+        public void Happened_EachActionTellsOnce()
+        {
+            var heard = new List<EditFeedback>();
+            _tool.Happened += heard.Add;
+            _tool.Undo();
+            CollectionAssert.IsEmpty(heard, "Sin nada que deshacer no suena");
+            _tool.Select("CaminoDeTierra");
+            _tool.Press();
+            _tool.Release();
+            _tool.Press();
+            _tool.Release();
+            _tool.TakeOrDrop();
+            _tool.MoveTo(Free + Vector2Int.right);
+            _tool.TakeOrDrop();
+            _tool.Remove();
+            _tool.Undo();
+            CollectionAssert.AreEqual(new[]
+            {
+                EditFeedback.Placed, EditFeedback.Rejected, EditFeedback.Taken, EditFeedback.Placed, EditFeedback.Removed, EditFeedback.Undone
+            }, heard);
+        }
+
+        [Test]
         public void Press_PlacesTheSelectedItemAndCharges()
         {
             var coins = _session.Wallet.Coins;

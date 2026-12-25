@@ -38,6 +38,8 @@ namespace RescueRanch.EditorTools
             SceneParts.Set(dayLight, "_light", light);
             SceneParts.Set(controller, "_dayLight", dayLight);
             var editMode = AddEditMode(park, controller, camera, art);
+            SceneParts.Set(editMode, "_sounds", sounds);
+            SceneParts.Set(controller, "_ambience", SceneParts.Ambience(player));
             var mover = player.gameObject.AddComponent<PlayerMover>();
             SceneParts.Set(mover, "_controls", controls);
             SceneParts.Set(mover, "_feel", feel);
@@ -81,7 +83,6 @@ namespace RescueRanch.EditorTools
             var visitors = park.AddComponent<VisitorCrowdView>();
             foreach (var view in new Object[] { ground, objects, animals, visitors }) SceneParts.Set(view, "_art", art);
             SceneParts.Set(objects, "_feel", feel);
-            SceneParts.Set(objects, "_sounds", sounds);
             SceneParts.Set(animals, "_feel", feel);
             SceneParts.Set(animals, "_sounds", sounds);
             SceneParts.Set(visitors, "_feel", feel);

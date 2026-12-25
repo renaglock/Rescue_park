@@ -32,6 +32,7 @@ namespace RescueRanch.Game
         [SerializeField] private Transform _oldGate;
         [SerializeField] private AnimalInspector _inspector;
         [SerializeField] private Audio.SoundPlayer _sounds;
+        [SerializeField] private Audio.Ambience _ambience;
         [Tooltip("Solo en la escena de prueba; en el juego la música viene de Boot")]
         [SerializeField] private GameMusic _music;
         [Tooltip("Solo en la escena de prueba: con qué partida empieza en vez del día 1")]
@@ -67,7 +68,7 @@ namespace RescueRanch.Game
         private void Awake()
         {
             if (_controls == null || _player == null || _animals == null || _bed == null || _berryBush == null || _ground == null || _objects == null || _visitors == null
-                || _hud == null || _summary == null || _dayLight == null || _gate == null || _inspector == null || _rosa == null || _yard == null || _oldGate == null)
+                || _hud == null || _summary == null || _dayLight == null || _gate == null || _inspector == null || _rosa == null || _yard == null || _oldGate == null || _ambience == null)
                 throw new System.InvalidOperationException("Faltan referencias: vuelve a armar la escena con Rescue Ranch > Armar escenas del juego");
             var root = GameRoot.Instance;
             Session = root != null && root.Session != null ? root.Session : NewSession();
@@ -83,6 +84,7 @@ namespace RescueRanch.Game
             _animals.Bind(Session);
             _visitors.Bind(Session);
             _yard.Bind(Session);
+            _ambience.Bind(Session.Clock, (x, y) => Session.Grid.IsInside(x, y) && Session.Grid.GetCell(x, y).Content == CellContent.Water);
             _player.GetComponent<SnowTrail>().IsSnow = IsSnow;
             _interact = _controls.FindAction("Jugador/Interactuar", true);
             _pause = _controls.FindAction("Jugador/Pausa", true);
@@ -119,12 +121,14 @@ namespace RescueRanch.Game
             _controls.FindActionMap("Jugador", true).Enable();
             _coins = Session.Wallet.Coins;
             Session.Wallet.CoinsChanged += OnCoinsChanged;
+            if (GameRoot.Instance != null) GameRoot.Instance.Leaving += _ambience.Leave;
         }
 
         private void OnDisable()
         {
             _controls.Disable();
             Session.Wallet.CoinsChanged -= OnCoinsChanged;
+            if (GameRoot.Instance != null) GameRoot.Instance.Leaving -= _ambience.Leave;
         }
 
         private void Update()
@@ -154,10 +158,10 @@ namespace RescueRanch.Game
             if (_hud.IsBound) _hud.SetVisible(visible);
         }
 
-        // Suena la moneda cuando entra plata (no cuando se gasta).
+        // Suena la moneda cuando entra plata (no cuando se gasta, ni la que vuelve al quitar algo en el modo edición: eso ya suena).
         private void OnCoinsChanged(int coins)
         {
-            if (coins > _coins && _sounds != null) _sounds.Play(Audio.Sfx.Coin);
+            if (coins > _coins && !Session.Clock.IsPaused) Play(Audio.Sfx.Coin);
             _coins = coins;
         }
 
@@ -170,7 +174,7 @@ namespace RescueRanch.Game
             else if (view != null && kind == CareKind.Food) view.React("corazon", true);
             else if (view != null && kind == CareKind.Play) view.React("nota", false);
             else if (view != null && kind == CareKind.Water) view.React("gota", false);
-            else if (kind == CareKind.Clean && _sounds != null) _sounds.Play(Audio.Sfx.Pop);
+            else if (kind == CareKind.Clean) Play(Audio.Sfx.Pop);
             LastCare = $"{animal.name}: {kind}";
             return kind;
         }
@@ -179,7 +183,12 @@ namespace RescueRanch.Game
         public SleepResult Sleep()
         {
             var result = Session.TrySleep();
-            if (result == SleepResult.TooEarly) _hud.ShowTooEarly();
+            if (result == SleepResult.TooEarly)
+            {
+                _hud.ShowTooEarly();
+                Play(Audio.Sfx.Error);
+            }
+
             if (result == SleepResult.Slept && GameRoot.Instance != null && !GameRoot.Instance.Save()) _hud.ShowNotice(Texts.Get("aviso_no_guardo"));
             LastCare = $"Cama: {result}";
             return result;
@@ -191,10 +200,29 @@ namespace RescueRanch.Game
             if (GameRoot.Instance != null && !Session.SummaryOpen && !GameRoot.Instance.BackToMenu()) _hud.ShowNotice(Texts.Get("aviso_no_guardo"));
         }
 
+        /// El recién llegado saluda desde su recinto: un corazón y su voz.
+        public void Greet(AnimalState animal)
+        {
+            var view = _animals.ViewOf(animal);
+            if (view != null) view.React("corazon", false);
+        }
+
+        private void Play(Audio.Sfx sound)
+        {
+            if (_sounds != null) _sounds.Play(sound);
+        }
+
+        // Suena si resultó o si no había nada.
+        private bool Answer(bool worked)
+        {
+            Play(worked ? Audio.Sfx.Pop : Audio.Sfx.Error);
+            return worked;
+        }
+
         private void PickUpLitter()
         {
             if (Session.Litter.Nearest(_player.position, out _) is not { } cell || !Session.Litter.PickUp(cell)) return;
-            if (_sounds != null) _sounds.Play(Audio.Sfx.Pop);
+            Play(Audio.Sfx.Pop);
             LastCare = $"Basura: quedan {Session.Litter.Count}";
         }
 
@@ -249,13 +277,16 @@ namespace RescueRanch.Game
             {
                 case SanctuaryAction.Sleep: Sleep(); break;
                 case SanctuaryAction.Gather:
-                    LastCare = Session.Forage.Forest.Gather(Inventory.Forage.Berry, Session.Forage.Backpack) ? "Baya" : "No quedan bayas hasta mañana";
+                    LastCare = Answer(Session.Forage.Forest.Gather(Inventory.Forage.Berry, Session.Forage.Backpack)) ? "Baya" : "No quedan bayas hasta mañana";
                     break;
                 case SanctuaryAction.Care: CareFor(animal); break;
-                case SanctuaryAction.Shovel: LastCare = Session.Cleaning.Shovel(enclosureId) ? "Pala" : "No hay nada que limpiar"; break;
+                case SanctuaryAction.Shovel: LastCare = Answer(Session.Cleaning.Shovel(enclosureId)) ? "Pala" : "No hay nada que limpiar"; break;
                 case SanctuaryAction.Litter: PickUpLitter(); break;
                 case SanctuaryAction.Box: _gate.House(); break;
-                case SanctuaryAction.Forest: _gate.Leave(); break;
+                case SanctuaryAction.Forest:
+                    Play(Audio.Sfx.Click);
+                    _gate.Leave();
+                    break;
                 case SanctuaryAction.Rosa: _rosa.Talk(); break;
                 case SanctuaryAction.OldGate: ShowNotice(Texts.Get("reja_vieja")); break;
             }

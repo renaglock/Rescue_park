@@ -164,7 +164,7 @@ namespace RescueRanch.EditorTools
         /// Un objeto "Sonido" con el SoundPlayer de la escena, por el grupo Efectos del mezclador.
         public static RescueRanch.Audio.SoundPlayer Sounds()
         {
-            if (SoundGenerator.Mixer() == null || SoundGenerator.Clips().Any(c => c == null)) SoundGenerator.Generate();
+            if (SoundGenerator.Mixer() == null || SoundGenerator.Clips().Any(c => c == null) || SoundGenerator.VoiceClips().Length < SynthNature.Voices.Count) SoundGenerator.Generate();
             var go = new GameObject("Sonido");
             var source = go.AddComponent<AudioSource>();
             source.playOnAwake = false;
@@ -172,8 +172,22 @@ namespace RescueRanch.EditorTools
             var player = go.AddComponent<RescueRanch.Audio.SoundPlayer>();
             var so = new SerializedObject(player);
             SetArray(so.FindProperty("_clips"), SoundGenerator.Clips());
+            SetArray(so.FindProperty("_voices"), SoundGenerator.VoiceClips());
             so.ApplyModifiedPropertiesWithoutUndo();
             return player;
+        }
+
+        /// Los pájaros, los grillos, el viento y el agua, como los oye el jugador.
+        public static RescueRanch.Audio.Ambience Ambience(Transform listener)
+        {
+            var ambience = new GameObject("Ambiente").AddComponent<RescueRanch.Audio.Ambience>();
+            foreach (var (field, value) in new (string, Object)[]
+                     {
+                         ("_birds", SoundGenerator.StoryClip("pajaros")), ("_crickets", SoundGenerator.StoryClip("grillos")),
+                         ("_wind", SoundGenerator.StoryClip("viento")), ("_water", SoundGenerator.StoryClip("agua")),
+                         ("_group", SoundGenerator.Group("Ambiente")), ("_listener", listener)
+                     }) Set(ambience, field, value);
+            return ambience;
         }
 
         /// La música del juego sobre ese objeto, con la biblioteca de Datos/Musica.asset (la genera si falta).

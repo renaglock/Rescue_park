@@ -12,6 +12,8 @@ namespace RescueRanch.View
     {
         private const string Icons = "efectos/iconos";
         private const string Idle = "frente_quieto";
+        // Más baja que lo que hace el jugador: se oye en cada cuidado.
+        private const float VoiceVolume = 0.6f;
         /// Desde este ancho, en casillas, lleva la sombra y la red grandes.
         public const float LargeFrom = 1f;
 
@@ -115,6 +117,7 @@ namespace RescueRanch.View
             _icon.sprite = _art.Get(Icons, icon);
             _iconAge = 0f;
             if (eats && _sounds != null) _sounds.Play(Sfx.Eat);
+            if (_animal != null && _sounds != null) _sounds.PlayVoice(_animal.speciesId, VoiceVolume);
             var reaction = eats ? State.Eating : State.Happy;
             if (_state == State.Hopping) _onArrival = reaction;
             else Enter(reaction, eats ? _feel.eatSeconds : _feel.reactionSeconds);

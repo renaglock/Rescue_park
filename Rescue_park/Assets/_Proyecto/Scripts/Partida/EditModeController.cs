@@ -22,6 +22,7 @@ namespace RescueRanch.Game
         [SerializeField] private PlacementPreview _preview;
         [SerializeField] private CameraFollow _follow;
         [SerializeField] private PixelPerfectFit _fit;
+        [SerializeField] private Audio.SoundPlayer _sounds;
         [Tooltip("Segundos entre pasos del cursor al mantener el stick")]
         [SerializeField] private float _cursorRepeat = 0.15f;
         [Tooltip("Casillas por segundo al recorrer el parque")]
@@ -70,6 +71,16 @@ namespace RescueRanch.Game
             Session.Wallet.CoinsChanged += OnCoinsChanged;
         }
 
+        private void PlayFeedback(EditFeedback feedback) =>
+            _sounds.Play(feedback switch
+            {
+                EditFeedback.Placed => Audio.Sfx.Pop,
+                EditFeedback.Taken => Audio.Sfx.Click,
+                EditFeedback.Removed => Audio.Sfx.Remove,
+                EditFeedback.Undone => Audio.Sfx.Undo,
+                _ => Audio.Sfx.Error
+            });
+
         private void OnParkChanged(PlacedItem _) => Tool.ParkChanged();
 
         private void OnParkMoved(PlacedItem from, PlacedItem to) => Tool.ParkChanged();
@@ -94,6 +105,7 @@ namespace RescueRanch.Game
             _pan = controls.FindAction("Edicion/Paneo", true);
             _zoom = controls.FindAction("Edicion/Zoom", true);
             Tool = new EditTool(Session, _scene.Catalog.ForSale);
+            Tool.Happened += PlayFeedback;
             Subscribe();
             _preview.Hide();
         }

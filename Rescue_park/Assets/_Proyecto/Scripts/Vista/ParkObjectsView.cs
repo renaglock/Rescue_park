@@ -17,7 +17,6 @@ namespace RescueRanch.View
         [Tooltip("El mismo borde que ParkGroundView: afuera de la grilla también hay bosque")]
         [SerializeField] private int _margin = 14;
         [SerializeField] private FeelSettings _feel;
-        [SerializeField] private Audio.SoundPlayer _sounds;
 
         private readonly Dictionary<int, GameObject> _placements = new Dictionary<int, GameObject>();
         // Las heces de cada recinto, por id de recinto.
@@ -162,13 +161,12 @@ namespace RescueRanch.View
             foreach (var enclosure in _neighbors) Show(enclosure);
         }
 
-        // Lo recién puesto rebota y suena un pop.
+        // Lo recién puesto rebota.
         private void OnPlaced(PlacedItem placed)
         {
             Show(placed);
             RedrawNeighbors(placed);
             if (_feel != null) PlaceBounce.Play(_placements[placed.Id], _feel);
-            if (_sounds != null) _sounds.Play(Audio.Sfx.Pop);
         }
 
         private void OnRemoved(PlacedItem placed)

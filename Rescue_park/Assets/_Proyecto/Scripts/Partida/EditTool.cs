@@ -31,6 +31,9 @@ namespace RescueRanch.Game
             _painted = new HashSet<string>(items.Where(i => i.PaintedPerCell).Select(i => i.Id));
         }
 
+        /// Colocó, tomó, quitó, deshizo o no se pudo.
+        public event Action<EditFeedback> Happened;
+
         public Vector2Int Cursor { get; private set; }
         public int SelectedIndex { get; private set; }
         public ItemDefinition Selected => _items[SelectedIndex];
@@ -125,8 +128,14 @@ namespace RescueRanch.Game
         /// Toma lo que hay bajo el cursor para moverlo o, si ya se movía algo, lo suelta ahí.
         public void TakeOrDrop()
         {
-            if (_carryingId != 0) Drop();
-            else _carryingId = _session.Grid.GetPlacementAt(Cursor.x, Cursor.y)?.Id ?? 0;
+            if (_carryingId != 0)
+            {
+                Drop();
+                return;
+            }
+
+            _carryingId = _session.Grid.GetPlacementAt(Cursor.x, Cursor.y)?.Id ?? 0;
+            if (_carryingId != 0) Happened?.Invoke(EditFeedback.Taken);
         }
 
         /// Quita lo que hay bajo el cursor.
@@ -134,6 +143,7 @@ namespace RescueRanch.Game
         {
             _carryingId = 0;
             LastResult = _session.Editor.RemoveAt(Cursor.x, Cursor.y);
+            Happened?.Invoke(LastResult == EditError.None ? EditFeedback.Removed : EditFeedback.Rejected);
         }
 
         /// Deshace lo último. Si se estaba moviendo algo, solo se arrepiente de eso.
@@ -141,7 +151,7 @@ namespace RescueRanch.Game
         {
             var carrying = _carryingId != 0;
             LetGo();
-            if (!carrying) _session.Editor.Undo();
+            if (carrying || _session.Editor.Undo()) Happened?.Invoke(EditFeedback.Undone);
         }
 
         /// Pone al día si cabe, con la misma validación que Place y Move. Devuelve si había algo que recalcular.
@@ -162,12 +172,17 @@ namespace RescueRanch.Game
             LastResult = EditError.None;
         }
 
-        private void Place() => LastResult = _session.Editor.Place(Selected, Cursor.x, Cursor.y);
+        private void Place()
+        {
+            LastResult = _session.Editor.Place(Selected, Cursor.x, Cursor.y);
+            Happened?.Invoke(LastResult == EditError.None ? EditFeedback.Placed : EditFeedback.Rejected);
+        }
 
         private void Drop()
         {
             LastResult = _session.Editor.Move(_carryingId, Cursor.x, Cursor.y);
             if (LastResult == EditError.None) _carryingId = 0;
+            Happened?.Invoke(LastResult == EditError.None ? EditFeedback.Placed : EditFeedback.Rejected);
         }
     }
 }

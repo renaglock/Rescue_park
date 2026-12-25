@@ -48,7 +48,7 @@ namespace RescueRanch.EditorTools
             foreach (var (field, value) in new (string, Object)[]
                      {
                          ("_controls", controls), ("_mapText", map), ("_sounds", sounds), ("_mapView", view), ("_player", mover), ("_dayLight", dayLight),
-                         ("_forageView", forage), ("_sites", sites)
+                         ("_forageView", forage), ("_sites", sites), ("_ambience", SceneParts.Ambience(player))
                      }) SceneParts.Set(controller, field, value);
             SceneParts.Set(controller, "_arrow", SceneParts.Arrow(art, feel));
             TestSceneBuilder.AddSample(controller, true);
