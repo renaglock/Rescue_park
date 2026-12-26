@@ -37,7 +37,7 @@ namespace RescueRanch.EditorTools
         private static readonly Dictionary<string, string> MissionLines = new Dictionary<string, string>
         {
             { "1_letter", "rrrrrrrr" }, { "1_find", "rr" }, { "1_free", "rrr" }, { "1_home", "rrr" },
-            { "1_cared", "r" }, { "1_visitors", "vrrr" }, { "1_night", "rr" },
+            { "1_no_pen", "rr" }, { "1_cared", "r" }, { "1_visitors", "vrrr" }, { "1_night", "rr" },
             { "2_letter", "c" }, { "2_find", "rr" }, { "2_free", "rrrr" }, { "2_home", "aaaa" },
             { "3_letter", "c" }, { "3_find", "r" }, { "3_free", "rrrrr" }, { "3_home", "ttttr" }
         };

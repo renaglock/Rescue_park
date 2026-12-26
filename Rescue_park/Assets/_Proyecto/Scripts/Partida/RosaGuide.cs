@@ -60,11 +60,13 @@ namespace RescueRanch.Game
             if (story != null) Tell(story);
         }
 
-        /// El jugador le habla: repite lo último que dijo.
+        /// El jugador le habla: repite lo último que dijo. Con el primer animal en la caja, lo que toca hacer: la carta ya pasó.
         public void Talk()
         {
             var mission = _gate.WaitingMission();
-            if (Session.FirstDay.Step == FirstDayStep.None && mission != null) _dialog.Play(mission.LetterStory, mission.AnimalName);
+            var step = Session.FirstDay.Step;
+            if (step == FirstDayStep.None && mission != null) _dialog.Play(mission.LetterStory, mission.AnimalName);
+            else if (step == FirstDayStep.Return) _scene.ShowNotice(_hud.Goal);
             else Tell(Session.FirstDay.LastStory);
         }
 
@@ -99,6 +101,7 @@ namespace RescueRanch.Game
         {
             switch (step)
             {
+                case FirstDayStep.NeedsPen:
                 case FirstDayStep.Return: return (Vector2)_box.position + new Vector2(1.2f, 0.3f);
                 case FirstDayStep.Care:
                     var needs = Session.FirstDay.Needs();
@@ -133,7 +136,7 @@ namespace RescueRanch.Game
         private void ShowGoal(FirstDayStep step)
         {
             if (!_hud.IsBound) return;
-            var needs = step == FirstDayStep.Care ? Session.FirstDay.Needs() : step == FirstDayStep.Return ? Session.Rescues.Boxed : null;
+            var needs = step == FirstDayStep.Care ? Session.FirstDay.Needs() : step == FirstDayStep.Return || step == FirstDayStep.NeedsPen ? Session.Rescues.Boxed : null;
             var goal = (step, step == FirstDayStep.Care ? Session.Care.NeedOf(needs) : AnimalNeed.None, needs?.name);
             if (_goal == goal) return;
             _goal = goal;

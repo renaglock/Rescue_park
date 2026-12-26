@@ -124,7 +124,7 @@ namespace RescueRanch.EditorTools
                      }) SceneParts.Set(guide, field, value);
             var so = new SerializedObject(guide);
             var moments = so.FindProperty("_moments");
-            var names = new[] { "cared", "visitors", "night" };
+            var names = new[] { "no_pen", "cared", "visitors", "night" };
             moments.arraySize = names.Length;
             for (var i = 0; i < names.Length; i++)
             {

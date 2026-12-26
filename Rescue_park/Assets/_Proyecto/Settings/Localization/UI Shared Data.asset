@@ -2063,6 +2063,18 @@ MonoBehaviour:
     m_Key: control_seguir_Touch
     m_Metadata:
       m_Items: []
+  - m_Id: 1764164661551104
+    m_Key: mision_1_no_pen_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1764164703494144
+    m_Key: mision_1_no_pen_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1764164703494145
+    m_Key: guia_NeedsPen
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

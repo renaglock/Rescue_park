@@ -159,6 +159,8 @@ namespace RescueRanch.Game
         private void ShowGuide()
         {
             var step = Session.FirstDay.Refresh();
+            // El recinto que falta se arma en el parque: igual hay que volver.
+            if (step == FirstDayStep.NeedsPen) step = FirstDayStep.Return;
             var site = step == FirstDayStep.Rescue ? _sites.OfMission(FirstDay.Mission) : null;
             _arrow.Target = step == FirstDayStep.Return ? _entrance + Vector2.up * 0.6f : site == null ? (Vector2?)null : (Vector2)site.transform.position + Vector2.up;
             if (_goal == step) return;

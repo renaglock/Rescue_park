@@ -2118,6 +2118,19 @@ MonoBehaviour:
     m_Localized: toca
     m_Metadata:
       m_Items: []
+  - m_Id: 1764164661551104
+    m_Localized: "\xBFY el recinto? Lo dej\xE9 aqu\xED hace un rato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1764164703494144
+    m_Localized: "Bueno, no hay apuro. [Construir] y ponle otro a {0}. Yo le hago
+      compa\xF1\xEDa mientras tanto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1764164703494145
+    m_Localized: "{0} se qued\xF3 sin recinto: [construir] y ponle uno peque\xF1o."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

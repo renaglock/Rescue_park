@@ -33,6 +33,7 @@ namespace RescueRanch.Playtest
 
         private GUIStyle _style;
         private UnlimitedCoins _coins;
+        private DebugTriggers _triggers;
 
         private bool IsSamplePark => _sample != null;
 
@@ -40,6 +41,7 @@ namespace RescueRanch.Playtest
         private void Start()
         {
             _coins = new UnlimitedCoins(_scene.Session.Wallet);
+            _triggers = new DebugTriggers(_scene);
             if (IsSamplePark) _coins.Toggle();
         }
 
@@ -55,6 +57,7 @@ namespace RescueRanch.Playtest
             if (_musicRoom.IsOpen || _editMode.IsEditing) return;
             Shortcuts();
             if (!_visible) return;
+            TriggerButtons();
             _style ??= new GUIStyle(GUI.skin.label) { fontSize = Mathf.Max(12, Screen.height / 45) };
             var clock = _scene.Session.Clock;
             var rabbit = _scene.Session.Animals[0];
@@ -94,6 +97,18 @@ namespace RescueRanch.Playtest
             // Saltar a las 20:00 solo antes de esa hora: después saltaría al día siguiente y cerraría uno de paso.
             if (!_scene.Session.CanSleepNow && GUI.Button(new Rect(x, y, size.x, size.y), "20:00") && !_scene.Session.Clock.IsPaused)
                 _scene.Session.Tick(_scene.Session.Clock.SecondsUntil(_scene.Session.Content.Economy.sleepFromHour));
+        }
+
+        // Un botón por cada cosa que se puede provocar, en columnas sobre los atajos.
+        private void TriggerButtons()
+        {
+            var size = new Vector2(Screen.height / 4.5f, Screen.height / 24f);
+            const int Rows = 10;
+            for (var i = 0; i < _triggers.All.Count; i++)
+            {
+                var at = new Rect(Screen.width - size.x * (i / Rows + 1) - 8, Screen.height * 0.3f + size.y * (i % Rows), size.x, size.y);
+                if (GUI.Button(at, _triggers.All[i].label)) _triggers.All[i].run();
+            }
         }
 
         // La fila de arriba: monedas, piloto automático y la otra escena de prueba.

@@ -319,6 +319,8 @@ mision_1_free_3	Ya va en la caja de transporte. Volvamos por donde vinimos, que 
 mision_1_home_1	Te traje un recinto pequeño, un comedero y un bebedero. Regalo de bienvenida. No llores.	normal
 mision_1_home_2	Bienvenido a casa, {0}. Ya está remodelando. Buena señal.	alegre
 mision_1_home_3	Un animal feliz necesita cuatro cosas: comida, agua, juego y un recinto limpio. Su burbuja te dice qué le falta: acércate y [presiona].	normal
+mision_1_no_pen_1	¿Y el recinto? Lo dejé aquí hace un rato.	duda
+mision_1_no_pen_2	Bueno, no hay apuro. [Construir] y ponle otro a {0}. Yo le hago compañía mientras tanto.	normal
 mision_1_cared_1	¿Viste esos corazones? Eso no se compra con nada.	alegre
 mision_1_visitors_1	¡Mamá, mira! ¡Un conejo! ¿Podemos entrar?
 mision_1_visitors_2	Cóbrales la entrada. Con eso pagas la comida, las cercas y el próximo rescate.	normal
@@ -453,6 +455,7 @@ reja_vieja	Una reja vieja con candado y sin cerca a los lados. Se podría rodear
 # Lo que toca hacer el primer día (la guía de Rosa). {0} es el nombre del animal.
 guia_titulo	Ahora
 guia_Rescue	[Camina] hasta el letrero del sendero y [presiona] para ir al bosque.
+guia_NeedsPen	{0} se quedó sin recinto: [construir] y ponle uno pequeño.
 guia_Return	Lleva a {0} a su recinto: acércate a la caja y [presiona].
 guia_Care_Sick	{0} necesita la clínica: acércate y [presiona].
 guia_Care_Food	{0} tiene hambre: acércate y [presiona].

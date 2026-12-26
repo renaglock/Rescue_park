@@ -172,6 +172,51 @@ namespace RescueRanch.Tests
         }
 
         [UnityTest]
+        public IEnumerator FirstRescueWithoutAPen_StillShowsTheWayBack()
+        {
+            yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Boot.unity");
+            yield return GameFlowTests.WaitForScene(GameRoot.MenuScene);
+            GameRoot.Instance.SavePath = _savePath;
+            GameRoot.Instance.NewGame();
+            yield return GameFlowTests.SkipPrologue();
+            yield return null;
+            yield return SkipDialog();
+            var session = GameRoot.Instance.Session;
+            var pen = session.Grid.Placements.Single(p => p.Item.Kind == ItemKind.Enclosure);
+            foreach (var item in session.Grid.ItemsInEnclosure(pen.Id).ToList()) session.Editor.Remove(item.Id);
+            Assert.AreEqual(EditError.None, session.Editor.Remove(pen.Id));
+            GameRoot.Instance.EnterForest();
+            yield return GameFlowTests.WaitForScene(GameRoot.ForestScene);
+            yield return SkipDialog();
+            var site = session.Rescues.In(Zone.Forest).Single(s => s.mission == FirstDay.Mission);
+            while (session.Rescues.Work(site) == RescueWork.Progress) { }
+            yield return null;
+            yield return null;
+            Assert.AreEqual(FirstDayStep.NeedsPen, session.FirstDay.Step);
+            Assert.AreEqual(Texts.Get("guia_campo_Return", "Copito"), Object.FindAnyObjectByType<HudView>().Goal, "El recinto se arma en el parque: hay que volver");
+
+            GameRoot.Instance.EnterSanctuary();
+            yield return GameFlowTests.WaitForScene(GameRoot.SanctuaryScene);
+            var dialog = Object.FindAnyObjectByType<DialogPlayer>();
+            for (var start = Time.realtimeSinceStartup; !dialog.IsOpen && Time.realtimeSinceStartup - start < 10f;) yield return null;
+            Assert.IsTrue(dialog.IsOpen, "Rosa se da cuenta");
+            yield return new WaitForSeconds(1.5f);
+            yield return Captures.Take("primer_dia", "sin_recinto_rosa");
+            yield return SkipDialog();
+            Assert.AreEqual(Texts.Get("guia_NeedsPen", "Copito"), Object.FindAnyObjectByType<HudView>().Goal);
+            yield return Captures.Take("primer_dia", "sin_recinto_ahora");
+
+            Assert.AreEqual(EditError.None, session.Editor.Place(session.Content.Item("RecintoPequeno"), 10, 5));
+            yield return null;
+            yield return null;
+            var goal = Texts.Get("guia_Return", "Copito");
+            Assert.AreEqual(goal, Object.FindAnyObjectByType<HudView>().Goal);
+            Object.FindAnyObjectByType<RosaGuide>().Talk();
+            Assert.IsFalse(dialog.IsOpen, "La carta que manda al bosque ya pasó");
+            Assert.AreEqual(goal, Object.FindAnyObjectByType<HudView>().NoticeText);
+        }
+
+        [UnityTest]
         public IEnumerator Forest_AloneInTheEditor_MissionsDailyAndForage()
         {
             yield return CaptureTests.Load("Assets/_Proyecto/Escenas/Bosque.unity");

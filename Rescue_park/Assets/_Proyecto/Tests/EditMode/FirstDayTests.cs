@@ -49,6 +49,13 @@ namespace RescueRanch.Tests
             for (var i = 0; i < 20 && _session.FirstDay.Needs() != null; i++) _session.Care.Give(_session.FirstDay.Needs(), 40f);
         }
 
+        private void RemovePen()
+        {
+            var pen = _session.Grid.Placements.Single(p => p.Item.Kind == ItemKind.Enclosure);
+            foreach (var item in _session.Grid.ItemsInEnclosure(pen.Id).ToList()) Assert.AreEqual(EditError.None, _session.Editor.Remove(item.Id));
+            Assert.AreEqual(EditError.None, _session.Editor.Remove(pen.Id));
+        }
+
         private string Next()
         {
             _session.FirstDay.Refresh();
@@ -91,6 +98,60 @@ namespace RescueRanch.Tests
             Assert.AreEqual(SleepResult.Slept, _session.TrySleep());
             Assert.AreEqual(FirstDayStep.None, day.Refresh(), "La guía es solo del primer día");
             Assert.IsNull(day.TakeStory());
+        }
+
+        [Test]
+        public void RemovingThePenBeforeHousing_RosaAsksForAnother()
+        {
+            var day = _session.FirstDay;
+            Rescue();
+            Assert.AreEqual(FirstDayStep.Return, day.Refresh());
+            RemovePen();
+            Assert.AreEqual(FirstDayStep.NeedsPen, day.Refresh());
+            Assert.AreEqual("no_pen", day.TakeStory());
+            Assert.IsNull(day.TakeStory(), "Lo dice una vez");
+            Assert.AreEqual("no_pen", day.LastStory, "Y lo repite si le hablan");
+            Assert.IsFalse(_session.Rescues.House());
+
+            Assert.AreEqual(EditError.None, _session.Editor.Place(_content.Item("RecintoPequeno"), 10, 5));
+            Assert.AreEqual(FirstDayStep.Return, day.Refresh());
+            Assert.IsNull(day.TakeStory());
+            Assert.IsTrue(_session.Rescues.House());
+            Assert.AreEqual(FirstDayStep.Care, day.Refresh());
+            Assert.AreEqual("home", day.LastStory);
+        }
+
+        [Test]
+        public void LoadingAfterRemovingThePen_DoesNotTellItAgainNorForgetWhatWasBuilt()
+        {
+            Rescue();
+            RemovePen();
+            Assert.AreEqual("no_pen", Next());
+            var loaded = SanctuarySession.Load(_content, _session.Capture());
+            Assert.AreEqual(FirstDayStep.NeedsPen, loaded.FirstDay.Refresh());
+            Assert.IsNull(loaded.FirstDay.TakeStory());
+
+            Assert.AreEqual(EditError.None, _session.Editor.Place(_content.Item("RecintoPequeno"), 10, 5));
+            Assert.IsTrue(_session.Rescues.House());
+            CareForAll();
+            for (var i = 0; i < 200 && _session.FirstDay.Refresh() == FirstDayStep.Visitors; i++) _session.Tick(10);
+            Assert.AreEqual(FirstDayStep.Free, _session.FirstDay.Step);
+            Assert.AreEqual(FirstDayStep.Free, SanctuarySession.Load(_content, _session.Capture()).FirstDay.Refresh());
+        }
+
+        [Test]
+        public void AnotherAnimalInTheBox_IsNotGuided()
+        {
+            Rescue();
+            Assert.IsTrue(_session.Rescues.House());
+            _session.Tick(_session.Clock.SecondsUntil(_content.Economy.sleepFromHour));
+            Assert.AreEqual(SleepResult.Slept, _session.TrySleep());
+            _session.CloseSummary();
+            var site = _session.Rescues.In(Zone.Forest).First(s => s.mission == 0);
+            while (_session.Rescues.Work(site) != RescueWork.Freed) { }
+            Assert.AreEqual(_session.Animals[1], _session.Rescues.Boxed);
+            Assert.AreEqual(FirstDayStep.Care, _session.FirstDay.Refresh(), "Copito sigue esperando que lo cuiden");
+            Assert.AreEqual(_session.Animals[0], _session.FirstDay.Needs());
         }
 
         [Test]

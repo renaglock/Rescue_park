@@ -11,6 +11,9 @@ namespace RescueRanch.Game
         /// La misión del primer rescate.
         public const int Mission = 1;
 
+        // Lo que dice Rosa si Copito se queda sin recinto. Va aparte: solo vale mientras falte.
+        private const string NoPen = "no_pen";
+
         // Lo que dice Rosa al empezar cada paso. La llegada, el rescate y el primer recinto los cuenta la misión.
         private static readonly (FirstDayStep step, string moment)[] Stories =
         {
@@ -20,16 +23,22 @@ namespace RescueRanch.Game
         private readonly SanctuarySession _session;
         private readonly HashSet<string> _told = new HashSet<string>();
         private bool _cared, _visited, _built, _over;
+        // Si queda algún recinto; null cuando cambió lo construido y hay que volver a mirar.
+        private bool? _hasPen;
 
         internal FirstDay(SanctuarySession session)
         {
             _session = session;
             session.Editor.ItemPlaced += _ => _built = true;
+            session.Editor.ItemPlaced += _ => _hasPen = null;
+            session.Editor.ItemRemoved += _ => _hasPen = null;
             _over = session.Clock.Day != 1 && session.Missions.IsCompleted(Mission);
             // Si ya vinieron visitantes es que ese paso pasó, aunque a Copito le haya dado hambre otra vez.
             _cared = session.Crowd.EnteredToday > 0;
-            _built = session.Grid.Placements.Count() > NewGameData.Build(new NewGameOptions()).placements.Count;
-            Refresh();
+            // Los números siguen a los de la partida nueva: así cuenta aunque haya quitado algo.
+            var given = NewGameData.Build(new NewGameOptions()).placements.Count;
+            _built = session.Grid.Placements.Any(p => p.Id > given);
+            if (Refresh() == FirstDayStep.NeedsPen) _told.Add(NoPen);
             foreach (var (_, moment) in Stories)
                 if (HasHappened(moment)) _told.Add(moment);
         }
@@ -44,6 +53,7 @@ namespace RescueRanch.Game
         public string TakeStory()
         {
             if (Step == FirstDayStep.None) return null;
+            if (Step == FirstDayStep.NeedsPen) return _told.Add(NoPen) ? NoPen : null;
             foreach (var (_, moment) in Stories)
                 if (HasHappened(moment) && _told.Add(moment)) return moment;
             return null;
@@ -54,6 +64,7 @@ namespace RescueRanch.Game
         {
             get
             {
+                if (Step == FirstDayStep.NeedsPen) return NoPen;
                 for (var i = Stories.Length - 1; i >= 0; i--)
                     if (_told.Contains(Stories[i].moment)) return Stories[i].moment;
                 return Step < FirstDayStep.Care ? "letter" : "home";
@@ -72,7 +83,9 @@ namespace RescueRanch.Game
             var completed = _session.Missions.IsCompleted(Mission);
             _over |= _session.Clock.Day != 1 && completed && _told.Contains("visitors");
             if (_over) return FirstDayStep.None;
-            if (_session.Rescues.Boxed != null) return FirstDayStep.Return;
+            // Solo el primer animal: a los que lleguen después no los guía.
+            var boxed = _session.Rescues.Boxed;
+            if (boxed != null && boxed == _session.Animals[0]) return HasPen() ? FirstDayStep.Return : FirstDayStep.NeedsPen;
             if (!completed) return FirstDayStep.Rescue;
             _cared |= Needs() == null;
             _visited |= _cared && _session.Crowd.EnteredToday > 0;
@@ -82,11 +95,13 @@ namespace RescueRanch.Game
             return _built ? FirstDayStep.Free : FirstDayStep.Build;
         }
 
-        /// El primer animal que pide algo, o null si están todos bien.
+        private bool HasPen() => _hasPen ??= _session.Grid.Placements.Any(p => p.Item.Kind == Sanctuary.ItemKind.Enclosure);
+
+        /// El primer animal alojado que pide algo, o null si están todos bien.
         public Animals.AnimalState Needs()
         {
             for (var i = 0; i < _session.Animals.Count; i++)
-                if (_session.Care.NeedOf(_session.Animals[i]) != Animals.AnimalNeed.None) return _session.Animals[i];
+                if (_session.Animals[i].enclosureId != 0 && _session.Care.NeedOf(_session.Animals[i]) != Animals.AnimalNeed.None) return _session.Animals[i];
             return null;
         }
     }

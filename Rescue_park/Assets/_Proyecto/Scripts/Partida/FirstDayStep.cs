@@ -6,6 +6,8 @@ namespace RescueRanch.Game
         None,
         /// Salir al bosque y soltar a Copito.
         Rescue,
+        /// Construirle otro recinto: el jugador quitó el de regalo.
+        NeedsPen,
         /// Llevarlo a su recinto.
         Return,
         /// Darle lo que pide.
